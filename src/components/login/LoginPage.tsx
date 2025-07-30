@@ -13,7 +13,8 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin, setUser }) => {
   const handleAlipayLogin = () => {
     setIsLoading(true);
     setShowVerification(true);
-    
+    //
+    //
     // 模拟验证进度
     let currentProgress = 0;
     const interval = setInterval(() => {
