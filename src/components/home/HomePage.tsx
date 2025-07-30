@@ -1,232 +1,163 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import SmartAssistant from '../assistant/SmartAssistant';
+import CareerAssistant from '../career/CareerAssistant';
+import ProjectRecommend from '../project/ProjectRecommend';
+import ResumeManager from '../resume/ResumeManager';
+import { User, ResumeData } from '../../types';
 
 interface HomePageProps {
-  user: any;
+  user: User;
+  onLogout: () => void;
 }
 
-const HomePage: React.FC<HomePageProps> = ({ user }) => {
-  const navigate = useNavigate();
-
-  const mainFeatures = [
-    {
-      id: 'resume',
-      title: '简历优化',
-      subtitle: 'AI智能简历分析与优化',
-      description: '上传简历，获得专业的AI分析和优化建议',
-      icon: 'fas fa-file-alt',
-      gradient: 'from-blue-500 to-purple-600',
-      path: '/resume/upload',
-      available: true
+const HomePage: React.FC<HomePageProps> = ({ user, onLogout }) => {
+  const [activeTab, setActiveTab] = useState('resume');
+  const [selectedCareer, setSelectedCareer] = useState<string>('');
+  const [resumeData, setResumeData] = useState<ResumeData>({
+    personalInfo: {
+      name: user.name,
+      university: user.university,
+      email: user.email || '',
+      phone: '',
+      major: '计算机科学与技术'
     },
-    {
-      id: 'practice',
-      title: '项目实践',
-      subtitle: '实战项目推荐与指导',
-      description: '根据你的专业和兴趣推荐合适的实践项目',
-      icon: 'fas fa-code',
-      gradient: 'from-purple-500 to-pink-600',
-      path: '/practice',
-      available: false
-    }
+    projects: [
+      {
+        id: '1',
+        name: '校园失物招领小程序',
+        description: '基于微信小程序开发的校园失物招领平台，实现物品发布、搜索、认领等功能',
+        technologies: ['微信小程序', 'JavaScript', 'CSS'],
+        duration: '2023.09 - 2023.11'
+      }
+    ],
+    awards: [
+      '校级三好学生',
+      '程序设计竞赛三等奖'
+    ]
+  });
+
+  const tabs = [
+    { id: 'resume', name: '简历助手', icon: '📄' },
+    { id: 'career', name: '求职升学助手', icon: '🎯' },
+    { id: 'project', name: '实践毕设助手', icon: '💻' },
+    { id: 'interview', name: '面试助手', icon: '🗣️' }
   ];
 
-  const progressData = {
-    overall: 65,
-    resume: 80,
-    skills: 45,
-    projects: 30,
-    interview: 70
+  const handleAssistantAction = (action: string, data?: any) => {
+    switch (action) {
+      case 'select_template':
+        // 处理模板选择
+        console.log('选择模板');
+        break;
+      case 'view_careers':
+        setActiveTab('career');
+        break;
+      case 'view_projects':
+        setActiveTab('project');
+        break;
+      case 'update_resume':
+        // 自动更新简历功能已移至ResumeManager组件
+        console.log('简历更新功能已移至ResumeManager组件');
+        break;
+      case 'preview_resume':
+        // 预览简历
+        console.log('预览简历');
+        break;
+      default:
+        console.log('执行动作:', action, data);
+    }
   };
 
-  const skillsData = [
-    { name: '前端开发', level: 75 },
-    { name: '后端开发', level: 60 },
-    { name: '数据分析', level: 40 },
-    { name: '项目管理', level: 55 },
-    { name: '沟通表达', level: 80 },
-    { name: '团队协作', level: 85 }
-  ];
-
-  const recommendations = [
-    {
-      type: '简历优化',
-      title: '技能描述需要更具体',
-      description: '建议在技能部分添加具体的项目经验和成果',
-      priority: 'high',
-      icon: 'fas fa-exclamation-triangle'
-    },
-    {
-      type: '项目经验',
-      title: '推荐参与开源项目',
-      description: '参与GitHub开源项目可以提升你的技术影响力',
-      priority: 'medium',
-      icon: 'fas fa-lightbulb'
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'resume':
+        return (
+          <div className="p-6">
+            <ResumeManager 
+              user={user}
+              onResumeUpdate={(updatedResumeData) => {
+                setResumeData(updatedResumeData);
+              }}
+            />
+          </div>
+        );
+      case 'career':
+        return (
+          <div className="p-6">
+            <CareerAssistant 
+              user={user} 
+              onCareerSelect={(career) => {
+                setSelectedCareer(career);
+                setActiveTab('project');
+              }}
+            />
+          </div>
+        );
+      case 'project':
+        return (
+          <div className="p-6">
+            <ProjectRecommend careerDirection={selectedCareer || 'frontend'} />
+          </div>
+        );
+      case 'interview':
+        return (
+          <div className="p-6">
+            <h2 className="text-2xl font-bold mb-6">面试助手</h2>
+            <div className="bg-white rounded-lg shadow-md p-6">
+              <div className="text-center py-12">
+                <i className="fas fa-microphone text-6xl text-gray-300 mb-4"></i>
+                <h3 className="text-xl font-semibold text-gray-700 mb-2">面试辅导功能</h3>
+                <p className="text-gray-500">AI模拟面试、问题解析、技巧指导</p>
+                <button className="mt-4 bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                  即将上线
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      default:
+        return null;
     }
-  ];
+  };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 p-6">
-      <div className="max-w-6xl mx-auto">
-        {/* 欢迎区域 */}
-        <div className="mb-8">
-          <div className="flex items-center mb-4">
-            <img 
-              src={user?.avatar || 'https://design.gemcoder.com/staticResource/echoAiSystemImages/8fdbad2fe57648d17e58ca1f582ac4f5.png'} 
-              alt="用户头像" 
-              className="w-16 h-16 rounded-full border-4 border-white shadow-lg mr-4"
-            />
-            <div>
-              <h1 className="text-3xl font-bold text-gray-800">
-                你好，{user?.name || '同学'}！
-              </h1>
-              <p className="text-gray-600 text-lg">
-                今天也要加油提升自己哦 ✨
-              </p>
-            </div>
-          </div>
-        </div>
+    <div className="min-h-screen bg-gray-50 flex">
+      {/* 左侧智能助手 */}
+      <div className="w-80 bg-white shadow-lg">
+        <SmartAssistant 
+          onAction={handleAssistantAction}
+          currentPage={activeTab}
+          userInfo={user}
+        />
+      </div>
 
-        {/* 主要功能卡片 */}
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
-          {mainFeatures.map((feature) => (
-            <div
-              key={feature.id}
-              className={`relative bg-white rounded-2xl shadow-xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 ${
-                feature.available ? 'cursor-pointer' : 'cursor-not-allowed opacity-75'
-              }`}
-              onClick={() => feature.available && navigate(feature.path)}
-            >
-              <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-10`}></div>
-              <div className="relative p-8">
-                <div className="flex items-start justify-between mb-6">
-                  <div className={`p-4 rounded-xl bg-gradient-to-br ${feature.gradient} shadow-lg`}>
-                    <i className={`${feature.icon} text-white text-3xl`}></i>
-                  </div>
-                  {!feature.available && (
-                    <div className="bg-gray-100 text-gray-500 px-3 py-1 rounded-full text-sm font-medium">
-                      <i className="fas fa-lock mr-1"></i>
-                      即将开放
-                    </div>
-                  )}
-                </div>
-                <h3 className="text-2xl font-bold text-gray-800 mb-2">
-                  {feature.title}
-                </h3>
-                <p className="text-blue-600 font-medium mb-3">
-                  {feature.subtitle}
-                </p>
-                <p className="text-gray-600 leading-relaxed">
-                  {feature.description}
-                </p>
-                {feature.available && (
-                  <div className="mt-6 flex items-center text-blue-600 font-medium">
-                    <span>立即体验</span>
-                    <i className="fas fa-arrow-right ml-2"></i>
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* 我的成长 */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 mb-8">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center">
-            <i className="fas fa-chart-line text-blue-500 mr-3"></i>
-            我的成长
-          </h2>
-          
-          {/* 求职准备进度 */}
-          <div className="mb-8">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-gray-700">求职准备进度</h3>
-              <span className="text-2xl font-bold text-blue-600">{progressData.overall}%</span>
-            </div>
-            <div className="relative">
-              <div className="w-full bg-gray-200 rounded-full h-3">
-                <div 
-                  className="bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full transition-all duration-1000"
-                  style={{ width: `${progressData.overall}%` }}
-                ></div>
-              </div>
-            </div>
-            
-            {/* 详细进度 */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-              {[
-                { label: '简历完善', value: progressData.resume, icon: 'fas fa-file-alt' },
-                { label: '技能提升', value: progressData.skills, icon: 'fas fa-cogs' },
-                { label: '项目经验', value: progressData.projects, icon: 'fas fa-project-diagram' },
-                { label: '面试准备', value: progressData.interview, icon: 'fas fa-comments' }
-              ].map((item, index) => (
-                <div key={index} className="text-center">
-                  <div className="mb-2">
-                    <i className={`${item.icon} text-gray-400 text-xl`}></i>
-                  </div>
-                  <div className="text-sm text-gray-600 mb-1">{item.label}</div>
-                  <div className="text-lg font-bold text-gray-800">{item.value}%</div>
-                </div>
+      {/* 主内容区域 */}
+      <div className="flex-1 flex flex-col">
+        {/* 标签导航 */}
+        <div className="bg-white border-b">
+          <div className="px-6">
+            <nav className="flex space-x-8">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`flex items-center px-1 py-4 text-sm font-medium border-b-2 transition-colors ${
+                    activeTab === tab.id
+                      ? 'border-blue-500 text-blue-600'
+                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  }`}
+                >
+                  <span className="mr-2">{tab.icon}</span>
+                  {tab.name}
+                </button>
               ))}
-            </div>
-          </div>
-
-          {/* 技能雷达图 */}
-          <div>
-            <h3 className="text-lg font-semibold text-gray-700 mb-4">技能分析</h3>
-            <div className="grid md:grid-cols-2 gap-4">
-              {skillsData.map((skill, index) => (
-                <div key={index} className="flex items-center">
-                  <div className="w-20 text-sm text-gray-600 mr-3">{skill.name}</div>
-                  <div className="flex-1 bg-gray-200 rounded-full h-2 mr-3">
-                    <div 
-                      className="bg-gradient-to-r from-blue-500 to-purple-600 h-2 rounded-full transition-all duration-1000"
-                      style={{ width: `${skill.level}%` }}
-                    ></div>
-                  </div>
-                  <div className="w-10 text-sm font-medium text-gray-700">{skill.level}%</div>
-                </div>
-              ))}
-            </div>
+            </nav>
           </div>
         </div>
 
-        {/* 推荐内容 */}
-        <div className="bg-white rounded-2xl shadow-xl p-8">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center">
-            <i className="fas fa-lightbulb text-yellow-500 mr-3"></i>
-            推荐内容
-          </h2>
-          
-          <div className="grid md:grid-cols-2 gap-6">
-            {recommendations.map((rec, index) => (
-              <div key={index} className="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all duration-300">
-                <div className="flex items-start">
-                  <div className={`p-3 rounded-lg mr-4 ${
-                    rec.priority === 'high' ? 'bg-red-100 text-red-600' : 'bg-blue-100 text-blue-600'
-                  }`}>
-                    <i className={rec.icon}></i>
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center mb-2">
-                      <span className="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded-full mr-2">
-                        {rec.type}
-                      </span>
-                      <span className={`text-xs px-2 py-1 rounded-full ${
-                        rec.priority === 'high' 
-                          ? 'bg-red-100 text-red-600' 
-                          : 'bg-blue-100 text-blue-600'
-                      }`}>
-                        {rec.priority === 'high' ? '高优先级' : '中优先级'}
-                      </span>
-                    </div>
-                    <h4 className="font-semibold text-gray-800 mb-2">{rec.title}</h4>
-                    <p className="text-gray-600 text-sm">{rec.description}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+        {/* 主内容 */}
+        <div className="flex-1 overflow-y-auto">
+          {renderContent()}
         </div>
       </div>
     </div>

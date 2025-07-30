@@ -13,12 +13,15 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin, setUser }) => {
   const handleAlipayLogin = () => {
     setIsLoading(true);
     setShowVerification(true);
-    //
-    //
+    
     // 模拟验证进度
     let currentProgress = 0;
     const interval = setInterval(() => {
       currentProgress += 33;
+      // 确保进度不超过100%
+      if (currentProgress > 100) {
+        currentProgress = 100;
+      }
       setProgress(currentProgress);
       
       if (currentProgress >= 100) {
@@ -41,6 +44,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin, setUser }) => {
     const guestData = {
       name: '游客用户',
       avatar: 'https://design.gemcoder.com/staticResource/echoAiSystemImages/8fdbad2fe57648d17e58ca1f582ac4f5.png',
+      university: '未知院校',
       isGuest: true
     };
     setUser(guestData);

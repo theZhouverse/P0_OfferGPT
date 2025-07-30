@@ -5,13 +5,7 @@ import HomePage from './components/home/HomePage';
 import ResumeUpload from './components/resume/ResumeUpload';
 import ResumeAnalysis from './components/resume/ResumeAnalysis';
 import AIAssistant from './components/common/AIAssistant';
-
-interface User {
-  name?: string;
-  avatar?: string;
-  university?: string;
-  email?: string;
-}
+import { User } from './types';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -113,7 +107,7 @@ function App() {
         {/* 主要内容区域 */}
         <main className="relative">
           <Routes>
-            <Route path="/" element={<HomePage user={user} />} />
+            <Route path="/" element={user ? <HomePage user={user} onLogout={handleLogout} /> : <Navigate to="/login" />} />
             <Route path="/resume/upload" element={<ResumeUpload />} />
             <Route path="/resume/analysis" element={<ResumeAnalysis />} />
             <Route path="*" element={<Navigate to="/" replace />} />
