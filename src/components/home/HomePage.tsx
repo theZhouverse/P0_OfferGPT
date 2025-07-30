@@ -1,237 +1,233 @@
-import React, { useMemo } from 'react';
-import { motion } from 'framer-motion';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 interface HomePageProps {
   user: any;
 }
 
-interface Module {
-  id: string;
-  title: string;
-  icon: string;
-  description: string;
-  progress: number;
-  route: string;
-  animation: string;
-}
-
 const HomePage: React.FC<HomePageProps> = ({ user }) => {
   const navigate = useNavigate();
 
-  const modules: Module[] = useMemo(() => [
+  const mainFeatures = [
     {
       id: 'resume',
-      title: '简历修改',
-      icon: '📝',
-      description: '优化简历内容和格式',
-      progress: 60,
-      route: '/resume/upload',
-      animation: 'slide'
+      title: '简历优化',
+      subtitle: 'AI智能简历分析与优化',
+      description: '上传简历，获得专业的AI分析和优化建议',
+      icon: 'fas fa-file-alt',
+      gradient: 'from-blue-500 to-purple-600',
+      path: '/resume/upload',
+      available: true
     },
     {
-      id: 'project',
-      title: '项目补充',
-      icon: '🛠️',
-      description: '实战项目经验积累',
-      progress: 40,
-      route: '/project/assessment',
-      animation: 'scale'
-    },
-    {
-      id: 'thesis',
-      title: '论文设计',
-      icon: '🎓',
-      description: '毕业论文选题指导',
-      progress: 0,
-      route: '/thesis/direction',
-      animation: 'flip'
-    },
-    {
-      id: 'job',
-      title: '岗位匹配',
-      icon: '💼',
-      description: '精准职位推荐',
-      progress: 20,
-      route: '/job/preference',
-      animation: 'fade'
+      id: 'practice',
+      title: '项目实践',
+      subtitle: '实战项目推荐与指导',
+      description: '根据你的专业和兴趣推荐合适的实践项目',
+      icon: 'fas fa-code',
+      gradient: 'from-purple-500 to-pink-600',
+      path: '/practice',
+      available: false
     }
-  ], []);
+  ];
 
-  const getAnimationVariants = useMemo(() => (animationType: string) => {
-    const variants = {
-      slide: {
-        hover: { x: 10, transition: { duration: 0.2 } }
-      },
-      scale: {
-        hover: { scale: 1.05, transition: { duration: 0.2 } }
-      },
-      flip: {
-        hover: { rotateY: 5, transition: { duration: 0.2 } }
-      },
-      fade: {
-        hover: { opacity: 0.8, transition: { duration: 0.2 } }
-      }
-    };
-    
-    return variants[animationType as keyof typeof variants] || variants.scale;
-  }, []);
+  const progressData = {
+    overall: 65,
+    resume: 80,
+    skills: 45,
+    projects: 30,
+    interview: 70
+  };
+
+  const skillsData = [
+    { name: '前端开发', level: 75 },
+    { name: '后端开发', level: 60 },
+    { name: '数据分析', level: 40 },
+    { name: '项目管理', level: 55 },
+    { name: '沟通表达', level: 80 },
+    { name: '团队协作', level: 85 }
+  ];
+
+  const recommendations = [
+    {
+      type: '简历优化',
+      title: '技能描述需要更具体',
+      description: '建议在技能部分添加具体的项目经验和成果',
+      priority: 'high',
+      icon: 'fas fa-exclamation-triangle'
+    },
+    {
+      type: '项目经验',
+      title: '推荐参与开源项目',
+      description: '参与GitHub开源项目可以提升你的技术影响力',
+      priority: 'medium',
+      icon: 'fas fa-lightbulb'
+    }
+  ];
 
   return (
-    <div className="space-y-6">
-      {/* 欢迎区域 */}
-      <motion.div 
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl p-8 text-white"
-      >
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold mb-2">
-              👋 你好，{user?.name || '同学'}！
-            </h1>
-            <p className="text-xl opacity-90">
-              欢迎回到职业发展助手，继续你的学习之旅
-            </p>
-            <div className="mt-4 text-lg">
-              📊 总体完成度：{Math.round((modules.reduce((sum, m) => sum + m.progress, 0) / modules.length))}%
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 p-6">
+      <div className="max-w-6xl mx-auto">
+        {/* 欢迎区域 */}
+        <div className="mb-8">
+          <div className="flex items-center mb-4">
+            <img 
+              src={user?.avatar || 'https://design.gemcoder.com/staticResource/echoAiSystemImages/8fdbad2fe57648d17e58ca1f582ac4f5.png'} 
+              alt="用户头像" 
+              className="w-16 h-16 rounded-full border-4 border-white shadow-lg mr-4"
+            />
+            <div>
+              <h1 className="text-3xl font-bold text-gray-800">
+                你好，{user?.name || '同学'}！
+              </h1>
+              <p className="text-gray-600 text-lg">
+                今天也要加油提升自己哦 ✨
+              </p>
             </div>
-          </div>
-          <div className="text-6xl opacity-20">
-            🎯
           </div>
         </div>
-      </motion.div>
 
-      {/* 功能模块网格 */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {modules.map((module, index) => (
-          <motion.div
-            key={module.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 }}
-            variants={getAnimationVariants(module.animation)}
-            whileHover="hover"
-            whileTap={{ scale: 0.95 }}
-            onClick={() => navigate(module.route)}
-            className="bg-white rounded-xl p-6 shadow-md cursor-pointer border border-gray-100 hover:shadow-lg transition-shadow"
-            role="button"
-            tabIndex={0}
-            aria-label={`${module.title}模块，完成度${module.progress}%`}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                navigate(module.route);
-              }
-            }}
-          >
-            <div className="text-4xl mb-4">{module.icon}</div>
-            <h3 className="text-xl font-semibold text-gray-800 mb-2">{module.title}</h3>
-            <p className="text-gray-600 mb-4">{module.description}</p>
-            
-            {/* 进度条 */}
-            <div className="w-full bg-gray-200 rounded-full h-3">
-              <motion.div 
-                initial={{ width: 0 }}
-                animate={{ width: `${module.progress}%` }}
-                transition={{ delay: index * 0.1 + 0.5, duration: 0.8 }}
-                className="bg-blue-500 h-3 rounded-full"
-                aria-label={`${module.title}进度`}
-              />
+        {/* 主要功能卡片 */}
+        <div className="grid md:grid-cols-2 gap-6 mb-8">
+          {mainFeatures.map((feature) => (
+            <div
+              key={feature.id}
+              className={`relative bg-white rounded-2xl shadow-xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 ${
+                feature.available ? 'cursor-pointer' : 'cursor-not-allowed opacity-75'
+              }`}
+              onClick={() => feature.available && navigate(feature.path)}
+            >
+              <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-10`}></div>
+              <div className="relative p-8">
+                <div className="flex items-start justify-between mb-6">
+                  <div className={`p-4 rounded-xl bg-gradient-to-br ${feature.gradient} shadow-lg`}>
+                    <i className={`${feature.icon} text-white text-3xl`}></i>
+                  </div>
+                  {!feature.available && (
+                    <div className="bg-gray-100 text-gray-500 px-3 py-1 rounded-full text-sm font-medium">
+                      <i className="fas fa-lock mr-1"></i>
+                      即将开放
+                    </div>
+                  )}
+                </div>
+                <h3 className="text-2xl font-bold text-gray-800 mb-2">
+                  {feature.title}
+                </h3>
+                <p className="text-blue-600 font-medium mb-3">
+                  {feature.subtitle}
+                </p>
+                <p className="text-gray-600 leading-relaxed">
+                  {feature.description}
+                </p>
+                {feature.available && (
+                  <div className="mt-6 flex items-center text-blue-600 font-medium">
+                    <span>立即体验</span>
+                    <i className="fas fa-arrow-right ml-2"></i>
+                  </div>
+                )}
+              </div>
             </div>
-            <div className="text-sm text-gray-500 mt-2 font-medium">{module.progress}%</div>
-          </motion.div>
-        ))}
-      </div>
+          ))}
+        </div>
 
-      {/* 下方内容区域 */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* 学习进度 */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="lg:col-span-2 bg-white rounded-xl p-6 shadow-md"
-        >
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">📚 学习进度详情</h2>
-          <div className="space-y-4">
-            <div>
-              <div className="flex justify-between mb-2">
-                <span className="text-gray-600">简历优化</span>
-                <span className="text-gray-600 font-medium">60%</span>
-              </div>
+        {/* 我的成长 */}
+        <div className="bg-white rounded-2xl shadow-xl p-8 mb-8">
+          <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+            <i className="fas fa-chart-line text-blue-500 mr-3"></i>
+            我的成长
+          </h2>
+          
+          {/* 求职准备进度 */}
+          <div className="mb-8">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-gray-700">求职准备进度</h3>
+              <span className="text-2xl font-bold text-blue-600">{progressData.overall}%</span>
+            </div>
+            <div className="relative">
               <div className="w-full bg-gray-200 rounded-full h-3">
-                <motion.div 
-                  initial={{ width: 0 }}
-                  animate={{ width: '60%' }}
-                  transition={{ delay: 0.5, duration: 0.8 }}
-                  className="bg-blue-500 h-3 rounded-full"
-                  aria-label="简历优化进度"
-                />
+                <div 
+                  className="bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full transition-all duration-1000"
+                  style={{ width: `${progressData.overall}%` }}
+                ></div>
               </div>
             </div>
             
-            <div>
-              <div className="flex justify-between mb-2">
-                <span className="text-gray-600">项目实战</span>
-                <span className="text-gray-600 font-medium">40%</span>
-              </div>
-              <div className="w-full bg-gray-200 rounded-full h-3">
-                <motion.div 
-                  initial={{ width: 0 }}
-                  animate={{ width: '40%' }}
-                  transition={{ delay: 0.6, duration: 0.8 }}
-                  className="bg-green-500 h-3 rounded-full"
-                  aria-label="项目实战进度"
-                />
-              </div>
-            </div>
-            
-            <div>
-              <div className="flex justify-between mb-2">
-                <span className="text-gray-600">求职准备</span>
-                <span className="text-gray-600 font-medium">20%</span>
-              </div>
-              <div className="w-full bg-gray-200 rounded-full h-3">
-                <motion.div 
-                  initial={{ width: 0 }}
-                  animate={{ width: '20%' }}
-                  transition={{ delay: 0.7, duration: 0.8 }}
-                  className="bg-purple-500 h-3 rounded-full"
-                  aria-label="求职准备进度"
-                />
-              </div>
+            {/* 详细进度 */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+              {[
+                { label: '简历完善', value: progressData.resume, icon: 'fas fa-file-alt' },
+                { label: '技能提升', value: progressData.skills, icon: 'fas fa-cogs' },
+                { label: '项目经验', value: progressData.projects, icon: 'fas fa-project-diagram' },
+                { label: '面试准备', value: progressData.interview, icon: 'fas fa-comments' }
+              ].map((item, index) => (
+                <div key={index} className="text-center">
+                  <div className="mb-2">
+                    <i className={`${item.icon} text-gray-400 text-xl`}></i>
+                  </div>
+                  <div className="text-sm text-gray-600 mb-1">{item.label}</div>
+                  <div className="text-lg font-bold text-gray-800">{item.value}%</div>
+                </div>
+              ))}
             </div>
           </div>
-        </motion.div>
 
-        {/* 今日推荐 */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-          className="bg-gradient-to-br from-orange-400 to-pink-500 rounded-xl p-6 text-white"
-        >
-          <h3 className="text-xl font-semibold mb-3">📈 今日推荐</h3>
-          <div className="space-y-3">
-            <div className="bg-white bg-opacity-20 rounded-lg p-3">
-              <p className="font-medium">前端开发实战项目</p>
-              <p className="text-sm opacity-90">React + TypeScript</p>
-            </div>
-            <div className="bg-white bg-opacity-20 rounded-lg p-3">
-              <p className="font-medium">简历模板优化</p>
-              <p className="text-sm opacity-90">技术岗位专用</p>
+          {/* 技能雷达图 */}
+          <div>
+            <h3 className="text-lg font-semibold text-gray-700 mb-4">技能分析</h3>
+            <div className="grid md:grid-cols-2 gap-4">
+              {skillsData.map((skill, index) => (
+                <div key={index} className="flex items-center">
+                  <div className="w-20 text-sm text-gray-600 mr-3">{skill.name}</div>
+                  <div className="flex-1 bg-gray-200 rounded-full h-2 mr-3">
+                    <div 
+                      className="bg-gradient-to-r from-blue-500 to-purple-600 h-2 rounded-full transition-all duration-1000"
+                      style={{ width: `${skill.level}%` }}
+                    ></div>
+                  </div>
+                  <div className="w-10 text-sm font-medium text-gray-700">{skill.level}%</div>
+                </div>
+              ))}
             </div>
           </div>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="w-full mt-4 bg-white bg-opacity-20 py-2 rounded-lg font-medium"
-            aria-label="查看更多推荐"
-          >
-            查看更多
-          </motion.button>
-        </motion.div>
+        </div>
+
+        {/* 推荐内容 */}
+        <div className="bg-white rounded-2xl shadow-xl p-8">
+          <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+            <i className="fas fa-lightbulb text-yellow-500 mr-3"></i>
+            推荐内容
+          </h2>
+          
+          <div className="grid md:grid-cols-2 gap-6">
+            {recommendations.map((rec, index) => (
+              <div key={index} className="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all duration-300">
+                <div className="flex items-start">
+                  <div className={`p-3 rounded-lg mr-4 ${
+                    rec.priority === 'high' ? 'bg-red-100 text-red-600' : 'bg-blue-100 text-blue-600'
+                  }`}>
+                    <i className={rec.icon}></i>
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center mb-2">
+                      <span className="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded-full mr-2">
+                        {rec.type}
+                      </span>
+                      <span className={`text-xs px-2 py-1 rounded-full ${
+                        rec.priority === 'high' 
+                          ? 'bg-red-100 text-red-600' 
+                          : 'bg-blue-100 text-blue-600'
+                      }`}>
+                        {rec.priority === 'high' ? '高优先级' : '中优先级'}
+                      </span>
+                    </div>
+                    <h4 className="font-semibold text-gray-800 mb-2">{rec.title}</h4>
+                    <p className="text-gray-600 text-sm">{rec.description}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
