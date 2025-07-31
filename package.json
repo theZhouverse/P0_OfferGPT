@@ -5,9 +5,11 @@
   "dependencies": {
     "@heroicons/react": "^2.2.0",
     "@types/node": "^16.18.0",
+    "@types/qrcode": "^1.5.5",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
     "framer-motion": "^10.16.0",
+    "qrcode": "^1.5.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.8.0",

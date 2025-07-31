@@ -1,160 +1,98 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import LoginPage from './components/login/LoginPage';
+import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import LandingPage from './components/landing/LandingPage';
+import QRLoginPage from './components/login/QRLoginPage';
+import UserHomePage from './components/home/UserHomePage';
+import TemplateSelection from './components/resume/TemplateSelection';
+import ResumeWorkshop from './components/resume/ResumeWorkshop';
 import HomePage from './components/home/HomePage';
 import ResumeUpload from './components/resume/ResumeUpload';
+import ResumeEditor from './components/resume/ResumeEditor';
 import ResumeAnalysis from './components/resume/ResumeAnalysis';
-import AIAssistant from './components/common/AIAssistant';
+import AnalysisReport from './components/analysis/AnalysisReport';
+import PracticeSpace from './components/practice/PracticeSpace';
+import ThesisInspiration from './components/thesis/ThesisInspiration';
+import JobNavigation from './components/career/JobNavigation';
+import UploadTest from './components/test/UploadTest';
+import Navbar from './components/layout/Navbar';
 import { User } from './types';
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [user, setUser] = useState<User | null>(null);
-  const [showAIAssistant, setShowAIAssistant] = useState(false);
+  const [currentStep, setCurrentStep] = useState<'landing' | 'qr-login' | 'main-app'>('landing');
+  const [resumeScore, setResumeScore] = useState(0);
+  const [unlockedFeatures, setUnlockedFeatures] = useState<string[]>([]);
 
-  const handleLogin = (status: boolean, userData?: any) => {
-    setIsLoggedIn(status);
+  const handleEnterResumeWorkshop = () => {
+    setCurrentStep('qr-login');
+  };
+
+  const handleLogin = (status: boolean, userData?: User) => {
     if (userData) {
       setUser(userData);
+      setCurrentStep('main-app');
     }
   };
 
-  const handleLogout = () => {
-    setIsLoggedIn(false);
-    setUser(null);
-    setShowAIAssistant(false);
+  const handleAnalysisComplete = (score: number) => {
+    setResumeScore(score);
+    // 可以在这里添加分析完成后的逻辑
   };
 
-  if (!isLoggedIn) {
-    return <LoginPage onLogin={handleLogin} setUser={setUser} />;
-  }
+  const handleUnlockFeatures = () => {
+    // 解锁所有功能
+    setUnlockedFeatures(['practice-space', 'job-navigation', 'thesis-inspiration']);
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    setCurrentStep('landing');
+    setResumeScore(0);
+  };
+
+  // 主应用组件，包含导航功能
+  const MainApp = () => {
+    const navigate = useNavigate();
+    
+    const handleEnterResumeWorkshopFromHome = () => {
+      navigate('/resume');
+    };
+
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <Navbar user={user} onLogout={handleLogout} />
+        <Routes>
+          <Route path="/" element={user ? <UserHomePage user={user} onEnterResumeWorkshop={handleEnterResumeWorkshopFromHome} onLogout={handleLogout} unlockedFeatures={unlockedFeatures} /> : <div>Loading...</div>} />
+          <Route path="/resume" element={<ResumeWorkshop user={user} onAnalysisComplete={handleAnalysisComplete} onUnlockFeatures={handleUnlockFeatures} />} />
+          <Route path="/analysis" element={<ResumeAnalysis />} />
+          <Route path="/practice" element={<PracticeSpace />} />
+          <Route path="/thesis" element={<ThesisInspiration />} />
+          <Route path="/job-navigation" element={<JobNavigation user={user} />} />
+          <Route path="/upload-test" element={<UploadTest />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
+    );
+  };
+
+  // 根据当前步骤渲染不同的页面
+  const renderCurrentStep = () => {
+    switch (currentStep) {
+      case 'landing':
+        return <LandingPage onEnterResumeWorkshop={handleEnterResumeWorkshop} />;
+      case 'qr-login':
+        return <QRLoginPage onLogin={handleLogin} setUser={setUser} />;
+      case 'main-app':
+        return <MainApp />;
+      default:
+        return <LandingPage onEnterResumeWorkshop={handleEnterResumeWorkshop} />;
+    }
+  };
 
   return (
     <Router>
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50">
-        {/* 顶部导航栏 */}
-        <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-40">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between items-center h-16">
-              {/* Logo和标题 */}
-              <div className="flex items-center">
-                <div className="bg-gradient-to-r from-blue-500 to-purple-600 p-2 rounded-lg mr-3">
-                  <i className="fas fa-graduation-cap text-white text-xl"></i>
-                </div>
-                <div>
-                  <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                    OfferGPT
-                  </h1>
-                  <p className="text-xs text-gray-500">AI求职助手</p>
-                </div>
-              </div>
-
-              {/* 导航菜单 */}
-              <nav className="hidden md:flex space-x-8">
-                <a href="/" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
-                  首页
-                </a>
-                <a href="/resume/upload" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
-                  简历优化
-                </a>
-                <a href="#" className="text-gray-400 px-3 py-2 rounded-md text-sm font-medium cursor-not-allowed">
-                  项目实践
-                  <span className="ml-1 text-xs bg-gray-100 text-gray-500 px-1 rounded">即将开放</span>
-                </a>
-              </nav>
-
-              {/* 右侧操作区 */}
-              <div className="flex items-center space-x-4">
-                {/* AI助手按钮 */}
-                <button
-                  onClick={() => setShowAIAssistant(!showAIAssistant)}
-                  className={`p-2 rounded-full transition-all duration-300 ${
-                    showAIAssistant 
-                      ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg' 
-                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                  }`}
-                  title="AI助手"
-                >
-                  <i className="fas fa-robot text-lg"></i>
-                </button>
-
-                {/* 用户信息 */}
-                <div className="flex items-center space-x-3">
-                  <img 
-                    src={user?.avatar || 'https://design.gemcoder.com/staticResource/echoAiSystemImages/8fdbad2fe57648d17e58ca1f582ac4f5.png'} 
-                    alt="用户头像" 
-                    className="w-8 h-8 rounded-full border-2 border-gray-200"
-                  />
-                  <div className="hidden sm:block">
-                    <p className="text-sm font-medium text-gray-700">{user?.name}</p>
-                    <p className="text-xs text-gray-500">{user?.university || '学生用户'}</p>
-                  </div>
-                </div>
-
-                {/* 退出按钮 */}
-                <button
-                  onClick={handleLogout}
-                  className="text-gray-500 hover:text-gray-700 p-2 rounded-md transition-colors"
-                  title="退出登录"
-                >
-                  <i className="fas fa-sign-out-alt"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        {/* 主要内容区域 */}
-        <main className="relative">
-          <Routes>
-            <Route path="/" element={user ? <HomePage user={user} onLogout={handleLogout} /> : <Navigate to="/login" />} />
-            <Route path="/resume/upload" element={<ResumeUpload />} />
-            <Route path="/resume/analysis" element={<ResumeAnalysis />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </main>
-
-        {/* AI助手侧边栏 */}
-        {showAIAssistant && (
-          <div className="fixed inset-0 z-50 overflow-hidden">
-            {/* 背景遮罩 */}
-            <div 
-              className="absolute inset-0 bg-black bg-opacity-50 transition-opacity"
-              onClick={() => setShowAIAssistant(false)}
-            ></div>
-            
-            {/* AI助手面板 */}
-            <div className="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl transform transition-transform">
-              <div className="flex flex-col h-full">
-                {/* AI助手头部 */}
-                <div className="bg-gradient-to-r from-purple-500 to-pink-500 p-4 text-white">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center">
-                      <div className="bg-white bg-opacity-20 p-2 rounded-full mr-3">
-                        <i className="fas fa-robot text-lg"></i>
-                      </div>
-                      <div>
-                        <h3 className="font-semibold">AI助手小O</h3>
-                        <p className="text-sm opacity-90">随时为你提供帮助</p>
-                      </div>
-                    </div>
-                    <button
-                      onClick={() => setShowAIAssistant(false)}
-                      className="text-white hover:bg-white hover:bg-opacity-20 p-2 rounded-full transition-colors"
-                    >
-                      <i className="fas fa-times"></i>
-                    </button>
-                  </div>
-                </div>
-
-                {/* AI助手内容 */}
-                <div className="flex-1 overflow-hidden">
-                  <AIAssistant user={user} />
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+      <div className="App">
+        {renderCurrentStep()}
       </div>
     </Router>
   );
