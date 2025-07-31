@@ -74,13 +74,13 @@ const HomePage: React.FC<HomePageProps> = ({ user, onLogout }) => {
         return (
           <div className="p-6">
             <ResumeManager 
-              user={user}
               onResumeUpdate={(updatedResumeData) => {
                 setResumeData(updatedResumeData);
               }}
             />
           </div>
         );
+        ///////
       case 'career':
         return (
           <div className="p-6">

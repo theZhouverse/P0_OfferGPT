@@ -1,18 +1,51 @@
 import React, { useState } from 'react';
-import { User, Project, ResumeData } from '../../types';
+import AiAvatar from '../assistant/AiAvatar';
+
+interface Project {
+  id: string;
+  name: string;
+  description: string;
+  technologies: string[];
+  duration: string;
+}
+
+interface ResumeData {
+  personalInfo: {
+    name: string;
+    email: string;
+    phone: string;
+    university: string;
+    major: string;
+  };
+  projects: Project[];
+  awards: string[];
+}
+
+interface ResumeTemplate {
+  id: string;
+  name: string;
+  description: string;
+  preview: string;
+  style: 'modern' | 'classic' | 'creative';
+}
 
 interface ResumeManagerProps {
-  user: User;
   onResumeUpdate?: (resumeData: ResumeData) => void;
 }
 
-const ResumeManager: React.FC<ResumeManagerProps> = ({ user, onResumeUpdate }) => {
+type WorkflowStep = 'welcome' | 'template-selection' | 'resume-editing';
+
+const ResumeManager: React.FC<ResumeManagerProps> = ({ onResumeUpdate }) => {
+  const [currentStep, setCurrentStep] = useState<WorkflowStep>('welcome');
+  const [selectedTemplate, setSelectedTemplate] = useState<ResumeTemplate | null>(null);
+  const [isAiTyping, setIsAiTyping] = useState(false);
+
   const [resumeData, setResumeData] = useState<ResumeData>({
     personalInfo: {
-      name: user.name,
-      university: user.university,
-      email: user.email || '',
+      name: '张同学',
+      email: '',
       phone: '',
+      university: '清华大学',
       major: '计算机科学与技术'
     },
     projects: [
@@ -32,6 +65,183 @@ const ResumeManager: React.FC<ResumeManagerProps> = ({ user, onResumeUpdate }) =
 
   const [showUpdateNotification, setShowUpdateNotification] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+
+  // 简历模板数据
+  const resumeTemplates: ResumeTemplate[] = [
+    {
+      id: 'modern',
+      name: '现代简约模板',
+      description: '简洁现代的设计风格，适合技术类岗位，突出项目经验和技能',
+      preview: '🎨 现代设计',
+      style: 'modern'
+    },
+    {
+      id: 'classic',
+      name: '经典商务模板',
+      description: '传统商务风格，适合正式场合，布局清晰专业',
+      preview: '📋 经典布局',
+      style: 'classic'
+    },
+    {
+      id: 'creative',
+      name: '创意个性模板',
+      description: '富有创意的设计元素，适合设计类或创新型岗位',
+      preview: '✨ 创意设计',
+      style: 'creative'
+    }
+  ];
+
+  // 处理步骤切换
+  const handleStepChange = (step: WorkflowStep) => {
+    setIsAiTyping(true);
+    setTimeout(() => {
+      setCurrentStep(step);
+      setIsAiTyping(false);
+    }, 1500);
+  };
+
+  // 处理模板选择
+  const handleTemplateSelect = (template: ResumeTemplate) => {
+    setSelectedTemplate(template);
+    setIsAiTyping(true);
+    setTimeout(() => {
+      setCurrentStep('resume-editing');
+      setIsAiTyping(false);
+    }, 2000);
+  };
+
+  // 渲染第一步：欢迎界面
+  const renderWelcomeStep = () => (
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 flex items-center justify-center p-6">
+      <div className="max-w-4xl w-full">
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-bold text-gray-800 mb-4">欢迎来到简历助手</h1>
+          <p className="text-lg text-gray-600">让智能助手小O帮你打造完美简历</p>
+        </div>
+
+        <div className="bg-white rounded-2xl shadow-xl p-8 mb-8">
+          <div className="flex items-start space-x-6">
+            <div className="flex-shrink-0">
+              <AiAvatar isTyping={isAiTyping} />
+            </div>
+            <div className="flex-1">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                  <span className="text-2xl mr-2">👋</span>
+                  你好！我是智能助手小O
+                </h3>
+                <div className="space-y-4 text-gray-700 leading-relaxed">
+                  <p>
+                    欢迎来到简历助手！我检测到你在手机端选择的是"无简历模板"，
+                    这意味着你还没有一份完整的简历。
+                  </p>
+                  <p>
+                    不用担心！我会一步步引导你创建一份专业的简历。
+                    首先，让我们为你选择一个合适的简历模板吧！
+                  </p>
+                  <p className="text-purple-600 font-medium">
+                    💡 选择合适的模板是制作优秀简历的第一步，不同的模板适合不同的行业和岗位。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="text-center">
+          <button
+            onClick={() => handleStepChange('template-selection')}
+            disabled={isAiTyping}
+            className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isAiTyping ? (
+              <span className="flex items-center">
+                <i className="fas fa-spinner fa-spin mr-2"></i>
+                小O正在准备...
+              </span>
+            ) : (
+              <span className="flex items-center">
+                <i className="fas fa-arrow-right mr-2"></i>
+                开始选择简历模板
+              </span>
+            )}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  // 渲染第二步：模板选择界面
+  const renderTemplateSelectionStep = () => (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 p-6">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-gray-800 mb-4">选择你的简历模板</h1>
+          <p className="text-lg text-gray-600">选择最适合你的简历风格</p>
+        </div>
+
+        <div className="bg-white rounded-2xl shadow-xl p-8 mb-8">
+          <div className="flex items-start space-x-6 mb-8">
+            <div className="flex-shrink-0">
+              <AiAvatar isTyping={isAiTyping} />
+            </div>
+            <div className="flex-1">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                  <span className="text-2xl mr-2">🎨</span>
+                  让我们选择一个适合你的简历模板
+                </h3>
+                <div className="space-y-3 text-gray-700 leading-relaxed">
+                  <p>
+                    我为你准备了三种不同风格的简历模板，每种都有其独特的优势：
+                  </p>
+                  <ul className="list-disc list-inside space-y-2 ml-4">
+                    <li><strong>现代简约</strong>：适合技术类岗位，突出技能和项目经验</li>
+                    <li><strong>经典商务</strong>：适合传统行业，专业正式的布局</li>
+                    <li><strong>创意个性</strong>：适合设计类岗位，展现你的创意思维</li>
+                  </ul>
+                  <p className="text-purple-600 font-medium">
+                    💡 选择符合你目标岗位风格的模板，会让HR对你留下更好的第一印象！
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {resumeTemplates.map((template) => (
+              <div
+                key={template.id}
+                className="border-2 border-gray-200 rounded-xl p-6 hover:border-purple-400 hover:shadow-lg transition-all duration-300 cursor-pointer group"
+                onClick={() => handleTemplateSelect(template)}
+              >
+                <div className="text-center mb-4">
+                  <div className="text-6xl mb-4">{template.preview}</div>
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2">{template.name}</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed">{template.description}</p>
+                </div>
+                <div className="text-center">
+                  <button className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    选择此模板
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="text-center">
+          <button
+            onClick={() => handleStepChange('welcome')}
+            className="text-gray-500 hover:text-gray-700 transition-colors"
+          >
+            <i className="fas fa-arrow-left mr-2"></i>
+            返回上一步
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 
   // 智能检测项目完成并自动更新简历
   const detectProjectCompletion = () => {
@@ -61,6 +271,72 @@ const ResumeManager: React.FC<ResumeManagerProps> = ({ user, onResumeUpdate }) =
       setShowUpdateNotification(false);
     }, 3000);
   };
+
+  // 渲染第三步：简历编辑界面
+  const renderResumeEditingStep = () => (
+    <div className="space-y-6">
+      {/* 更新通知 */}
+      {showUpdateNotification && (
+        <div className="fixed top-4 right-4 bg-green-500 text-white p-4 rounded-lg shadow-lg z-50 animate-slide-in-right">
+          <div className="flex items-center">
+            <i className="fas fa-check-circle mr-2"></i>
+            <span>简历已自动更新！新增Vue3项目经历</span>
+          </div>
+        </div>
+      )}
+
+      {/* 智能助手小O的提示 */}
+      <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-6">
+        <div className="flex items-start">
+          <div className="flex-shrink-0 mr-4">
+            <AiAvatar isTyping={false} />
+          </div>
+          <div className="flex-1">
+            <div className="bg-white rounded-lg p-6 shadow-sm">
+              <h3 className="font-semibold text-gray-800 mb-2 flex items-center">
+                <span className="text-2xl mr-2">🎉</span>
+                恭喜！你的简历模板已设置完成
+              </h3>
+              <p className="text-gray-700 mb-4">
+                你选择了<strong className="text-purple-600">{selectedTemplate?.name}</strong>模板。
+                现在我检测到你深度参与的实践项目是【基于Vue3和Element-Plus的后台管理系统项目】。
+                一次完整的项目经历，不仅要会做，更要会说。为了将它完美地呈现在你的简历上，
+                我已经为你准备了专业的项目描述。
+              </p>
+              <button
+                onClick={detectProjectCompletion}
+                className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-2 rounded-lg hover:shadow-lg transition-all duration-300"
+              >
+                <i className="fas fa-magic mr-2"></i>
+                一键更新简历
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 简历预览 */}
+      <div>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-2xl font-bold text-gray-800">简历预览</h2>
+          <div className="flex items-center space-x-2 text-sm text-gray-600">
+            <span>当前模板：</span>
+            <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded">
+              {selectedTemplate?.name}
+            </span>
+            <button
+              onClick={() => handleStepChange('template-selection')}
+              className="text-purple-600 hover:text-purple-800 ml-2"
+            >
+              <i className="fas fa-edit mr-1"></i>
+              更换模板
+            </button>
+          </div>
+        </div>
+        {renderResumePreview()}
+      </div>
+    </div>
+  );
 
   const handleExport = async (format: 'pdf' | 'word' | 'image') => {
     setIsExporting(true);
@@ -186,46 +462,10 @@ const ResumeManager: React.FC<ResumeManagerProps> = ({ user, onResumeUpdate }) =
   );
 
   return (
-    <div className="space-y-6">
-      {/* 更新通知 */}
-      {showUpdateNotification && (
-        <div className="fixed top-4 right-4 bg-green-500 text-white p-4 rounded-lg shadow-lg z-50 animate-slide-in-right">
-          <div className="flex items-center">
-            <i className="fas fa-check-circle mr-2"></i>
-            <span>简历已自动更新！新增Vue3项目经历</span>
-          </div>
-        </div>
-      )}
-
-      {/* 智能助手小O的提示 */}
-      <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-6">
-        <div className="flex items-start">
-          <div className="bg-gradient-to-br from-purple-400 to-pink-400 rounded-full p-3 mr-4">
-            <i className="fas fa-robot text-white text-lg"></i>
-          </div>
-          <div className="flex-1">
-            <h3 className="font-semibold text-gray-800 mb-2">智能助手小O</h3>
-            <p className="text-gray-700 mb-4">
-              检测到你深度参与的实践项目是【基于Vue3和Element-Plus的后台管理系统项目】。
-              一次完整的项目经历，不仅要会做，更要会说。为了将它完美地呈现在你的简历上，
-              我已经为你准备了专业的项目描述。
-            </p>
-            <button
-              onClick={detectProjectCompletion}
-              className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-2 rounded-lg hover:shadow-lg transition-all duration-300"
-            >
-              <i className="fas fa-magic mr-2"></i>
-              一键更新简历
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* 简历预览 */}
-      <div>
-        <h2 className="text-2xl font-bold text-gray-800 mb-4">简历预览</h2>
-        {renderResumePreview()}
-      </div>
+    <div>
+      {currentStep === 'welcome' && renderWelcomeStep()}
+      {currentStep === 'template-selection' && renderTemplateSelectionStep()}
+      {currentStep === 'resume-editing' && renderResumeEditingStep()}
     </div>
   );
 };
