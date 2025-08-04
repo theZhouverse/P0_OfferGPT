@@ -50,13 +50,13 @@ const Navbar: React.FC<NavbarProps> = ({ user, onLogout }) => {
               实践空间
               <span className="ml-1 text-xs bg-green-100 text-green-600 px-1 rounded">新功能</span>
             </Link>
-            <Link to="/job-navigation" className={getLinkClassName('/job-navigation')}>
-              求职导航
-              <span className="ml-1 text-xs bg-orange-100 text-orange-600 px-1 rounded">反套路</span>
-            </Link>
             <Link to="/thesis" className={getLinkClassName('/thesis')}>
               毕设灵感
               <span className="ml-1 text-xs bg-purple-100 text-purple-600 px-1 rounded">精选</span>
+            </Link>
+            <Link to="/job-navigation" className={getLinkClassName('/job-navigation')}>
+              求职导航
+              <span className="ml-1 text-xs bg-orange-100 text-orange-600 px-1 rounded">反套路</span>
             </Link>
           </nav>
 

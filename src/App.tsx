@@ -11,7 +11,9 @@ import ResumeEditor from './components/resume/ResumeEditor';
 import ResumeAnalysis from './components/resume/ResumeAnalysis';
 import AnalysisReport from './components/analysis/AnalysisReport';
 import PracticeSpace from './components/practice/PracticeSpace';
+import PracticeDetail from './components/practice/PracticeDetail';
 import ThesisInspiration from './components/thesis/ThesisInspiration';
+import ThesisDetail from './components/thesis/ThesisDetail';
 import JobNavigation from './components/career/JobNavigation';
 import UploadTest from './components/test/UploadTest';
 import Navbar from './components/layout/Navbar';
@@ -66,7 +68,9 @@ function App() {
           <Route path="/resume" element={<ResumeWorkshop user={user} onAnalysisComplete={handleAnalysisComplete} onUnlockFeatures={handleUnlockFeatures} />} />
           <Route path="/analysis" element={<ResumeAnalysis />} />
           <Route path="/practice" element={<PracticeSpace />} />
+          <Route path="/practice/:projectId" element={<PracticeDetail />} />
           <Route path="/thesis" element={<ThesisInspiration />} />
+          <Route path="/thesis/detail/:projectId" element={<ThesisDetail />} />
           <Route path="/job-navigation" element={<JobNavigation user={user} />} />
           <Route path="/upload-test" element={<UploadTest />} />
           <Route path="*" element={<Navigate to="/" replace />} />
