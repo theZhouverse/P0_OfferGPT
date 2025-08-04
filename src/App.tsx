@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import LandingPage from './components/landing/LandingPage';
 import QRLoginPage from './components/login/QRLoginPage';
@@ -21,18 +21,32 @@ import { User } from './types';
 
 function App() {
   const [user, setUser] = useState<User | null>(null);
-  const [currentStep, setCurrentStep] = useState<'landing' | 'qr-login' | 'main-app'>('landing');
+  const [currentView, setCurrentView] = useState<'landing' | 'qr-login' | 'main-app'>('landing');
   const [resumeScore, setResumeScore] = useState(0);
   const [unlockedFeatures, setUnlockedFeatures] = useState<string[]>([]);
 
+  // 检查是否是从长首页跳转过来的
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const fromLanding = urlParams.get('from') === 'landing';
+    
+    if (fromLanding) {
+      // 如果是从长首页跳转过来的，设置标记并显示二维码页面
+      sessionStorage.setItem('fromLanding', 'true');
+      setCurrentView('qr-login');
+      // 清除URL参数，避免刷新时重复处理
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  }, []);
+
   const handleEnterResumeWorkshop = () => {
-    setCurrentStep('qr-login');
+    setCurrentView('qr-login');
   };
 
   const handleLogin = (status: boolean, userData?: User) => {
     if (userData) {
       setUser(userData);
-      setCurrentStep('main-app');
+      setCurrentView('main-app');
     }
   };
 
@@ -48,8 +62,10 @@ function App() {
 
   const handleLogout = () => {
     setUser(null);
-    setCurrentStep('landing');
+    setCurrentView('landing');
     setResumeScore(0);
+    // 清除标记，下次访问时会重定向到长首页
+    sessionStorage.removeItem('fromLanding');
   };
 
   // 主应用组件，包含导航功能
@@ -81,7 +97,7 @@ function App() {
 
   // 根据当前步骤渲染不同的页面
   const renderCurrentStep = () => {
-    switch (currentStep) {
+    switch (currentView) {
       case 'landing':
         return <LandingPage onEnterResumeWorkshop={handleEnterResumeWorkshop} />;
       case 'qr-login':
