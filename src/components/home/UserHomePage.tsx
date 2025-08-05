@@ -65,53 +65,12 @@ const UserHomePage: React.FC<UserHomePageProps> = ({ user, onEnterResumeWorkshop
           window.open('/thesis', '_blank');
         }
       }
-    },
-    {
-      id: 'ai-interview',
-      title: 'AI面试练习',
-      subtitle: '模拟面试训练',
-      description: '智能面试官，提升面试表现',
-      icon: '🎯',
-      color: 'from-teal-500 to-cyan-600',
-      bgColor: 'bg-gradient-to-br from-teal-50 to-cyan-100',
-      available: false,
-      onClick: () => {}
-    },
-    {
-      id: 'career-analysis',
-      title: '职业分析',
-      subtitle: '数据驱动决策',
-      description: '基于大数据的职业趋势分析',
-      icon: '📊',
-      color: 'from-pink-500 to-rose-600',
-      bgColor: 'bg-gradient-to-br from-pink-50 to-rose-100',
-      available: false,
-      onClick: () => {}
     }
   ];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-800">
-      <main>
-      {/* 顶部导航栏 */}
-      <nav className="bg-white/10 backdrop-blur-md border-b border-white/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center">
-              <div className="text-white text-xl font-bold">OfferGPT</div>
-            </div>
-            <div className="flex items-center space-x-6">
-              <span className="text-white/80 text-sm">欢迎，{user?.name || '同学'}</span>
-              <button
-                onClick={onLogout}
-                className="text-white/80 hover:text-white text-sm transition-colors"
-              >
-                退出登录
-              </button>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <main className="pt-16">
 
       {/* 主横幅区域 */}
       <div className="relative overflow-hidden">
@@ -124,7 +83,7 @@ const UserHomePage: React.FC<UserHomePageProps> = ({ user, onEnterResumeWorkshop
               </span>
             </h1>
             <p className="text-xl text-white/80 max-w-3xl mx-auto mb-8 leading-relaxed">
-              让智能助手为您的求职之路保驾护航，从简历优化到面试准备，全方位提升您的竞争力
+              让OfferGPT为您的求职之路保驾护航，从简历优化到面试准备，全方位提升您的竞争力
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button
@@ -157,81 +116,266 @@ const UserHomePage: React.FC<UserHomePageProps> = ({ user, onEnterResumeWorkshop
             </p>
           </div>
 
-          {/* 功能卡片网格 */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, index) => (
-              <div
-                key={feature.id}
-                className={`relative group ${
-                  feature.available 
-                    ? 'cursor-pointer transform hover:scale-105 hover:shadow-xl' 
-                    : 'cursor-not-allowed'
-                } transition-all duration-300`}
-                onClick={feature.available ? feature.onClick : undefined}
-              >
-                {/* 卡片主体 */}
-                <div className={`${feature.bgColor} rounded-2xl p-8 h-80 relative overflow-hidden`}>
-                  {/* 装饰性背景 */}
-                  <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${feature.color} opacity-10 rounded-full blur-2xl`}></div>
-                  
-                  {/* 图标 */}
-                  <div className="text-6xl mb-6 relative z-10">
-                    {feature.icon}
-                  </div>
-                  
-                  {/* 内容 */}
-                  <div className="relative z-10">
-                    <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                      {feature.title}
+          {/* 功能卡片网格 - 1-2-1布局 */}
+          <div className="space-y-8 max-w-6xl mx-auto">
+            {/* 第一行：简历工坊 - 长卡片 */}
+            <div 
+              className="relative group cursor-pointer transform hover:scale-105 hover:shadow-xl transition-all duration-300 bg-gradient-to-br from-purple-900 via-purple-800 to-indigo-900 rounded-2xl overflow-hidden"
+              onClick={features[0].onClick}
+            >
+              <div className="p-8 h-64 relative">
+                <div className="flex justify-between items-start mb-6">
+                  <div>
+                    <h3 className="text-3xl font-bold text-white mb-2">
+                      {features[0].title}
                     </h3>
-                    <p className="text-lg text-gray-700 mb-4 font-medium">
-                      {feature.subtitle}
+                    <p className="text-purple-200 font-medium text-lg">
+                      {features[0].subtitle}
                     </p>
-                    <p className="text-gray-600 leading-relaxed mb-6">
-                      {feature.description}
-                    </p>
-                    
-                    {/* 状态指示 */}
-                    <div className="flex items-center justify-between">
-                      {feature.available ? (
-                        <div className={`inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r ${feature.color} text-white text-sm font-medium`}>
-                          立即体验
-                          <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                          </svg>
-                        </div>
-                      ) : (
-                        <div className="inline-flex items-center px-4 py-2 rounded-full bg-gray-200 text-gray-500 text-sm font-medium">
-                          <svg className="mr-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                          </svg>
-                          即将开放
-                        </div>
-                      )}
-                    </div>
                   </div>
-
-                  {/* 锁定遮罩 */}
-                  {!feature.available && (
-                    <div className="absolute inset-0 bg-gray-100/50 backdrop-blur-sm rounded-2xl flex items-center justify-center">
-                      <div className="text-center">
-                        <div className="w-16 h-16 bg-gray-300 rounded-full flex items-center justify-center mb-4 mx-auto">
-                          <svg className="w-8 h-8 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                          </svg>
-                        </div>
-                        <p className="text-gray-600 font-medium">敬请期待</p>
+                  <div className="bg-gradient-to-r from-blue-500 to-purple-500 rounded-full p-3">
+                    <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                    </svg>
+                  </div>
+                </div>
+                
+                <div className="flex items-center justify-between">
+                  <div className="relative z-10 bg-white/10 backdrop-blur-sm rounded-xl p-4 w-2/3 h-24">
+                    <div className="flex gap-2 mb-2">
+                      <div className="w-3 h-3 bg-red-400 rounded-full"></div>
+                      <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                      <div className="w-3 h-3 bg-green-400 rounded-full"></div>
+                    </div>
+                    <div className="flex gap-4">
+                      <div className="w-1/4 h-12 bg-white/20 rounded-lg"></div>
+                      <div className="w-3/4 space-y-1">
+                        <div className="h-2 bg-white/20 rounded w-full"></div>
+                        <div className="h-2 bg-white/20 rounded w-5/6"></div>
+                        <div className="h-2 bg-white/20 rounded w-4/6"></div>
                       </div>
                     </div>
-                  )}
+                  </div>
+                  
+                  <div className="flex flex-col items-end space-y-4">
+                    <div className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-white text-sm font-medium">
+                      立即体验
+                      <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </div>
+                    <div className="flex items-center text-purple-200 text-sm">
+                      <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      AI智能分析
+                    </div>
+                  </div>
                 </div>
               </div>
-            ))}
+            </div>
+
+            {/* 第二行：实践空间 + 求职导航 */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {/* 实践空间 - 小卡片 */}
+              <div className="relative group cursor-not-allowed transition-all duration-300 bg-gradient-to-br from-purple-800 via-indigo-800 to-purple-900 rounded-2xl overflow-hidden">
+                <div className="p-6 h-80 relative">
+                  <div className="flex justify-between items-start mb-4">
+                    <div>
+                      <h3 className="text-xl font-bold text-white mb-2">
+                        {features[1].title}
+                      </h3>
+                      <p className="text-purple-200 font-medium text-sm">
+                        {features[1].subtitle}
+                      </p>
+                    </div>
+                    <div className="bg-gradient-to-r from-green-500 to-emerald-500 rounded-full p-2">
+                      <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                      </svg>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-2 mb-4">
+                    {[...Array(4)].map((_, i) => (
+                      <div key={i} className="bg-white/10 rounded-lg p-2 aspect-[3/4] flex flex-col">
+                        <div className="h-1/3 bg-white/20 rounded mb-1"></div>
+                        <div className="space-y-1 flex-grow">
+                          <div className="h-1 bg-white/20 rounded w-full"></div>
+                          <div className="h-1 bg-white/20 rounded w-5/6"></div>
+                          <div className="h-1 bg-white/20 rounded w-4/6"></div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="inline-flex items-center px-3 py-2 rounded-full bg-purple-700/50 text-purple-200 text-xs font-medium">
+                      <svg className="mr-1 w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                      </svg>
+                      即将开放
+                    </div>
+                    <div className="flex items-center text-purple-200 text-xs">
+                      <svg className="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                      </svg>
+                      300+模板
+                    </div>
+                  </div>
+                  
+                  {/* 锁定遮罩 */}
+                  <div className="absolute inset-0 bg-purple-900/70 backdrop-blur-sm flex items-center justify-center">
+                    <div className="text-center">
+                      <div className="w-12 h-12 bg-purple-700 rounded-full flex items-center justify-center mb-3 mx-auto">
+                        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                      </div>
+                      <p className="text-white font-medium">敬请期待</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* 求职导航 - 大卡片 */}
+              <div className="relative group cursor-not-allowed transition-all duration-300 bg-gradient-to-br from-indigo-900 via-purple-900 to-purple-800 rounded-2xl overflow-hidden">
+                <div className="p-6 h-80 relative">
+                  <div className="flex justify-between items-start mb-4">
+                    <div>
+                      <h3 className="text-xl font-bold text-white mb-2">
+                        {features[2].title}
+                      </h3>
+                      <p className="text-purple-200 font-medium text-sm">
+                        {features[2].subtitle}
+                      </p>
+                    </div>
+                    <div className="bg-gradient-to-r from-purple-500 to-pink-500 rounded-full p-2">
+                      <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                      </svg>
+                    </div>
+                  </div>
+                  
+                  <div className="relative z-10 flex items-center justify-center h-40 mb-4">
+                    <div className="relative w-24 h-24">
+                      <div className="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full blur-xl opacity-50"></div>
+                      <div className="absolute inset-2 bg-purple-800 rounded-full"></div>
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <svg className="w-12 h-12 text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="inline-flex items-center px-3 py-2 rounded-full bg-purple-700/50 text-purple-200 text-xs font-medium">
+                      <svg className="mr-1 w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                      </svg>
+                      即将开放
+                    </div>
+                    <div className="flex items-center text-purple-200 text-xs">
+                      <svg className="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                      </svg>
+                      智能规划
+                    </div>
+                  </div>
+                  
+                  {/* 锁定遮罩 */}
+                  <div className="absolute inset-0 bg-purple-900/70 backdrop-blur-sm flex items-center justify-center">
+                    <div className="text-center">
+                      <div className="w-12 h-12 bg-purple-700 rounded-full flex items-center justify-center mb-3 mx-auto">
+                        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                      </div>
+                      <p className="text-white font-medium">敬请期待</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* 第三行：毕设灵感 - 长卡片 */}
+            <div className="relative group cursor-not-allowed transition-all duration-300 bg-gradient-to-br from-indigo-900 via-purple-900 to-purple-800 rounded-2xl overflow-hidden">
+              <div className="p-8 h-64 relative">
+                <div className="flex justify-between items-start mb-6">
+                  <div>
+                    <h3 className="text-3xl font-bold text-white mb-2">
+                      {features[3].title}
+                    </h3>
+                    <p className="text-purple-200 font-medium text-lg">
+                      {features[3].subtitle}
+                    </p>
+                  </div>
+                  <div className="bg-gradient-to-r from-orange-500 to-red-500 rounded-full p-3">
+                    <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                  </div>
+                </div>
+                
+                <div className="flex items-center justify-between">
+                  <div className="flex h-24 w-2/3">
+                    <div className="w-1/3 bg-white/10 rounded-l-lg p-2 space-y-1">
+                      <div className="h-4 bg-white/20 rounded w-full"></div>
+                      <div className="h-2 bg-white/20 rounded w-5/6"></div>
+                      <div className="h-2 bg-white/20 rounded w-4/6"></div>
+                      <div className="h-2 bg-white/20 rounded w-full"></div>
+                    </div>
+                    <div className="w-2/3 bg-white/5 rounded-r-lg p-2">
+                      <div className="flex justify-end mb-1">
+                        <div className="flex space-x-1">
+                          <div className="w-3 h-3 bg-white/10 rounded"></div>
+                          <div className="w-3 h-3 bg-white/10 rounded"></div>
+                          <div className="w-3 h-3 bg-white/10 rounded"></div>
+                        </div>
+                      </div>
+                      <div className="space-y-1">
+                        <div className="h-2 bg-white/10 rounded w-full"></div>
+                        <div className="h-2 bg-white/10 rounded w-5/6"></div>
+                        <div className="h-2 bg-white/10 rounded w-full"></div>
+                        <div className="h-2 bg-white/10 rounded w-4/6"></div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex flex-col items-end space-y-4">
+                    <div className="inline-flex items-center px-6 py-3 rounded-full bg-purple-700/50 text-purple-200 text-sm font-medium">
+                      <svg className="mr-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                      </svg>
+                      即将开放
+                    </div>
+                    <div className="flex items-center text-purple-200 text-sm">
+                      <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                      </svg>
+                      创意生成
+                    </div>
+                  </div>
+                </div>
+                
+                {/* 锁定遮罩 */}
+                <div className="absolute inset-0 bg-purple-900/70 backdrop-blur-sm flex items-center justify-center">
+                  <div className="text-center">
+                    <div className="w-16 h-16 bg-purple-700 rounded-full flex items-center justify-center mb-4 mx-auto">
+                      <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                      </svg>
+                    </div>
+                    <p className="text-white font-medium text-lg">敬请期待</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-
-
 
       {/* 企业服务区域 */}
       <div className="bg-gray-50 py-20">
