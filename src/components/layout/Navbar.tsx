@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 interface NavbarProps {
   user: any;
@@ -8,6 +8,7 @@ interface NavbarProps {
 
 const Navbar: React.FC<NavbarProps> = ({ user, onLogout }) => {
   const location = useLocation();
+  const navigate = useNavigate();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   
   const handleLogoutClick = () => {
@@ -21,6 +22,10 @@ const Navbar: React.FC<NavbarProps> = ({ user, onLogout }) => {
 
   const handleCancelLogout = () => {
     setShowLogoutModal(false);
+  };
+
+  const handleAvatarClick = () => {
+    navigate('/profile');
   };
   
   const isActive = (path: string) => {
@@ -77,11 +82,15 @@ const Navbar: React.FC<NavbarProps> = ({ user, onLogout }) => {
           {/* 右侧操作区 */}
           <div className="flex items-center space-x-4">
             {/* 用户信息 */}
-            <div className="flex items-center space-x-3">
+            <div 
+              className="flex items-center space-x-3 cursor-pointer hover:bg-gray-50 rounded-lg p-2 transition-colors"
+              onClick={handleAvatarClick}
+              title="点击进入个人中心"
+            >
               <img 
                 src={user?.avatar || 'https://design.gemcoder.com/staticResource/echoAiSystemImages/8fdbad2fe57648d17e58ca1f582ac4f5.png'} 
                 alt="用户头像" 
-                className="w-8 h-8 rounded-full border-2 border-gray-200"
+                className="w-8 h-8 rounded-full border-2 border-gray-200 hover:border-blue-300 transition-colors"
               />
               <div className="hidden sm:block">
                 <p className="text-sm font-medium text-gray-700">{user?.name}</p>
