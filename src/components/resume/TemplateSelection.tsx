@@ -67,13 +67,9 @@ const TemplateSelection: React.FC<TemplateSelectionProps> = ({ user, onTemplateS
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
       {/* 主要内容 */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* 标题区域 */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
-            <i className="fas fa-user-edit mr-2"></i>
-            完善你的基本信息
-          </div>
+        <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             让AI为你生成专属简历模板
           </h1>
@@ -83,7 +79,7 @@ const TemplateSelection: React.FC<TemplateSelectionProps> = ({ user, onTemplateS
         </div>
 
         {/* AI助手提示 */}
-        <div className="bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-xl p-6 mb-8">
+        <div className="bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-xl p-6 mb-6">
           <div className="flex items-start">
             <div className="bg-gradient-to-r from-blue-500 to-purple-600 p-3 rounded-xl mr-4 flex-shrink-0">
               <i className="fas fa-robot text-white text-lg"></i>

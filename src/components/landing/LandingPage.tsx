@@ -1,5 +1,6 @@
 import React from 'react';
 import { User } from '../../types';
+import Carousel from '../common/Carousel';
 
 interface LandingPageProps {
   user: User | null;
@@ -90,6 +91,21 @@ const LandingPage: React.FC<LandingPageProps> = ({
           <div className="absolute top-20 left-10 w-20 h-20 bg-white/10 rounded-full blur-xl"></div>
           <div className="absolute bottom-20 right-10 w-32 h-32 bg-blue-500/20 rounded-full blur-xl"></div>
           <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-purple-500/20 rounded-full blur-xl"></div>
+        </section>
+
+        {/* 轮播图区域 */}
+        <section className="py-16 px-4">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+                平台核心功能
+              </h2>
+              <p className="text-xl text-white/70 max-w-2xl mx-auto">
+                探索OfferGPT的强大功能，让AI助力你的求职之路
+              </p>
+            </div>
+            <Carousel />
+          </div>
         </section>
 
         {/* 功能介绍区域 */}
@@ -529,7 +545,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
               </div>
               
               {/* 求职导航 - 第三行长卡片 */}
-              <div className="relative group cursor-pointer transition-all duration-500 bg-gradient-to-br from-slate-900/90 via-purple-900/80 to-indigo-900/90 rounded-3xl overflow-hidden hover:scale-[1.02] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl border border-white/10">
+              <div className="relative group cursor-pointer transition-all duration-500 bg-gradient-to-br from-slate-900/90 via-purple-900/80 to-indigo-900/90 rounded-3xl overflow-hidden hover:scale-[1.02] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl border border-white/10" onClick={() => onNavigateToFeature('job-navigation')}>
                 {/* 高级光效背景 */}
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-cyan-500/10"></div>
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-400 to-transparent opacity-60"></div>
@@ -677,7 +693,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
                     <div className="relative group">
                       <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full blur-lg opacity-60 group-hover:opacity-80 transition-opacity duration-300"></div>
                       <button 
-                        onClick={isLoggedIn ? () => onNavigateToFeature('career') : onEnterResumeWorkshop}
+                        onClick={() => onNavigateToFeature('job-navigation')}
                         className="relative inline-flex items-center px-8 py-4 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-semibold shadow-2xl hover:shadow-blue-500/25 transition-all duration-300 hover:scale-105"
                       >
                         <svg className="mr-3 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

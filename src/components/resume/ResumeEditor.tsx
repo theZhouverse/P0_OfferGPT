@@ -27,9 +27,10 @@ interface ResumeEditorProps {
   selectedTemplate?: string;
   onUnlockFeatures: () => void;
   userInfo?: UserInfo | null;
+  onBack?: () => void;
 }
 
-const ResumeEditor: React.FC<ResumeEditorProps> = ({ user, onAnalysisComplete, selectedTemplate, onUnlockFeatures, userInfo }) => {
+const ResumeEditor: React.FC<ResumeEditorProps> = ({ user, onAnalysisComplete, selectedTemplate, onUnlockFeatures, userInfo, onBack }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [resumeContent, setResumeContent] = useState({
     personalInfo: {
@@ -82,13 +83,7 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({ user, onAnalysisComplete, s
     newContent: string;
     optionId: number;
   } | null>(null);
-  const [showSaveDialog, setShowSaveDialog] = useState(false);
-  const [showUnlockAnimation, setShowUnlockAnimation] = useState(false);
 
-  // 调试：监听showSaveDialog状态变化
-  useEffect(() => {
-    console.log('showSaveDialog状态变化:', showSaveDialog);
-  }, [showSaveDialog]);
 
   // 监听 userInfo 变化，自动填充简历内容
   useEffect(() => {
@@ -595,6 +590,20 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({ user, onAnalysisComplete, s
     }
   };
 
+  const handleSaveResume = () => {
+    // 添加保存成功的消息到聊天记录
+    const saveSuccessMessage: OptimizationMessage = {
+      type: 'ai',
+      content: '🎉 太棒了，保存成功！\n\n你的简历已经保存到本地。现在你可以：\n\n✨ 前往实践空间，通过真实的面试场景来练习和提升\n🎯 参与模拟面试，获得专业的面试指导\n📚 学习面试技巧，掌握更多求职秘籍\n\n实践空间等你来挑战，让我们一起为你的求职之路加油！💪',
+      timestamp: new Date().toLocaleTimeString()
+    };
+    
+    setOptimizationMessages(prev => [...prev, saveSuccessMessage]);
+    
+    // 模拟保存过程
+    console.log('简历已保存:', resumeContent);
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -605,11 +614,22 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({ user, onAnalysisComplete, s
 
             {/* 简历上传区域 */}
             <div className="bg-white rounded-xl shadow-sm p-6">
-              <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
-                <i className="fas fa-upload mr-2 text-blue-500"></i>
-                智能简历上传
-                <span className="ml-2 text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded-full">AI解析</span>
-              </h2>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-lg font-semibold text-gray-900 flex items-center">
+                  <i className="fas fa-upload mr-2 text-blue-500"></i>
+                  智能简历上传
+                  <span className="ml-2 text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded-full">AI解析</span>
+                </h2>
+                {onBack && (
+                   <button
+                     onClick={onBack}
+                     className="bg-white text-gray-700 px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-50 hover:border-gray-400 transition-all duration-300 shadow-sm hover:shadow-md flex items-center text-sm cursor-pointer"
+                   >
+                     <i className="fas fa-arrow-left mr-2"></i>
+                     上一步
+                   </button>
+                 )}
+              </div>
               
               {!isUploading && !isParsingResume && (
                 <div
@@ -653,135 +673,7 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({ user, onAnalysisComplete, s
                 </div>
               )}
 
-      {/* 保存简历弹窗 */}
-      {showSaveDialog && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl p-8 shadow-2xl text-center max-w-md mx-4 animate-bounce">
-            {/* 成功图标 */}
-            <div className="mx-auto w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6 animate-pulse">
-              <i className="fas fa-check text-3xl text-green-500"></i>
-            </div>
-            
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">🎉 简历已保存，新功能已开放！</h3>
-            <p className="text-gray-600 mb-6">恭喜！以下功能已为你解锁：</p>
-            
-            {/* 解锁功能列表 */}
-            <div className="space-y-3 mb-8">
-              <div className="flex items-center justify-center space-x-3 text-green-600">
-                <i className="fas fa-unlock text-lg"></i>
-                <span className="font-medium">实践空间</span>
-                <i className="fas fa-check-circle"></i>
-              </div>
-              <div className="flex items-center justify-center space-x-3 text-green-600">
-                <i className="fas fa-unlock text-lg"></i>
-                <span className="font-medium">求职导航</span>
-                <i className="fas fa-check-circle"></i>
-              </div>
-              <div className="flex items-center justify-center space-x-3 text-green-600">
-                <i className="fas fa-unlock text-lg"></i>
-                <span className="font-medium">毕设灵感</span>
-                <i className="fas fa-check-circle"></i>
-              </div>
-            </div>
-            
-            {/* 按钮组 */}
-            <div className="flex space-x-4">
-              <button
-                onClick={() => {
-                  setShowSaveDialog(false);
-                  setShowUnlockAnimation(true);
-                  // 这里可以添加跳转到首页的逻辑
-                }}
-                className="flex-1 px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg hover:shadow-lg transition-all hover:scale-105"
-              >
-                <i className="fas fa-home mr-2"></i>
-                前往首页
-              </button>
-              <button
-                onClick={() => setShowSaveDialog(false)}
-                className="flex-1 px-6 py-3 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors"
-              >
-                好的
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
-      {/* 解锁动画 */}
-      {showUnlockAnimation && (
-        <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
-          <div className="text-center">
-            <h2 className="text-4xl font-bold text-white mb-8 animate-pulse">🎉 功能解锁中...</h2>
-            
-            {/* 三个卡片解锁动画 */}
-            <div className="flex space-x-8 mb-8">
-              {/* 实践空间卡片 */}
-              <div className="bg-white rounded-xl p-6 shadow-2xl transform animate-bounce delay-100">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <i className="fas fa-code text-2xl text-blue-500"></i>
-                </div>
-                <h3 className="font-bold text-gray-900 mb-2">实践空间</h3>
-                <div className="text-green-500 font-medium">
-                  <i className="fas fa-unlock mr-2"></i>
-                  已解锁
-                </div>
-              </div>
-              
-              {/* 求职导航卡片 */}
-              <div className="bg-white rounded-xl p-6 shadow-2xl transform animate-bounce delay-200">
-                <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <i className="fas fa-compass text-2xl text-purple-500"></i>
-                </div>
-                <h3 className="font-bold text-gray-900 mb-2">求职导航</h3>
-                <div className="text-green-500 font-medium">
-                  <i className="fas fa-unlock mr-2"></i>
-                  已解锁
-                </div>
-              </div>
-              
-              {/* 毕设灵感卡片 */}
-              <div className="bg-white rounded-xl p-6 shadow-2xl transform animate-bounce delay-300">
-                <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <i className="fas fa-lightbulb text-2xl text-yellow-500"></i>
-                </div>
-                <h3 className="font-bold text-gray-900 mb-2">毕设灵感</h3>
-                <div className="text-green-500 font-medium">
-                  <i className="fas fa-unlock mr-2"></i>
-                  已解锁
-                </div>
-              </div>
-            </div>
-            
-            {/* 关闭按钮 */}
-            <button
-              onClick={() => setShowUnlockAnimation(false)}
-              className="px-8 py-3 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-lg hover:shadow-lg transition-all hover:scale-105"
-            >
-              <i className="fas fa-check mr-2"></i>
-              太棒了！
-            </button>
-            
-            {/* 飘落的星星动画 */}
-            <div className="absolute inset-0 pointer-events-none">
-              {[...Array(30)].map((_, i) => (
-                <div
-                  key={i}
-                  className="absolute text-yellow-400 animate-ping"
-                  style={{
-                    left: `${Math.random() * 100}%`,
-                    top: `${Math.random() * 100}%`,
-                    animationDelay: `${Math.random() * 3}s`,
-                    animationDuration: `${1 + Math.random() * 2}s`
-                  }}
-                >
-                  ⭐
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
 
               {/* 上传进度 */}
               {isUploading && (
@@ -1018,18 +910,22 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({ user, onAnalysisComplete, s
                       <i className="fas fa-eye mr-2 text-blue-500"></i>
                       简历预览
                     </h2>
-                    <button
-                       onClick={() => {
-                         alert('保存按钮被点击了！');
-                         setShowSaveDialog(true);
-                         onUnlockFeatures(); // 调用解锁功能
-                       }}
-                       className="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-4 py-2 rounded-lg hover:from-green-600 hover:to-emerald-600 transition-all duration-300 shadow-md hover:shadow-lg flex items-center text-sm cursor-pointer z-10 relative"
-                       style={{ pointerEvents: 'auto' }}
-                     >
-                      <i className="fas fa-save mr-2"></i>
-                      保存简历
-                    </button>
+                    <div className="flex items-center space-x-2">
+                      <button
+                        onClick={handleSaveResume}
+                        className="flex items-center px-3 py-2 text-sm font-medium text-white bg-green-500 hover:bg-green-600 rounded-lg transition-colors duration-200"
+                      >
+                        <i className="fas fa-save mr-2"></i>
+                        保存简历
+                      </button>
+                      <button
+                        onClick={() => setShowOptimizationChat(false)}
+                        className="flex items-center px-3 py-2 text-sm font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors duration-200"
+                      >
+                        <i className="fas fa-arrow-left mr-2"></i>
+                        上一步
+                      </button>
+                    </div>
                   </div>
                   
                   <div className="bg-white border-2 border-gray-300 rounded-lg p-4 min-h-[500px] text-black shadow-lg scale-90 transform origin-top">
@@ -1255,18 +1151,7 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({ user, onAnalysisComplete, s
                   <i className="fas fa-eye mr-2 text-blue-500"></i>
                   实时预览
                 </h2>
-                <button
-                      onClick={() => {
-                        alert('原始预览界面保存按钮被点击了！');
-                        setShowSaveDialog(true);
-                        onUnlockFeatures(); // 调用解锁功能
-                      }}
-                      className="flex items-center px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-lg hover:shadow-lg transition-all hover:scale-105 cursor-pointer z-10 relative"
-                      style={{ pointerEvents: 'auto' }}
-                    >
-                      <i className="fas fa-save mr-2"></i>
-                      保存简历
-                    </button>
+
               </div>
               
               <div className="bg-white border-4 border-black rounded-lg p-8 min-h-[600px] text-black shadow-2xl">

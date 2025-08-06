@@ -124,6 +124,16 @@ function App() {
     );
   };
 
+  // 处理landing页面的功能导航
+  const handleNavigateToFeatureFromLanding = (feature: string) => {
+    console.log('handleNavigateToFeatureFromLanding called with feature:', feature);
+    // 对于求职导航等功能，直接跳转到登录页面
+    if (feature === 'job-navigation' || feature === 'practice' || feature === 'thesis') {
+      console.log('Navigating to qr-login for feature:', feature);
+      setCurrentView('qr-login');
+    }
+  };
+
   // 根据当前步骤渲染不同的页面
   const renderCurrentStep = () => {
     switch (currentView) {
@@ -133,7 +143,7 @@ function App() {
             user={null}
             isLoggedIn={false}
             onEnterResumeWorkshop={handleEnterResumeWorkshop}
-            onNavigateToFeature={() => {}}
+            onNavigateToFeature={handleNavigateToFeatureFromLanding}
             onLogout={() => {}}
             unlockedFeatures={[]}
           />

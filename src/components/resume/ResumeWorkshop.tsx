@@ -42,17 +42,6 @@ const ResumeWorkshop: React.FC<ResumeWorkshopProps> = ({ user, onAnalysisComplet
         {/* 简历编辑页面 */}
         <div className="w-full flex-shrink-0">
           <div className="min-h-screen bg-gray-50">
-            {/* 返回按钮 */}
-            <div className="bg-white shadow-sm border-b border-gray-200 px-4 py-3">
-              <button
-                onClick={handleBackToTemplateSelection}
-                className="flex items-center text-gray-600 hover:text-gray-800 transition-colors"
-              >
-                <i className="fas fa-arrow-left mr-2"></i>
-                <span className="font-medium">风格选择</span>
-              </button>
-            </div>
-            
             {/* 简历编辑器 */}
             {currentView === 'editor' && (
               <ResumeEditor 
@@ -61,6 +50,7 @@ const ResumeWorkshop: React.FC<ResumeWorkshopProps> = ({ user, onAnalysisComplet
                 selectedTemplate={selectedTemplate}
                 onUnlockFeatures={onUnlockFeatures}
                 userInfo={userInfo}
+                onBack={handleBackToTemplateSelection}
               />
             )}
           </div>
