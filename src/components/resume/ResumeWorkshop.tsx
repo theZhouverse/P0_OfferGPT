@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import TemplateSelection from './TemplateSelection';
+import TemplateSelection, { UserInfo } from './TemplateSelection';
 import ResumeEditor from './ResumeEditor';
 import { User } from '../../types';
 
@@ -12,9 +12,11 @@ interface ResumeWorkshopProps {
 const ResumeWorkshop: React.FC<ResumeWorkshopProps> = ({ user, onAnalysisComplete, onUnlockFeatures }) => {
   const [currentView, setCurrentView] = useState<'template' | 'editor'>('template');
   const [selectedTemplate, setSelectedTemplate] = useState<string>('');
+  const [userInfo, setUserInfo] = useState<UserInfo | null>(null);
 
-  const handleTemplateSelect = (templateId: string) => {
+  const handleTemplateSelect = (templateId: string, userInfo: UserInfo) => {
     setSelectedTemplate(templateId);
+    setUserInfo(userInfo);
     setCurrentView('editor');
   };
 
@@ -58,6 +60,7 @@ const ResumeWorkshop: React.FC<ResumeWorkshopProps> = ({ user, onAnalysisComplet
                 onAnalysisComplete={onAnalysisComplete} 
                 selectedTemplate={selectedTemplate}
                 onUnlockFeatures={onUnlockFeatures}
+                userInfo={userInfo}
               />
             )}
           </div>

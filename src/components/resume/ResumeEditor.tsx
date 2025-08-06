@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { UserInfo } from './TemplateSelection';
 
 // 定义消息类型
 interface OptimizationMessage {
@@ -25,17 +26,18 @@ interface ResumeEditorProps {
   onAnalysisComplete: (score: number) => void;
   selectedTemplate?: string;
   onUnlockFeatures: () => void;
+  userInfo?: UserInfo | null;
 }
 
-const ResumeEditor: React.FC<ResumeEditorProps> = ({ user, onAnalysisComplete, selectedTemplate, onUnlockFeatures }) => {
+const ResumeEditor: React.FC<ResumeEditorProps> = ({ user, onAnalysisComplete, selectedTemplate, onUnlockFeatures, userInfo }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [resumeContent, setResumeContent] = useState({
     personalInfo: {
-      name: user?.name || '',
-      phone: '',
-      email: '',
-      university: user?.university || '',
-      major: '',
+      name: userInfo?.name || user?.name || '',
+      phone: userInfo?.phone || '',
+      email: userInfo?.email || '',
+      university: userInfo?.university || user?.university || '',
+      major: userInfo?.major || '',
       graduationDate: ''
     },
     education: '',
@@ -87,6 +89,23 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({ user, onAnalysisComplete, s
   useEffect(() => {
     console.log('showSaveDialog状态变化:', showSaveDialog);
   }, [showSaveDialog]);
+
+  // 监听 userInfo 变化，自动填充简历内容
+  useEffect(() => {
+    if (userInfo) {
+      setResumeContent(prev => ({
+        ...prev,
+        personalInfo: {
+          ...prev.personalInfo,
+          name: userInfo.name,
+          phone: userInfo.phone,
+          email: userInfo.email,
+          university: userInfo.university,
+          major: userInfo.major
+        }
+      }));
+    }
+  }, [userInfo]);
 
   // 实时分析简历内容
   useEffect(() => {

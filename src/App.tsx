@@ -76,11 +76,40 @@ function App() {
       navigate('/resume');
     };
 
+    const handleNavigateToFeature = (feature: string) => {
+      switch (feature) {
+        case 'resume':
+          navigate('/resume');
+          break;
+        case 'practice':
+          navigate('/practice');
+          break;
+        case 'thesis':
+          navigate('/thesis');
+          break;
+        case 'job-navigation':
+          navigate('/job-navigation');
+          break;
+        default:
+          break;
+      }
+    };
+
     return (
       <div className="min-h-screen bg-gray-50">
         <Navbar user={user} onLogout={handleLogout} />
         <Routes>
-          <Route path="/" element={user ? <UserHomePage user={user} onEnterResumeWorkshop={handleEnterResumeWorkshopFromHome} onLogout={handleLogout} unlockedFeatures={unlockedFeatures} /> : <div>Loading...</div>} />
+          <Route path="/" element={
+            <LandingPage 
+              user={user}
+              isLoggedIn={true}
+              onEnterResumeWorkshop={handleEnterResumeWorkshopFromHome}
+              onNavigateToFeature={handleNavigateToFeature}
+              onLogout={handleLogout}
+              unlockedFeatures={unlockedFeatures}
+              hideNavbar={true}
+            />
+          } />
           <Route path="/resume" element={<ResumeWorkshop user={user} onAnalysisComplete={handleAnalysisComplete} onUnlockFeatures={handleUnlockFeatures} />} />
           <Route path="/analysis" element={<ResumeAnalysis />} />
           <Route path="/practice" element={<PracticeSpace />} />
@@ -99,13 +128,31 @@ function App() {
   const renderCurrentStep = () => {
     switch (currentView) {
       case 'landing':
-        return <LandingPage onEnterResumeWorkshop={handleEnterResumeWorkshop} />;
+        return (
+          <LandingPage 
+            user={null}
+            isLoggedIn={false}
+            onEnterResumeWorkshop={handleEnterResumeWorkshop}
+            onNavigateToFeature={() => {}}
+            onLogout={() => {}}
+            unlockedFeatures={[]}
+          />
+        );
       case 'qr-login':
         return <QRLoginPage onLogin={handleLogin} setUser={setUser} />;
       case 'main-app':
         return <MainApp />;
       default:
-        return <LandingPage onEnterResumeWorkshop={handleEnterResumeWorkshop} />;
+        return (
+          <LandingPage 
+            user={null}
+            isLoggedIn={false}
+            onEnterResumeWorkshop={handleEnterResumeWorkshop}
+            onNavigateToFeature={() => {}}
+            onLogout={() => {}}
+            unlockedFeatures={[]}
+          />
+        );
     }
   };
 
