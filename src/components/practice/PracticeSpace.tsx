@@ -68,7 +68,7 @@ interface UserProgress {
 
 const PracticeSpace: React.FC = () => {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<'overview' | 'projects' | 'environments' | 'personalized' | 'progress'>('overview');
+  const [activeTab, setActiveTab] = useState<'projects' | 'environments' | 'personalized' | 'progress'>('projects');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string[]>([]);
@@ -460,7 +460,7 @@ const PracticeSpace: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100">
       {/* 增强的头部横幅 */}
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
@@ -473,53 +473,71 @@ const PracticeSpace: React.FC = () => {
               🚀 实践空间 - 智能化学习体验
             </h1>
             <p className="text-xl opacity-90 mb-8 max-w-3xl mx-auto">
-              基于AI的个性化推荐系统，为{userProfile.major}学生定制最适合的实践项目<br />
+              基于AI的个性化推荐系统，为你定制最适合的实践项目<br />
               <span className="text-yellow-300 font-semibold">跨平台环境集成，学习进度智能跟踪</span>
             </p>
             
-            {/* 个人化统计面板 */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 max-w-5xl mx-auto">
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-yellow-300 mb-1">🎯</div>
-                  <div className="text-sm opacity-80 font-medium">智能推荐</div>
-                  <div className="text-xs opacity-70 mt-1">基于专业匹配</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-yellow-300 mb-1">🌐</div>
-                  <div className="text-sm opacity-80 font-medium">环境集成</div>
-                  <div className="text-xs opacity-70 mt-1">浏览器+外部平台</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-yellow-300 mb-1">📊</div>
-                  <div className="text-sm opacity-80 font-medium">进度跟踪</div>
-                  <div className="text-xs opacity-70 mt-1">跨平台同步</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-yellow-300 mb-1">🏆</div>
-                  <div className="text-sm opacity-80 font-medium">技能认证</div>
-                  <div className="text-xs opacity-70 mt-1">权威机构颁发</div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </motion.div>
 
       <div className="max-w-7xl mx-auto px-6 py-8">
-        {/* 增强的Tab导航 */}
+        {/* 智能总览 - 独立显示在Tab导航之上 */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-8"
+        >
+          {/* 个性化推荐卡片 */}
+          <div className="bg-gradient-to-r from-purple-100 to-blue-100 rounded-xl p-6">
+            <div className="flex items-center mb-4">
+              <div className="bg-gradient-to-br from-purple-400 to-pink-400 rounded-full p-3 mr-4">
+                <span className="text-white text-2xl">🤖</span>
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-gray-800">小O 为你推荐</h3>
+                <p className="text-gray-600">基于{userProfile.major}专业背景的智能推荐</p>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {getPersonalizedRecommendations().slice(0, 3).map((project, index) => (
+                <div 
+                  key={project.id} 
+                  className="bg-white rounded-lg p-4 shadow-sm cursor-pointer hover:shadow-md transition-all duration-300 transform hover:-translate-y-1"
+                  onClick={() => navigate(`/practice/${project.id}`)}
+                >
+                  <div className="flex items-center mb-2">
+                    <span className="text-lg mr-2">{project.icon}</span>
+                    <span className="font-medium text-sm">{project.title}</span>
+                  </div>
+                  <div className="text-xs text-gray-600 mb-2">{project.description.slice(0, 60)}...</div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded">
+                      {project.relevanceScore}% 匹配
+                    </span>
+                    <button 
+                      className={`px-4 py-2 rounded-lg font-medium transition-all text-sm ${
+                        project.isFree
+                          ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white hover:from-blue-600 hover:to-cyan-600'
+                          : 'bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:from-purple-600 hover:to-pink-600'
+                      }`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        navigate(`/practice/${project.id}`);
+                      }}
+                    >
+                      {project.isFree ? '🚀 开始实践' : '💎 立即获取'}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Tab导航 - 移除智能总览Tab */}
         <div className="flex justify-center mb-8">
           <div className="bg-white rounded-lg p-1 shadow-md">
-            <button
-              onClick={() => setActiveTab('overview')}
-              className={`px-6 py-2 rounded-md text-sm font-medium transition-colors ${
-                activeTab === 'overview'
-                  ? 'bg-purple-500 text-white'
-                  : 'text-gray-600 hover:text-purple-500'
-              }`}
-            >
-              🎯 智能总览
-            </button>
             <button
               onClick={() => setActiveTab('projects')}
               className={`px-6 py-2 rounded-md text-sm font-medium transition-colors ${
@@ -563,63 +581,9 @@ const PracticeSpace: React.FC = () => {
           </div>
         </div>
 
-        {/* 智能总览Tab */}
-        {activeTab === 'overview' && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="space-y-8"
-          >
-            {/* 个性化推荐卡片 */}
-            <div className="bg-gradient-to-r from-purple-100 to-blue-100 rounded-xl p-6">
-              <div className="flex items-center mb-4">
-                <div className="bg-gradient-to-br from-purple-400 to-pink-400 rounded-full p-3 mr-4">
-                  <span className="text-white text-2xl">🤖</span>
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-gray-800">为你推荐</h3>
-                  <p className="text-gray-600">基于{userProfile.major}专业背景的智能推荐</p>
-                </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">                {getPersonalizedRecommendations().slice(0, 3).map((project, index) => (
-                  <div 
-                    key={project.id} 
-                    className="bg-white rounded-lg p-4 shadow-sm cursor-pointer hover:shadow-md transition-all duration-300 transform hover:-translate-y-1"
-                    onClick={() => navigate(`/practice/${project.id}`)}
-                  >
-                    <div className="flex items-center mb-2">
-                      <span className="text-lg mr-2">{project.icon}</span>
-                      <span className="font-medium text-sm">{project.title}</span>
-                    </div>
-                    <div className="text-xs text-gray-600 mb-2">{project.description.slice(0, 60)}...</div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded">
-                        {project.relevanceScore}% 匹配
-                      </span>
-                      <button 
-                        className={`px-4 py-2 rounded-lg font-medium transition-all text-sm ${
-                          project.isFree
-                            ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white hover:from-blue-600 hover:to-cyan-600'
-                            : 'bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:from-purple-600 hover:to-pink-600'
-                        }`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          navigate(`/practice/${project.id}`);
-                        }}
-                      >
-                        {project.isFree ? '🚀 开始实践' : '💎 立即获取'}
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* 分类导航 - 保持原有设计 */}
-            {/* ... existing code ... */}
-          </motion.div>
-        )}
-
+        {/* 移除原来的智能总览Tab内容 */}
+        {/* 保持其他Tab内容不变 */}
+        
         {/* 实践项目Tab - 增强筛选功能 */}
         {activeTab === 'projects' && (
           <motion.div
