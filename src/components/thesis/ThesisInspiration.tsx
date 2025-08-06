@@ -107,33 +107,6 @@ const ThesisInspiration: React.FC = () => {
     careerGoals: ['软件工程师', 'AI工程师']
   });
 
-  // 特色亮点
-  const featureHighlights: FeatureHighlight[] = [
-    {
-      icon: '🆓',
-      title: '免费精选题目',
-      description: '60+精选毕设题目，涵盖热门技术栈，完全免费开放',
-      color: 'green'
-    },
-    {
-      icon: '🤖',
-      title: '最新AI模型',
-      description: '集成GPT-4、Claude、Gemini等30+最新AI模型',
-      color: 'blue'
-    },
-    {
-      icon: '☁️',
-      title: '云算力支持',
-      description: '提供300元免费云算力，支持GPU加速训练',
-      color: 'purple'
-    },
-    {
-      icon: '👨‍🏫',
-      title: '1对1指导',
-      description: '专业毕设助手全程指导，从选题到答辩',
-      color: 'orange'
-    }
-  ];
 
   // 分类数据
   const categoryData: CategoryData[] = [
@@ -716,187 +689,16 @@ const ThesisInspiration: React.FC = () => {
               <span className="text-yellow-300 font-semibold">智能推荐 + 全程指导，让你的毕设与众不同</span>
             </p>
             
-            {/* 核心价值展示 */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 max-w-5xl mx-auto">
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                {featureHighlights.map((feature, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 + index * 0.1 }}
-                    className="text-center"
-                  >
-                    <div className="text-3xl font-bold text-yellow-300 mb-1">{feature.icon}</div>
-                    <div className="text-sm opacity-80 font-medium">{feature.title}</div>
-                    <div className="text-xs opacity-70 mt-1">{feature.description}</div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
+            
           </div>
         </div>
       </motion.div>
 
       <div className="max-w-7xl mx-auto px-6 py-8">
-        {/* 搜索和筛选栏 */}
-        <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
-          <div className="flex flex-col md:flex-row gap-4 items-center">
-            {/* 搜索框 */}
-            <div className="flex-1 relative">
-              <input
-                type="text"
-                placeholder="搜索项目标题、描述或技术标签..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              />
-              <span className="absolute right-3 top-2.5 text-gray-400">🔍</span>
-            </div>
-            
-            {/* 排序选择 */}
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as any)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-            >
-              <option value="hotness">按热度排序</option>
-              <option value="rating">按评分排序</option>
-              <option value="newest">按最新排序</option>
-              <option value="difficulty">按难度排序</option>
-            </select>
-            
-            {/* 筛选按钮 */}
-            <button
-              onClick={() => setShowFilters(!showFilters)}
-              className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors flex items-center"
-            >
-              🔧 筛选
-            </button>
-          </div>
-          
-          {/* 高级筛选面板 */}
-          <AnimatePresence>
-            {showFilters && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                className="mt-4 pt-4 border-t border-gray-200"
-              >
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">难度等级</label>
-                    <div className="space-y-1">
-                      {['beginner', 'intermediate', 'advanced'].map(difficulty => (
-                        <label key={difficulty} className="flex items-center">
-                          <input
-                            type="checkbox"
-                            checked={filters.difficulties.includes(difficulty)}
-                            onChange={(e) => {
-                              if (e.target.checked) {
-                                setFilters(prev => ({
-                                  ...prev,
-                                  difficulties: [...prev.difficulties, difficulty]
-                                }));
-                              } else {
-                                setFilters(prev => ({
-                                  ...prev,
-                                  difficulties: prev.difficulties.filter(d => d !== difficulty)
-                                }));
-                              }
-                            }}
-                            className="mr-2"
-                          />
-                          <span className="text-sm">{getDifficultyText(difficulty)}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">环境类型</label>
-                    <div className="space-y-1">
-                      {['browser', 'local', 'cloud', 'hybrid'].map(env => (
-                        <label key={env} className="flex items-center">
-                          <input
-                            type="checkbox"
-                            checked={filters.environmentTypes.includes(env)}
-                            onChange={(e) => {
-                              if (e.target.checked) {
-                                setFilters(prev => ({
-                                  ...prev,
-                                  environmentTypes: [...prev.environmentTypes, env]
-                                }));
-                              } else {
-                                setFilters(prev => ({
-                                  ...prev,
-                                  environmentTypes: prev.environmentTypes.filter(e => e !== env)
-                                }));
-                              }
-                            }}
-                            className="mr-2"
-                          />
-                          <span className="text-sm flex items-center">
-                            {getEnvironmentIcon(env)}
-                            <span className="ml-1">
-                              {env === 'browser' ? '在线环境' :
-                               env === 'local' ? '本地环境' :
-                               env === 'cloud' ? '云端环境' : '混合环境'}
-                            </span>
-                          </span>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">特色功能</label>
-                    <div className="space-y-1">
-                      {['认证可用', '导师支持', '团队协作'].map(feature => (
-                        <label key={feature} className="flex items-center">
-                          <input
-                            type="checkbox"
-                            checked={filters.features.includes(feature)}
-                            onChange={(e) => {
-                              if (e.target.checked) {
-                                setFilters(prev => ({
-                                  ...prev,
-                                  features: [...prev.features, feature]
-                                }));
-                              } else {
-                                setFilters(prev => ({
-                                  ...prev,
-                                  features: prev.features.filter(f => f !== feature)
-                                }));
-                              }
-                            }}
-                            className="mr-2"
-                          />
-                          <span className="text-sm">{feature}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
 
         {/* Tab导航 */}
         <div className="flex justify-center mb-8">
           <div className="bg-white rounded-lg p-1 shadow-md">
-            <button
-              onClick={() => setActiveTab('overview')}
-              className={`px-6 py-2 rounded-md text-sm font-medium transition-colors ${
-                activeTab === 'overview'
-                  ? 'bg-purple-500 text-white'
-                  : 'text-gray-600 hover:text-purple-500'
-              }`}
-            >
-              🎯 项目总览
-            </button>
             <button
               onClick={() => setActiveTab('personalized')}
               className={`px-6 py-2 rounded-md text-sm font-medium transition-colors ${
@@ -907,6 +709,18 @@ const ThesisInspiration: React.FC = () => {
             >
               🤖 智能推荐
             </button>
+            
+            <button
+              onClick={() => setActiveTab('overview')}
+              className={`px-6 py-2 rounded-md text-sm font-medium transition-colors ${
+                activeTab === 'overview'
+                  ? 'bg-purple-500 text-white'
+                  : 'text-gray-600 hover:text-purple-500'
+              }`}
+            >
+              🎯 项目总览
+            </button>
+
             <button
               onClick={() => setActiveTab('free')}
               className={`px-6 py-2 rounded-md text-sm font-medium transition-colors ${
@@ -947,31 +761,189 @@ const ThesisInspiration: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             className="space-y-8"
           >
-            {/* 分类导航 */}
+            {/* 融合的分类导航与搜索筛选卡片 */}
             <div className="bg-white rounded-xl shadow-lg p-6">
-              <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">🗂️ 项目分类导航</h2>
-              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
-                {categoryData.map((category, index) => (
-                  <motion.div
-                    key={category.id}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: index * 0.1 }}
-                    onClick={() => setSelectedCategory(category.id)}
-                    className={`p-4 rounded-xl text-center cursor-pointer transition-all duration-300 relative ${
-                      selectedCategory === category.id
-                        ? 'bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-lg transform scale-105'
-                        : 'bg-gray-50 hover:bg-gray-100 text-gray-700'
+              {/* 分类导航部分 */}
+              <div className="mb-6">
+                <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                  <span className="mr-2">🗂️</span>
+                  项目分类导航
+                </h2>
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3">
+                  {categoryData.map((category, index) => (
+                    <motion.div
+                      key={category.id}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: index * 0.05 }}
+                      onClick={() => setSelectedCategory(category.id)}
+                      className={`p-3 rounded-lg text-center cursor-pointer transition-all duration-300 relative ${
+                        selectedCategory === category.id
+                          ? 'bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-md transform scale-105'
+                          : 'bg-gray-50 hover:bg-gray-100 text-gray-700'
+                      }`}
+                    >
+                      {category.trending && (
+                        <div className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                      )}
+                      <div className="text-lg mb-1">{category.icon}</div>
+                      <div className="font-medium text-xs">{category.name}</div>
+                      <div className="text-xs opacity-70">{category.count}</div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+              
+              {/* 分隔线 */}
+              <div className="border-t border-gray-200 my-4"></div>
+              
+              {/* 搜索和筛选部分 */}
+              <div className="space-y-4">
+                <div className="flex flex-col sm:flex-row gap-3 items-center">
+                  {/* 搜索框 */}
+                  <div className="flex-1 relative">
+                    <input
+                      type="text"
+                      placeholder="搜索项目标题、描述或技术标签..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                    />
+                    <span className="absolute right-3 top-2.5 text-gray-400">🔍</span>
+                  </div>
+                  
+                  {/* 排序选择 */}
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as any)}
+                    className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm"
+                  >
+                    <option value="hotness">按热度</option>
+                    <option value="rating">按评分</option>
+                    <option value="newest">最新</option>
+                    <option value="difficulty">按难度</option>
+                  </select>
+                  
+                  {/* 筛选按钮 */}
+                  <button
+                    onClick={() => setShowFilters(!showFilters)}
+                    className={`px-4 py-2 rounded-lg transition-colors flex items-center text-sm ${
+                      showFilters 
+                        ? 'bg-blue-600 text-white' 
+                        : 'bg-blue-500 text-white hover:bg-blue-600'
                     }`}
                   >
-                    {category.trending && (
-                      <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-                    )}
-                    <div className="text-2xl mb-2">{category.icon}</div>
-                    <div className="font-medium text-sm">{category.name}</div>
-                    <div className="text-xs opacity-70 mt-1">{category.count}个项目</div>
-                  </motion.div>
-                ))}
+                    🔧 筛选
+                  </button>
+                </div>
+                
+                {/* 高级筛选面板 */}
+                <AnimatePresence>
+                  {showFilters && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="pt-3 border-t border-gray-100"
+                    >
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-2">难度等级</label>
+                          <div className="space-y-1">
+                            {['beginner', 'intermediate', 'advanced'].map(difficulty => (
+                              <label key={difficulty} className="flex items-center">
+                                <input
+                                  type="checkbox"
+                                  checked={filters.difficulties.includes(difficulty)}
+                                  onChange={(e) => {
+                                    if (e.target.checked) {
+                                      setFilters(prev => ({
+                                        ...prev,
+                                        difficulties: [...prev.difficulties, difficulty]
+                                      }));
+                                    } else {
+                                      setFilters(prev => ({
+                                        ...prev,
+                                        difficulties: prev.difficulties.filter(d => d !== difficulty)
+                                      }));
+                                    }
+                                  }}
+                                  className="mr-2"
+                                />
+                                <span className="text-sm">{getDifficultyText(difficulty)}</span>
+                              </label>
+                            ))}
+                          </div>
+                        </div>
+                        
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-2">环境类型</label>
+                          <div className="space-y-1">
+                            {['browser', 'local', 'cloud', 'hybrid'].map(env => (
+                              <label key={env} className="flex items-center">
+                                <input
+                                  type="checkbox"
+                                  checked={filters.environmentTypes.includes(env)}
+                                  onChange={(e) => {
+                                    if (e.target.checked) {
+                                      setFilters(prev => ({
+                                        ...prev,
+                                        environmentTypes: [...prev.environmentTypes, env]
+                                      }));
+                                    } else {
+                                      setFilters(prev => ({
+                                        ...prev,
+                                        environmentTypes: prev.environmentTypes.filter(e => e !== env)
+                                      }));
+                                    }
+                                  }}
+                                  className="mr-2"
+                                />
+                                <span className="text-sm flex items-center">
+                                  {getEnvironmentIcon(env)}
+                                  <span className="ml-1">
+                                    {env === 'browser' ? '在线环境' :
+                                     env === 'local' ? '本地环境' :
+                                     env === 'cloud' ? '云端环境' : '混合环境'}
+                                  </span>
+                                </span>
+                              </label>
+                            ))}
+                          </div>
+                        </div>
+                        
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-2">特色功能</label>
+                          <div className="space-y-1">
+                            {['认证可用', '导师支持', '团队协作'].map(feature => (
+                              <label key={feature} className="flex items-center">
+                                <input
+                                  type="checkbox"
+                                  checked={filters.features.includes(feature)}
+                                  onChange={(e) => {
+                                    if (e.target.checked) {
+                                      setFilters(prev => ({
+                                        ...prev,
+                                        features: [...prev.features, feature]
+                                      }));
+                                    } else {
+                                      setFilters(prev => ({
+                                        ...prev,
+                                        features: prev.features.filter(f => f !== feature)
+                                      }));
+                                    }
+                                  }}
+                                  className="mr-2"
+                                />
+                                <span className="text-sm">{feature}</span>
+                              </label>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
 
