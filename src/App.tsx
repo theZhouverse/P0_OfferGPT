@@ -18,6 +18,8 @@ import JobNavigation from './components/career/JobNavigation';
 import UploadTest from './components/test/UploadTest';
 import Navbar from './components/layout/Navbar';
 import { User } from './types';
+import PersonalCenter from './components/profile/PersonalCenter';
+import CareerTest from './components/test/CareerTest';
 
 function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -118,6 +120,8 @@ function App() {
           <Route path="/thesis/detail/:projectId" element={<ThesisDetail />} />
           <Route path="/job-navigation" element={<JobNavigation user={user} />} />
           <Route path="/upload-test" element={<UploadTest />} />
+          <Route path="/profile" element={<PersonalCenter user={user} />} />
+          <Route path="/career-test" element={<CareerTest />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>

@@ -12,8 +12,52 @@ const JobNavigation: React.FC<JobNavigationProps> = ({ user }) => {
     { id: 'hr-insights', name: 'HR视角', icon: '👁️' },
     { id: 'resume-tips', name: '简历避雷', icon: '⚡' },
     { id: 'ai-impact', name: 'AI冲击', icon: '🤖' },
-    { id: 'job-selection', name: '职位精选', icon: '💼' },
-    { id: 'mock-interview', name: '模拟面试', icon: '🎭' }
+    { id: 'job-selection', name: '职位精选', icon: '💼' }
+    // 删除了模拟面试: { id: 'mock-interview', name: '模拟面试', icon: '🎭' }
+  ];
+
+  // 新增简历避雷数据
+  const resumeTips = [
+    {
+      id: 1,
+      title: '简历致命雷区TOP10',
+      description: '90%的学生都会踩的简历雷区！从格式到内容，这10个错误让你的简历直接进垃圾桶。第一个雷区就是...',
+      tags: ['格式规范', '内容优化', '避坑指南'],
+      readTime: '5分钟阅读',
+      category: '必看',
+      categoryColor: 'red',
+      isHot: true
+    },
+    {
+      id: 2,
+      title: '项目经历怎么写才不踩雷？',
+      description: '"负责XX项目开发"这样写等于没写！HR最讨厌的项目描述方式大揭秘，教你用STAR法则包装项目经历...',
+      tags: ['项目描述', 'STAR法则', '经历包装'],
+      readTime: '4分钟阅读',
+      category: '技巧',
+      categoryColor: 'orange',
+      isHot: false
+    },
+    {
+      id: 3,
+      title: '技能清单的正确打开方式',
+      description: '"熟练掌握Java、Python、C++"？这样写技能等于告诉HR你什么都不会！正确的技能描述应该这样写...',
+      tags: ['技能描述', '能力证明', '专业度'],
+      readTime: '3分钟阅读',
+      category: '实用',
+      categoryColor: 'blue',
+      isHot: false
+    },
+    {
+      id: 4,
+      title: '自我评价的万能模板',
+      description: '"本人性格开朗，工作认真负责"这种自我评价已经烂大街了！用这个万能模板，让你的自我评价脱颖而出...',
+      tags: ['自我评价', '个性化', '差异化'],
+      readTime: '3分钟阅读',
+      category: '模板',
+      categoryColor: 'green',
+      isHot: false
+    }
   ];
 
   const hrInsights = [
@@ -30,7 +74,7 @@ const JobNavigation: React.FC<JobNavigationProps> = ({ user }) => {
     {
       id: 2,
       title: '为什么你的简历石沉大海？',
-      description: '90%的学生都不知道：简历被拒不是因为能力不够，而是因为这5个致命错误。第一个错误就是...',
+      description: '90%的学生都不知道：简历被拒不是因为能力不够，而是因为这个5个致命错误。第一个错误就是...',
       tags: ['拒绝原因', '致命错误', '解决方案'],
       readTime: '5分钟阅读',
       category: '揭秘',
@@ -344,33 +388,79 @@ const JobNavigation: React.FC<JobNavigationProps> = ({ user }) => {
           </section>
         )}
 
-        {/* 模拟面试区域 */}
-        {(activeCategory === 'all' || activeCategory === 'mock-interview') && (
+        {/* 简历避雷区域 - 新增内容 */}
+        {(activeCategory === 'all' || activeCategory === 'resume-tips') && (
           <section className="mb-16">
-            <div className="bg-gradient-to-r from-purple-100 to-pink-100 rounded-2xl p-8 relative overflow-hidden">
-              {/* 即将推出遮罩 */}
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-pink-500/20 backdrop-blur-sm flex items-center justify-center">
-                <div className="text-center">
-                  <div className="text-4xl mb-4">🚀</div>
-                  <h3 className="text-2xl font-bold text-gray-800 mb-2">模拟面试功能</h3>
-                  <p className="text-gray-600 mb-4">AI驱动的真实面试体验，即将上线</p>
-                  <div className="bg-white/80 px-6 py-2 rounded-full text-sm font-medium text-gray-700">
-                    敬请期待
-                  </div>
-                </div>
-              </div>
-              
-              <div className="opacity-30">
-                <h2 className="text-3xl font-bold text-gray-800 mb-4">
-                  🎭 AI模拟面试
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <h2 className="text-3xl font-bold text-gray-800 mb-2">
+                  ⚡ 简历避雷指南
                 </h2>
-                <p className="text-gray-600 text-lg">
-                  真实面试场景模拟，AI面试官实时反馈
-                </p>
+                <p className="text-gray-600">避开这些雷区，让你的简历脱颖而出</p>
+              </div>
+              <div className="bg-red-100 text-red-600 px-4 py-2 rounded-full text-sm font-medium">
+                🚨 必看避雷
               </div>
             </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+              {resumeTips.map((tip) => (
+                <div key={tip.id} className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden transform hover:-translate-y-1">
+                  <div className="p-6">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-2">
+                          <h3 className="text-lg font-bold text-gray-800">
+                            {tip.title}
+                          </h3>
+                          {tip.isHot && (
+                            <span className="px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-600 animate-pulse">
+                              🔥 热门
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-gray-600 text-sm mb-3 leading-relaxed">
+                          {tip.description}
+                        </p>
+                        <div className="flex items-center gap-2 mb-3">
+                          <span className="text-xs text-gray-500">{tip.readTime}</span>
+                          <span className={`px-2 py-1 rounded-full text-xs font-medium ${
+                            tip.categoryColor === 'red' ? 'bg-red-100 text-red-600' :
+                            tip.categoryColor === 'orange' ? 'bg-orange-100 text-orange-600' :
+                            tip.categoryColor === 'blue' ? 'bg-blue-100 text-blue-600' :
+                            'bg-green-100 text-green-600'
+                          }`}>
+                            {tip.category}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1 mb-4">
+                      {tip.tags.map((tag, index) => (
+                        <span key={index} className="px-2 py-1 rounded text-xs bg-gray-100 text-gray-600">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <button className={`w-full text-white py-2 rounded-lg transition-all font-medium ${
+                      tip.categoryColor === 'red' ? 'bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600' :
+                      tip.categoryColor === 'orange' ? 'bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600' :
+                      tip.categoryColor === 'blue' ? 'bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600' :
+                      'bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600'
+                    }`}>
+                      ⚡ 立即避雷
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
           </section>
         )}
+
+
       </div>
     </div>
   );
