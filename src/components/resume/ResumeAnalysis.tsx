@@ -2,10 +2,20 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 
+interface OptimizationVersion {
+  id: string;
+  title: string;
+  description: string;
+  changes: string[];
+  score: number;
+}
+
 const ResumeAnalysis: React.FC = () => {
   const navigate = useNavigate();
-  const [showEditModal, setShowEditModal] = useState(false);
-  const [editingItem, setEditingItem] = useState('');
+  const [showOptimizations, setShowOptimizations] = useState(false);
+  const [selectedVersion, setSelectedVersion] = useState<string | null>(null);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [isOptimizing, setIsOptimizing] = useState(false);
 
   const analysisData = {
     score: 75,
@@ -20,18 +30,87 @@ const ResumeAnalysis: React.FC = () => {
     ]
   };
 
-  const handleAction = (action: string, text: string) => {
-    setEditingItem(text);
-    setShowEditModal(true);
+  const optimizationVersions: OptimizationVersion[] = [
+    {
+      id: 'v1',
+      title: '专业版本',
+      description: '突出技术能力和项目成果',
+      changes: ['增加量化数据', '优化项目描述', '突出技术栈'],
+      score: 85
+    },
+    {
+      id: 'v2', 
+      title: '创新版本',
+      description: '强调创新思维和解决问题能力',
+      changes: ['突出创新项目', '展示问题解决能力', '增加个人特色'],
+      score: 82
+    },
+    {
+      id: 'v3',
+      title: '全面版本', 
+      description: '平衡展示各方面能力',
+      changes: ['完善教育经历', '丰富实习经验', '增加软技能'],
+      score: 88
+    }
+  ];
+
+  const suggestions = [
+    {
+      id: 'project',
+      title: '完成Vue3项目实战',
+      description: '缺少前端框架实战经验，建议完成Vue3项目',
+      needsPractice: true
+    },
+    {
+      id: 'algorithm',
+      title: '提升算法能力',
+      description: '算法基础需要加强，建议刷题训练',
+      needsPractice: true
+    },
+    {
+      id: 'format',
+      title: '优化简历格式',
+      description: '调整排版和字体，提升视觉效果',
+      needsPractice: false
+    }
+  ];
+
+  const handleGetOptimizations = () => {
+    setIsOptimizing(true);
+    setTimeout(() => {
+      setIsOptimizing(false);
+      setShowOptimizations(true);
+    }, 2000);
+  };
+
+  const handleSelectVersion = (versionId: string) => {
+    setSelectedVersion(versionId);
   };
 
   const handleDownload = () => {
-    // 模拟下载
-    alert('简历下载中...');
+    if (selectedVersion) {
+      alert(`正在下载${optimizationVersions.find(v => v.id === selectedVersion)?.title}...`);
+    } else {
+      alert('请先选择一个优化版本');
+    }
   };
 
-  const handleReanalyze = () => {
-    navigate('/resume/upload');
+  const handleNotSatisfied = () => {
+    setShowSuggestions(true);
+  };
+
+  const handleAcceptSuggestion = (suggestion: any) => {
+    if (suggestion.needsPractice) {
+      // 跳转到实践空间
+      navigate('/practice', { state: { projectType: suggestion.id } });
+    } else {
+      // AI直接优化
+      setIsOptimizing(true);
+      setTimeout(() => {
+        setIsOptimizing(false);
+        alert('优化完成！');
+      }, 1500);
+    }
   };
 
   return (
@@ -95,80 +174,120 @@ const ResumeAnalysis: React.FC = () => {
       >
         <h3 className="font-semibold text-orange-600 mb-3">⚠️ 待改进：</h3>
         {analysisData.improvements.map((item, index) => (
-          <div key={index} className="flex items-center justify-between mb-3 last:mb-0">
-            <div className="flex items-center flex-1">
-              <div className="w-2 h-2 bg-orange-500 rounded-full mr-3"></div>
-              <span className="text-gray-700 flex-1">{item.text}</span>
-            </div>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => handleAction(item.action, item.text)}
-              className="ml-2 px-3 py-1 bg-blue-500 text-white text-sm rounded-lg hover:bg-blue-600 transition-colors"
-            >
-              {item.action === 'modify' ? '修改' : 
-               item.action === 'optimize' ? '优化' : '美化'}
-            </motion.button>
+          <div key={index} className="flex items-center mb-3 last:mb-0">
+            <div className="w-2 h-2 bg-orange-500 rounded-full mr-3"></div>
+            <span className="text-gray-700 flex-1">{item.text}</span>
           </div>
         ))}
       </motion.div>
 
-      {/* 操作按钮 */}
-      <div className="flex space-x-3">
+      {/* AI优化按钮 */}
+      {!showOptimizations && (
         <motion.button
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          onClick={handleDownload}
-          className="flex-1 bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition-colors"
+          onClick={handleGetOptimizations}
+          disabled={isOptimizing}
+          className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-4 rounded-lg hover:shadow-lg transition-all mb-4"
         >
-          📥 下载优化版
+          {isOptimizing ? (
+            <span className="flex items-center justify-center">
+              <i className="fas fa-spinner fa-spin mr-2"></i>
+              AI正在生成优化版本...
+            </span>
+          ) : (
+            <span className="flex items-center justify-center">
+              <i className="fas fa-magic mr-2"></i>
+              🤖 让AI帮我优化简历
+            </span>
+          )}
         </motion.button>
-        
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          onClick={handleReanalyze}
-          className="flex-1 bg-gray-500 text-white py-3 rounded-lg hover:bg-gray-600 transition-colors"
-        >
-          🔄 重新分析
-        </motion.button>
-      </div>
+      )}
 
-      {/* 编辑模态框 */}
-      {showEditModal && (
+      {/* 优化版本选择 */}
+      {showOptimizations && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50"
-          onClick={() => setShowEditModal(false)}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="bg-white rounded-xl p-4 shadow-md mb-6"
         >
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="bg-white rounded-xl p-6 w-full max-w-sm"
-            onClick={(e) => e.stopPropagation()}
+          <h3 className="font-semibold text-purple-600 mb-4">🎯 AI为你生成了3个优化版本：</h3>
+          
+          {optimizationVersions.map((version) => (
+            <div
+              key={version.id}
+              onClick={() => handleSelectVersion(version.id)}
+              className={`border-2 rounded-lg p-4 mb-3 cursor-pointer transition-all ${
+                selectedVersion === version.id 
+                  ? 'border-purple-500 bg-purple-50' 
+                  : 'border-gray-200 hover:border-purple-300'
+              }`}
+            >
+              <div className="flex justify-between items-start mb-2">
+                <h4 className="font-semibold text-gray-800">{version.title}</h4>
+                <span className="text-sm font-bold text-green-600">{version.score}/100</span>
+              </div>
+              <p className="text-gray-600 text-sm mb-2">{version.description}</p>
+              <div className="flex flex-wrap gap-1">
+                {version.changes.map((change, index) => (
+                  <span key={index} className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">
+                    {change}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </motion.div>
+      )}
+
+      {/* 操作按钮 */}
+      {showOptimizations && (
+        <div className="space-y-3">
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={handleDownload}
+            className="w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition-colors"
           >
-            <h3 className="font-semibold mb-4">编辑建议</h3>
-            <p className="text-gray-600 mb-4">{editingItem}</p>
-            <textarea
-              className="w-full p-3 border border-gray-300 rounded-lg mb-4 h-24 resize-none"
-              placeholder="请输入修改内容..."
-            />
-            <div className="flex space-x-3">
+            📥 下载选中版本
+          </motion.button>
+          
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={handleNotSatisfied}
+            className="w-full bg-orange-500 text-white py-3 rounded-lg hover:bg-orange-600 transition-colors"
+          >
+            😕 不满意，继续优化
+          </motion.button>
+        </div>
+      )}
+
+      {/* 优化建议 */}
+      {showSuggestions && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="bg-white rounded-xl p-4 shadow-md mt-6"
+        >
+          <h3 className="font-semibold text-blue-600 mb-4">💡 AI建议你完成以下提升：</h3>
+          
+          {suggestions.map((suggestion) => (
+            <div key={suggestion.id} className="border border-gray-200 rounded-lg p-3 mb-3">
+              <h4 className="font-semibold text-gray-800 mb-1">{suggestion.title}</h4>
+              <p className="text-gray-600 text-sm mb-3">{suggestion.description}</p>
               <button
-                onClick={() => setShowEditModal(false)}
-                className="flex-1 bg-gray-500 text-white py-2 rounded-lg hover:bg-gray-600 transition-colors"
+                onClick={() => handleAcceptSuggestion(suggestion)}
+                className={`w-full py-2 rounded-lg text-sm font-medium transition-colors ${
+                  suggestion.needsPractice 
+                    ? 'bg-purple-500 text-white hover:bg-purple-600' 
+                    : 'bg-blue-500 text-white hover:bg-blue-600'
+                }`}
               >
-                取消
-              </button>
-              <button
-                onClick={() => setShowEditModal(false)}
-                className="flex-1 bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition-colors"
-              >
-                保存
+                {suggestion.needsPractice ? '🚀 去实践空间完成' : '✨ 立即优化'}
               </button>
             </div>
-          </motion.div>
+          ))}
         </motion.div>
       )}
     </div>
