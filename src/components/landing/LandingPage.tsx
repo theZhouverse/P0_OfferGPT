@@ -124,18 +124,18 @@ const LandingPage: React.FC<LandingPageProps> = ({
 
       <main>
         {/* 主横幅区域 */}
-        <section className="relative py-20 px-4 text-center">
+        <section className="relative py-28 px-4 text-center">
           <div className="max-w-4xl mx-auto">
-            <div className="mb-6">
+            <div className="mb-10">
               <span className="bg-white/20 text-white px-4 py-2 rounded-full text-sm font-medium">
                 AI驱动的智能求职平台
               </span>
             </div>
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
-              心中所想，世界可见
+            <h1 className="text-5xl md:text-6xl font-bold text-white mb-10 leading-tight">
+              你的迷茫，需要一束会<span className="relative inline-block animate-light-glow bg-gradient-to-r from-purple-300 via-pink-300 to-purple-300 bg-clip-text text-transparent">导航的光</span>
             </h1>
-            <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
-              从简历优化到技能提升，从求职指导到职业规划，OfferGPT提供全方位的AI智能服务
+            <p className="text-xl text-white/80 mb-12 max-w-2xl mx-auto">
+              移动端网页端联动，解锁实践机会库、拧开毕设思路锁、推开求职机遇门<br/>激活你的专属 AI 伙伴，获取全阶段通关密码！
             </p>
             <button 
               onClick={onEnterResumeWorkshop}
@@ -172,10 +172,10 @@ const LandingPage: React.FC<LandingPageProps> = ({
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                AI赋能你的求职之路
+                OfferGPT赋能你的求职之路
               </h2>
               <p className="text-xl text-white/70 max-w-2xl mx-auto">
-                让AI助手为你提供专业的求职指导，从简历优化到面试准备，全程陪伴你的求职旅程
+                让OfferGPT为你提供专业的求职指导，从简历优化到面试准备<br/>全程陪伴你的求职旅程
               </p>
             </div>
 

@@ -27,6 +27,7 @@ function App() {
   const [currentView, setCurrentView] = useState<'landing' | 'qr-login' | 'verification' | 'main-app'>('landing');
   const [resumeScore, setResumeScore] = useState(0);
   const [unlockedFeatures, setUnlockedFeatures] = useState<string[]>([]);
+  const [initialRoute, setInitialRoute] = useState('/profile'); // 添加初始路由状态
 
   // 检查是否是从长首页跳转过来的
   useEffect(() => {
@@ -54,6 +55,7 @@ function App() {
   };
 
   const handleVerificationComplete = () => {
+    setInitialRoute('/profile'); // 设置登录成功后跳转到个人中心
     setCurrentView('main-app');
   };
 
@@ -78,6 +80,14 @@ function App() {
   // 主应用组件，包含导航功能
   const MainApp = () => {
     const navigate = useNavigate();
+    
+    // 在组件加载时导航到指定的初始路由
+    useEffect(() => {
+      if (initialRoute) {
+        navigate(initialRoute);
+        setInitialRoute(''); // 清除初始路由，避免重复导航
+      }
+    }, [navigate, initialRoute]);
     
     const handleEnterResumeWorkshopFromHome = () => {
       navigate('/resume');

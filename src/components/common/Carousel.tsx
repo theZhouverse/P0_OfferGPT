@@ -20,8 +20,8 @@ interface CarouselProps {
 const defaultItems: CarouselItem[] = [
   {
     id: 1,
-    title: "AI智能简历生成",
-    subtitle: "简历工坊",
+    title: "简历工坊",
+    subtitle: "智能简历",
     description: "利用先进的AI技术，根据你的经历和目标职位，智能生成专业简历，让你在众多求职者中脱颖而出。",
     image: "/images/resume-ai.jpg",
     bgGradient: "bg-gradient-to-br from-purple-600 via-purple-700 to-pink-600",
