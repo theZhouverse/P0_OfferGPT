@@ -244,6 +244,56 @@
   animation: fadeIn 0.8s ease-out;
 }
 
+/* 文字发光效果 */
+.text-shadow-glow {
+  text-shadow: 0 0 10px rgba(147, 51, 234, 0.8), 0 0 20px rgba(147, 51, 234, 0.6), 0 0 30px rgba(147, 51, 234, 0.4);
+}
+
+/* 文字发光动画 */
+@keyframes text-glow-pulse {
+  0%, 100% {
+    text-shadow: 
+      0 0 5px rgba(147, 51, 234, 0.8),
+      0 0 10px rgba(147, 51, 234, 0.6),
+      0 0 15px rgba(147, 51, 234, 0.4),
+      0 0 20px rgba(147, 51, 234, 0.2);
+  }
+  50% {
+    text-shadow: 
+      0 0 10px rgba(147, 51, 234, 1),
+      0 0 20px rgba(147, 51, 234, 0.8),
+      0 0 30px rgba(147, 51, 234, 0.6),
+      0 0 40px rgba(147, 51, 234, 0.4);
+  }
+}
+
+.animate-text-glow {
+  animation: text-glow-pulse 2s ease-in-out infinite;
+}
+
+/* 导航的光 - 背景色调柔和光照效果 */
+@keyframes light-glow {
+  0%, 100% {
+    text-shadow: 
+      0 0 4px rgba(147, 51, 234, 0.3),
+      0 0 8px rgba(168, 85, 247, 0.2),
+      0 0 12px rgba(192, 132, 252, 0.15);
+    filter: brightness(1.05) drop-shadow(0 0 3px rgba(147, 51, 234, 0.2));
+  }
+  50% {
+    text-shadow: 
+      0 0 6px rgba(168, 85, 247, 0.4),
+      0 0 12px rgba(192, 132, 252, 0.3),
+      0 0 18px rgba(219, 39, 119, 0.2),
+      0 0 24px rgba(147, 51, 234, 0.15);
+    filter: brightness(1.15) drop-shadow(0 0 6px rgba(168, 85, 247, 0.3));
+  }
+}
+
+.animate-light-glow {
+  animation: light-glow 5s ease-in-out infinite;
+}
+
 /* 延迟动画类 */
 .delay-100 {
   animation-delay: 0.1s;

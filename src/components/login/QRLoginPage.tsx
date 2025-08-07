@@ -83,24 +83,24 @@ const QRLoginPage: React.FC<QRLoginPageProps> = ({ onLogin, setUser }) => {
                 <div className="text-purple-500 text-2xl mb-2">
                   <i className="fas fa-eye"></i>
                 </div>
-                <h3 className="font-semibold text-gray-800 mb-1">实时预览</h3>
-                <p className="text-sm text-gray-600">所见即所得的编辑体验</p>
+                <h3 className="font-semibold text-gray-800 mb-1">项目实践</h3>
+                <p className="text-sm text-gray-600">一键注入实践项目经历</p>
               </div>
               
               <div className="bg-white/60 backdrop-blur-sm rounded-xl p-4 border border-white/20">
                 <div className="text-green-500 text-2xl mb-2">
                   <i className="fas fa-rocket"></i>
                 </div>
-                <h3 className="font-semibold text-gray-800 mb-1">项目实践</h3>
-                <p className="text-sm text-gray-600">一键注入实践项目经历</p>
+                <h3 className="font-semibold text-gray-800 mb-1">毕设统一</h3>
+                <p className="text-sm text-gray-600">求职与毕设完美结合</p>
               </div>
               
               <div className="bg-white/60 backdrop-blur-sm rounded-xl p-4 border border-white/20">
                 <div className="text-orange-500 text-2xl mb-2">
                   <i className="fas fa-graduation-cap"></i>
                 </div>
-                <h3 className="font-semibold text-gray-800 mb-1">毕设统一</h3>
-                <p className="text-sm text-gray-600">求职与毕设完美结合</p>
+                <h3 className="font-semibold text-gray-800 mb-1">求职帮助</h3>
+                <p className="text-sm text-gray-600">求职与导航完美结合</p>
               </div>
             </div>
           </div>
@@ -113,7 +113,7 @@ const QRLoginPage: React.FC<QRLoginPageProps> = ({ onLogin, setUser }) => {
                   扫码登录
                 </h3>
                 <p className="text-gray-600">
-                  使用手机小程序扫描二维码
+                  打开支付宝扫描二维码
                 </p>
               </div>
               
@@ -149,11 +149,11 @@ const QRLoginPage: React.FC<QRLoginPageProps> = ({ onLogin, setUser }) => {
               <div className="space-y-3 mb-6">
                 <div className="flex items-center text-sm text-gray-600">
                   <div className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mr-3 text-xs font-bold">1</div>
-                  <span>打开支付宝搜索"OfferGPT"</span>
+                  <span>打开手机支付宝</span>
                 </div>
                 <div className="flex items-center text-sm text-gray-600">
                   <div className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mr-3 text-xs font-bold">2</div>
-                  <span>进入小程序，点击"扫码登录"</span>
+                  <span>点击首页扫一扫</span>
                 </div>
                 <div className="flex items-center text-sm text-gray-600">
                   <div className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mr-3 text-xs font-bold">3</div>

@@ -132,10 +132,10 @@ const LandingPage: React.FC<LandingPageProps> = ({
               </span>
             </div>
             <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
-              心中所想，世界可见
+              你的迷茫，需要一束会<span className="relative inline-block animate-light-glow bg-gradient-to-r from-purple-300 via-pink-300 to-purple-300 bg-clip-text text-transparent">导航的光</span>
             </h1>
             <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
-              从简历优化到技能提升，从求职指导到职业规划，OfferGPT提供全方位的AI智能服务
+              移动端网页端双端联动，解锁实践机会库、拧开毕设思路锁、推开求职机遇门，激活你的专属 AI 伙伴，获取全阶段通关密码！
             </p>
             <button 
               onClick={onEnterResumeWorkshop}
