@@ -21,6 +21,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
   unlockedFeatures,
   hideNavbar = false
 }) => {
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-800">
       {/* 顶部导航栏 - 根据hideNavbar控制显示 */}
@@ -35,8 +36,38 @@ const LandingPage: React.FC<LandingPageProps> = ({
                 <span className="text-white text-xl font-bold">OfferGPT</span>
                 <span className="text-white/70 text-sm">AI驱动的求职平台</span>
               </div>
+              
+              {/* 中间导航菜单 */}
+              <div className="hidden md:flex items-center space-x-8">
+                <button className="text-white/90 hover:text-white px-3 py-2 rounded-lg transition-colors font-medium border-b-2 border-purple-400">
+                  首页
+                </button>
+                <button className="text-white/70 hover:text-white px-3 py-2 rounded-lg transition-colors font-medium hover:bg-white/10">
+                  简历工坊
+                </button>
+                <button className="text-white/70 hover:text-white px-3 py-2 rounded-lg transition-colors font-medium hover:bg-white/10">
+                  实践空间
+                </button>
+                <button className="text-white/70 hover:text-white px-3 py-2 rounded-lg transition-colors font-medium hover:bg-white/10">
+                  毕设灵感
+                </button>
+                <button className="text-white/70 hover:text-white px-3 py-2 rounded-lg transition-colors font-medium hover:bg-white/10">
+                  求职导航
+                </button>
+              </div>
+              
               <div className="flex items-center space-x-4">
-                <button className="text-white/80 hover:text-white px-4 py-2 rounded-lg transition-colors">
+                {/* 移动端菜单按钮 */}
+                <button 
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  className="md:hidden text-white/80 hover:text-white p-2 rounded-lg transition-colors"
+                >
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                </button>
+                
+                <button className="hidden md:block text-white/80 hover:text-white px-4 py-2 rounded-lg transition-colors">
                   帮助
                 </button>
                 {isLoggedIn && user ? (
@@ -60,6 +91,34 @@ const LandingPage: React.FC<LandingPageProps> = ({
               </div>
             </div>
           </div>
+          
+          {/* 移动端下拉菜单 */}
+          {mobileMenuOpen && (
+            <div className="md:hidden bg-white/10 backdrop-blur-md border-t border-white/20">
+              <div className="px-4 py-4 space-y-2">
+                <button className="w-full text-left text-white/90 hover:text-white px-3 py-2 rounded-lg transition-colors font-medium bg-white/10">
+                  首页
+                </button>
+                <button className="w-full text-left text-white/70 hover:text-white px-3 py-2 rounded-lg transition-colors font-medium hover:bg-white/10">
+                  简历工坊
+                </button>
+                <button className="w-full text-left text-white/70 hover:text-white px-3 py-2 rounded-lg transition-colors font-medium hover:bg-white/10">
+                  实践空间
+                </button>
+                <button className="w-full text-left text-white/70 hover:text-white px-3 py-2 rounded-lg transition-colors font-medium hover:bg-white/10">
+                  毕设灵感
+                </button>
+                <button className="w-full text-left text-white/70 hover:text-white px-3 py-2 rounded-lg transition-colors font-medium hover:bg-white/10">
+                  求职导航
+                </button>
+                <div className="border-t border-white/20 pt-2 mt-2">
+                  <button className="w-full text-left text-white/80 hover:text-white px-3 py-2 rounded-lg transition-colors">
+                    帮助
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </nav>
       )}
 
@@ -123,9 +182,9 @@ const LandingPage: React.FC<LandingPageProps> = ({
             {/* 功能卡片网格 - 1-2-1布局 */}
             <div className="space-y-8 max-w-6xl mx-auto">
               {/* 第一行：简历工坊 - 长卡片 */}
-              <div className="relative group cursor-pointer transition-all duration-500 bg-gradient-to-br from-slate-900/90 via-purple-900/80 to-violet-900/90 rounded-3xl overflow-hidden hover:scale-[1.02] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl border border-white/10" onClick={onEnterResumeWorkshop}>
+              <div className="relative group cursor-pointer transition-all duration-500 bg-gradient-to-br from-slate-800/80 via-purple-800/70 to-violet-800/80 rounded-3xl overflow-hidden hover:scale-[1.02] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl border border-white/20" onClick={onEnterResumeWorkshop}>
                 {/* 高级光效背景 */}
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-transparent to-pink-500/10"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-purple-400/20 via-transparent to-pink-400/20"></div>
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-60"></div>
                 
                 <div className="p-10 h-96 relative z-10">
@@ -253,9 +312,9 @@ const LandingPage: React.FC<LandingPageProps> = ({
               {/* 第二行：实践空间 + 毕设灵感 */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* 实践空间 - 小卡片 */}
-                <div className="relative group cursor-pointer transition-all duration-500 bg-gradient-to-br from-slate-900/90 via-purple-900/80 to-indigo-900/90 rounded-3xl overflow-hidden hover:scale-[1.02] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl border border-white/10">
+                <div className="relative group cursor-pointer transition-all duration-500 bg-gradient-to-br from-slate-800/80 via-purple-800/70 to-indigo-800/80 rounded-3xl overflow-hidden hover:scale-[1.02] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl border border-white/20">
                   {/* 高级光效背景 */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-transparent to-indigo-500/10"></div>
+                  <div className="absolute inset-0 bg-gradient-to-br from-purple-400/20 via-transparent to-indigo-400/20"></div>
                   <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-60"></div>
                   
                   <div className="p-8 h-96 relative z-10">
@@ -398,9 +457,9 @@ const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
                 
                 {/* 毕设灵感 - 小卡片 */}
-                <div className="relative group cursor-pointer transition-all duration-500 bg-gradient-to-br from-slate-900/90 via-purple-900/80 to-violet-900/90 rounded-3xl overflow-hidden hover:scale-[1.02] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl border border-white/10">
+                <div className="relative group cursor-pointer transition-all duration-500 bg-gradient-to-br from-slate-800/80 via-purple-800/70 to-violet-800/80 rounded-3xl overflow-hidden hover:scale-[1.02] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl border border-white/20">
                   {/* 高级光效背景 */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-transparent to-violet-500/10"></div>
+                  <div className="absolute inset-0 bg-gradient-to-br from-purple-400/20 via-transparent to-violet-400/20"></div>
                   <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-60"></div>
                   
                   <div className="p-8 h-96 relative z-10">
@@ -545,20 +604,20 @@ const LandingPage: React.FC<LandingPageProps> = ({
               </div>
               
               {/* 求职导航 - 第三行长卡片 */}
-              <div className="relative group cursor-pointer transition-all duration-500 bg-gradient-to-br from-slate-900/90 via-purple-900/80 to-indigo-900/90 rounded-3xl overflow-hidden hover:scale-[1.02] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl border border-white/10" onClick={() => onNavigateToFeature('job-navigation')}>
+              <div className="relative group cursor-pointer transition-all duration-500 bg-gradient-to-br from-slate-800/80 via-purple-800/70 to-indigo-800/80 rounded-3xl overflow-hidden hover:scale-[1.02] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl border border-white/20" onClick={() => onNavigateToFeature('job-navigation')}>
                 {/* 高级光效背景 */}
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-cyan-500/10"></div>
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-400 to-transparent opacity-60"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-purple-400/20 via-transparent to-indigo-400/20"></div>
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-60"></div>
                 
                 <div className="p-10 h-96 relative z-10">
                   <div className="flex justify-between items-start mb-8">
                     <div>
-                      <h3 className="text-4xl font-bold bg-gradient-to-r from-white via-blue-100 to-cyan-100 bg-clip-text text-transparent mb-4">求职导航</h3>
+                      <h3 className="text-4xl font-bold bg-gradient-to-r from-white via-purple-100 to-indigo-100 bg-clip-text text-transparent mb-4">求职导航</h3>
                       <p className="text-slate-300 font-medium text-xl tracking-wide">智能职业规划 · 精准路径匹配</p>
                     </div>
                     <div className="relative">
-                      <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl blur-lg opacity-60 animate-pulse"></div>
-                      <div className="relative bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl p-4 shadow-2xl">
+                        <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-2xl blur-lg opacity-60 animate-pulse"></div>
+                        <div className="relative bg-gradient-to-r from-purple-500 to-indigo-500 rounded-2xl p-4 shadow-2xl">
                         <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -571,13 +630,13 @@ const LandingPage: React.FC<LandingPageProps> = ({
                     <div className="bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 shadow-2xl">
                       <div className="flex items-center justify-between mb-6">
                         <div className="flex items-center space-x-3">
-                          <div className="w-3 h-3 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full animate-pulse"></div>
+                          <div className="w-3 h-3 bg-gradient-to-r from-purple-400 to-indigo-400 rounded-full animate-pulse"></div>
                           <span className="text-slate-200 font-semibold tracking-wide">职业路径矩阵</span>
                         </div>
                         <div className="flex space-x-2">
-                          <div className="w-2 h-2 bg-blue-400 rounded-full animate-ping"></div>
-                          <div className="w-2 h-2 bg-cyan-400 rounded-full animate-ping" style={{animationDelay: '0.3s'}}></div>
-                          <div className="w-2 h-2 bg-indigo-400 rounded-full animate-ping" style={{animationDelay: '0.6s'}}></div>
+                          <div className="w-2 h-2 bg-purple-400 rounded-full animate-ping"></div>
+                          <div className="w-2 h-2 bg-indigo-400 rounded-full animate-ping" style={{animationDelay: '0.3s'}}></div>
+                          <div className="w-2 h-2 bg-violet-400 rounded-full animate-ping" style={{animationDelay: '0.6s'}}></div>
                         </div>
                       </div>
                       
@@ -589,11 +648,11 @@ const LandingPage: React.FC<LandingPageProps> = ({
                             <span className="text-slate-200 font-semibold text-sm tracking-wide">职业发展路径</span>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <div className="flex items-center space-x-1 bg-blue-500/20 rounded-full px-2 py-1">
-                              <svg className="w-3 h-3 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <div className="flex items-center space-x-1 bg-purple-500/20 rounded-full px-2 py-1">
+                              <svg className="w-3 h-3 text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                               </svg>
-                              <span className="text-xs text-blue-300">92%</span>
+                              <span className="text-xs text-purple-300">92%</span>
                             </div>
                           </div>
                         </div>
@@ -624,15 +683,15 @@ const LandingPage: React.FC<LandingPageProps> = ({
                             </div>
                             
                             <div className="relative z-10 flex flex-col items-center">
-                              <div className="w-4 h-4 rounded-full border-2 bg-gradient-to-r from-blue-400 to-purple-400 border-white/50 animate-pulse shadow-lg"></div>
-                              <div className="mt-1 text-xs text-blue-300 font-medium">高级</div>
+                              <div className="w-4 h-4 rounded-full border-2 bg-gradient-to-r from-purple-400 to-indigo-400 border-white/50 animate-pulse shadow-lg"></div>
+                              <div className="mt-1 text-xs text-purple-300 font-medium">高级</div>
                               <div className="mt-0.5 flex items-center space-x-1">
-                                <div className="w-2 h-1 bg-blue-400 rounded-full"></div>
-                                <div className="w-2 h-1 bg-blue-400 rounded-full"></div>
+                                <div className="w-2 h-1 bg-purple-400 rounded-full"></div>
+                                <div className="w-2 h-1 bg-purple-400 rounded-full"></div>
                                 <div className="w-2 h-1 bg-slate-600 rounded-full"></div>
                               </div>
-                              <div className="absolute -top-8 bg-blue-500/30 backdrop-blur-sm rounded px-2 py-1 border border-blue-400/30">
-                                <span className="text-xs text-blue-200">当前目标</span>
+                              <div className="absolute -top-8 bg-purple-500/30 backdrop-blur-sm rounded px-2 py-1 border border-purple-400/30">
+                                <span className="text-xs text-purple-200">当前目标</span>
                               </div>
                             </div>
                             
@@ -661,16 +720,16 @@ const LandingPage: React.FC<LandingPageProps> = ({
                             </div>
                           </div>
                           <div className="flex items-center space-x-1">
-                            <svg className="w-3 h-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className="w-3 h-3 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                             </svg>
-                            <span className="text-xs text-blue-400">预计 8 个月</span>
+                            <span className="text-xs text-purple-400">预计 8 个月</span>
                           </div>
                         </div>
                         
                         {/* 光效装饰 */}
-                        <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-br from-purple-400/30 to-blue-500/30 rounded-full blur-md"></div>
-                        <div className="absolute -bottom-2 -left-2 w-6 h-6 bg-gradient-to-br from-blue-500/30 to-purple-400/30 rounded-full blur-md"></div>
+                        <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-br from-purple-400/30 to-indigo-500/30 rounded-full blur-md"></div>
+                        <div className="absolute -bottom-2 -left-2 w-6 h-6 bg-gradient-to-br from-indigo-500/30 to-purple-400/30 rounded-full blur-md"></div>
                       </div>
                       
                       {/* 连接线动画 */}
@@ -678,8 +737,8 @@ const LandingPage: React.FC<LandingPageProps> = ({
                         <svg className="w-full h-full opacity-30">
                           <defs>
                             <linearGradient id="pathGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                              <stop offset="0%" stopColor="#3B82F6" />
-                              <stop offset="100%" stopColor="#06B6D4" />
+                              <stop offset="0%" stopColor="#A855F7" />
+                              <stop offset="100%" stopColor="#6366F1" />
                             </linearGradient>
                           </defs>
                           <path d="M20,40 Q60,20 100,40 T180,40" stroke="url(#pathGradient)" strokeWidth="1" fill="none" className="animate-pulse" />
@@ -691,10 +750,10 @@ const LandingPage: React.FC<LandingPageProps> = ({
                   
                   <div className="flex items-center justify-between">
                     <div className="relative group">
-                      <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full blur-lg opacity-60 group-hover:opacity-80 transition-opacity duration-300"></div>
+                      <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full blur-lg opacity-60 group-hover:opacity-80 transition-opacity duration-300"></div>
                       <button 
                         onClick={() => onNavigateToFeature('job-navigation')}
-                        className="relative inline-flex items-center px-8 py-4 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-semibold shadow-2xl hover:shadow-blue-500/25 transition-all duration-300 hover:scale-105"
+                        className="relative inline-flex items-center px-8 py-4 rounded-full bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-semibold shadow-2xl hover:shadow-purple-500/25 transition-all duration-300 hover:scale-105"
                       >
                         <svg className="mr-3 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />

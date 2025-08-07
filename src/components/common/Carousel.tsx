@@ -29,30 +29,30 @@ const defaultItems: CarouselItem[] = [
   },
   {
     id: 2,
-    title: "模拟面试训练",
-    subtitle: "实践空间",
-    description: "真实面试场景模拟，AI面试官提供专业反馈，帮助你提升面试技巧，增强面试信心。",
-    image: "/images/interview-practice.jpg",
-    bgGradient: "bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-600",
-    icon: "fas fa-video"
+    title: "实践空间",
+    subtitle: "技能实战",
+    description: "模拟真实工作场景，提供项目实战训练，通过实际操作提升专业技能和实战经验。",
+    image: "/images/practice-space.jpg",
+    bgGradient: "bg-gradient-to-br from-indigo-600 via-purple-600 to-blue-600",
+    icon: "fas fa-code"
   },
   {
     id: 3,
-    title: "职业发展规划",
-    subtitle: "智能分析",
-    description: "基于行业趋势和个人能力，为你制定个性化的职业发展路径，助力长远职业规划。",
-    image: "/images/career-planning.jpg",
-    bgGradient: "bg-gradient-to-br from-green-600 via-green-700 to-teal-600",
-    icon: "fas fa-chart-line"
+    title: "毕设灵感",
+    subtitle: "创意启发",
+    description: "AI智能分析热门技术趋势，为你的毕业设计提供创新思路和技术方案建议。",
+    image: "/images/thesis-inspiration.jpg",
+    bgGradient: "bg-gradient-to-br from-purple-500 via-purple-600 to-indigo-600",
+    icon: "fas fa-lightbulb"
   },
   {
     id: 4,
-    title: "技能提升指导",
-    subtitle: "学习路径",
-    description: "识别技能差距，推荐学习资源，制定提升计划，让你在职场竞争中保持领先优势。",
-    image: "/images/skill-development.jpg",
-    bgGradient: "bg-gradient-to-br from-orange-600 via-orange-700 to-red-600",
-    icon: "fas fa-graduation-cap"
+    title: "求职导航",
+    subtitle: "职业规划",
+    description: "智能职业路径规划，精准匹配岗位需求，制定个性化求职策略，助力职场成功。",
+    image: "/images/job-navigation.jpg",
+    bgGradient: "bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-600",
+    icon: "fas fa-compass"
   }
 ];
 
@@ -142,12 +142,7 @@ const Carousel: React.FC<CarouselProps> = ({
               </div>
             </div>
 
-            {/* 背景装饰 */}
-            <div className="absolute top-0 left-0 w-full h-full opacity-10">
-              <div className="absolute top-10 left-10 w-32 h-32 bg-white rounded-full blur-3xl"></div>
-              <div className="absolute bottom-10 right-10 w-24 h-24 bg-white rounded-full blur-2xl"></div>
-              <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-white rounded-full blur-xl"></div>
-            </div>
+
           </div>
         ))}
       </div>
@@ -155,7 +150,7 @@ const Carousel: React.FC<CarouselProps> = ({
       {/* 左右箭头 */}
       <button
         onClick={goToPrevious}
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-all duration-300 backdrop-blur-sm border border-white/30 group"
+        className="absolute left-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-transparent hover:bg-white/20 rounded-full flex items-center justify-center transition-all duration-300 group"
       >
         <i className="fas fa-chevron-left text-white group-hover:scale-110 transition-transform"></i>
       </button>
@@ -182,13 +177,7 @@ const Carousel: React.FC<CarouselProps> = ({
         ))}
       </div>
 
-      {/* 进度条 */}
-      <div className="absolute bottom-0 left-0 w-full h-1 bg-white/20">
-        <div 
-          className="h-full bg-white transition-all duration-500 ease-in-out"
-          style={{ width: `${((currentIndex + 1) / items.length) * 100}%` }}
-        />
-      </div>
+
     </div>
   );
 };
