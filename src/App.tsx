@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import LandingPage from './components/landing/LandingPage';
 import QRLoginPage from './components/login/QRLoginPage';
+import VerificationPage from './components/login/VerificationPage';
 import UserHomePage from './components/home/UserHomePage';
 import TemplateSelection from './components/resume/TemplateSelection';
 import ResumeWorkshop from './components/resume/ResumeWorkshop';
@@ -23,7 +24,7 @@ import CareerTest from './components/test/CareerTest';
 
 function App() {
   const [user, setUser] = useState<User | null>(null);
-  const [currentView, setCurrentView] = useState<'landing' | 'qr-login' | 'main-app'>('landing');
+  const [currentView, setCurrentView] = useState<'landing' | 'qr-login' | 'verification' | 'main-app'>('landing');
   const [resumeScore, setResumeScore] = useState(0);
   const [unlockedFeatures, setUnlockedFeatures] = useState<string[]>([]);
 
@@ -48,8 +49,12 @@ function App() {
   const handleLogin = (status: boolean, userData?: User) => {
     if (userData) {
       setUser(userData);
-      setCurrentView('main-app');
+      setCurrentView('verification');
     }
+  };
+
+  const handleVerificationComplete = () => {
+    setCurrentView('main-app');
   };
 
   const handleAnalysisComplete = (score: number) => {
@@ -154,6 +159,8 @@ function App() {
         );
       case 'qr-login':
         return <QRLoginPage onLogin={handleLogin} setUser={setUser} />;
+      case 'verification':
+        return <VerificationPage onComplete={handleVerificationComplete} />;
       case 'main-app':
         return <MainApp />;
       default:
