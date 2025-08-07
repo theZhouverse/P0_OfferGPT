@@ -36,6 +36,28 @@ interface ResumeEditorProps {
   onBack?: () => void;
 }
 
+// 聊天消息接口
+interface ChatMessage {
+  id: string;
+  type: 'ai' | 'user';
+  content: string;
+  timestamp: Date;
+  suggestion?: {
+    id: string;
+    title: string;
+    description: string;
+    impact: string;
+    optimizedContent: any;
+    needsPractice: boolean;
+    practiceType?: string;
+  };
+  options?: {
+    id: string;
+    text: string;
+    action: 'accept' | 'reject' | 'more_info';
+  }[];
+}
+
 const ResumeEditor: React.FC<ResumeEditorProps> = ({ 
   user, 
   onAnalysisComplete, 
@@ -48,8 +70,14 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
   const [selectedVersion, setSelectedVersion] = useState<string | null>(null);
   const [showOptimizationPage, setShowOptimizationPage] = useState(false);
   const [currentContent, setCurrentContent] = useState<ResumeContent | null>(null);
-  const [selectedSuggestion, setSelectedSuggestion] = useState<string | null>(null);
   const [isOptimizing, setIsOptimizing] = useState(false);
+  
+  // 聊天相关状态
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
+  const [inputMessage, setInputMessage] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
+  const chatEndRef = useRef<HTMLDivElement>(null);
+  const [currentSuggestionIndex, setCurrentSuggestionIndex] = useState(0);
 
   const [baseContent] = useState<ResumeContent>({
     personalInfo: {
@@ -161,6 +189,180 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
     setCurrentContent(baseContent);
   }, []);
 
+  // 初始化聊天
+  useEffect(() => {
+    if (showOptimizationPage && chatMessages.length === 0) {
+      initializeChat();
+    }
+  }, [showOptimizationPage]);
+
+  // 自动滚动到底部
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [chatMessages]);
+
+  const initializeChat = () => {
+    const welcomeMessage: ChatMessage = {
+      id: 'welcome',
+      type: 'ai',
+      content: `你好！我是AI助手小O 🤖\n\n我刚刚分析了你的简历，发现了一些可以优化的地方。让我来帮你一步步提升简历的竞争力吧！\n\n我为你准备了几个优化建议，我们可以一起讨论每一个建议，你可以选择接受或拒绝。准备好了吗？`,
+      timestamp: new Date(),
+      options: [
+        { id: 'start', text: '开始优化', action: 'accept' },
+        { id: 'later', text: '稍后再说', action: 'reject' }
+      ]
+    };
+    setChatMessages([welcomeMessage]);
+  };
+
+  const addAIMessage = (content: string, suggestion?: any, options?: any[]) => {
+    setIsTyping(true);
+    setTimeout(() => {
+      const newMessage: ChatMessage = {
+        id: Date.now().toString(),
+        type: 'ai',
+        content,
+        timestamp: new Date(),
+        suggestion,
+        options
+      };
+      setChatMessages(prev => [...prev, newMessage]);
+      setIsTyping(false);
+    }, 1000);
+  };
+
+  const addUserMessage = (content: string) => {
+    const newMessage: ChatMessage = {
+      id: Date.now().toString(),
+      type: 'user',
+      content,
+      timestamp: new Date()
+    };
+    setChatMessages(prev => [...prev, newMessage]);
+  };
+
+  const handleOptionClick = (action: string, optionId: string) => {
+    if (optionId === 'start') {
+      addUserMessage('好的，开始优化吧！');
+      presentNextSuggestion();
+    } else if (optionId === 'later') {
+      addUserMessage('稍后再说');
+      addAIMessage('好的，随时需要帮助都可以找我！如果你改变主意了，可以重新开始对话。');
+    } else if (action === 'accept') {
+      handleAcceptSuggestion(optionId);
+    } else if (action === 'reject') {
+      handleRejectSuggestion(optionId);
+    } else if (action === 'more_info') {
+      handleMoreInfo(optionId);
+    }
+  };
+
+  const presentNextSuggestion = () => {
+    if (currentSuggestionIndex < suggestions.length) {
+      const suggestion = suggestions[currentSuggestionIndex];
+      const content = `💡 **建议 ${currentSuggestionIndex + 1}/${suggestions.length}：${suggestion.title}**\n\n${suggestion.description}\n\n${suggestion.impact}\n\n你觉得这个建议怎么样？`;
+      
+      const options = [
+        { id: suggestion.id, text: suggestion.needsPractice ? '去实践空间完成' : '立即优化', action: 'accept' },
+        { id: suggestion.id, text: '查看详情', action: 'more_info' },
+        { id: suggestion.id, text: '跳过这个', action: 'reject' }
+      ];
+      
+      addAIMessage(content, suggestion, options);
+    } else {
+      addAIMessage('🎉 太棒了！我们已经讨论完了所有的优化建议。\n\n你的简历现在看起来更专业了！如果你还有其他问题，随时可以问我。\n\n要不要回到简历编辑页面看看最终效果？', undefined, [
+        { id: 'back', text: '回到编辑页面', action: 'accept' }
+      ]);
+    }
+  };
+
+  const handleAcceptSuggestion = (suggestionId: string) => {
+    const suggestion = suggestions.find(s => s.id === suggestionId);
+    if (!suggestion) return;
+
+    addUserMessage(suggestion.needsPractice ? '好的，我去实践空间完成这个项目' : '好的，请帮我优化');
+
+    if (suggestion.needsPractice) {
+      addAIMessage(`太好了！我来带你去实践空间完成「${suggestion.title}」。\n\n在实践空间，你可以跟着教程一步步完成项目，完成后我会自动帮你更新简历。\n\n准备好了吗？`, undefined, [
+        { id: 'go-practice', text: '现在就去', action: 'accept' }
+      ]);
+      
+      // 跳转到实践空间
+      setTimeout(() => {
+        navigate('/practice', { 
+          state: { 
+            projectType: suggestion.practiceType,
+            returnTo: '/resume/editor'
+          } 
+        });
+      }, 2000);
+    } else {
+      setIsOptimizing(true);
+      addAIMessage('正在为你优化简历内容... ⚡', undefined, []);
+      
+      setTimeout(() => {
+        setIsOptimizing(false);
+        setCurrentContent(prev => ({
+          ...prev!,
+          ...suggestion.optimizedContent
+        }));
+        addAIMessage(`✨ 优化完成！\n\n我已经帮你优化了「${suggestion.title}」相关的内容。你可以在左侧预览看到更新后的效果。\n\n接下来我们看看下一个建议吧！`);
+        
+        setCurrentSuggestionIndex(prev => prev + 1);
+        setTimeout(() => presentNextSuggestion(), 1500);
+      }, 2000);
+    }
+  };
+
+  const handleRejectSuggestion = (suggestionId: string) => {
+    const suggestion = suggestions.find(s => s.id === suggestionId);
+    addUserMessage('我想跳过这个建议');
+    addAIMessage(`好的，我理解。「${suggestion?.title}」确实不是每个人都需要的。\n\n让我们看看下一个建议吧！`);
+    
+    setCurrentSuggestionIndex(prev => prev + 1);
+    setTimeout(() => presentNextSuggestion(), 1500);
+  };
+
+  const handleMoreInfo = (suggestionId: string) => {
+    const suggestion = suggestions.find(s => s.id === suggestionId);
+    if (!suggestion) return;
+
+    addUserMessage('我想了解更多详情');
+    
+    let detailContent = `📋 **${suggestion.title} - 详细说明**\n\n`;
+    
+    if (suggestion.optimizedContent) {
+      Object.entries(suggestion.optimizedContent).forEach(([key, value]) => {
+        const sectionName = key === 'projects' ? '项目经历' : 
+                           key === 'experience' ? '实习经历' : 
+                           key === 'skills' ? '技能特长' : '奖项荣誉';
+        detailContent += `**${sectionName}优化内容：**\n${value}\n\n`;
+      });
+    }
+    
+    detailContent += `这个优化${suggestion.needsPractice ? '需要你先完成相关实践项目' : '可以立即应用到你的简历中'}。\n\n你觉得怎么样？`;
+    
+    const options = [
+      { id: suggestion.id, text: suggestion.needsPractice ? '去实践空间' : '立即优化', action: 'accept' },
+      { id: suggestion.id, text: '跳过这个', action: 'reject' }
+    ];
+    
+    addAIMessage(detailContent, suggestion, options);
+  };
+
+  const handleSendMessage = () => {
+    if (inputMessage.trim()) {
+      addUserMessage(inputMessage);
+      
+      // 简单的AI回复逻辑
+      setTimeout(() => {
+        addAIMessage('我明白你的想法。让我们继续优化你的简历吧！如果你有具体的问题，可以随时告诉我。');
+      }, 1000);
+      
+      setInputMessage('');
+    }
+  };
+
   const handleSelectVersion = (versionId: string) => {
     setSelectedVersion(versionId);
     const version = optimizationVersions.find(v => v.id === versionId);
@@ -185,35 +387,8 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
 
   const handleBackToVersions = () => {
     setShowOptimizationPage(false);
-    setSelectedSuggestion(null);
-  };
-
-  const handleSelectSuggestion = (suggestionId: string) => {
-    setSelectedSuggestion(suggestionId);
-  };
-
-  const handleAcceptSuggestion = (suggestion: any) => {
-    if (suggestion.needsPractice) {
-      // 跳转到实践空间
-      navigate('/practice', { 
-        state: { 
-          projectType: suggestion.practiceType,
-          returnTo: '/resume/editor'
-        } 
-      });
-    } else {
-      // AI直接优化
-      setIsOptimizing(true);
-      setTimeout(() => {
-        setIsOptimizing(false);
-        // 更新简历内容
-        setCurrentContent(prev => ({
-          ...prev!,
-          ...suggestion.optimizedContent
-        }));
-        alert('项目描述已优化完成！');
-      }, 2000);
-    }
+    setChatMessages([]);
+    setCurrentSuggestionIndex(0);
   };
 
   const renderResumePreview = (content: ResumeContent) => (
@@ -273,6 +448,53 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
     </div>
   );
 
+  const renderChatMessage = (message: ChatMessage) => (
+    <div key={message.id} className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'} mb-4`}>
+      <div className={`max-w-[80%] ${message.type === 'user' ? 'order-2' : 'order-1'}`}>
+        {message.type === 'ai' && (
+          <div className="flex items-center mb-2">
+            <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-sm font-bold mr-2">
+              O
+            </div>
+            <span className="text-sm text-gray-600">AI助手小O</span>
+          </div>
+        )}
+        
+        <div className={`rounded-2xl px-4 py-3 ${
+          message.type === 'user' 
+            ? 'bg-blue-500 text-white' 
+            : 'bg-gray-100 text-gray-800'
+        }`}>
+          <div className="whitespace-pre-line text-sm">{message.content}</div>
+          
+          {message.options && message.options.length > 0 && (
+            <div className="mt-3 space-y-2">
+              {message.options.map((option) => (
+                <button
+                  key={option.id}
+                  onClick={() => handleOptionClick(option.action, option.id)}
+                  className={`block w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
+                    option.action === 'accept' 
+                      ? 'bg-green-500 text-white hover:bg-green-600'
+                      : option.action === 'reject'
+                      ? 'bg-gray-300 text-gray-700 hover:bg-gray-400'
+                      : 'bg-blue-500 text-white hover:bg-blue-600'
+                  }`}
+                >
+                  {option.text}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        
+        <div className="text-xs text-gray-500 mt-1">
+          {message.timestamp.toLocaleTimeString()}
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 p-6">
       <div className="max-w-7xl mx-auto">
@@ -289,10 +511,10 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
             )}
             <div>
               <h1 className="text-3xl font-bold text-gray-800">
-                {showOptimizationPage ? 'AI优化建议' : 'AI简历优化助手'}
+                {showOptimizationPage ? 'AI助手小O' : 'AI简历优化助手'}
               </h1>
               <p className="text-gray-600">
-                {showOptimizationPage ? '选择优化建议，实时预览简历变化' : '让AI为你生成专业的简历版本'}
+                {showOptimizationPage ? '与AI助手对话，获得个性化简历优化建议' : '让AI为你生成专业的简历版本'}
               </p>
             </div>
           </div>
@@ -372,13 +594,13 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
                   onClick={handleNotSatisfied}
                   className="w-full bg-orange-500 text-white py-3 rounded-lg hover:bg-orange-600 transition-colors"
                 >
-                  😕 不满意，继续优化
+                  🤖 与AI助手小O对话优化
                 </button>
               </div>
             </div>
           </div>
         ) : (
-          /* 优化建议页面 - 左右分栏布局 */
+          /* AI聊天界面 - 左右分栏布局 */
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* 左侧：简历预览 */}
             <div className="bg-white rounded-2xl shadow-xl p-6">
@@ -395,71 +617,68 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
               </div>
             </div>
 
-            {/* 右侧：优化建议 */}
-            <div className="bg-white rounded-2xl shadow-xl p-6">
-              <h2 className="text-xl font-bold text-blue-600 mb-4 text-center">
-                💡 AI优化建议
-              </h2>
-              <p className="text-gray-600 text-center mb-6">
-                选择建议查看优化效果，接受建议后简历将实时更新
-              </p>
-              
-              <div className="space-y-4">
-                {suggestions.map((suggestion) => (
-                  <div 
-                    key={suggestion.id} 
-                    className={`border-2 rounded-lg p-4 cursor-pointer transition-all ${
-                      selectedSuggestion === suggestion.id
-                        ? 'border-blue-500 bg-blue-50'
-                        : 'border-gray-200 hover:border-blue-300'
-                    }`}
-                    onClick={() => handleSelectSuggestion(suggestion.id)}
-                  >
-                    <div className="flex items-start justify-between mb-2">
-                      <h4 className="font-semibold text-gray-800">{suggestion.title}</h4>
-                      <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">
-                        {suggestion.impact}
-                      </span>
-                    </div>
-                    <p className="text-gray-600 text-sm mb-4">{suggestion.description}</p>
-                    
-                    {selectedSuggestion === suggestion.id && (
-                      <div className="border-t pt-3 mt-3">
-                        <h5 className="font-medium text-gray-700 mb-2">优化预览：</h5>
-                        <div className="bg-gray-50 p-3 rounded text-xs text-gray-600 max-h-32 overflow-y-auto">
-                          {Object.entries(suggestion.optimizedContent).map(([key, value]) => (
-                            <div key={key} className="mb-2">
-                              <strong>{key === 'projects' ? '项目经历' : key === 'experience' ? '实习经历' : key === 'skills' ? '技能特长' : '奖项荣誉'}：</strong>
-                              <div className="whitespace-pre-line">{value}</div>
-                            </div>
-                          ))}
+            {/* 右侧：AI聊天界面 */}
+            <div className="bg-white rounded-2xl shadow-xl p-6 flex flex-col h-[800px]">
+              {/* 聊天头部 */}
+              <div className="flex items-center mb-4 pb-4 border-b">
+                <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                  O
+                </div>
+                <div>
+                  <h3 className="font-bold text-gray-800">AI助手小O</h3>
+                  <p className="text-sm text-gray-600">专业简历优化顾问</p>
+                </div>
+                <div className="ml-auto">
+                  <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                </div>
+              </div>
+
+              {/* 聊天消息区域 */}
+              <div className="flex-1 overflow-y-auto mb-4 space-y-4">
+                {chatMessages.map(renderChatMessage)}
+                
+                {isTyping && (
+                  <div className="flex justify-start mb-4">
+                    <div className="max-w-[80%]">
+                      <div className="flex items-center mb-2">
+                        <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-sm font-bold mr-2">
+                          O
+                        </div>
+                        <span className="text-sm text-gray-600">AI助手小O</span>
+                      </div>
+                      <div className="bg-gray-100 rounded-2xl px-4 py-3">
+                        <div className="flex space-x-1">
+                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
                         </div>
                       </div>
-                    )}
-                    
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleAcceptSuggestion(suggestion);
-                      }}
-                      disabled={isOptimizing}
-                      className={`w-full mt-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        suggestion.needsPractice 
-                          ? 'bg-purple-500 text-white hover:bg-purple-600' 
-                          : 'bg-blue-500 text-white hover:bg-blue-600'
-                      } disabled:opacity-50`}
-                    >
-                      {isOptimizing ? (
-                        <span className="flex items-center justify-center">
-                          <i className="fas fa-spinner fa-spin mr-2"></i>
-                          优化中...
-                        </span>
-                      ) : (
-                        suggestion.needsPractice ? '🚀 去实践空间完成' : '✨ 立即优化'
-                      )}
-                    </button>
+                    </div>
                   </div>
-                ))}
+                )}
+                
+                <div ref={chatEndRef} />
+              </div>
+
+              {/* 输入区域 */}
+              <div className="border-t pt-4">
+                <div className="flex space-x-2">
+                  <input
+                    type="text"
+                    value={inputMessage}
+                    onChange={(e) => setInputMessage(e.target.value)}
+                    onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+                    placeholder="输入消息与小O对话..."
+                    className="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500"
+                  />
+                  <button
+                    onClick={handleSendMessage}
+                    disabled={!inputMessage.trim()}
+                    className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    发送
+                  </button>
+                </div>
               </div>
             </div>
           </div>

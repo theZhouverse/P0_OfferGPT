@@ -343,6 +343,45 @@ const ResumeUpload: React.FC<ResumeUploadProps> = ({
                     <h3 className="text-3xl font-bold text-gray-900 mb-3">AI正在智能解析你的简历</h3>
                     <p className="text-gray-600 mb-12 text-lg">请稍等，这个过程通常需要10-15秒</p>
                     
+                    {/* 解析步骤 - PC优化布局 */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+                      {[
+                        '📄 读取文件内容',
+                        '🔍 分析简历结构', 
+                        '🧠 提取个人信息',
+                        '💼 解析工作经历',
+                        '🎓 识别教育背景',
+                        '✨ 生成优化建议',
+                        '📊 准备分析报告'
+                      ].map((step, index) => (
+                        <motion.div
+                          key={index}
+                          initial={{ opacity: 0.3, x: -20 }}
+                          animate={{ 
+                            opacity: parsingStep > index ? 1 : 0.3,
+                            x: parsingStep > index ? 0 : -20,
+                            scale: parsingStep === index + 1 ? 1.02 : 1
+                          }}
+                          className={`flex items-center space-x-3 p-4 rounded-xl transition-all ${
+                            parsingStep > index ? 'bg-green-50 text-green-700 border border-green-200' : 
+                            parsingStep === index + 1 ? 'bg-blue-50 text-blue-700 border border-blue-200' : 'text-gray-400 border border-gray-100'
+                          }`}
+                        >
+                          <span className="text-2xl">{step.split(' ')[0]}</span>
+                          <span className="font-medium text-sm">{step.substring(step.indexOf(' ') + 1)}</span>
+                          {parsingStep > index && (
+                            <motion.span
+                              initial={{ scale: 0 }}
+                              animate={{ scale: 1 }}
+                              className="text-green-500 ml-auto"
+                            >
+                              ✓
+                            </motion.span>
+                          )}
+                        </motion.div>
+                      ))}
+                    </div>
+
                     {/* 当前解析状态 */}
                     <motion.div
                       key={currentParsingText}
