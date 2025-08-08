@@ -637,14 +637,24 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
             <div className="space-y-6">
               {/* 版本选择卡片 */}
               <div className="bg-white rounded-2xl shadow-xl p-6">
-                <h2 className="text-xl font-bold text-gray-800 mb-4 text-center">
-                  🎯 AI为你生成了3个优化版本
-                </h2>
-                <p className="text-gray-600 text-center mb-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-xl font-bold text-gray-800">
+                    🎯 AI为你生成了3个优化版本
+                  </h2>
+                  {/* 下载按钮移到标题右边 */}
+                  <button
+                    onClick={handleDownload}
+                    disabled={!selectedVersion}
+                    className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                  >
+                    📥 下载选中版本
+                  </button>
+                </div>
+                <p className="text-gray-600 text-sm mb-6">
                   每个版本都有不同的侧重点，选择最适合你的版本
                 </p>
 
-                <div className="space-y-4 mb-6">
+                <div className="space-y-4">
                   {optimizationVersions.map((version) => (
                     <div
                       key={version.id}
@@ -679,22 +689,12 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
                   ))}
                 </div>
 
-                {/* 下载按钮 */}
-                <button
-                  onClick={handleDownload}
-                  disabled={!selectedVersion}
-                  className="w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  📥 下载选中版本
-                </button>
+
               </div>
 
               {/* AI对话优化卡片 */}
               <div className="bg-white rounded-2xl shadow-xl p-6">
                 <div className="text-center mb-6">
-                  <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
-                    O
-                  </div>
                   <h2 className="text-xl font-bold text-gray-800 mb-2">
                     🤖 与AI助手小O对话优化
                   </h2>

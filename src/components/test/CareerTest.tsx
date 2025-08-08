@@ -429,6 +429,12 @@ const CareerTest: React.FC = () => {
                 >
                   返回个人中心
                 </button>
+                <button
+                  onClick={() => navigate('/resume')}
+                  className="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-medium transition-colors"
+                >
+                  优化简历
+                </button>
               </div>
             </motion.div>
           )}
