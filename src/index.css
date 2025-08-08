@@ -485,3 +485,14 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #a1a1a1;
 }
+
+@keyframes spotlight-move {
+  from {
+    top: -25%;
+    left: -25%;
+  }
+  to {
+    top: 50%;
+    left: 50%;
+  }
+}

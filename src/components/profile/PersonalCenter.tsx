@@ -344,62 +344,50 @@ const PersonalCenter: React.FC<PersonalCenterProps> = ({ user }) => {
         <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-xl font-bold flex items-center">
-              <span className="mr-2">🎯</span>
-              求职进度
+              <span className="mr-2">🎓</span>
+              毕业旅途
             </h2>
             <div className="text-sm text-gray-600">
               {getCompletedTasksCount()}/{taskProgress.length} 已完成
             </div>
           </div>
-          
-          {/* 进度条 */}
-          <div className="mb-6">
-            <div className="flex justify-between items-center mb-2">
-              <span className="text-sm font-medium text-gray-700">整体进度</span>
-              <span className="text-sm font-medium text-blue-600">{Math.round(getProgressPercentage())}%</span>
-            </div>
-            <div className="w-full bg-gray-200 rounded-full h-3">
-              <div 
-                className="bg-gradient-to-r from-blue-500 to-purple-500 h-3 rounded-full transition-all duration-500"
-                style={{ width: `${getProgressPercentage()}%` }}
-              ></div>
-            </div>
-          </div>
 
           {/* 任务节点 */}
           <div className="relative">
-            <div className="flex justify-between items-center">
-              {taskProgress.map((task, index) => (
-                <div key={task.id} className="flex flex-col items-center relative">
-                  {/* 连接线 */}
-                  {index < taskProgress.length - 1 && (
-                    <div className={`absolute top-6 left-6 w-full h-0.5 ${
-                      task.completed ? 'bg-green-500' : 'bg-gray-300'
-                    }`} style={{ width: 'calc(100vw / 5 - 48px)' }}></div>
-                  )}
-                  
+            {/* 连接线 */}
+            <div className="absolute top-6 left-6 right-6 h-0.5">
+              <div className="bg-gray-200 h-full w-full rounded-full"></div>
+              <div
+                className="bg-green-500 h-full absolute top-0 rounded-full transition-all duration-500"
+                style={{ width: `${(Math.max(0, getCompletedTasksCount() - 1) / (taskProgress.length - 1)) * 100}%` }}
+              ></div>
+            </div>
+
+            <div className="flex justify-between items-center relative">
+              {taskProgress.map(task => (
+                <div key={task.id} className="flex flex-col items-center">
                   {/* 任务节点 */}
-                  <div 
+                  <div
                     onClick={() => handleTaskClick(task.id)}
                     className={`w-12 h-12 rounded-full flex items-center justify-center text-xl cursor-pointer transition-all duration-300 relative z-10 ${
-                      task.completed 
-                        ? 'bg-green-500 text-white shadow-lg hover:shadow-xl' 
+                      task.completed
+                        ? 'bg-green-500 text-white shadow-lg hover:shadow-xl'
                         : 'bg-gray-200 text-gray-500 hover:bg-gray-300'
                     }`}
                   >
                     {task.completed ? '✓' : task.icon}
                   </div>
-                  
+
                   {/* 任务信息 */}
                   <div className="mt-3 text-center max-w-24">
-                    <div className={`text-sm font-medium ${
-                      task.completed ? 'text-green-600' : 'text-gray-600'
-                    }`}>
+                    <div
+                      className={`text-sm font-medium ${
+                        task.completed ? 'text-green-600' : 'text-gray-600'
+                      }`}
+                    >
                       {task.name}
                     </div>
-                    <div className="text-xs text-gray-500 mt-1">
-                      {task.description}
-                    </div>
+                    <div className="text-xs text-gray-500 mt-1">{task.description}</div>
                   </div>
                 </div>
               ))}

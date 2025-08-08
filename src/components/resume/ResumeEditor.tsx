@@ -1,6 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { UserInfo } from './TemplateSelection';
 import { useNavigate } from 'react-router-dom';
+// 删除这两行错误的import
+// import circleImage from 'public/圈.png';
+// import avatarImage from 'public/头加身子.png';
 
 interface OptimizationVersion {
   id: string;
@@ -78,6 +81,10 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
   const [isTyping, setIsTyping] = useState(false);
   const chatEndRef = useRef<HTMLDivElement>(null);
   const [currentSuggestionIndex, setCurrentSuggestionIndex] = useState(0);
+  
+  // 动画相关状态
+  const [showAnimation, setShowAnimation] = useState(false);
+  const [animationStep, setAnimationStep] = useState(0);
 
   const [baseContent] = useState<ResumeContent>({
     personalInfo: {
@@ -382,7 +389,28 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
   };
 
   const handleNotSatisfied = () => {
-    setShowOptimizationPage(true);
+    setShowAnimation(true);
+    setAnimationStep(1);
+    
+    // 动画序列
+    // 1. 舞台灯光动画开始 (t=500ms, 持续1000ms)
+    setTimeout(() => setAnimationStep(2), 500);
+    
+    // 2. 舞台灯光动画结束后 (t=1500ms), “圈.png”出现 (持续1000ms)
+    setTimeout(() => setAnimationStep(3), 1500);
+    
+    // 3. “圈.png”出现500ms后 (t=2000ms), “头加身子.png”出现 (持续1000ms)
+    setTimeout(() => setAnimationStep(4), 2000);
+    
+    // 4. “头加身子.png”完全出现后 (t=3000ms), “圈.png”开始消失 (持续500ms)
+    setTimeout(() => setAnimationStep(5), 3000);
+    
+    // 5. 整体动画结束 (t=3500ms)
+    setTimeout(() => {
+      setShowAnimation(false);
+      setAnimationStep(0);
+      setShowOptimizationPage(true);
+    }, 3500);
   };
 
   const handleBackToVersions = () => {
@@ -487,7 +515,7 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
             </div>
           )}
         </div>
-        
+
         <div className="text-xs text-gray-500 mt-1">
           {message.timestamp.toLocaleTimeString()}
         </div>
@@ -497,8 +525,77 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 p-6">
+      {/* 动画遮罩层 */}
+      {showAnimation && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          {/* 黑色遮罩 */}
+          <div 
+            className={`absolute inset-0 bg-black transition-opacity duration-500 ${
+              animationStep >= 1 ? 'opacity-60' : 'opacity-0'
+            }`}
+          />
+          
+          {/* 舞台灯光效果 */}
+          {animationStep >= 2 && (
+            <div 
+              className="absolute inset-0 overflow-hidden"
+              style={{
+                background: 'radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.6) 80%)'
+              }}
+            >
+              <div
+                className="absolute"
+                style={{
+                  width: '500px',
+                  height: '900px',
+                  background: 'linear-gradient(135deg, rgba(255, 255, 224, 0.7) 20%, transparent 60%)',
+                  clipPath: 'polygon(0 0, 30% 0, 100% 100%, 0% 100%)',
+                  transform: 'translate(-50%, -50%)',
+                  animation: 'spotlight-move 1s ease-out forwards'
+                }}
+              />
+            </div>
+          )}
+          
+          {/* 圈.png */}
+          {animationStep >= 3 && (
+            <div 
+              className={`relative z-10 transition-all duration-1000 ${
+                animationStep >= 5 ? 'opacity-0 scale-150' : 'opacity-100'
+              }`}
+              style={{
+                animation: animationStep === 3 ? 'scaleIn 1s ease-out forwards' : 
+                          animationStep >= 5 ? 'fadeOut 0.5s ease-in forwards' : 'none'
+              }}
+            >
+              <img 
+                src="/圈.png" 
+                alt="圈" 
+                className="w-64 h-64 object-contain"
+              />
+            </div>
+          )}
+          
+          {/* 头加身子.png */}
+          {animationStep >= 4 && (
+            <div 
+              className="absolute z-20 transition-all duration-1000"
+              style={{
+                animation: 'emergeFromCenter 1s ease-out forwards'
+              }}
+            >
+              <img 
+                src="/头加身子.png" 
+                alt="AI助手小O" 
+                className="w-32 h-32 object-contain"
+              />
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="max-w-7xl mx-auto">
-        {/* 头部 */}
+        {/* 页面头部 */}
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center">
             {(onBack || showOptimizationPage) && (
@@ -536,52 +633,53 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
               </div>
             </div>
 
-            {/* 右侧：版本选择 */}
-            <div className="bg-white rounded-2xl shadow-xl p-6">
-              <h2 className="text-xl font-bold text-gray-800 mb-4 text-center">
-                🎯 AI为你生成了3个优化版本
-              </h2>
-              <p className="text-gray-600 text-center mb-6">
-                每个版本都有不同的侧重点，选择最适合你的版本
-              </p>
+            {/* 右侧：版本选择和AI对话入口 */}
+            <div className="space-y-6">
+              {/* 版本选择卡片 */}
+              <div className="bg-white rounded-2xl shadow-xl p-6">
+                <h2 className="text-xl font-bold text-gray-800 mb-4 text-center">
+                  🎯 AI为你生成了3个优化版本
+                </h2>
+                <p className="text-gray-600 text-center mb-6">
+                  每个版本都有不同的侧重点，选择最适合你的版本
+                </p>
 
-              <div className="space-y-4 mb-6">
-                {optimizationVersions.map((version) => (
-                  <div
-                    key={version.id}
-                    onClick={() => handleSelectVersion(version.id)}
-                    className={`border-2 rounded-xl p-4 cursor-pointer transition-all ${
-                      selectedVersion === version.id 
-                        ? 'border-purple-500 bg-purple-50 shadow-lg' 
-                        : 'border-gray-200 hover:border-purple-300 hover:shadow-md'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-3">
-                      <div>
-                        <h3 className="font-bold text-gray-800">{version.title}</h3>
-                        <p className="text-sm text-gray-600">{version.description}</p>
+                <div className="space-y-4 mb-6">
+                  {optimizationVersions.map((version) => (
+                    <div
+                      key={version.id}
+                      onClick={() => handleSelectVersion(version.id)}
+                      className={`border-2 rounded-xl p-4 cursor-pointer transition-all ${
+                        selectedVersion === version.id 
+                          ? 'border-purple-500 bg-purple-50 shadow-lg' 
+                          : 'border-gray-200 hover:border-purple-300 hover:shadow-md'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between mb-3">
+                        <div>
+                          <h3 className="font-bold text-gray-800">{version.title}</h3>
+                          <p className="text-sm text-gray-600">{version.description}</p>
+                        </div>
+                        <div className="text-2xl font-bold text-purple-600">
+                          {version.score}/100
+                        </div>
                       </div>
-                      <div className="text-2xl font-bold text-purple-600">
-                        {version.score}/100
+                      
+                      <div className="space-y-2">
+                        <h4 className="font-semibold text-sm text-gray-700">优化亮点：</h4>
+                        <div className="flex flex-wrap gap-2">
+                          {version.highlights.map((highlight, index) => (
+                            <div key={index} className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">
+                              ✨ {highlight}
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
-                    
-                    <div className="space-y-2">
-                      <h4 className="font-semibold text-sm text-gray-700">优化亮点：</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {version.highlights.map((highlight, index) => (
-                          <div key={index} className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">
-                            ✨ {highlight}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
 
-              {/* 操作按钮 */}
-              <div className="space-y-3">
+                {/* 下载按钮 */}
                 <button
                   onClick={handleDownload}
                   disabled={!selectedVersion}
@@ -589,12 +687,50 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
                 >
                   📥 下载选中版本
                 </button>
+              </div>
+
+              {/* AI对话优化卡片 */}
+              <div className="bg-white rounded-2xl shadow-xl p-6">
+                <div className="text-center mb-6">
+                  <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                    O
+                  </div>
+                  <h2 className="text-xl font-bold text-gray-800 mb-2">
+                    🤖 与AI助手小O对话优化
+                  </h2>
+                  <p className="text-gray-600 text-sm leading-relaxed">
+                    不满意现有版本？让AI助手小O为你提供个性化的简历优化建议！
+                  </p>
+                </div>
+                
+                <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 mb-6">
+                  <h3 className="font-semibold text-gray-800 mb-3">🎯 小O能为你做什么：</h3>
+                  <div className="space-y-2 text-sm text-gray-700">
+                    <div className="flex items-center">
+                      <span className="text-green-500 mr-2">✓</span>
+                      <span>分析简历薄弱环节，提供针对性改进建议</span>
+                    </div>
+                    <div className="flex items-center">
+                      <span className="text-green-500 mr-2">✓</span>
+                      <span>推荐适合的实践项目，提升技能竞争力</span>
+                    </div>
+                    <div className="flex items-center">
+                      <span className="text-green-500 mr-2">✓</span>
+                      <span>优化项目描述，增加量化数据和亮点</span>
+                    </div>
+                    <div className="flex items-center">
+                      <span className="text-green-500 mr-2">✓</span>
+                      <span>实时对话交流，解答简历相关疑问</span>
+                    </div>
+                  </div>
+                </div>
                 
                 <button
                   onClick={handleNotSatisfied}
-                  className="w-full bg-orange-500 text-white py-3 rounded-lg hover:bg-orange-600 transition-colors"
+                  disabled={showAnimation}
+                  className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-4 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all transform hover:scale-105 font-semibold text-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                 >
-                  🤖 与AI助手小O对话优化
+                  💬 开始与小O对话
                 </button>
               </div>
             </div>

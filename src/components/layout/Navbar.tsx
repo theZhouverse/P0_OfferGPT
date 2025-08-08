@@ -95,6 +95,7 @@ const Navbar: React.FC<NavbarProps> = ({ user, onLogout }) => {
               <div className="hidden sm:block">
                 <p className="text-sm font-medium text-gray-700">{user?.name}</p>
                 <p className="text-xs text-gray-500">{user?.university || '学生用户'}</p>
+                <p className="text-xs text-green-500 font-semibold">学生认证（已认证）</p>
               </div>
             </div>
 
