@@ -130,7 +130,7 @@ function App() {
           <Route path="/resume" element={<ResumeWorkshop user={user} onAnalysisComplete={handleAnalysisComplete} onUnlockFeatures={handleUnlockFeatures} />} />
           <Route path="/analysis" element={<ResumeAnalysis />} />
           <Route path="/practice" element={<PracticeSpace />} />
-          <Route path="/practice/:projectId" element={<PracticeDetail />} />
+          <Route path="/practice/detail/:projectId" element={<PracticeDetail />} />
           <Route path="/thesis" element={<ThesisInspiration />} />
           <Route path="/thesis/detail/:projectId" element={<ThesisDetail />} />
           <Route path="/job-navigation" element={<JobNavigation user={user} />} />
