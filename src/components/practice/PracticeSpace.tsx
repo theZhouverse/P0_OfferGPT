@@ -481,6 +481,169 @@ const PracticeSpace: React.FC = () => {
         </div>
       </motion.div>
 
+      {/* AI前沿技术 + 实践项目推荐 */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+        className="max-w-7xl mx-auto px-6 py-6"
+      >
+        <div className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 rounded-2xl shadow-2xl overflow-hidden">
+          <div className="bg-black bg-opacity-10 backdrop-blur-sm">
+            <div className="flex items-center justify-between p-4 border-b border-white border-opacity-20">
+              <div className="flex items-center space-x-3">
+                <div className="bg-white bg-opacity-20 rounded-full p-2">
+                  <span className="text-2xl">🚀</span>
+                </div>
+                <div>
+                  <h3 className="text-white font-bold text-lg">AI前沿实践</h3>
+                  <p className="text-white text-opacity-80 text-sm">掌握最新技术，立即动手实践</p>
+                </div>
+              </div>
+              <div className="bg-white bg-opacity-20 rounded-full px-3 py-1">
+                <span className="text-white text-xs font-semibold">热门推荐</span>
+              </div>
+            </div>
+            
+            <div className="p-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {/* GPT-5 相关实践项目 */}
+                <motion.div
+                  whileHover={{ scale: 1.02 }}
+                  className="bg-white bg-opacity-90 rounded-xl p-4 cursor-pointer hover:bg-opacity-100 transition-all duration-300"
+                  onClick={() => navigate('/practice/detail/gpt5-integration')}
+                >
+                  <div className="flex items-start space-x-3">
+                    <div className="bg-green-500 rounded-full p-2 flex-shrink-0">
+                      <span className="text-white text-sm">🤖</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center space-x-2 mb-2">
+                        <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full font-semibold">
+                          最新技术
+                        </span>
+                        <span className="text-orange-500 text-xs">🔥 热门</span>
+                      </div>
+                      <h4 className="font-bold text-gray-800 text-sm mb-2">
+                        GPT-5 API集成实战
+                      </h4>
+                      <p className="text-gray-600 text-xs leading-relaxed mb-3">
+                        体验GPT-5的动态思维调整，构建智能对话应用，掌握最新AI交互技术
+                      </p>
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center space-x-2">
+                          <span className="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded">适合中文系</span>
+                          <span className="text-xs text-gray-500">2-3小时</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-blue-600 text-xs font-semibold">立即开始实践 →</span>
+                        <div className="flex items-center space-x-1">
+                          <span className="text-yellow-500 text-xs">⭐</span>
+                          <span className="text-gray-500 text-xs">4.9分</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* AI合规与安全实践 */}
+                <motion.div
+                  whileHover={{ scale: 1.02 }}
+                  className="bg-white bg-opacity-90 rounded-xl p-4 cursor-pointer hover:bg-opacity-100 transition-all duration-300"
+                  onClick={() => navigate('/practice/detail/ai-compliance')}
+                >
+                  <div className="flex items-start space-x-3">
+                    <div className="bg-red-500 rounded-full p-2 flex-shrink-0">
+                      <span className="text-white text-sm">🛡️</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center space-x-2 mb-2">
+                        <span className="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full font-semibold">
+                          政策解读
+                        </span>
+                        <span className="text-purple-500 text-xs">📈 趋势</span>
+                      </div>
+                      <h4 className="font-bold text-gray-800 text-sm mb-2">
+                        AI合规检测工具开发
+                      </h4>
+                      <p className="text-gray-600 text-xs leading-relaxed mb-3">
+                        基于最新法规要求，开发AI内容安全检测系统，掌握合规技术要点
+                      </p>
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center space-x-2">
+                          <span className="text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded">跨专业</span>
+                          <span className="text-xs text-gray-500">1-2周</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-blue-600 text-xs font-semibold">立即开始实践 →</span>
+                        <div className="flex items-center space-x-1">
+                          <span className="text-yellow-500 text-xs">⭐</span>
+                          <span className="text-gray-500 text-xs">4.7分</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* 多模态AI创作平台 */}
+                <motion.div
+                  whileHover={{ scale: 1.02 }}
+                  className="bg-white bg-opacity-90 rounded-xl p-4 cursor-pointer hover:bg-opacity-100 transition-all duration-300"
+                  onClick={() => navigate('/practice/detail/multimodal-ai')}
+                >
+                  <div className="flex items-start space-x-3">
+                    <div className="bg-blue-500 rounded-full p-2 flex-shrink-0">
+                      <span className="text-white text-sm">🎨</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center space-x-2 mb-2">
+                        <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-semibold">
+                          创新应用
+                        </span>
+                        <span className="text-green-500 text-xs">✨ 新上线</span>
+                      </div>
+                      <h4 className="font-bold text-gray-800 text-sm mb-2">
+                        多模态AI创作平台
+                      </h4>
+                      <p className="text-gray-600 text-xs leading-relaxed mb-3">
+                        整合文本、图像、音频AI能力，打造全能创作工具，适合内容创作者
+                      </p>
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center space-x-2">
+                          <span className="text-xs bg-green-100 text-green-600 px-2 py-1 rounded">文科友好</span>
+                          <span className="text-xs text-gray-500">3-4周</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-blue-600 text-xs font-semibold">立即开始实践 →</span>
+                        <div className="flex items-center space-x-1">
+                          <span className="text-yellow-500 text-xs">⭐</span>
+                          <span className="text-gray-500 text-xs">4.8分</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+              
+              {/* 底部行动号召 */}
+              <div className="mt-6 text-center">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-semibold py-2 px-6 rounded-full transition-all duration-300 backdrop-blur-sm border border-white border-opacity-30"
+                  onClick={() => setActiveTab('projects')}
+                >
+                  🚀 探索更多前沿项目
+                </motion.button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+
       <div className="max-w-7xl mx-auto px-6 py-8">
         {/* 智能总览 - 独立显示在Tab导航之上 */}
         <motion.div

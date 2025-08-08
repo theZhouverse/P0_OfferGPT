@@ -6,14 +6,15 @@ interface JobNavigationProps {
 
 const JobNavigation: React.FC<JobNavigationProps> = ({ user }) => {
   const [activeCategory, setActiveCategory] = useState('all');
+  const [showComingSoon, setShowComingSoon] = useState(false);
 
   const categories = [
     { id: 'all', name: '全部', icon: '🎯' },
     { id: 'hr-insights', name: 'HR视角', icon: '👁️' },
     { id: 'resume-tips', name: '简历避雷', icon: '⚡' },
     { id: 'ai-impact', name: 'AI冲击', icon: '🤖' },
-    { id: 'job-selection', name: '职位精选', icon: '💼' }
-    // 删除了模拟面试: { id: 'mock-interview', name: '模拟面试', icon: '🎭' }
+    { id: 'job-selection', name: '职位精选', icon: '💼' },
+    { id: 'mock-interview', name: '模拟面试', icon: '🎭' }
   ];
 
   // 新增简历避雷数据
@@ -184,7 +185,13 @@ const JobNavigation: React.FC<JobNavigationProps> = ({ user }) => {
             {categories.map((category) => (
               <button
                 key={category.id}
-                onClick={() => setActiveCategory(category.id)}
+                onClick={() => {
+                  if (category.id === 'mock-interview') {
+                    setShowComingSoon(true);
+                  } else {
+                    setActiveCategory(category.id);
+                  }
+                }}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                   activeCategory === category.id
                     ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow-lg'
@@ -462,6 +469,65 @@ const JobNavigation: React.FC<JobNavigationProps> = ({ user }) => {
 
 
       </div>
+
+      {/* 即将开放弹窗 */}
+      {showComingSoon && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-xl p-8 max-w-md w-full text-center transform transition-all">
+            <div className="mb-6">
+              <div className="w-20 h-20 bg-gradient-to-r from-purple-100 to-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-4xl">🎭</span>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-800 mb-2">模拟面试</h3>
+              <p className="text-gray-600 mb-4">
+                AI驱动的智能面试模拟系统
+              </p>
+            </div>
+            
+            <div className="bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg p-6 mb-6">
+              <div className="text-purple-600 font-semibold mb-3">🚀 即将推出的功能</div>
+              <div className="text-sm text-gray-700 space-y-2 text-left">
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+                  <span>AI面试官实时对话</span>
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+                  <span>个性化面试题库</span>
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+                  <span>表现分析与改进建议</span>
+                </div>
+                <div className="flex items-center">
+                  <span className="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+                  <span>真实面试场景模拟</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="text-center mb-6">
+              <div className="text-lg font-bold text-gray-800 mb-2">暂未开放，敬请期待</div>
+              <div className="text-sm text-gray-500">预计上线时间：2025年10月</div>
+            </div>
+
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowComingSoon(false)}
+                className="flex-1 bg-gray-200 text-gray-800 py-3 rounded-lg hover:bg-gray-300 transition-colors font-medium"
+              >
+                关闭
+              </button>
+              <button
+                onClick={() => setShowComingSoon(false)}
+                className="flex-1 bg-gradient-to-r from-purple-500 to-blue-500 text-white py-3 rounded-lg hover:from-purple-600 hover:to-blue-600 transition-all font-medium"
+              >
+                📧 通知我上线
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

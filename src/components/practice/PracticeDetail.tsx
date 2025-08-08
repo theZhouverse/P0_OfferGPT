@@ -118,85 +118,1008 @@ const PracticeDetail: React.FC = () => {
   const [showEnvironment, setShowEnvironment] = useState(false);
   const [userProgress, setUserProgress] = useState<{ [key: string]: boolean }>({});
 
-  // 模拟项目数据
-  useEffect(() => {
-    const mockProject: PracticeProject = {
-      id: projectId || '1',
-      title: 'React全栈开发实战训练营',
+  // AI前沿实践项目数据
+  const projectsData: { [key: string]: PracticeProject } = {
+    'gpt5-integration': {
+      id: 'gpt5-integration',
+      title: 'GPT-5 API集成实战训练营',
       type: 'project',
-      category: '前端开发',
+      category: 'AI开发',
       difficulty: 'intermediate',
-      duration: '6-8周',
+      duration: '6周',
       provider: 'OfferGPT',
-      description: '从零开始学习React全栈开发，包含前端React、后端Node.js、数据库MongoDB的完整项目实战',
-      tags: ['React', 'Node.js', 'MongoDB', 'Express', 'TypeScript'],
+      description: '从零开始学习GPT-5全栈开发，包含前端React、后端Node.js、数据库MongoDB的完整项目实战',
+      tags: ['GPT-5', 'React', 'Node.js', 'MongoDB', 'Express', 'TypeScript'],
       features: [
-        '在线编程环境',
-        '实时代码预览',
-        '导师在线指导',
-        '项目作品集',
-        '就业推荐'
+        '一键启动环境',
+        'AI代码助手',
+        '实时协作',
+        '项目模板库',
+        '智能调试'
       ],
-      icon: '⚛️',
+      icon: '🤖',
       participants: 2847,
-      rating: 4.8,
-      hotness: 92,
+      rating: 4.9,
+      hotness: 95,
       isNew: true,
       isHot: true,
+      isFree: false,
+      originalPrice: 1299,
+      currentPrice: 899,
       environmentType: 'browser',
       learningMode: 'guided',
       certification: {
         available: true,
         provider: 'OfferGPT',
-        type: 'React全栈开发认证'
+        type: 'GPT-5开发认证'
       },
-      prerequisites: ['HTML/CSS基础', 'JavaScript基础', '编程思维'],
+      prerequisites: ['基础编程概念', 'JavaScript基础', 'HTML/CSS基础'],
       outcomes: [
-        '掌握React核心概念和Hooks',
-        '熟练使用Node.js开发后端API',
-        '掌握MongoDB数据库操作',
-        '具备全栈项目开发能力',
-        '获得完整的项目作品'
+        '掌握GPT-5核心概念和API使用',
+        '熟练开发智能对话系统',
+        '掌握多模态AI应用开发',
+        '具备AI产品开发能力',
+        '获得完整的AI项目作品'
       ],
       majorRelevance: {
         '计算机科学': 95,
+        '人工智能': 98,
         '软件工程': 90,
-        '信息技术': 85,
-        '数字媒体': 70
+        '数据科学': 85
       },
       projectStatus: 'completed',
-      estimatedHours: 120,
+      estimatedHours: 96,
       skillLevel: {
-        technical: 85,
-        creative: 60,
-        analytical: 70
+        technical: 95,
+        creative: 90,
+        analytical: 85
       },
       detailedDescription: `
-        本训练营将带你从React基础开始，逐步掌握现代全栈开发技能。
-        课程采用项目驱动的学习方式，你将开发一个完整的社交媒体应用。
+        本训练营将带你从0到1掌握GPT-5开发，课程采用项目驱动式学习方法，你将开发一个完整的智能助手应用。
         
         课程特色：
-        • 真实企业级项目开发流程
+        • 最新GPT-5 API深度解析
         • 在线编程环境，无需本地配置
         • 1对1导师指导，随时答疑
-        • 完整的前后端分离架构
+        • 完整的AI应用开发流程
         • 现代化的开发工具和最佳实践
+        • 多模态AI功能集成
       `,
       practiceSteps: [
         {
           id: '1',
-          title: 'React基础与环境搭建',
-          description: '学习React核心概念，搭建开发环境',
+          title: 'GPT-5基础与环境搭建',
+          description: '学习GPT-5核心概念，搭建开发环境',
           duration: '1周',
           type: 'theory',
           tasks: [
-            '理解React组件化思想',
-            '掌握JSX语法',
-            '学习Props和State',
-            '搭建开发环境'
+            'GPT-5 API基础概念',
+            '开发环境配置',
+            '第一个GPT-5应用',
+            '提示工程基础'
           ],
-          resources: ['React官方文档', '环境搭建视频']
+          resources: ['GPT-5官方文档', '环境搭建视频', 'API密钥申请指南']
         },
+        {
+          id: '2',
+          title: '智能对话系统开发',
+          description: '开发完整的对话系统',
+          duration: '1周',
+          type: 'practice',
+          tasks: [
+            '对话上下文管理',
+            '流式响应处理',
+            '用户界面设计',
+            '错误处理机制'
+          ],
+          resources: ['对话系统设计模式', '流式处理示例代码']
+        },
+        {
+          id: '3',
+          title: '多模态功能集成',
+          description: '集成图像、文档等多模态功能',
+          duration: '1周',
+          type: 'practice',
+          tasks: [
+            '图像理解功能',
+            '文档分析能力',
+            '代码生成助手',
+            '数据可视化'
+          ],
+          resources: ['多模态API文档', '图像处理库']
+        },
+        {
+          id: '4',
+          title: '高级特性与优化',
+          description: '实现高级功能和性能优化',
+          duration: '1周',
+          type: 'practice',
+          tasks: [
+            '动态思维调整',
+            '性能优化技巧',
+            '安全性考虑',
+            '成本控制策略'
+          ],
+          resources: ['性能优化指南', '安全最佳实践']
+        },
+        {
+          id: '5',
+          title: '项目实战',
+          description: '完整项目开发实战',
+          duration: '1周',
+          type: 'project',
+          tasks: [
+            '完整项目架构设计',
+            '前后端集成',
+            '数据库设计',
+            '部署与发布'
+          ],
+          resources: ['项目模板', '部署指南']
+        },
+        {
+          id: '6',
+          title: '项目优化与展示',
+          description: '项目优化和成果展示',
+          duration: '1周',
+          type: 'assessment',
+          tasks: [
+            '代码重构与优化',
+            '用户体验提升',
+            '项目文档编写',
+            '成果展示与答辩'
+          ],
+          resources: ['代码审查清单', '展示模板']
+        }
+      ],
+      codeExamples: [
+        {
+          id: '1',
+          title: 'GPT-5基础调用示例',
+          language: 'javascript',
+          difficulty: 'easy',
+          description: '展示如何调用GPT-5 API进行基础对话',
+          code: `import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
+
+async function chatWithGPT5(message) {
+  try {
+    const response = await client.chat.completions.create({
+      model: "gpt-5-turbo",
+      messages: [
+        {
+          role: "system",
+          content: "你是一个专业的AI助手，请提供有用的回答。"
+        },
+        {
+          role: "user",
+          content: message
+        }
+      ],
+      max_tokens: 1000,
+      temperature: 0.7,
+    });
+    
+    return response.choices[0].message.content;
+  } catch (error) {
+    console.error('GPT-5调用失败:', error);
+    throw error;
+  }
+}
+
+// 使用示例
+chatWithGPT5("请解释什么是机器学习？")
+  .then(response => console.log(response))
+  .catch(error => console.error(error));`,
+          runnable: true
+        },
+        {
+          id: '2',
+          title: '流式响应处理',
+          language: 'javascript',
+          difficulty: 'medium',
+          description: '实现GPT-5的流式响应，提升用户体验',
+          code: `async function streamChatWithGPT5(message, onChunk) {
+  const stream = await client.chat.completions.create({
+    model: "gpt-5-turbo",
+    messages: [{ role: "user", content: message }],
+    stream: true,
+  });
+
+  let fullResponse = '';
+  
+  for await (const chunk of stream) {
+    const content = chunk.choices[0]?.delta?.content || '';
+    if (content) {
+      fullResponse += content;
+      onChunk(content, fullResponse);
+    }
+  }
+  
+  return fullResponse;
+}
+
+// React组件中使用
+function ChatComponent() {
+  const [response, setResponse] = useState('');
+  
+  const handleSend = async (message) => {
+    setResponse('');
+    await streamChatWithGPT5(message, (chunk, full) => {
+      setResponse(full);
+    });
+  };
+  
+  return (
+    <div>
+      <div className="response">{response}</div>
+    </div>
+  );
+}`,
+          runnable: true
+        }
+      ],
+      resources: [
+        {
+          id: '1',
+          title: 'GPT-5官方API文档',
+          type: 'document',
+          url: 'https://platform.openai.com/docs',
+          description: 'OpenAI官方API文档，包含最新的GPT-5使用指南',
+          isPremium: false
+        },
+        {
+          id: '2',
+          title: '项目源码模板',
+          type: 'code',
+          url: '/resources/gpt5-template.zip',
+          description: '完整的GPT-5项目模板，包含前后端代码',
+          size: '15MB',
+          isPremium: true
+        }
+      ],
+      faq: [
+        {
+          id: '1',
+          question: 'GPT-5和GPT-4有什么区别？',
+          answer: 'GPT-5在推理能力、多模态处理、代码生成等方面都有显著提升，支持更长的上下文窗口和更准确的响应。',
+          category: '技术问题'
+        }
+      ],
+      reviews: [
+        {
+          id: '1',
+          userName: '张同学',
+          avatar: '👨‍💻',
+          rating: 5,
+          comment: '课程内容非常实用，老师讲解清晰，项目实战性很强！',
+          date: '2024-01-15',
+          helpful: 23
+        }
+      ],
+      environment: {
+        id: 'gpt5-env',
+        name: 'GPT-5开发环境',
+        type: 'browser',
+        embedUrl: '/environment/gpt5',
+        authRequired: true,
+        features: ['在线IDE', 'API调试', '实时预览', '代码补全']
+      }
+    },
+    'ai-compliance': {
+      id: 'ai-compliance',
+      title: 'AI合规检测工具开发实战',
+      type: 'project',
+      category: 'AI安全',
+      difficulty: 'intermediate',
+      duration: '4周',
+      provider: 'AI安全实验室',
+      description: '基于最新法规要求，开发AI内容安全检测系统，掌握合规技术要点和实际应用',
+      tags: ['Python', 'TensorFlow', 'FastAPI', 'Redis', 'Docker', 'Kubernetes'],
+      features: [
+        '法规更新提醒',
+        '检测模型库',
+        '性能监控',
+        '合规报告生成',
+        '自动化部署'
+      ],
+      icon: '🛡️',
+      participants: 1892,
+      rating: 4.7,
+      hotness: 88,
+      isNew: false,
+      isHot: true,
+      isFree: false,
+      originalPrice: 999,
+      currentPrice: 699,
+      environmentType: 'hybrid',
+      learningMode: 'self-paced',
+      certification: {
+        available: true,
+        provider: 'AI安全实验室',
+        type: 'AI合规检测认证'
+      },
+      prerequisites: ['Python编程基础', '机器学习基础', '数据库基础知识'],
+      outcomes: [
+        '掌握AI合规检测核心算法',
+        '能够设计高并发检测系统',
+        '理解法规要求和技术实现',
+        '具备企业级系统开发能力',
+        '获得合规检测项目经验'
+      ],
+      majorRelevance: {
+        '计算机科学': 90,
+        '网络安全': 95,
+        '法学': 70,
+        '数据科学': 85
+      },
+      projectStatus: 'completed',
+      estimatedHours: 80,
+      skillLevel: {
+        technical: 85,
+        creative: 60,
+        analytical: 95
+      },
+      detailedDescription: `
+        本课程结合最新的AI法规要求，教你开发完整的AI内容安全检测系统，涵盖文本、图像、视频等多模态内容的合规检测。
+        
+        课程特色：
+        • 深入理解AI合规法规要求
+        • 掌握内容安全检测技术
+        • 学习大规模系统架构设计
+        • 实践DevOps和容器化部署
+        • 建立完整的监控和告警体系
+      `,
+      practiceSteps: [
+        {
+          id: '1',
+          title: 'AI合规法规解读',
+          description: '深入理解国内外AI法规要求',
+          duration: '1周',
+          type: 'theory',
+          tasks: [
+            '国内外AI法规对比分析',
+            '内容安全检测标准',
+            '技术实现路径规划',
+            '合规检测框架设计'
+          ],
+          resources: ['AI法规文档', '合规标准指南']
+        },
+        {
+          id: '2',
+          title: '核心检测算法开发',
+          description: '开发多模态内容检测算法',
+          duration: '1周',
+          type: 'practice',
+          tasks: [
+            '文本内容安全检测',
+            '图像违规识别算法',
+            '视频内容分析技术',
+            '多模态融合检测'
+          ],
+          resources: ['检测算法库', '模型训练数据']
+        },
+        {
+          id: '3',
+          title: '系统架构与性能优化',
+          description: '设计高并发检测系统',
+          duration: '1周',
+          type: 'practice',
+          tasks: [
+            '微服务架构设计',
+            '高并发处理方案',
+            '缓存策略优化',
+            '数据库设计与优化'
+          ],
+          resources: ['架构设计模式', '性能优化指南']
+        },
+        {
+          id: '4',
+          title: '部署与监控',
+          description: '容器化部署和监控体系',
+          duration: '1周',
+          type: 'project',
+          tasks: [
+            '容器化部署实践',
+            '监控告警体系',
+            '性能调优技巧',
+            '项目总结与展示'
+          ],
+          resources: ['Docker配置', 'K8s部署脚本']
+        }
+      ],
+      codeExamples: [
+        {
+          id: '1',
+          title: '文本内容安全检测',
+          language: 'python',
+          difficulty: 'medium',
+          description: '使用机器学习模型检测文本内容是否合规',
+          code: `import torch
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+import numpy as np
+
+class TextSafetyDetector:
+    def __init__(self, model_path="./models/text-safety"):
+        self.tokenizer = AutoTokenizer.from_pretrained(model_path)
+        self.model = AutoModelForSequenceClassification.from_pretrained(model_path)
+        self.model.eval()
+        
+        # 定义风险类别
+        self.risk_categories = {
+            0: "安全",
+            1: "政治敏感",
+            2: "暴力内容", 
+            3: "色情内容",
+            4: "仇恨言论",
+            5: "虚假信息"
+        }
+    
+    def detect(self, text):
+        """检测文本内容安全性"""
+        # 文本预处理
+        inputs = self.tokenizer(
+            text, 
+            return_tensors="pt", 
+            truncation=True, 
+            padding=True,
+            max_length=512
+        )
+        
+        # 模型推理
+        with torch.no_grad():
+            outputs = self.model(**inputs)
+            predictions = torch.nn.functional.softmax(outputs.logits, dim=-1)
+            
+        # 获取预测结果
+        predicted_class = torch.argmax(predictions, dim=-1).item()
+        confidence = predictions[0][predicted_class].item()
+        
+        return {
+            "is_safe": predicted_class == 0,
+            "risk_category": self.risk_categories[predicted_class],
+            "confidence": confidence,
+            "risk_score": 1 - confidence if predicted_class == 0 else confidence
+        }
+    
+    def batch_detect(self, texts):
+        """批量检测文本内容"""
+        results = []
+        for text in texts:
+            result = self.detect(text)
+            results.append(result)
+        return results
+
+# 使用示例
+detector = TextSafetyDetector()
+
+# 单个文本检测
+text = "这是一段需要检测的文本内容"
+result = detector.detect(text)
+print(f"检测结果: {result}")
+
+# 批量检测
+texts = ["文本1", "文本2", "文本3"]
+results = detector.batch_detect(texts)
+for i, result in enumerate(results):
+    print(f"文本{i+1}: {result['risk_category']} (置信度: {result['confidence']:.2f})")`,
+          runnable: true
+        }
+      ],
+      resources: [
+        {
+          id: '1',
+          title: 'AI合规法规汇编',
+          type: 'document',
+          url: '/resources/ai-compliance-laws.pdf',
+          description: '最新的AI相关法规文件汇编',
+          size: '25MB',
+          isPremium: false
+        },
+        {
+          id: '2',
+          title: '检测模型训练数据集',
+          type: 'dataset',
+          url: '/resources/safety-dataset.zip',
+          description: '用于训练内容安全检测模型的标注数据集',
+          size: '500MB',
+          isPremium: true
+        }
+      ],
+      faq: [
+        {
+          id: '1',
+          question: '如何处理误报问题？',
+          answer: '可以通过调整模型阈值、增加人工审核环节、持续优化训练数据等方式来降低误报率。',
+          category: '技术问题'
+        }
+      ],
+      reviews: [
+        {
+          id: '1',
+          userName: '李工程师',
+          avatar: '👩‍💻',
+          rating: 5,
+          comment: '课程很实用，对AI合规有了深入理解，项目经验很宝贵！',
+          date: '2024-01-10',
+          helpful: 18
+        }
+      ],
+      environment: {
+        id: 'compliance-env',
+        name: 'AI合规检测环境',
+        type: 'browser',
+        embedUrl: '/environment/compliance',
+        authRequired: true,
+        features: ['模型训练', '数据标注', '性能测试', '部署工具']
+      }
+    },
+    'multimodal-ai': {
+      id: 'multimodal-ai',
+      title: '多模态AI创作平台开发',
+      type: 'project',
+      category: 'AI创作',
+      difficulty: 'intermediate',
+      duration: '8周',
+      provider: '创意科技学院',
+      description: '整合文本、图像、音频AI能力，打造全能创作工具，适合内容创作者和开发者',
+      tags: ['React', 'Python', 'FastAPI', 'PostgreSQL', 'Redis', 'WebSocket'],
+      features: [
+        '模板库丰富',
+        '实时预览',
+        '云端存储',
+        '团队协作',
+        '版权保护'
+      ],
+      icon: '🎨',
+      participants: 1756,
+      rating: 4.8,
+      hotness: 92,
+      isNew: true,
+      isHot: false,
+      isFree: false,
+      originalPrice: 1599,
+      currentPrice: 1199,
+      environmentType: 'browser',
+      learningMode: 'collaborative',
+      certification: {
+        available: true,
+        provider: '创意科技学院',
+        type: '多模态AI创作认证'
+      },
+      prerequisites: ['前端开发基础', 'Python编程', 'API设计经验'],
+      outcomes: [
+        '开发完整的AI创作平台',
+        '掌握多种AI模型的使用',
+        '理解创作工具的产品逻辑',
+        '具备AI产品设计能力',
+        '获得创作平台项目经验'
+      ],
+      majorRelevance: {
+        '计算机科学': 85,
+        '数字媒体': 95,
+        '艺术设计': 90,
+        '产品设计': 88
+      },
+      projectStatus: 'completed',
+      estimatedHours: 128,
+      skillLevel: {
+        technical: 80,
+        creative: 95,
+        analytical: 75
+      },
+      detailedDescription: `
+        本项目将教你构建一个集成多种AI模型的创作平台，包含文本生成、图像创作、音频处理等功能，适合想要进入AI创作领域的开发者。
+        
+        课程特色：
+        • 掌握多模态AI技术集成
+        • 学习创作工具产品设计
+        • 实践用户体验优化
+        • 建立完整的创作工作流
+        • 理解AI创作的商业模式
+      `,
+      practiceSteps: [
+        {
+          id: '1',
+          title: '平台架构设计',
+          description: '设计多模态AI创作平台架构',
+          duration: '1周',
+          type: 'theory',
+          tasks: [
+            '多模态AI技术调研',
+            '产品功能规划',
+            '技术架构设计',
+            '用户体验设计'
+          ],
+          resources: ['架构设计文档', 'UI设计规范']
+        },
+        {
+          id: '2',
+          title: '文本创作模块',
+          description: '开发智能文本生成功能',
+          duration: '1周',
+          type: 'practice',
+          tasks: [
+            'GPT模型集成',
+            '文本生成优化',
+            '创作模板系统',
+            '内容质量评估'
+          ],
+          resources: ['文本生成API', '模板库']
+        },
+        {
+          id: '3',
+          title: '图像创作功能',
+          description: '集成图像生成和编辑功能',
+          duration: '1周',
+          type: 'practice',
+          tasks: [
+            'Stable Diffusion集成',
+            '图像编辑工具',
+            '风格迁移技术',
+            '批量处理功能'
+          ],
+          resources: ['图像生成模型', '编辑工具库']
+        },
+        {
+          id: '4',
+          title: '音频处理能力',
+          description: '开发音频生成和处理功能',
+          duration: '1周',
+          type: 'practice',
+          tasks: [
+            '语音合成技术',
+            '音乐生成算法',
+            '音频编辑功能',
+            '格式转换工具'
+          ],
+          resources: ['音频处理库', '合成模型']
+        },
+        {
+          id: '5',
+          title: '用户系统开发',
+          description: '构建完整的用户管理系统',
+          duration: '1周',
+          type: 'practice',
+          tasks: [
+            '用户认证系统',
+            '作品管理功能',
+            '协作分享机制',
+            '版权保护措施'
+          ],
+          resources: ['认证框架', '权限管理']
+        },
+        {
+          id: '6',
+          title: '高级功能实现',
+          description: '实现平台高级功能',
+          duration: '1周',
+          type: 'practice',
+          tasks: [
+            '实时协作编辑',
+            '智能推荐系统',
+            '创作助手功能',
+            '数据分析面板'
+          ],
+          resources: ['协作框架', '推荐算法']
+        },
+        {
+          id: '7',
+          title: '性能优化',
+          description: '优化平台性能和用户体验',
+          duration: '1周',
+          type: 'practice',
+          tasks: [
+            '前端性能优化',
+            '后端并发处理',
+            'CDN加速配置',
+            '成本控制策略'
+          ],
+          resources: ['性能监控工具', '优化指南']
+        },
+        {
+          id: '8',
+          title: '项目发布',
+          description: '部署上线和商业化探索',
+          duration: '1周',
+          type: 'project',
+          tasks: [
+            '生产环境部署',
+            '用户测试反馈',
+            '功能迭代优化',
+            '商业化探索'
+          ],
+          resources: ['部署脚本', '商业模式分析']
+        }
+      ],
+      codeExamples: [
+        {
+          id: '1',
+          title: '多模态内容生成API',
+          language: 'python',
+          difficulty: 'medium',
+          description: '集成文本、图像、音频生成的统一API接口',
+          code: `from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+import asyncio
+import aiohttp
+from typing import Optional, Dict, Any
+
+app = FastAPI(title="多模态AI创作平台API")
+
+class CreationRequest(BaseModel):
+    content_type: str  # "text", "image", "audio", "multimodal"
+    prompt: str
+    style: Optional[str] = None
+    parameters: Optional[Dict[str, Any]] = {}
+
+class CreationResponse(BaseModel):
+    success: bool
+    content_type: str
+    result: Dict[str, Any]
+    metadata: Dict[str, Any]
+
+class MultimodalCreator:
+    def __init__(self):
+        self.text_api_url = "https://api.openai.com/v1/chat/completions"
+        self.image_api_url = "https://api.stability.ai/v1/generation"
+        self.audio_api_url = "https://api.elevenlabs.io/v1/text-to-speech"
+    
+    async def generate_text(self, prompt: str, style: str = None) -> Dict[str, Any]:
+        """生成文本内容"""
+        headers = {"Authorization": f"Bearer {self.openai_key}"}
+        
+        system_prompt = f"你是一个专业的{style or '通用'}内容创作助手。"
+        
+        payload = {
+            "model": "gpt-4",
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": prompt}
+            ],
+            "max_tokens": 1000,
+            "temperature": 0.7
+        }
+        
+        async with aiohttp.ClientSession() as session:
+            async with session.post(self.text_api_url, json=payload, headers=headers) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    return {
+                        "content": data["choices"][0]["message"]["content"],
+                        "tokens_used": data["usage"]["total_tokens"]
+                    }
+                else:
+                    raise HTTPException(status_code=500, detail="文本生成失败")
+    
+    async def generate_image(self, prompt: str, style: str = None) -> Dict[str, Any]:
+        """生成图像内容"""
+        headers = {"Authorization": f"Bearer {self.stability_key}"}
+        
+        style_prompt = f"{prompt}, {style} style" if style else prompt
+        
+        payload = {
+            "text_prompts": [{"text": style_prompt}],
+            "cfg_scale": 7,
+            "height": 512,
+            "width": 512,
+            "samples": 1,
+            "steps": 30
+        }
+        
+        async with aiohttp.ClientSession() as session:
+            async with session.post(self.image_api_url, json=payload, headers=headers) as response:
+                if response.status == 200:
+                    data = await response.json()
+                    return {
+                        "image_url": data["artifacts"][0]["base64"],
+                        "seed": data["artifacts"][0]["seed"]
+                    }
+                else:
+                    raise HTTPException(status_code=500, detail="图像生成失败")
+    
+    async def generate_audio(self, text: str, voice_style: str = "alloy") -> Dict[str, Any]:
+        """生成音频内容"""
+        headers = {"Authorization": f"Bearer {self.elevenlabs_key}"}
+        
+        payload = {
+            "text": text,
+            "voice": voice_style,
+            "model_id": "eleven_monolingual_v1"
+        }
+        
+        async with aiohttp.ClientSession() as session:
+            async with session.post(self.audio_api_url, json=payload, headers=headers) as response:
+                if response.status == 200:
+                    audio_data = await response.read()
+                    return {
+                        "audio_data": audio_data,
+                        "format": "mp3",
+                        "duration": len(audio_data) / 16000  # 估算时长
+                    }
+                else:
+                    raise HTTPException(status_code=500, detail="音频生成失败")
+
+creator = MultimodalCreator()
+
+@app.post("/create", response_model=CreationResponse)
+async def create_content(request: CreationRequest):
+    """统一的内容创作接口"""
+    try:
+        if request.content_type == "text":
+            result = await creator.generate_text(request.prompt, request.style)
+        elif request.content_type == "image":
+            result = await creator.generate_image(request.prompt, request.style)
+        elif request.content_type == "audio":
+            result = await creator.generate_audio(request.prompt, request.style)
+        elif request.content_type == "multimodal":
+            # 并行生成多种内容
+            text_task = creator.generate_text(request.prompt, request.style)
+            image_task = creator.generate_image(request.prompt, request.style)
+            
+            text_result, image_result = await asyncio.gather(text_task, image_task)
+            result = {
+                "text": text_result,
+                "image": image_result
+            }
+        else:
+            raise HTTPException(status_code=400, detail="不支持的内容类型")
+        
+        return CreationResponse(
+            success=True,
+            content_type=request.content_type,
+            result=result,
+            metadata={
+                "prompt": request.prompt,
+                "style": request.style,
+                "timestamp": "2024-01-15T10:30:00Z"
+            }
+        )
+    
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)`,
+          runnable: true
+        }
+      ],
+      resources: [
+        {
+          id: '1',
+          title: '创作平台设计指南',
+          type: 'document',
+          url: '/resources/creation-platform-guide.pdf',
+          description: '详细的创作平台产品设计和用户体验指南',
+          size: '18MB',
+          isPremium: false
+        },
+        {
+          id: '2',
+          title: '多模态AI模型库',
+          type: 'tool',
+          url: '/resources/multimodal-models.zip',
+          description: '预训练的多模态AI模型和配置文件',
+          size: '2GB',
+          isPremium: true
+        }
+      ],
+      faq: [
+        {
+          id: '1',
+          question: '如何处理不同模态之间的协调？',
+          answer: '可以通过统一的语义空间映射、跨模态注意力机制和协调生成策略来实现不同模态之间的协调。',
+          category: '技术问题'
+        }
+      ],
+      reviews: [
+        {
+          id: '1',
+          userName: '王设计师',
+          avatar: '🎨',
+          rating: 5,
+          comment: '课程内容丰富，项目很有创意，学到了很多AI创作的实用技巧！',
+          date: '2024-01-12',
+          helpful: 31
+        }
+      ],
+      environment: {
+        id: 'multimodal-env',
+        name: '多模态创作环境',
+        type: 'browser',
+        embedUrl: '/environment/multimodal',
+        authRequired: true,
+        features: ['创作工具', '模型调试', '实时预览', '协作编辑']
+      }
+    }
+  };
+
+  // 模拟项目数据
+  useEffect(() => {
+    if (projectId && projectsData[projectId]) {
+      setProject(projectsData[projectId]);
+    } else {
+      // 如果没有找到对应项目，使用默认项目
+      const defaultProject: PracticeProject = {
+        id: projectId || '1',
+        title: 'React全栈开发实战训练营',
+        type: 'project',
+        category: '前端开发',
+        difficulty: 'intermediate',
+        duration: '6-8周',
+        provider: 'OfferGPT',
+        description: '从零开始学习React全栈开发，包含前端React、后端Node.js、数据库MongoDB的完整项目实战',
+        tags: ['React', 'Node.js', 'MongoDB', 'Express', 'TypeScript'],
+        features: [
+          '在线编程环境',
+          '实时代码预览',
+          '导师在线指导',
+          '项目作品集',
+          '就业推荐'
+        ],
+        icon: '⚛️',
+        participants: 2847,
+        rating: 4.8,
+        hotness: 92,
+        isNew: true,
+        isHot: true,
+        environmentType: 'browser',
+        learningMode: 'guided',
+        certification: {
+          available: true,
+          provider: 'OfferGPT',
+          type: 'React全栈开发认证'
+        },
+        prerequisites: ['HTML/CSS基础', 'JavaScript基础', '编程思维'],
+        outcomes: [
+          '掌握React核心概念和Hooks',
+          '熟练使用Node.js开发后端API',
+          '掌握MongoDB数据库操作',
+          '具备全栈项目开发能力',
+          '获得完整的项目作品'
+        ],
+        majorRelevance: {
+          '计算机科学': 95,
+          '软件工程': 90,
+          '信息技术': 85,
+          '数字媒体': 70
+        },
+        projectStatus: 'completed',
+        estimatedHours: 120,
+        skillLevel: {
+          technical: 85,
+          creative: 60,
+          analytical: 70
+        },
+        detailedDescription: `
+          本训练营将带你从React基础开始，逐步掌握现代全栈开发技能。
+          课程采用项目驱动的学习方式，你将开发一个完整的社交媒体应用。
+          
+          课程特色：
+          • 真实企业级项目开发流程
+          • 在线编程环境，无需本地配置
+          • 1对1导师指导，随时答疑
+          • 完整的前后端分离架构
+          • 现代化的开发工具和最佳实践
+        `,
+        practiceSteps: [
+          {
+            id: '1',
+            title: 'React基础与环境搭建',
+            description: '学习React核心概念，搭建开发环境',
+            duration: '1周',
+            type: 'theory',
+            tasks: [
+              '理解React组件化思想',
+              '掌握JSX语法',
+              '学习Props和State',
+              '搭建开发环境'
+            ],
+            resources: ['React官方文档', '环境搭建视频']
+          },
         {
           id: '2',
           title: 'React Hooks深入实践',
@@ -482,7 +1405,8 @@ module.exports = router;`
       }
     };
     
-    setProject(mockProject);
+    setProject(defaultProject);
+    }
   }, [projectId]);
 
   const getDifficultyColor = (difficulty: string) => {
