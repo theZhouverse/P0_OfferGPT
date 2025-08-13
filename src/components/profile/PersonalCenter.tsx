@@ -259,7 +259,7 @@ const PersonalCenter: React.FC<PersonalCenterProps> = ({ user }) => {
   };
 
   const handleProjectClick = (projectId: string) => {
-    navigate(`/practice/${projectId}`);
+    navigate(`/practice/detail/${projectId}`);
   };
 
   const handleTaskClick = (taskId: string) => {

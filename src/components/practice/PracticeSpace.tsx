@@ -317,7 +317,7 @@ const PracticeSpace: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: index * 0.1 }}
         className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer transform hover:-translate-y-1"
-        onClick={() => navigate(`/practice/${project.id}`)}
+        onClick={() => navigate(`/practice/detail/${project.id}`)}
       >
         <div className="p-6">
           {/* 头部信息 */}
@@ -667,7 +667,7 @@ const PracticeSpace: React.FC = () => {
                 <div 
                   key={project.id} 
                   className="bg-white rounded-lg p-4 shadow-sm cursor-pointer hover:shadow-md transition-all duration-300 transform hover:-translate-y-1"
-                  onClick={() => navigate(`/practice/${project.id}`)}
+                  onClick={() => navigate(`/practice/detail/${project.id}`)}
                 >
                   <div className="flex items-center mb-2">
                     <span className="text-lg mr-2">{project.icon}</span>
@@ -686,7 +686,7 @@ const PracticeSpace: React.FC = () => {
                       }`}
                       onClick={(e) => {
                         e.stopPropagation();
-                        navigate(`/practice/${project.id}`);
+                        navigate(`/practice/detail/${project.id}`);
                       }}
                     >
                       {project.isFree ? '🚀 开始实践' : '💎 立即获取'}
