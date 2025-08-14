@@ -48,9 +48,30 @@ def load_thesis_projects_from_json():
     
     return thesis_projects_data
 
+# 从JSON文件加载文章数据
+def load_articles_from_json():
+    articles_data = {}
+    articles_dir = os.path.join(os.path.dirname(__file__), 'data', 'articles')
+    
+    if os.path.exists(articles_dir):
+        for filename in os.listdir(articles_dir):
+            if filename.endswith('.json'):
+                file_path = os.path.join(articles_dir, filename)
+                try:
+                    with open(file_path, 'r', encoding='utf-8') as f:
+                        article_data = json.load(f)
+                        article_id = article_data.get('id')
+                        if article_id:
+                            articles_data[article_id] = article_data
+                except Exception as e:
+                    print(f"Error loading article {filename}: {e}")
+    
+    return articles_data
+
 # 加载项目数据
 projects_data = load_projects_from_json()
 thesis_projects_data_json = load_thesis_projects_from_json()
+articles_data_json = load_articles_from_json()
 
 # 模拟数据库数据
 from data.users import users_data
@@ -64,7 +85,7 @@ from data.interview import interview_data
 from data.career_assistant import career_assistant_data
 from data.resume_analysis import resume_analysis_data
 from data.thesis_data import thesis_data
-# 新增数据文件导入
+# 导入其他数据模块
 from data.writing_styles import writing_styles_data, content_generation_templates, style_analysis_templates
 from data.project_recommendations import project_recommendations_data, project_type_labels, project_type_colors
 from data.interview_data import interview_questions_data, mock_interview_sessions, interview_categories, interview_tips
@@ -310,6 +331,75 @@ def generate_content():
 
 
 
+# 文章相关API
+@app.route('/api/articles', methods=['GET'])
+def get_articles():
+    """获取文章列表"""
+    category = request.args.get('category')
+    
+    # 动态生成分类信息
+    hr_insights = {k: v for k, v in articles_data_json.items() if v.get('category') in ['独家', '热门']}
+    resume_tips = {k: v for k, v in articles_data_json.items() if v.get('category') in ['必看', '热门'] and 'resume' in k}
+    
+    categories = {
+        'hr_insights': {
+            'name': 'HR洞察',
+            'description': '来自一线HR的独家分享',
+            'articles': list(hr_insights.keys())
+        },
+        'resume_tips': {
+            'name': '简历避雷',
+            'description': '简历优化实用技巧',
+            'articles': list(resume_tips.keys())
+        }
+    }
+    
+    if category and category in categories:
+        # 返回特定分类的文章
+        article_ids = categories[category]['articles']
+        filtered_articles = {aid: articles_data_json[aid] for aid in article_ids if aid in articles_data_json}
+        return jsonify({
+            'articles': filtered_articles,
+            'category_info': categories[category]
+        })
+    elif category == 'all' or not category:
+        # 返回所有文章
+        return jsonify({
+            'articles': articles_data_json,
+            'categories': categories
+        })
+    else:
+        return jsonify({'error': 'Category not found'}), 404
+
+@app.route('/api/articles/<article_id>', methods=['GET'])
+def get_article(article_id):
+    """获取单篇文章详情"""
+    article = articles_data_json.get(article_id)
+    if article:
+        return jsonify(article)
+    return jsonify({'error': 'Article not found'}), 404
+
+@app.route('/api/articles/categories', methods=['GET'])
+def get_article_categories():
+    """获取文章分类"""
+    # 动态生成分类信息
+    hr_insights = {k: v for k, v in articles_data_json.items() if v.get('category') in ['独家', '热门'] and 'hr_insights' in k}
+    resume_tips = {k: v for k, v in articles_data_json.items() if v.get('category') in ['必看', '热门'] and 'resume_tips' in k}
+    
+    categories = {
+        'hr_insights': {
+            'name': 'HR洞察',
+            'description': '来自一线HR的独家分享',
+            'articles': list(hr_insights.keys())
+        },
+        'resume_tips': {
+            'name': '简历避雷',
+            'description': '简历优化实用技巧',
+            'articles': list(resume_tips.keys())
+        }
+    }
+    
+    return jsonify(categories)
 
 
 if __name__ == '__main__':
