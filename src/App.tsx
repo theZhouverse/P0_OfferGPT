@@ -3,23 +3,18 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'r
 import LandingPage from './components/landing/LandingPage';
 import QRLoginPage from './components/login/QRLoginPage';
 import VerificationPage from './components/login/VerificationPage';
-import UserHomePage from './components/home/UserHomePage';
-import TemplateSelection from './components/resume/TemplateSelection';
 import ResumeWorkshop from './components/resume/ResumeWorkshop';
-import HomePage from './components/home/HomePage';
-import ResumeUpload from './components/resume/ResumeUpload';
-import ResumeEditor from './components/resume/ResumeEditor';
 import ResumeAnalysis from './components/resume/ResumeAnalysis';
-import AnalysisReport from './components/analysis/AnalysisReport';
 import DynamicPracticeRoutes from './components/practice/DynamicPracticeRoutes';
 import ThesisInspiration from './components/thesis/ThesisInspiration';
 import ThesisDetail from './components/thesis/ThesisDetail';
 import JobNavigation from './components/career/JobNavigation';
-import UploadTest from './components/test/UploadTest';
+import ArticleDetail from './components/career/ArticleDetail';
 import Navbar from './components/layout/Navbar';
+import ScrollToTop from './components/common/ScrollToTop';
 import { User } from './types';
 import PersonalCenter from './components/profile/PersonalCenter';
-import CareerTest from './components/test/CareerTest';
+import CareerTest from './components/career/CareerTest';
 
 function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -126,6 +121,7 @@ function App() {
 
     return (
       <div className="min-h-screen bg-gray-50">
+        <ScrollToTop />
         <Navbar user={user} onLogout={handleLogout} />
         <Routes>
           <Route path="/" element={
@@ -144,8 +140,8 @@ function App() {
           <Route path="/practice/*" element={<DynamicPracticeRoutes />} />
           <Route path="/thesis" element={<ThesisInspiration />} />
           <Route path="/thesis/detail/:projectId" element={<ThesisDetail />} />
-          <Route path="/job-navigation" element={<JobNavigation user={user} />} />
-          <Route path="/upload-test" element={<UploadTest />} />
+          <Route path="/job-navigation" element={<JobNavigation />} />
+          <Route path="/article/:articleId" element={<ArticleDetail />} />
           <Route path="/profile" element={<PersonalCenter user={user} />} />
           <Route path="/career-test" element={<CareerTest />} />
           <Route path="*" element={<Navigate to="/" replace />} />
