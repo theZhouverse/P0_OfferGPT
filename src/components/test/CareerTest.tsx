@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { careerTestAPI } from '../../services/api';
 
 interface Question {
   id: number;
@@ -27,79 +28,53 @@ const CareerTest: React.FC = () => {
   const [answers, setAnswers] = useState<{ [key: number]: string[] }>({});
   const [showResult, setShowResult] = useState(false);
   const [showDetailedAnalysis, setShowDetailedAnalysis] = useState(false);
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [categories, setCategories] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const questions: Question[] = [
+  // 从API获取数据
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const [questionsData, categoriesData] = await Promise.all([
+          careerTestAPI.getQuestions(),
+          careerTestAPI.getCategories()
+        ]);
+        setQuestions(questionsData || []);
+        setCategories(categoriesData || []);
+      } catch (error) {
+        console.error('Failed to fetch career test data:', error);
+        // 使用默认数据作为fallback
+         setQuestions(defaultQuestions);
+         setCategories(defaultCategories);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
+
+  // 最小化fallback数据
+  const defaultQuestions: Question[] = [
     {
       id: 1,
       question: "你认为简历中最重要的是什么？",
-      options: [
-        "华丽的排版和设计",
-        "项目经验和技能匹配度", 
-        "学历和证书",
-        "自我评价和个人特色"
-      ],
+      options: ["华丽的排版和设计", "项目经验和技能匹配度", "学历和证书", "自我评价和个人特色"],
       type: 'single',
       correctAnswer: "项目经验和技能匹配度",
-      explanation: "HR筛选简历时，最关注的是候选人的项目经验和技能是否与岗位需求匹配。华丽的排版虽然能加分，但内容才是核心。学历和证书是基础门槛，但不是决定因素。自我评价往往被认为是主观描述，参考价值有限。",
+      explanation: "HR筛选简历时，最关注的是候选人的项目经验和技能是否与岗位需求匹配。",
       category: "简历优化"
-    },
-    {
-      id: 2,
-      question: "面试时HR最看重什么？",
-      options: [
-        "标准答案和套路回答",
-        "真实的项目经验分享",
-        "完美的自我介绍",
-        "对公司的了解程度"
-      ],
-      type: 'single',
-      correctAnswer: "真实的项目经验分享",
-      explanation: "面试官最希望听到的是候选人真实的项目经验和解决问题的思路。标准答案和套路回答会让面试官觉得缺乏真实性。完美的自我介绍虽然重要，但不如具体的项目经验有说服力。对公司的了解体现态度，但技术能力更关键。",
-      category: "面试技巧"
-    },
-    {
-      id: 3,
-      question: "你觉得以下哪些技能在AI时代最重要？（多选）",
-      options: [
-        "编程基础和逻辑思维",
-        "AI工具的使用能力",
-        "沟通协作能力",
-        "持续学习能力",
-        "创新思维"
-      ],
-      type: 'multiple',
-      correctAnswer: ["编程基础和逻辑思维", "AI工具的使用能力", "持续学习能力"],
-      explanation: "在AI时代，编程基础和逻辑思维是核心竞争力，AI工具使用能力是必备技能，持续学习能力确保不被淘汰。沟通协作能力和创新思维虽然重要，但前三项更为关键和紧迫。",
-      category: "技能发展"
-    },
-    {
-      id: 4,
-      question: "求职时你最容易犯的错误是？",
-      options: [
-        "海投简历不针对性优化",
-        "过度包装自己的经历",
-        "不了解目标公司和岗位",
-        "面试准备不充分"
-      ],
-      type: 'single',
-      correctAnswer: "海投简历不针对性优化",
-      explanation: "海投简历是最常见也是最致命的错误。每个岗位的需求不同，使用同一份简历投递会大大降低通过率。针对性优化简历，突出与岗位相关的经验和技能，是提高简历通过率的关键。",
-      category: "求职策略"
-    },
-    {
-      id: 5,
-      question: "你认为什么样的项目经验最有价值？",
-      options: [
-        "课程作业和练习项目",
-        "有实际业务场景的项目",
-        "开源项目贡献",
-        "个人创新项目"
-      ],
-      type: 'single',
-      correctAnswer: "有实际业务场景的项目",
-      explanation: "有实际业务场景的项目最能体现候选人解决真实问题的能力。这类项目通常涉及完整的开发流程、用户需求分析、性能优化等，更贴近工作实际。课程作业相对简单，开源贡献和个人项目虽然有价值，但业务项目更具说服力。",
-      category: "项目经验"
     }
+  ];
+
+  // 默认分类数据作为fallback
+  const defaultCategories = [
+    { id: '1', name: '简历优化', icon: '📄' },
+    { id: '2', name: '面试技巧', icon: '💬' },
+    { id: '3', name: '技能发展', icon: '🚀' },
+    { id: '4', name: '求职策略', icon: '🎯' },
+    { id: '5', name: '项目经验', icon: '💼' }
   ];
 
   const handleAnswerSelect = (questionId: number, option: string) => {
@@ -209,7 +184,36 @@ const CareerTest: React.FC = () => {
   };
 
   const currentQ = questions[currentQuestion];
-  const progress = ((currentQuestion + 1) / questions.length) * 100;
+  const progress = questions.length > 0 ? ((currentQuestion + 1) / questions.length) * 100 : 0;
+
+  // 添加加载状态
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
+          <p className="text-gray-600">正在加载测试题目...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // 添加安全性检查
+  if (!currentQ || questions.length === 0) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-red-600 mb-4">加载测试题目失败，请刷新页面重试</p>
+          <button 
+            onClick={() => window.location.reload()}
+            className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
+          >
+            刷新页面
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   if (showResult) {
     const { score, results } = calculateDetailedResult();
@@ -367,7 +371,7 @@ const CareerTest: React.FC = () => {
                               <div>
                                 <span className="font-medium text-gray-600">你的答案：</span>
                                 <span className={questionResult.isCorrect ? 'text-green-700' : 'text-red-700'}>
-                                  {questionResult.userAnswer.join(', ') || '未作答'}
+                                  {questionResult.userAnswer && questionResult.userAnswer.join(', ') || '未作答'}
                                 </span>
                               </div>
                               
@@ -375,7 +379,7 @@ const CareerTest: React.FC = () => {
                                 <span className="font-medium text-gray-600">正确答案：</span>
                                 <span className="text-green-700">
                                   {Array.isArray(questionResult.correctAnswer) 
-                                    ? questionResult.correctAnswer.join(', ')
+                                    ? questionResult.correctAnswer && questionResult.correctAnswer.join(', ')
                                     : questionResult.correctAnswer}
                                 </span>
                               </div>

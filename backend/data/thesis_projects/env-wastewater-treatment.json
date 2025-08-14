@@ -1,0 +1,158 @@
+{
+  "id": "env-wastewater-treatment",
+  "title": "基于MBR工艺的城市污水处理系统设计与优化",
+  "category": "环境工程",
+  "difficulty": "medium",
+  "estimatedTime": "4-6个月",
+  "description": "设计一套基于膜生物反应器(MBR)技术的城市污水处理系统，包括工艺流程设计、设备选型、运行参数优化和经济性分析。项目涵盖污水处理的核心技术，结合现代膜分离技术，实现高效的污水净化和资源回收。",
+  "objectives": [
+    "掌握MBR污水处理工艺原理和设计方法",
+    "学习污水处理系统的工程设计和计算",
+    "了解膜技术在环境工程中的应用",
+    "培养环境工程项目的综合分析能力",
+    "掌握污水处理的经济性评价方法"
+  ],
+  "keyTechnologies": [
+    "膜生物反应器(MBR)技术",
+    "活性污泥法",
+    "膜分离技术",
+    "污水处理工艺设计",
+    "水质分析与监测",
+    "环境影响评价",
+    "工程经济分析"
+  ],
+  "practiceSteps": [
+    {
+      "step": 1,
+      "title": "项目背景调研",
+      "description": "调研城市污水处理现状、MBR技术发展趋势和相关法规标准",
+      "duration": "2周",
+      "deliverables": ["文献综述报告", "技术调研报告", "设计基础资料"]
+    },
+    {
+      "step": 2,
+      "title": "污水水质分析",
+      "description": "分析目标城市污水水质特征，确定处理目标和排放标准",
+      "duration": "1周",
+      "deliverables": ["水质分析报告", "处理目标确定", "排放标准对比"]
+    },
+    {
+      "step": 3,
+      "title": "工艺流程设计",
+      "description": "设计MBR污水处理工艺流程，包括预处理、生物处理和深度处理",
+      "duration": "3周",
+      "deliverables": ["工艺流程图", "单元设计计算", "设备选型方案"]
+    },
+    {
+      "step": 4,
+      "title": "系统建模与仿真",
+      "description": "建立MBR系统数学模型，进行工艺参数优化和性能预测",
+      "duration": "4周",
+      "deliverables": ["数学模型", "仿真程序", "参数优化结果"]
+    },
+    {
+      "step": 5,
+      "title": "工程设计与计算",
+      "description": "完成详细的工程设计，包括构筑物设计、管道布置和控制系统",
+      "duration": "4周",
+      "deliverables": ["工程图纸", "设计计算书", "设备清单"]
+    },
+    {
+      "step": 6,
+      "title": "经济性分析",
+      "description": "进行项目投资估算、运行成本分析和经济效益评价",
+      "duration": "2周",
+      "deliverables": ["投资估算", "成本效益分析", "经济评价报告"]
+    },
+    {
+      "step": 7,
+      "title": "环境影响评价",
+      "description": "评估项目对环境的影响，制定环保措施和监测方案",
+      "duration": "2周",
+      "deliverables": ["环境影响报告", "环保措施方案", "监测计划"]
+    },
+    {
+      "step": 8,
+      "title": "论文撰写",
+      "description": "整理研究成果，撰写毕业论文",
+      "duration": "4周",
+      "deliverables": ["毕业论文", "答辩PPT", "项目总结"]
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "code-1",
+      "title": "MBR系统设计计算MATLAB程序",
+      "language": "matlab",
+      "code": "% MBR污水处理系统设计计算程序\n% 功能：工艺参数计算、设备选型、性能预测\n% 作者：环境工程学院\n\nfunction mbr_design_system()\n    clc; clear; close all;\n    \n    fprintf('=== MBR污水处理系统设计计算 ===\\n');\n    \n    % 设计参数输入\n    design_params = input_design_parameters();\n    \n    % 工艺计算\n    process_results = calculate_process_parameters(design_params);\n    \n    % 设备选型\n    equipment_results = equipment_selection(process_results);\n    \n    % 性能预测\n    performance_results = performance_prediction(process_results);\n    \n    % 经济分析\n    economic_results = economic_analysis(equipment_results);\n    \n    % 结果输出\n    output_results(design_params, process_results, equipment_results, ...\n                  performance_results, economic_results);\n    \n    % 绘制图表\n    plot_results(process_results, performance_results);\nend\n\nfunction params = input_design_parameters()\n    % 输入设计参数\n    fprintf('\\n--- 输入设计参数 ---\\n');\n    \n    params.Q = 50000;           % 设计流量 (m³/d)\n    params.BOD_in = 200;        % 进水BOD5 (mg/L)\n    params.COD_in = 400;        % 进水COD (mg/L)\n    params.NH3_in = 40;         % 进水氨氮 (mg/L)\n    params.TN_in = 50;          % 进水总氮 (mg/L)\n    params.TP_in = 6;           % 进水总磷 (mg/L)\n    params.SS_in = 250;         % 进水悬浮物 (mg/L)\n    \n    % 出水标准\n    params.BOD_out = 10;        % 出水BOD5 (mg/L)\n    params.COD_out = 50;        % 出水COD (mg/L)\n    params.NH3_out = 5;         % 出水氨氮 (mg/L)\n    params.TN_out = 15;         % 出水总氮 (mg/L)\n    params.TP_out = 0.5;        % 出水总磷 (mg/L)\n    params.SS_out = 10;         % 出水悬浮物 (mg/L)\n    \n    % 工艺参数\n    params.MLSS = 8000;         % 混合液悬浮物浓度 (mg/L)\n    params.SRT = 20;            % 污泥龄 (d)\n    params.HRT = 8;             % 水力停留时间 (h)\n    params.DO = 2.5;            % 溶解氧 (mg/L)\n    params.temp = 20;           % 设计温度 (°C)\n    \n    fprintf('设计流量: %.0f m³/d\\n', params.Q);\n    fprintf('进水BOD5: %.0f mg/L\\n', params.BOD_in);\n    fprintf('出水BOD5: %.0f mg/L\\n', params.BOD_out);\nend\n\nfunction results = calculate_process_parameters(params)\n    % 工艺参数计算\n    fprintf('\\n--- 工艺参数计算 ---\\n');\n    \n    % 基本计算\n    results.Q_h = params.Q / 24;                    % 小时流量 (m³/h)\n    results.Q_s = params.Q / 86400;                 % 秒流量 (m³/s)\n    \n    % 生物反应池容积\n    results.V_bio = params.Q * params.HRT / 24;     % 生物反应池容积 (m³)\n    \n    % 污泥产量计算\n    results.Y = 0.6;                                % 污泥产率系数\n    results.Kd = 0.05;                              % 内源呼吸系数\n    results.BOD_removed = params.BOD_in - params.BOD_out;\n    results.sludge_production = results.Y * results.BOD_removed * params.Q / 1000; % kg/d\n    \n    % 需氧量计算\n    results.oxygen_demand = 1.5 * results.BOD_removed * params.Q / 1000; % kg O2/d\n    results.air_flow = results.oxygen_demand / 0.3 / 0.21 * 1000; % m³/d\n    \n    % 膜面积计算\n    results.flux = 20;                              % 膜通量 (L/m²·h)\n    results.membrane_area = results.Q_h * 1000 / results.flux; % m²\n    \n    % 反冲洗参数\n    results.backwash_flow = results.membrane_area * 50 / 1000; % m³/h\n    results.backwash_frequency = 30;                % 反冲洗频率 (min)\n    \n    fprintf('生物反应池容积: %.0f m³\\n', results.V_bio);\n    fprintf('膜面积: %.0f m²\\n', results.membrane_area);\n    fprintf('污泥产量: %.1f kg/d\\n', results.sludge_production);\nend\n\nfunction equipment = equipment_selection(results)\n    % 设备选型\n    fprintf('\\n--- 设备选型 ---\\n');\n    \n    % 鼓风机选型\n    equipment.blower_capacity = results.air_flow / 24 * 1.2; % m³/h (安全系数1.2)\n    equipment.blower_pressure = 60;                          % kPa\n    equipment.blower_power = equipment.blower_capacity * equipment.blower_pressure / 3600 / 0.7; % kW\n    \n    % 膜组件选型\n    equipment.membrane_modules = ceil(results.membrane_area / 40); % 每个组件40m²\n    equipment.membrane_type = 'PVDF中空纤维膜';\n    equipment.membrane_pore_size = 0.1;                     % μm\n    \n    % 水泵选型\n    equipment.feed_pump_flow = results.Q_h * 1.1;           % m³/h\n    equipment.feed_pump_head = 15;                          % m\n    equipment.feed_pump_power = equipment.feed_pump_flow * equipment.feed_pump_head * 9.8 / 3600 / 0.75; % kW\n    \n    % 反冲洗泵\n    equipment.backwash_pump_flow = results.backwash_flow;\n    equipment.backwash_pump_head = 20;                      % m\n    equipment.backwash_pump_power = equipment.backwash_pump_flow * equipment.backwash_pump_head * 9.8 / 3600 / 0.75; % kW\n    \n    fprintf('鼓风机功率: %.1f kW\\n', equipment.blower_power);\n    fprintf('膜组件数量: %d 个\\n', equipment.membrane_modules);\n    fprintf('进水泵功率: %.1f kW\\n', equipment.feed_pump_power);\nend\n\nfunction performance = performance_prediction(results)\n    % 性能预测\n    fprintf('\\n--- 性能预测 ---\\n');\n    \n    % 去除效率计算\n    performance.BOD_removal = 95;    % %\n    performance.COD_removal = 87.5;  % %\n    performance.NH3_removal = 87.5;  % %\n    performance.TN_removal = 70;     % %\n    performance.TP_removal = 91.7;   % %\n    performance.SS_removal = 96;     % %\n    \n    % 膜污染预测\n    performance.membrane_life = 3;   % 年\n    performance.cleaning_frequency = 30; % 天\n    performance.flux_decline_rate = 5;   % %/年\n    \n    % 能耗分析\n    performance.total_power = 150;   % kW\n    performance.energy_consumption = performance.total_power * 24 / results.Q_h; % kWh/m³\n    \n    fprintf('BOD去除率: %.1f%%\\n', performance.BOD_removal);\n    fprintf('能耗: %.2f kWh/m³\\n', performance.energy_consumption);\n    fprintf('膜使用寿命: %d 年\\n', performance.membrane_life);\nend\n\nfunction economic = economic_analysis(equipment)\n    % 经济分析\n    fprintf('\\n--- 经济分析 ---\\n');\n    \n    % 投资估算\n    economic.civil_cost = 8000000;      % 土建费用 (元)\n    economic.equipment_cost = 6000000;  % 设备费用 (元)\n    economic.installation_cost = 2000000; % 安装费用 (元)\n    economic.total_investment = economic.civil_cost + economic.equipment_cost + economic.installation_cost;\n    \n    % 运行成本\n    economic.power_cost = 0.8;           % 电费 (元/kWh)\n    economic.chemical_cost = 0.15;       % 药剂费 (元/m³)\n    economic.labor_cost = 500000;        % 人工费 (元/年)\n    economic.maintenance_cost = 300000;  % 维护费 (元/年)\n    \n    % 年运行成本\n    economic.annual_power_cost = equipment.blower_power * 24 * 365 * economic.power_cost;\n    economic.annual_chemical_cost = 50000 * 365 * economic.chemical_cost;\n    economic.annual_operation_cost = economic.annual_power_cost + economic.annual_chemical_cost + ...\n                                   economic.labor_cost + economic.maintenance_cost;\n    \n    % 单位处理成本\n    economic.unit_cost = economic.annual_operation_cost / (50000 * 365); % 元/m³\n    \n    fprintf('总投资: %.0f 万元\\n', economic.total_investment/10000);\n    fprintf('年运行成本: %.0f 万元\\n', economic.annual_operation_cost/10000);\n    fprintf('单位处理成本: %.2f 元/m³\\n', economic.unit_cost);\nend\n\nfunction output_results(params, process, equipment, performance, economic)\n    % 输出结果\n    fprintf('\\n=== 设计结果汇总 ===\\n');\n    \n    % 创建结果表格\n    fprintf('\\n主要设计参数:\\n');\n    fprintf('设计流量: %.0f m³/d\\n', params.Q);\n    fprintf('生物反应池容积: %.0f m³\\n', process.V_bio);\n    fprintf('膜面积: %.0f m²\\n', process.membrane_area);\n    fprintf('污泥龄: %.0f d\\n', params.SRT);\n    \n    fprintf('\\n处理效果:\\n');\n    fprintf('BOD去除率: %.1f%%\\n', performance.BOD_removal);\n    fprintf('COD去除率: %.1f%%\\n', performance.COD_removal);\n    fprintf('氨氮去除率: %.1f%%\\n', performance.NH3_removal);\n    \n    fprintf('\\n经济指标:\\n');\n    fprintf('总投资: %.0f 万元\\n', economic.total_investment/10000);\n    fprintf('单位处理成本: %.2f 元/m³\\n', economic.unit_cost);\nend\n\nfunction plot_results(process, performance)\n    % 绘制结果图表\n    figure('Position', [100, 100, 1200, 800]);\n    \n    % 工艺流程示意图\n    subplot(2, 3, 1);\n    flow_stages = {'进水', '预处理', 'MBR反应池', '膜分离', '消毒', '出水'};\n    y_pos = 1:length(flow_stages);\n    barh(y_pos, [100, 95, 90, 85, 80, 75]);\n    set(gca, 'YTick', y_pos, 'YTickLabel', flow_stages);\n    xlabel('相对浓度 (%)');\n    title('工艺流程示意');\n    grid on;\n    \n    % 去除效率对比\n    subplot(2, 3, 2);\n    pollutants = {'BOD', 'COD', 'NH3-N', 'TN', 'TP', 'SS'};\n    removal_rates = [performance.BOD_removal, performance.COD_removal, ...\n                    performance.NH3_removal, performance.TN_removal, ...\n                    performance.TP_removal, performance.SS_removal];\n    bar(removal_rates, 'FaceColor', [0.2, 0.6, 0.8]);\n    set(gca, 'XTickLabel', pollutants);\n    ylabel('去除率 (%)');\n    title('污染物去除效率');\n    grid on;\n    \n    % 膜通量变化\n    subplot(2, 3, 3);\n    time = 0:30:365;\n    flux_decline = 20 * (1 - 0.05 * time/365);\n    plot(time, flux_decline, 'r-', 'LineWidth', 2);\n    xlabel('运行时间 (天)');\n    ylabel('膜通量 (L/m²·h)');\n    title('膜通量衰减曲线');\n    grid on;\n    \n    % 能耗分布\n    subplot(2, 3, 4);\n    energy_components = {'鼓风', '水泵', '膜清洗', '其他'};\n    energy_values = [60, 25, 10, 5];\n    pie(energy_values, energy_components);\n    title('能耗分布');\n    \n    % 成本构成\n    subplot(2, 3, 5);\n    cost_components = {'电费', '药剂费', '人工费', '维护费'};\n    cost_values = [45, 20, 25, 10];\n    pie(cost_values, cost_components);\n    title('运行成本构成');\n    \n    % 水质对比\n    subplot(2, 3, 6);\n    parameters = {'BOD', 'COD', 'NH3-N', 'SS'};\n    influent = [200, 400, 40, 250];\n    effluent = [10, 50, 5, 10];\n    \n    x = 1:length(parameters);\n    width = 0.35;\n    bar(x - width/2, influent, width, 'DisplayName', '进水');\n    hold on;\n    bar(x + width/2, effluent, width, 'DisplayName', '出水');\n    set(gca, 'XTickLabel', parameters);\n    ylabel('浓度 (mg/L)');\n    title('进出水水质对比');\n    legend;\n    grid on;\n    \n    sgtitle('MBR污水处理系统设计结果', 'FontSize', 16, 'FontWeight', 'bold');\nend",
+      "description": "MBR污水处理系统设计计算MATLAB程序，包含工艺计算、设备选型和性能分析",
+      "difficulty": "medium",
+      "runnable": true
+    },
+    {
+      "id": "code-2",
+      "title": "水质监测数据分析Python程序",
+      "language": "python",
+      "code": "#!/usr/bin/env python3\n# -*- coding: utf-8 -*-\n\"\"\"\n污水处理厂水质监测数据分析系统\n功能：数据处理、趋势分析、异常检测、报告生成\n作者：环境工程学院\n\"\"\"\n\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom scipy import stats\nfrom sklearn.ensemble import IsolationForest\nfrom sklearn.preprocessing import StandardScaler\nimport warnings\nwarnings.filterwarnings('ignore')\n\n# 设置中文字体\nplt.rcParams['font.sans-serif'] = ['SimHei']\nplt.rcParams['axes.unicode_minus'] = False\n\nclass WaterQualityAnalyzer:\n    \"\"\"水质监测数据分析类\"\"\"\n    \n    def __init__(self):\n        self.data = pd.DataFrame()\n        self.parameters = ['BOD', 'COD', 'NH3_N', 'TN', 'TP', 'SS', 'pH', 'DO']\n        self.standards = {\n            'BOD': 10,      # mg/L\n            'COD': 50,      # mg/L\n            'NH3_N': 5,     # mg/L\n            'TN': 15,       # mg/L\n            'TP': 0.5,      # mg/L\n            'SS': 10,       # mg/L\n            'pH': (6, 9),   # 范围\n            'DO': 2         # mg/L (最小值)\n        }\n        \n        print(\"水质监测数据分析系统初始化完成\")\n    \n    def load_data(self, data_file=None):\n        \"\"\"加载监测数据\"\"\"\n        if data_file is None:\n            # 生成模拟数据\n            self.data = self._generate_sample_data()\n            print(\"使用模拟监测数据\")\n        else:\n            try:\n                self.data = pd.read_csv(data_file)\n                self.data['datetime'] = pd.to_datetime(self.data['datetime'])\n                print(f\"成功加载监测数据: {len(self.data)} 条记录\")\n            except Exception as e:\n                print(f\"数据加载失败: {e}\")\n                self.data = self._generate_sample_data()\n                print(\"使用模拟监测数据\")\n    \n    def _generate_sample_data(self, days=365):\n        \"\"\"生成模拟监测数据\"\"\"\n        np.random.seed(42)\n        \n        # 时间序列\n        dates = pd.date_range(start='2023-01-01', periods=days*24, freq='H')\n        \n        data = {'datetime': dates}\n        \n        # 生成各参数数据\n        for param in self.parameters:\n            if param == 'BOD':\n                # BOD: 8-12 mg/L，偶有超标\n                base_value = 10\n                noise = np.random.normal(0, 1.5, len(dates))\n                seasonal = 2 * np.sin(2 * np.pi * np.arange(len(dates)) / (24*30))\n                outliers = np.random.choice([0, 5], len(dates), p=[0.95, 0.05])\n                data[param] = base_value + noise + seasonal + outliers\n                \n            elif param == 'COD':\n                # COD: 40-60 mg/L\n                base_value = 50\n                noise = np.random.normal(0, 5, len(dates))\n                seasonal = 8 * np.sin(2 * np.pi * np.arange(len(dates)) / (24*7))\n                data[param] = base_value + noise + seasonal\n                \n            elif param == 'NH3_N':\n                # 氨氮: 2-8 mg/L\n                base_value = 4\n                noise = np.random.normal(0, 1, len(dates))\n                daily_cycle = 2 * np.sin(2 * np.pi * np.arange(len(dates)) / 24)\n                data[param] = base_value + noise + daily_cycle\n                \n            elif param == 'TN':\n                # 总氮: 10-20 mg/L\n                base_value = 15\n                noise = np.random.normal(0, 2, len(dates))\n                data[param] = base_value + noise\n                \n            elif param == 'TP':\n                # 总磷: 0.2-0.8 mg/L\n                base_value = 0.4\n                noise = np.random.normal(0, 0.1, len(dates))\n                data[param] = base_value + noise\n                \n            elif param == 'SS':\n                # 悬浮物: 5-15 mg/L\n                base_value = 8\n                noise = np.random.normal(0, 2, len(dates))\n                data[param] = base_value + noise\n                \n            elif param == 'pH':\n                # pH: 6.5-8.5\n                base_value = 7.5\n                noise = np.random.normal(0, 0.3, len(dates))\n                data[param] = base_value + noise\n                \n            elif param == 'DO':\n                # 溶解氧: 3-8 mg/L\n                base_value = 5\n                noise = np.random.normal(0, 1, len(dates))\n                daily_cycle = 2 * np.sin(2 * np.pi * np.arange(len(dates)) / 24 + np.pi/4)\n                data[param] = base_value + noise + daily_cycle\n        \n        # 确保数据在合理范围内\n        df = pd.DataFrame(data)\n        for param in self.parameters:\n            if param == 'pH':\n                df[param] = np.clip(df[param], 6, 9)\n            else:\n                df[param] = np.clip(df[param], 0, None)\n        \n        return df\n    \n    def basic_statistics(self):\n        \"\"\"基本统计分析\"\"\"\n        print(\"\\n=== 基本统计分析 ===\")\n        \n        # 描述性统计\n        stats_summary = self.data[self.parameters].describe()\n        print(\"\\n描述性统计:\")\n        print(stats_summary)\n        \n        # 达标率分析\n        compliance_rates = {}\n        for param in self.parameters:\n            if param == 'pH':\n                compliant = ((self.data[param] >= self.standards[param][0]) & \n                           (self.data[param] <= self.standards[param][1]))\n            elif param == 'DO':\n                compliant = self.data[param] >= self.standards[param]\n            else:\n                compliant = self.data[param] <= self.standards[param]\n            \n            compliance_rates[param] = compliant.mean() * 100\n        \n        print(\"\\n达标率分析:\")\n        for param, rate in compliance_rates.items():\n            print(f\"{param}: {rate:.1f}%\")\n        \n        return stats_summary, compliance_rates\n    \n    def trend_analysis(self):\n        \"\"\"趋势分析\"\"\"\n        print(\"\\n=== 趋势分析 ===\")\n        \n        # 按月统计\n        monthly_data = self.data.set_index('datetime').resample('M')[self.parameters].mean()\n        \n        # 趋势检验\n        trend_results = {}\n        for param in self.parameters:\n            # Mann-Kendall趋势检验\n            x = np.arange(len(monthly_data))\n            y = monthly_data[param].values\n            \n            # 计算Kendall's tau\n            tau, p_value = stats.kendalltau(x, y)\n            \n            if p_value < 0.05:\n                if tau > 0:\n                    trend = \"显著上升\"\n                else:\n                    trend = \"显著下降\"\n            else:\n                trend = \"无显著趋势\"\n            \n            trend_results[param] = {\n                'trend': trend,\n                'tau': tau,\n                'p_value': p_value\n            }\n        \n        print(\"\\n趋势检验结果:\")\n        for param, result in trend_results.items():\n            print(f\"{param}: {result['trend']} (τ={result['tau']:.3f}, p={result['p_value']:.3f})\")\n        \n        return monthly_data, trend_results\n    \n    def anomaly_detection(self):\n        \"\"\"异常检测\"\"\"\n        print(\"\\n=== 异常检测 ===\")\n        \n        # 准备数据\n        features = self.data[self.parameters].values\n        scaler = StandardScaler()\n        features_scaled = scaler.fit_transform(features)\n        \n        # 孤立森林异常检测\n        iso_forest = IsolationForest(contamination=0.05, random_state=42)\n        anomaly_labels = iso_forest.fit_predict(features_scaled)\n        \n        # 添加异常标签到数据\n        self.data['anomaly'] = anomaly_labels\n        anomaly_count = (anomaly_labels == -1).sum()\n        \n        print(f\"检测到异常数据点: {anomaly_count} 个 ({anomaly_count/len(self.data)*100:.2f}%)\")\n        \n        # 统计各参数的异常情况\n        anomaly_data = self.data[self.data['anomaly'] == -1]\n        \n        print(\"\\n异常数据统计:\")\n        for param in self.parameters:\n            anomaly_values = anomaly_data[param]\n            if len(anomaly_values) > 0:\n                print(f\"{param}: 平均值={anomaly_values.mean():.2f}, \"\n                      f\"标准值={self.standards[param] if param != 'pH' else '6-9'}\")\n        \n        return anomaly_labels\n    \n    def correlation_analysis(self):\n        \"\"\"相关性分析\"\"\"\n        print(\"\\n=== 相关性分析 ===\")\n        \n        # 计算相关系数矩阵\n        correlation_matrix = self.data[self.parameters].corr()\n        \n        # 显著性检验\n        n = len(self.data)\n        significant_correlations = []\n        \n        for i in range(len(self.parameters)):\n            for j in range(i+1, len(self.parameters)):\n                param1, param2 = self.parameters[i], self.parameters[j]\n                r = correlation_matrix.loc[param1, param2]\n                \n                # t检验\n                t_stat = r * np.sqrt((n-2)/(1-r**2))\n                p_value = 2 * (1 - stats.t.cdf(abs(t_stat), n-2))\n                \n                if p_value < 0.05 and abs(r) > 0.3:\n                    significant_correlations.append({\n                        'param1': param1,\n                        'param2': param2,\n                        'correlation': r,\n                        'p_value': p_value\n                    })\n        \n        print(\"\\n显著相关关系:\")\n        for corr in significant_correlations:\n            print(f\"{corr['param1']} - {corr['param2']}: r={corr['correlation']:.3f} \"\n                  f\"(p={corr['p_value']:.3f})\")\n        \n        return correlation_matrix, significant_correlations\n    \n    def generate_report(self):\n        \"\"\"生成分析报告\"\"\"\n        print(\"\\n=== 生成分析报告 ===\")\n        \n        # 执行各项分析\n        stats_summary, compliance_rates = self.basic_statistics()\n        monthly_data, trend_results = self.trend_analysis()\n        anomaly_labels = self.anomaly_detection()\n        correlation_matrix, significant_correlations = self.correlation_analysis()\n        \n        # 生成综合评价\n        overall_compliance = np.mean(list(compliance_rates.values()))\n        anomaly_rate = (anomaly_labels == -1).mean() * 100\n        \n        print(f\"\\n=== 综合评价 ===\")\n        print(f\"总体达标率: {overall_compliance:.1f}%\")\n        print(f\"异常数据率: {anomaly_rate:.2f}%\")\n        \n        if overall_compliance >= 95:\n            grade = \"优秀\"\n        elif overall_compliance >= 90:\n            grade = \"良好\"\n        elif overall_compliance >= 80:\n            grade = \"合格\"\n        else:\n            grade = \"需改进\"\n        \n        print(f\"水质等级: {grade}\")\n        \n        return {\n            'statistics': stats_summary,\n            'compliance_rates': compliance_rates,\n            'trend_results': trend_results,\n            'anomaly_rate': anomaly_rate,\n            'overall_grade': grade\n        }\n    \n    def plot_results(self):\n        \"\"\"绘制分析结果\"\"\"\n        fig, axes = plt.subplots(3, 3, figsize=(18, 15))\n        \n        # 时间序列图\n        for i, param in enumerate(self.parameters):\n            row, col = i // 3, i % 3\n            \n            # 绘制时间序列\n            axes[row, col].plot(self.data['datetime'], self.data[param], \n                              alpha=0.7, linewidth=0.5)\n            \n            # 添加标准线\n            if param == 'pH':\n                axes[row, col].axhline(y=self.standards[param][0], \n                                     color='r', linestyle='--', alpha=0.7)\n                axes[row, col].axhline(y=self.standards[param][1], \n                                     color='r', linestyle='--', alpha=0.7)\n            elif param == 'DO':\n                axes[row, col].axhline(y=self.standards[param], \n                                     color='r', linestyle='--', alpha=0.7)\n            else:\n                axes[row, col].axhline(y=self.standards[param], \n                                     color='r', linestyle='--', alpha=0.7)\n            \n            axes[row, col].set_title(f'{param} 时间序列')\n            axes[row, col].set_ylabel(f'{param} (mg/L)' if param != 'pH' else 'pH')\n            axes[row, col].grid(True, alpha=0.3)\n            \n            # 旋转x轴标签\n            axes[row, col].tick_params(axis='x', rotation=45)\n        \n        # 移除多余的子图\n        if len(self.parameters) < 9:\n            axes[2, 2].remove()\n        \n        plt.tight_layout()\n        plt.show()\n        \n        # 相关性热图\n        plt.figure(figsize=(10, 8))\n        correlation_matrix = self.data[self.parameters].corr()\n        sns.heatmap(correlation_matrix, annot=True, cmap='coolwarm', \n                   center=0, square=True, fmt='.2f')\n        plt.title('水质参数相关性矩阵')\n        plt.tight_layout()\n        plt.show()\n        \n        # 达标率柱状图\n        _, compliance_rates = self.basic_statistics()\n        \n        plt.figure(figsize=(12, 6))\n        params = list(compliance_rates.keys())\n        rates = list(compliance_rates.values())\n        \n        colors = ['green' if rate >= 95 else 'orange' if rate >= 90 else 'red' \n                 for rate in rates]\n        \n        bars = plt.bar(params, rates, color=colors, alpha=0.7)\n        plt.axhline(y=95, color='red', linestyle='--', alpha=0.7, label='优秀线(95%)')\n        plt.axhline(y=90, color='orange', linestyle='--', alpha=0.7, label='良好线(90%)')\n        \n        # 添加数值标签\n        for bar, rate in zip(bars, rates):\n            plt.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 1, \n                    f'{rate:.1f}%', ha='center', va='bottom')\n        \n        plt.ylabel('达标率 (%)')\n        plt.title('各水质参数达标率')\n        plt.legend()\n        plt.grid(True, alpha=0.3)\n        plt.tight_layout()\n        plt.show()\n\n# 示例使用\nif __name__ == '__main__':\n    # 创建分析器\n    analyzer = WaterQualityAnalyzer()\n    \n    # 加载数据\n    analyzer.load_data()\n    \n    # 生成分析报告\n    report = analyzer.generate_report()\n    \n    # 绘制结果\n    analyzer.plot_results()\n    \n    print('\\n水质监测数据分析完成')",
+      "description": "污水处理厂水质监测数据分析Python程序，包含统计分析、趋势检测和异常识别",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "MBR技术手册",
+      "type": "documentation",
+      "url": "https://docs.example.com/mbr-technology",
+      "description": "膜生物反应器技术原理、设计和运行指南",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "污水处理工艺设计规范",
+      "type": "documentation",
+      "url": "https://docs.example.com/wastewater-design",
+      "description": "国家污水处理工程设计规范和标准",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "水质监测标准数据库",
+      "type": "database",
+      "url": "https://water-quality-db.example.com",
+      "description": "水质监测标准、方法和案例数据库",
+      "isPremium": true
+    },
+    {
+      "id": "resource-4",
+      "title": "环境工程设计软件",
+      "type": "software",
+      "url": "https://software.example.com/env-design",
+      "description": "专业环境工程设计和计算软件包",
+      "isPremium": true
+    }
+  ],
+  "mentorSupport": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "李教授",
+        "title": "环境工程博士",
+        "expertise": ["污水处理", "MBR技术", "工艺设计"],
+        "rating": 4.8
+      },
+      {
+        "name": "张工程师",
+        "title": "高级环境工程师",
+        "expertise": ["水处理工程", "设备选型"],
+        "rating": 4.6
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": "https://forum.example.com/environmental",
+    "discord": "https://discord.gg/env-engineering",
+    "studyGroups": 8
+  }
+}

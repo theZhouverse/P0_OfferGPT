@@ -1,0 +1,245 @@
+{
+  "id": "che-reactor-design",
+  "title": "连续搅拌反应器的设计与优化",
+  "type": "project",
+  "category": "化学工程与工艺",
+  "difficulty": "advanced",
+  "duration": "16-20周",
+  "provider": "化学工程学院",
+  "description": "设计一个连续搅拌反应器(CSTR)，包括反应动力学分析、传热传质计算、设备设计和过程优化",
+  "tags": ["Aspen Plus", "MATLAB", "CFD", "反应工程", "传热传质", "过程优化"],
+  "features": ["反应器设计", "动力学分析", "传热计算", "CFD仿真", "过程优化"],
+  "icon": "⚗️",
+  "participants": 756,
+  "rating": 4.7,
+  "hotness": 82,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "originalPrice": 699,
+  "currentPrice": 499,
+  "environmentType": "hybrid",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "化学工程学院",
+    "type": "化工工程师认证"
+  },
+  "prerequisites": ["化学反应工程", "传热学", "传质学", "化工原理"],
+  "outcomes": [
+    "掌握反应器设计方法",
+    "熟练过程仿真软件",
+    "理解传热传质原理",
+    "获得工程优化能力"
+  ],
+  "majorRelevance": {
+    "化学工程与工艺": 98,
+    "应用化学": 90,
+    "材料化学": 85,
+    "环境工程": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 320,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 88,
+    "analytical": 96
+  },
+  "detailedDescription": "本项目以某化工厂的酯化反应为背景，设计一个连续搅拌反应器。项目涵盖反应动力学研究、反应器热力学分析、传热传质计算、机械设计、控制系统设计等全过程。学生将使用MATLAB进行动力学参数估算，运用Aspen Plus进行过程仿真，通过CFD软件分析流场和传热，最终完成反应器的工程设计和经济评价。通过这个综合性项目，学生将全面掌握现代化工反应器的设计理论和工程实践技能。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "反应体系分析",
+      "description": "分析反应机理，确定动力学模型和热力学参数",
+      "duration": "4周",
+      "tasks": [
+        "反应机理研究",
+        "动力学实验设计",
+        "参数估算",
+        "热力学分析"
+      ],
+      "resources": [
+        "化学反应工程",
+        "动力学数据库",
+        "热力学手册"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "反应器设计计算",
+      "description": "进行反应器的工艺计算和尺寸设计",
+      "duration": "5周",
+      "tasks": [
+        "物料衡算",
+        "热量衡算",
+        "反应器尺寸计算",
+        "搅拌器设计"
+      ],
+      "resources": [
+        "化工设计手册",
+        "反应器设计原理",
+        "搅拌设备选型"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "传热传质分析",
+      "description": "分析反应器内的传热传质过程",
+      "duration": "4周",
+      "tasks": [
+        "传热系数计算",
+        "传质系数计算",
+        "温度分布分析",
+        "浓度分布分析"
+      ],
+      "resources": [
+        "传热学教程",
+        "传质学原理",
+        "CFD仿真指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "过程仿真与优化",
+      "description": "使用Aspen Plus进行过程仿真和参数优化",
+      "duration": "4周",
+      "tasks": [
+        "Aspen Plus建模",
+        "工艺流程仿真",
+        "敏感性分析",
+        "参数优化"
+      ],
+      "resources": [
+        "Aspen Plus教程",
+        "过程仿真方法",
+        "优化算法"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-5",
+      "title": "工程设计与评价",
+      "description": "完成工程设计图纸和经济评价",
+      "duration": "3周",
+      "tasks": [
+        "工程图纸绘制",
+        "设备选型",
+        "经济评价",
+        "安全分析"
+      ],
+      "resources": [
+        "化工制图标准",
+        "设备选型手册",
+        "工程经济学"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "CSTR反应器设计MATLAB代码",
+      "language": "matlab",
+      "code": "function [Results] = CSTRDesign(ReactionData, OperatingConditions)\n% CSTR反应器设计主函数\n% 输入: ReactionData - 反应数据结构体\n%       OperatingConditions - 操作条件结构体\n% 输出: Results - 设计结果结构体\n\n%% 反应体系参数\nreaction_type = ReactionData.type;           % 反应类型\nA0 = ReactionData.A0;                       % 指前因子 (1/s 或 L/mol/s)\nEa = ReactionData.Ea;                       % 活化能 (J/mol)\ndelta_Hr = ReactionData.delta_Hr;           % 反应热 (J/mol)\nstoichiometry = ReactionData.stoichiometry; % 化学计量系数\n\n%% 操作条件\nT = OperatingConditions.temperature;        % 反应温度 (K)\nP = OperatingConditions.pressure;           % 反应压力 (Pa)\nF0 = OperatingConditions.feed_rate;         % 进料流率 (L/s)\nCA0 = OperatingConditions.inlet_conc;       % 进料浓度 (mol/L)\nX_target = OperatingConditions.conversion;  % 目标转化率\n\n%% 物理性质\nrho = OperatingConditions.density;          % 密度 (kg/m³)\nCp = OperatingConditions.heat_capacity;     % 比热容 (J/kg/K)\nmu = OperatingConditions.viscosity;         % 粘度 (Pa·s)\nk_thermal = OperatingConditions.thermal_conductivity; % 导热系数 (W/m/K)\n\nfprintf('=== CSTR反应器设计计算 ===\\n');\nfprintf('反应温度: %.1f K (%.1f °C)\\n', T, T-273.15);\nfprintf('目标转化率: %.1f%%\\n', X_target*100);\n\n%% 1. 反应动力学计算\nfprintf('\\n=== 反应动力学分析 ===\\n');\n\n% 反应速率常数\nR = 8.314;  % 气体常数 (J/mol/K)\nk = A0 * exp(-Ea / (R * T));\nfprintf('反应速率常数: %.6e L/mol/s\\n', k);\n\n% 反应速率方程\nif strcmp(reaction_type, 'first_order')\n    % 一级反应: A → B\n    % -rA = k * CA\n    % 对于CSTR: V = F0 * X / (-rA) = F0 * X / (k * CA0 * (1-X))\n    V_required = F0 * X_target / (k * CA0 * (1 - X_target));\n    tau = V_required / F0;  % 停留时间\n    \nelseif strcmp(reaction_type, 'second_order')\n    % 二级反应: A + B → C (等摩尔进料)\n    % -rA = k * CA * CB = k * CA²\n    % 对于CSTR: V = F0 * X / (k * CA0² * (1-X)²)\n    V_required = F0 * X_target / (k * CA0^2 * (1 - X_target)^2);\n    tau = V_required / F0;\n    \nelse\n    error('不支持的反应类型');\nend\n\nfprintf('所需反应器体积: %.3f m³\\n', V_required);\nfprintf('平均停留时间: %.1f s (%.1f min)\\n', tau, tau/60);\n\n%% 2. 传热计算\nfprintf('\\n=== 传热分析 ===\\n');\n\n% 反应热效应\nQ_reaction = F0 * CA0 * X_target * (-delta_Hr);  % 反应放热量 (W)\nfprintf('反应放热量: %.2f kW\\n', Q_reaction/1000);\n\n% 假设需要冷却以维持等温操作\nT_coolant = T - 20;  % 冷却剂温度\nU_overall = 500;     % 总传热系数 (W/m²/K)，经验值\n\n% 所需传热面积\nif Q_reaction > 0\n    A_heat = Q_reaction / (U_overall * (T - T_coolant));\n    fprintf('所需传热面积: %.2f m²\\n', A_heat);\nelse\n    fprintf('反应吸热，需要加热\\n');\n    A_heat = abs(Q_reaction) / (U_overall * (T_coolant - T));\n    fprintf('所需传热面积: %.2f m²\\n', A_heat);\nend\n\n%% 3. 反应器尺寸设计\nfprintf('\\n=== 反应器尺寸设计 ===\\n');\n\n% 假设高径比 H/D = 1.5\nH_D_ratio = 1.5;\n\n% 计算直径和高度\nD = (4 * V_required / (pi * H_D_ratio))^(1/3);\nH = H_D_ratio * D;\n\nfprintf('反应器直径: %.2f m\\n', D);\nfprintf('反应器高度: %.2f m\\n', H);\nfprintf('高径比: %.1f\\n', H_D_ratio);\n\n% 实际体积（考虑液位）\nliquid_level = 0.8;  % 液位高度比例\nV_actual = pi * D^2 / 4 * H * liquid_level;\nfprintf('实际液体体积: %.3f m³\\n', V_actual);\n\n%% 4. 搅拌器设计\nfprintf('\\n=== 搅拌器设计 ===\\n');\n\n% 搅拌器直径（通常为反应器直径的1/3）\nD_impeller = D / 3;\nfprintf('搅拌器直径: %.2f m\\n', D_impeller);\n\n% 搅拌转速估算\n% 基于雷诺数和功率准数\nRe_target = 10^4;  % 目标雷诺数（湍流区）\nN = Re_target * mu / (rho * D_impeller^2);\nfprintf('搅拌转速: %.1f rpm\\n', N * 60);\n\n% 搅拌功率计算\n% 使用功率准数关联式\nNp = 5.0;  % 功率准数（六叶涡轮桨）\nP_agitation = Np * rho * N^3 * D_impeller^5;\nfprintf('搅拌功率: %.2f kW\\n', P_agitation/1000);\n\n%% 5. 传质分析\nfprintf('\\n=== 传质分析 ===\\n');\n\n% 液相传质系数估算\n% 使用Sherwood数关联式\nSc = mu / (rho * 1e-9);  % 施密特数（假设扩散系数1e-9 m²/s）\nSh = 2 + 0.6 * Re_target^0.5 * Sc^(1/3);  % Sherwood数\nD_AB = 1e-9;  % 扩散系数 (m²/s)\nkL = Sh * D_AB / D_impeller;  % 液相传质系数\nfprintf('液相传质系数: %.2e m/s\\n', kL);\n\n% 传质面积（气液反应时）\na_specific = 6 / D;  % 比表面积 (m²/m³)\nkLa = kL * a_specific;\nfprintf('体积传质系数: %.3f 1/s\\n', kLa);\n\n%% 6. 温度分布分析\nfprintf('\\n=== 温度分布分析 ===\\n');\n\n% 简化的温度分布计算\n% 假设完全混合，温度均匀\nT_reaction = T;  % 反应温度\nT_outlet = T_reaction;\n\n% 考虑传热的温度变化\ndelta_T_max = Q_reaction / (F0 * rho * Cp);\nfprintf('绝热温升: %.1f K\\n', delta_T_max);\n\nif abs(delta_T_max) > 5\n    fprintf('警告：温度变化较大，需要强化传热！\\n');\nend\n\n%% 7. 停留时间分布\nfprintf('\\n=== 停留时间分布 ===\\n');\n\n% CSTR的停留时间分布\n% E(t) = (1/τ) * exp(-t/τ)\nt = 0:tau/100:5*tau;\nE_t = (1/tau) * exp(-t/tau);\n\n% 计算特征参数\nmean_residence_time = tau;\nvariance = tau^2;\nsigma_squared = variance / mean_residence_time^2;\n\nfprintf('平均停留时间: %.1f s\\n', mean_residence_time);\nfprintf('方差: %.1f s²\\n', variance);\nfprintf('无量纲方差: %.3f\\n', sigma_squared);\n\n%% 8. 经济评价\nfprintf('\\n=== 经济评价 ===\\n');\n\n% 设备成本估算（简化）\n% 反应器成本\nC_reactor = 50000 * V_required^0.6;  % 经验公式\nfprintf('反应器成本: %.0f 元\\n', C_reactor);\n\n% 搅拌器成本\nC_agitator = 20000 * (P_agitation/1000)^0.7;\nfprintf('搅拌器成本: %.0f 元\\n', C_agitator);\n\n% 传热设备成本\nC_heat_exchanger = 5000 * A_heat^0.8;\nfprintf('传热设备成本: %.0f 元\\n', C_heat_exchanger);\n\n% 总投资\ntotal_investment = C_reactor + C_agitator + C_heat_exchanger;\nfprintf('总设备投资: %.0f 元\\n', total_investment);\n\n% 操作成本（年）\noperating_hours = 8000;  % 年操作小时\nelectricity_cost = 0.8;  % 电费 (元/kWh)\nannual_power_cost = P_agitation/1000 * operating_hours * electricity_cost;\nfprintf('年电费: %.0f 元\\n', annual_power_cost);\n\n%% 9. 安全分析\nfprintf('\\n=== 安全分析 ===\\n');\n\n% 压力安全\ndesign_pressure = P * 1.5;  % 设计压力\nfprintf('设计压力: %.1f bar\\n', design_pressure/1e5);\n\n% 温度安全\nmax_allowable_temp = T + 50;  % 最高允许温度\nfprintf('最高允许温度: %.1f K\\n', max_allowable_temp);\n\n% 反应失控分析\nif abs(delta_T_max) > 20\n    fprintf('警告：存在反应失控风险！\\n');\nelse\n    fprintf('反应温度控制在安全范围内\\n');\nend\n\n%% 10. 优化建议\nfprintf('\\n=== 优化建议 ===\\n');\n\n% 转化率优化\nif X_target < 0.8\n    fprintf('建议：可以提高转化率以增加产量\\n');\nelseif X_target > 0.95\n    fprintf('建议：转化率过高，反应器体积过大，考虑降低转化率\\n');\nelse\n    fprintf('转化率设置合理\\n');\nend\n\n% 温度优化\nif T < 350\n    fprintf('建议：可以适当提高温度以增加反应速率\\n');\nelseif T > 450\n    fprintf('建议：温度过高，考虑降低以减少副反应\\n');\nelse\n    fprintf('反应温度设置合理\\n');\nend\n\n%% 输出结果\nResults.reactor_volume = V_required;\nResults.reactor_diameter = D;\nResults.reactor_height = H;\nResults.residence_time = tau;\nResults.heat_transfer_area = A_heat;\nResults.impeller_diameter = D_impeller;\nResults.agitation_speed = N * 60;\nResults.agitation_power = P_agitation;\nResults.reaction_heat = Q_reaction;\nResults.temperature_rise = delta_T_max;\nResults.total_cost = total_investment;\nResults.annual_operating_cost = annual_power_cost;\nResults.conversion = X_target;\nResults.rate_constant = k;\n\n%% 绘制结果图表\nPlotResults(Results, t, E_t, tau);\n\nend\n\n%% 绘制结果函数\nfunction PlotResults(Results, t, E_t, tau)\n\nfigure('Position', [100, 100, 1200, 800]);\n\n% 停留时间分布\nsubplot(2,3,1);\nplot(t/tau, E_t*tau, 'b-', 'LineWidth', 2);\nxlabel('无量纲时间 t/τ');\nylabel('E(t)·τ');\ntitle('停留时间分布');\ngrid on;\n\n% 反应器尺寸\nsubplot(2,3,2);\nbar([Results.reactor_diameter, Results.reactor_height]);\nset(gca, 'XTickLabel', {'直径', '高度'});\nylabel('尺寸 (m)');\ntitle('反应器尺寸');\n\n% 功率分布\nsubplot(2,3,3);\npie([Results.agitation_power/1000, abs(Results.reaction_heat)/1000], ...\n    {'搅拌功率', '反应热'});\ntitle('功率分布 (kW)');\n\n% 成本分析\nsubplot(2,3,4);\ncost_breakdown = [50000 * Results.reactor_volume^0.6, ...\n                  20000 * (Results.agitation_power/1000)^0.7, ...\n                  5000 * Results.heat_transfer_area^0.8];\npie(cost_breakdown, {'反应器', '搅拌器', '传热设备'});\ntitle('设备成本分布');\n\n% 操作参数\nsubplot(2,3,5);\nbar([Results.conversion*100, Results.residence_time/60, ...\n     Results.agitation_speed]);\nset(gca, 'XTickLabel', {'转化率(%)', '停留时间(min)', '搅拌转速(rpm)'});\nylabel('数值');\ntitle('关键操作参数');\n\n% 传热分析\nsubplot(2,3,6);\nbar([Results.reaction_heat/1000, Results.temperature_rise]);\nset(gca, 'XTickLabel', {'反应热(kW)', '温升(K)'});\nylabel('数值');\ntitle('传热分析');\n\nsgtitle('CSTR反应器设计结果', 'FontSize', 16, 'FontWeight', 'bold');\n\nend\n\n%% 参数敏感性分析函数\nfunction SensitivityAnalysis(ReactionData, OperatingConditions)\n\nfprintf('\\n=== 参数敏感性分析 ===\\n');\n\n% 温度敏感性\nT_range = 300:10:400;\nV_T = zeros(size(T_range));\n\nfor i = 1:length(T_range)\n    OperatingConditions.temperature = T_range(i);\n    Results = CSTRDesign(ReactionData, OperatingConditions);\n    V_T(i) = Results.reactor_volume;\nend\n\n% 转化率敏感性\nX_range = 0.5:0.05:0.95;\nV_X = zeros(size(X_range));\n\nfor i = 1:length(X_range)\n    OperatingConditions.conversion = X_range(i);\n    Results = CSTRDesign(ReactionData, OperatingConditions);\n    V_X(i) = Results.reactor_volume;\nend\n\n% 绘制敏感性分析图\nfigure;\nsubplot(1,2,1);\nplot(T_range-273.15, V_T, 'r-o', 'LineWidth', 2);\nxlabel('温度 (°C)');\nylabel('反应器体积 (m³)');\ntitle('温度敏感性分析');\ngrid on;\n\nsubplot(1,2,2);\nplot(X_range*100, V_X, 'b-s', 'LineWidth', 2);\nxlabel('转化率 (%)');\nylabel('反应器体积 (m³)');\ntitle('转化率敏感性分析');\ngrid on;\n\nend\n\n%% 示例使用\n% 反应数据（酯化反应示例）\nReactionData.type = 'second_order';\nReactionData.A0 = 1e6;           % 指前因子 (L/mol/s)\nReactionData.Ea = 50000;         % 活化能 (J/mol)\nReactionData.delta_Hr = -20000;  % 反应热 (J/mol)\nReactionData.stoichiometry = [-1, -1, 1, 1];  % A + B → C + D\n\n% 操作条件\nOperatingConditions.temperature = 373;      % 100°C\nOperatingConditions.pressure = 101325;      % 1 atm\nOperatingConditions.feed_rate = 0.01;       % 10 L/s\nOperatingConditions.inlet_conc = 2.0;       % 2 mol/L\nOperatingConditions.conversion = 0.85;      % 85%转化率\nOperatingConditions.density = 800;          % kg/m³\nOperatingConditions.heat_capacity = 2500;   % J/kg/K\nOperatingConditions.viscosity = 0.001;      % Pa·s\nOperatingConditions.thermal_conductivity = 0.6; % W/m/K\n\n% 运行设计计算\nResults = CSTRDesign(ReactionData, OperatingConditions);\n\n% 运行敏感性分析\nSensitivityAnalysis(ReactionData, OperatingConditions);\n\n% 输出设计总结\nfprintf('\\n=== 设计总结 ===\\n');\nfprintf('反应器体积: %.2f m³\\n', Results.reactor_volume);\nfprintf('反应器直径: %.2f m\\n', Results.reactor_diameter);\nfprintf('反应器高度: %.2f m\\n', Results.reactor_height);\nfprintf('停留时间: %.1f min\\n', Results.residence_time/60);\nfprintf('搅拌功率: %.1f kW\\n', Results.agitation_power/1000);\nfprintf('总投资: %.0f 万元\\n', Results.total_cost/10000);\nfprintf('年操作费用: %.0f 万元\\n', Results.annual_operating_cost/10000);",
+      "description": "CSTR反应器完整设计计算的MATLAB程序，包含动力学、传热、传质和经济分析",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "Aspen Plus仿真脚本",
+      "language": "vb",
+      "code": "' Aspen Plus自动化脚本 - CSTR反应器仿真\n' 使用COM接口控制Aspen Plus进行反应器仿真\n\nSub CSTRSimulation()\n    \n    Dim AspenApp As Object\n    Dim AspenSim As Object\n    \n    ' 创建Aspen Plus应用程序对象\n    Set AspenApp = CreateObject(\"Apwn.Document\")\n    \n    ' 打开新的仿真文件\n    AspenApp.InitFromArchive2 \"C:\\Program Files\\AspenTech\\Aspen Plus V12.1\\GUI\\Templates\\General with Metric Units.apw\"\n    \n    Set AspenSim = AspenApp.Simulation\n    \n    ' 设置仿真标题\n    AspenSim.Title = \"CSTR反应器仿真\"\n    \n    ' 1. 定义组分\n    Call DefineComponents(AspenSim)\n    \n    ' 2. 选择物性方法\n    Call SelectPropertyMethod(AspenSim)\n    \n    ' 3. 定义反应\n    Call DefineReactions(AspenSim)\n    \n    ' 4. 建立流程\n    Call BuildFlowsheet(AspenSim)\n    \n    ' 5. 设置操作条件\n    Call SetOperatingConditions(AspenSim)\n    \n    ' 6. 运行仿真\n    Call RunSimulation(AspenSim)\n    \n    ' 7. 提取结果\n    Call ExtractResults(AspenSim)\n    \n    ' 8. 敏感性分析\n    Call SensitivityAnalysis(AspenSim)\n    \n    ' 9. 优化分析\n    Call OptimizationAnalysis(AspenSim)\n    \n    MsgBox \"CSTR仿真完成！\"\n    \nEnd Sub\n\n' 定义组分\nSub DefineComponents(AspenSim As Object)\n    \n    ' 添加组分到组分列表\n    AspenSim.Tree.FindNode(\"\\Data\\Components\\Specifications\\Input\").Elements.Add(\"ACETIC-ACID\")\n    AspenSim.Tree.FindNode(\"\\Data\\Components\\Specifications\\Input\").Elements.Add(\"ETHANOL\")\n    AspenSim.Tree.FindNode(\"\\Data\\Components\\Specifications\\Input\").Elements.Add(\"ETHYL-ACETATE\")\n    AspenSim.Tree.FindNode(\"\\Data\\Components\\Specifications\\Input\").Elements.Add(\"WATER\")\n    \n    ' 设置组分类型\n    AspenSim.Tree.FindNode(\"\\Data\\Components\\Specifications\\Input\\ACETIC-ACID\\TYPE\").Value = \"CONVENTIONAL\"\n    AspenSim.Tree.FindNode(\"\\Data\\Components\\Specifications\\Input\\ETHANOL\\TYPE\").Value = \"CONVENTIONAL\"\n    AspenSim.Tree.FindNode(\"\\Data\\Components\\Specifications\\Input\\ETHYL-ACETATE\\TYPE\").Value = \"CONVENTIONAL\"\n    AspenSim.Tree.FindNode(\"\\Data\\Components\\Specifications\\Input\\WATER\\TYPE\").Value = \"CONVENTIONAL\"\n    \nEnd Sub\n\n' 选择物性方法\nSub SelectPropertyMethod(AspenSim As Object)\n    \n    ' 选择NRTL物性方法（适用于极性体系）\n    AspenSim.Tree.FindNode(\"\\Data\\Properties\\Parameters\\Global\\PROP-SET\").Value = \"NRTL\"\n    \n    ' 设置基础方法\n    AspenSim.Tree.FindNode(\"\\Data\\Properties\\Parameters\\Global\\BASE-METHOD\").Value = \"NRTL\"\n    \nEnd Sub\n\n' 定义反应\nSub DefineReactions(AspenSim As Object)\n    \n    ' 创建反应集\n    AspenSim.Tree.FindNode(\"\\Data\\Reactions\\Reactions\").Elements.Add(\"R-1\")\n    \n    ' 定义反应化学计量\n    ' CH3COOH + C2H5OH ⇌ CH3COOC2H5 + H2O\n    AspenSim.Tree.FindNode(\"\\Data\\Reactions\\Reactions\\R-1\\Input\\STOIC\\ACETIC-ACID\").Value = -1\n    AspenSim.Tree.FindNode(\"\\Data\\Reactions\\Reactions\\R-1\\Input\\STOIC\\ETHANOL\").Value = -1\n    AspenSim.Tree.FindNode(\"\\Data\\Reactions\\Reactions\\R-1\\Input\\STOIC\\ETHYL-ACETATE\").Value = 1\n    AspenSim.Tree.FindNode(\"\\Data\\Reactions\\Reactions\\R-1\\Input\\STOIC\\WATER\").Value = 1\n    \n    ' 设置反应类型为可逆反应\n    AspenSim.Tree.FindNode(\"\\Data\\Reactions\\Reactions\\R-1\\Input\\TYPE\").Value = \"EQUILIBRIUM\"\n    \n    ' 设置反应动力学参数\n    AspenSim.Tree.FindNode(\"\\Data\\Reactions\\Reactions\\R-1\\Input\\RATE-CON\\PRE-EXP\").Value = 1000000  ' 指前因子\n    AspenSim.Tree.FindNode(\"\\Data\\Reactions\\Reactions\\R-1\\Input\\RATE-CON\\ACTIVATION-ENERGY\").Value = 50000  ' 活化能 J/mol\n    \n    ' 设置反应热\n    AspenSim.Tree.FindNode(\"\\Data\\Reactions\\Reactions\\R-1\\Input\\HEAT-RXN\").Value = -20000  ' J/mol\n    \nEnd Sub\n\n' 建立流程\nSub BuildFlowsheet(AspenSim As Object)\n    \n    ' 添加物流\n    AspenSim.Tree.FindNode(\"\\Data\\Streams\").Elements.Add(\"FEED\")\n    AspenSim.Tree.FindNode(\"\\Data\\Streams\").Elements.Add(\"PRODUCT\")\n    \n    ' 添加CSTR反应器\n    AspenSim.Tree.FindNode(\"\\Data\\Blocks\").Elements.Add(\"REACTOR\")\n    AspenSim.Tree.FindNode(\"\\Data\\Blocks\\REACTOR\\Input\\TYPE\").Value = \"RCSTR\"\n    \n    ' 连接物流\n    AspenSim.Tree.FindNode(\"\\Data\\Blocks\\REACTOR\\Input\\FEED\").Elements.Add(\"FEED\")\n    AspenSim.Tree.FindNode(\"\\Data\\Blocks\\REACTOR\\Input\\PRODUCT\").Elements.Add(\"PRODUCT\")\n    \n    ' 指定反应\n    AspenSim.Tree.FindNode(\"\\Data\\Blocks\\REACTOR\\Input\\REACTIONS\").Value = \"R-1\"\n    \nEnd Sub\n\n' 设置操作条件\nSub SetOperatingConditions(AspenSim As Object)\n    \n    ' 设置进料条件\n    AspenSim.Tree.FindNode(\"\\Data\\Streams\\FEED\\Input\\TEMP\").Value = 100  ' °C\n    AspenSim.Tree.FindNode(\"\\Data\\Streams\\FEED\\Input\\PRES\").Value = 1  ' atm\n    AspenSim.Tree.FindNode(\"\\Data\\Streams\\FEED\\Input\\TOTFLOW\\MIXED\").Value = 1000  ' kmol/hr\n    \n    ' 设置进料组成（摩尔分数）\n    AspenSim.Tree.FindNode(\"\\Data\\Streams\\FEED\\Input\\FLOW\\MIXED\\ACETIC-ACID\").Value = 500  ' kmol/hr\n    AspenSim.Tree.FindNode(\"\\Data\\Streams\\FEED\\Input\\FLOW\\MIXED\\ETHANOL\").Value = 500  ' kmol/hr\n    AspenSim.Tree.FindNode(\"\\Data\\Streams\\FEED\\Input\\FLOW\\MIXED\\ETHYL-ACETATE\").Value = 0\n    AspenSim.Tree.FindNode(\"\\Data\\Streams\\FEED\\Input\\FLOW\\MIXED\\WATER\").Value = 0\n    \n    ' 设置反应器操作条件\n    AspenSim.Tree.FindNode(\"\\Data\\Blocks\\REACTOR\\Input\\TEMP\").Value = 100  ' °C\n    AspenSim.Tree.FindNode(\"\\Data\\Blocks\\REACTOR\\Input\\PRES\").Value = 1  ' atm\n    AspenSim.Tree.FindNode(\"\\Data\\Blocks\\REACTOR\\Input\\VOL\").Value = 10  ' m³\n    \n    ' 设置传热模式\n    AspenSim.Tree.FindNode(\"\\Data\\Blocks\\REACTOR\\Input\\THERMAL\").Value = \"ISOTHERMAL\"\n    \nEnd Sub\n\n' 运行仿真\nSub RunSimulation(AspenSim As Object)\n    \n    ' 检查输入完整性\n    AspenSim.Engine.Run2\n    \n    ' 等待计算完成\n    Do While AspenSim.Engine.IsRunning\n        DoEvents\n    Loop\n    \n    ' 检查计算状态\n    If AspenSim.Tree.FindNode(\"\\Data\\Results Summary\\Run-Status\\Output\\PER_ERROR\").Value = 0 Then\n        MsgBox \"仿真计算成功完成！\"\n    Else\n        MsgBox \"仿真计算出现错误！\"\n    End If\n    \nEnd Sub\n\n' 提取结果\nSub ExtractResults(AspenSim As Object)\n    \n    Dim results As String\n    \n    results = \"=== CSTR仿真结果 ===\" & vbCrLf\n    \n    ' 提取产品流量\n    results = results & \"产品流量: \" & _\n              AspenSim.Tree.FindNode(\"\\Data\\Streams\\PRODUCT\\Output\\STR_MAIN\\TOTFLOW\\MIXED\").Value & _\n              \" kmol/hr\" & vbCrLf\n    \n    ' 提取产品温度\n    results = results & \"产品温度: \" & _\n              AspenSim.Tree.FindNode(\"\\Data\\Streams\\PRODUCT\\Output\\STR_MAIN\\TEMP_OUT\").Value & _\n              \" °C\" & vbCrLf\n    \n    ' 提取转化率\n    Dim feed_acid As Double\n    Dim product_acid As Double\n    Dim conversion As Double\n    \n    feed_acid = AspenSim.Tree.FindNode(\"\\Data\\Streams\\FEED\\Input\\FLOW\\MIXED\\ACETIC-ACID\").Value\n    product_acid = AspenSim.Tree.FindNode(\"\\Data\\Streams\\PRODUCT\\Output\\STR_MAIN\\FLOW\\MIXED\\ACETIC-ACID\").Value\n    conversion = (feed_acid - product_acid) / feed_acid * 100\n    \n    results = results & \"醋酸转化率: \" & Format(conversion, \"0.00\") & \"%\" & vbCrLf\n    \n    ' 提取反应器热负荷\n    results = results & \"反应器热负荷: \" & _\n              AspenSim.Tree.FindNode(\"\\Data\\Blocks\\REACTOR\\Output\\QNET\").Value & _\n              \" kW\" & vbCrLf\n    \n    ' 提取停留时间\n    Dim volume As Double\n    Dim volumetric_flow As Double\n    Dim residence_time As Double\n    \n    volume = AspenSim.Tree.FindNode(\"\\Data\\Blocks\\REACTOR\\Input\\VOL\").Value\n    volumetric_flow = AspenSim.Tree.FindNode(\"\\Data\\Streams\\FEED\\Output\\STR_MAIN\\VOLFLOW\\MIXED\").Value\n    residence_time = volume / volumetric_flow * 3600  ' 转换为秒\n    \n    results = results & \"停留时间: \" & Format(residence_time, \"0.0\") & \" s\" & vbCrLf\n    \n    ' 显示结果\n    MsgBox results\n    \nEnd Sub\n\n' 敏感性分析\nSub SensitivityAnalysis(AspenSim As Object)\n    \n    ' 创建敏感性分析\n    AspenSim.Tree.FindNode(\"\\Data\\Sensitivity\").Elements.Add(\"SENS-1\")\n    \n    ' 设置变化变量（反应器温度）\n    AspenSim.Tree.FindNode(\"\\Data\\Sensitivity\\SENS-1\\Input\\VARY\").Elements.Add(\"VAR-1\")\n    AspenSim.Tree.FindNode(\"\\Data\\Sensitivity\\SENS-1\\Input\\VARY\\VAR-1\\VARIABLE\").Value = _\n        \"\\Data\\Blocks\\REACTOR\\Input\\TEMP\"\n    AspenSim.Tree.FindNode(\"\\Data\\Sensitivity\\SENS-1\\Input\\VARY\\VAR-1\\RANGE\").Value = \"80 120 5\"\n    \n    ' 设置观察变量（转化率）\n    AspenSim.Tree.FindNode(\"\\Data\\Sensitivity\\SENS-1\\Input\\TABULATE\").Elements.Add(\"TAB-1\")\n    AspenSim.Tree.FindNode(\"\\Data\\Sensitivity\\SENS-1\\Input\\TABULATE\\TAB-1\\VARIABLE\").Value = _\n        \"\\Data\\Streams\\PRODUCT\\Output\\STR_MAIN\\FLOW\\MIXED\\ACETIC-ACID\"\n    \n    ' 运行敏感性分析\n    AspenSim.Engine.Run2\n    \n    MsgBox \"敏感性分析完成！请查看结果表格。\"\n    \nEnd Sub\n\n' 优化分析\nSub OptimizationAnalysis(AspenSim As Object)\n    \n    ' 创建优化分析\n    AspenSim.Tree.FindNode(\"\\Data\\Optimization\").Elements.Add(\"OPT-1\")\n    \n    ' 设置优化变量（反应器体积和温度）\n    AspenSim.Tree.FindNode(\"\\Data\\Optimization\\OPT-1\\Input\\VARY\").Elements.Add(\"VAR-1\")\n    AspenSim.Tree.FindNode(\"\\Data\\Optimization\\OPT-1\\Input\\VARY\\VAR-1\\VARIABLE\").Value = _\n        \"\\Data\\Blocks\\REACTOR\\Input\\VOL\"\n    AspenSim.Tree.FindNode(\"\\Data\\Optimization\\OPT-1\\Input\\VARY\\VAR-1\\LOWER\").Value = 5\n    AspenSim.Tree.FindNode(\"\\Data\\Optimization\\OPT-1\\Input\\VARY\\VAR-1\\UPPER\").Value = 20\n    \n    AspenSim.Tree.FindNode(\"\\Data\\Optimization\\OPT-1\\Input\\VARY\").Elements.Add(\"VAR-2\")\n    AspenSim.Tree.FindNode(\"\\Data\\Optimization\\OPT-1\\Input\\VARY\\VAR-2\\VARIABLE\").Value = _\n        \"\\Data\\Blocks\\REACTOR\\Input\\TEMP\"\n    AspenSim.Tree.FindNode(\"\\Data\\Optimization\\OPT-1\\Input\\VARY\\VAR-2\\LOWER\").Value = 80\n    AspenSim.Tree.FindNode(\"\\Data\\Optimization\\OPT-1\\Input\\VARY\\VAR-2\\UPPER\").Value = 120\n    \n    ' 设置目标函数（最大化转化率）\n    AspenSim.Tree.FindNode(\"\\Data\\Optimization\\OPT-1\\Input\\OBJECTIVE\\VARIABLE\").Value = _\n        \"\\Data\\Streams\\PRODUCT\\Output\\STR_MAIN\\FLOW\\MIXED\\ETHYL-ACETATE\"\n    AspenSim.Tree.FindNode(\"\\Data\\Optimization\\OPT-1\\Input\\OBJECTIVE\\SENSE\").Value = \"MAXIMIZE\"\n    \n    ' 设置约束条件（转化率 > 80%）\n    AspenSim.Tree.FindNode(\"\\Data\\Optimization\\OPT-1\\Input\\CONSTRAINTS\").Elements.Add(\"CON-1\")\n    AspenSim.Tree.FindNode(\"\\Data\\Optimization\\OPT-1\\Input\\CONSTRAINTS\\CON-1\\VARIABLE\").Value = _\n        \"\\Data\\Streams\\PRODUCT\\Output\\STR_MAIN\\FLOW\\MIXED\\ACETIC-ACID\"\n    AspenSim.Tree.FindNode(\"\\Data\\Optimization\\OPT-1\\Input\\CONSTRAINTS\\CON-1\\TYPE\").Value = \"LE\"\n    AspenSim.Tree.FindNode(\"\\Data\\Optimization\\OPT-1\\Input\\CONSTRAINTS\\CON-1\\VALUE\").Value = 100  ' 剩余醋酸 < 100 kmol/hr\n    \n    ' 运行优化\n    AspenSim.Engine.Run2\n    \n    MsgBox \"优化分析完成！请查看最优操作条件。\"\n    \nEnd Sub\n\n' 导出结果到Excel\nSub ExportToExcel(AspenSim As Object)\n    \n    Dim xlApp As Object\n    Dim xlBook As Object\n    Dim xlSheet As Object\n    \n    ' 创建Excel应用程序\n    Set xlApp = CreateObject(\"Excel.Application\")\n    xlApp.Visible = True\n    \n    ' 创建新工作簿\n    Set xlBook = xlApp.Workbooks.Add\n    Set xlSheet = xlBook.Worksheets(1)\n    \n    ' 写入标题\n    xlSheet.Cells(1, 1).Value = \"CSTR反应器仿真结果\"\n    xlSheet.Cells(1, 1).Font.Bold = True\n    xlSheet.Cells(1, 1).Font.Size = 14\n    \n    ' 写入结果数据\n    xlSheet.Cells(3, 1).Value = \"参数\"\n    xlSheet.Cells(3, 2).Value = \"数值\"\n    xlSheet.Cells(3, 3).Value = \"单位\"\n    \n    xlSheet.Cells(4, 1).Value = \"反应器体积\"\n    xlSheet.Cells(4, 2).Value = AspenSim.Tree.FindNode(\"\\Data\\Blocks\\REACTOR\\Input\\VOL\").Value\n    xlSheet.Cells(4, 3).Value = \"m³\"\n    \n    xlSheet.Cells(5, 1).Value = \"反应温度\"\n    xlSheet.Cells(5, 2).Value = AspenSim.Tree.FindNode(\"\\Data\\Blocks\\REACTOR\\Input\\TEMP\").Value\n    xlSheet.Cells(5, 3).Value = \"°C\"\n    \n    xlSheet.Cells(6, 1).Value = \"产品流量\"\n    xlSheet.Cells(6, 2).Value = AspenSim.Tree.FindNode(\"\\Data\\Streams\\PRODUCT\\Output\\STR_MAIN\\TOTFLOW\\MIXED\").Value\n    xlSheet.Cells(6, 3).Value = \"kmol/hr\"\n    \n    ' 自动调整列宽\n    xlSheet.Columns.AutoFit\n    \n    MsgBox \"结果已导出到Excel！\"\n    \nEnd Sub",
+      "description": "Aspen Plus COM接口脚本，用于自动化CSTR反应器仿真和优化",
+      "difficulty": "hard",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "反应器设计图纸",
+      "type": "design",
+      "url": "https://github.com/example/reactor-design",
+      "description": "包含反应器机械图纸和工艺流程图",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "Aspen Plus仿真文件",
+      "type": "simulation",
+      "url": "https://github.com/example/aspen-cstr",
+      "description": "完整的Aspen Plus仿真模型文件",
+      "isPremium": true
+    },
+    {
+      "id": "resource-3",
+      "title": "动力学实验数据",
+      "type": "data",
+      "url": "https://data.example.com/kinetics",
+      "description": "反应动力学实验数据和参数估算",
+      "isPremium": true
+    },
+    {
+      "id": "resource-4",
+      "title": "CFD仿真教程",
+      "type": "tutorial",
+      "url": "https://tutorial.example.com/cfd",
+      "description": "FLUENT CFD仿真操作指南",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么软件基础？",
+      "answer": "需要掌握MATLAB编程、Aspen Plus仿真软件和基本的CFD操作。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何确定反应动力学参数？",
+      "answer": "通过实验数据拟合或文献调研获得活化能和指前因子等参数。",
+      "category": "技术方法"
+    },
+    {
+      "id": "faq-3",
+      "question": "反应器的传热如何设计？",
+      "answer": "根据反应热效应设计冷却或加热系统，确保温度控制在最优范围。",
+      "category": "设计要点"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "化工工程师",
+      "avatar": "👨‍🔬",
+      "rating": 5,
+      "comment": "项目很全面，从理论到仿真都有涉及，对工程设计很有帮助！",
+      "date": "2024-01-21",
+      "helpful": 43
+    },
+    {
+      "id": "review-2",
+      "userName": "过程工程师",
+      "avatar": "👩‍💼",
+      "rating": 5,
+      "comment": "Aspen Plus仿真部分很实用，学会了很多优化技巧。",
+      "date": "2024-01-17",
+      "helpful": 38
+    }
+  ],
+  "environment": {
+    "id": "env-5",
+    "name": "化工仿真环境",
+    "type": "hybrid",
+    "url": "https://sim.example.com/aspen",
+    "embedUrl": "https://cfd.example.com/fluent",
+    "authRequired": true,
+    "features": ["Aspen Plus", "MATLAB", "FLUENT", "AutoCAD"]
+  }
+}

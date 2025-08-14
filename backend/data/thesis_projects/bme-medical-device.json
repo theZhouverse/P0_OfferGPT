@@ -1,0 +1,218 @@
+{
+  "id": "bme-medical-device",
+  "title": "便携式心电监护设备设计与开发",
+  "type": "project",
+  "category": "生物医学工程",
+  "difficulty": "advanced",
+  "duration": "18-22周",
+  "provider": "生物医学工程学院",
+  "description": "设计并开发一款便携式心电监护设备，包括硬件电路设计、信号处理算法、移动应用开发和临床验证",
+  "tags": ["Arduino", "信号处理", "移动开发", "医疗器械", "生物信号", "机器学习"],
+  "features": ["硬件设计", "信号处理", "算法开发", "移动应用", "临床验证"],
+  "icon": "💓",
+  "participants": 892,
+  "rating": 4.9,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "originalPrice": 899,
+  "currentPrice": 699,
+  "environmentType": "hybrid",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "生物医学工程学院",
+    "type": "医疗器械工程师认证"
+  },
+  "prerequisites": ["生物医学信号处理", "电子电路设计", "嵌入式系统", "移动应用开发"],
+  "outcomes": [
+    "掌握医疗器械设计流程",
+    "熟练生物信号处理技术",
+    "理解医疗器械法规",
+    "获得产品开发能力"
+  ],
+  "majorRelevance": {
+    "生物医学工程": 98,
+    "电子工程": 90,
+    "计算机科学": 85,
+    "临床医学": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 380,
+  "skillLevel": {
+    "technical": 96,
+    "creative": 92,
+    "analytical": 94
+  },
+  "detailedDescription": "本项目旨在开发一款便携式心电监护设备，能够实时采集、处理和分析心电信号，并通过移动应用提供用户友好的界面。项目涵盖模拟前端设计、数字信号处理、嵌入式系统开发、移动应用开发、机器学习算法实现等多个技术领域。学生将学习医疗器械的完整开发流程，包括需求分析、系统设计、原型制作、算法验证、临床测试等。通过这个综合性项目，学生将全面掌握现代医疗器械的设计理论和工程实践技能。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "需求分析与系统设计",
+      "description": "分析用户需求，制定技术规格，完成系统架构设计",
+      "duration": "4周",
+      "tasks": [
+        "市场调研分析",
+        "用户需求定义",
+        "技术规格制定",
+        "系统架构设计"
+      ],
+      "resources": [
+        "医疗器械法规",
+        "心电图学基础",
+        "系统设计方法"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "硬件电路设计",
+      "description": "设计模拟前端电路和数字处理电路",
+      "duration": "6周",
+      "tasks": [
+        "模拟前端设计",
+        "ADC选型配置",
+        "微控制器电路",
+        "PCB布局设计"
+      ],
+      "resources": [
+        "模拟电路设计",
+        "PCB设计规范",
+        "医疗器械EMC"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "信号处理算法开发",
+      "description": "开发心电信号滤波、特征提取和分析算法",
+      "duration": "5周",
+      "tasks": [
+        "数字滤波器设计",
+        "QRS波检测算法",
+        "心率变异性分析",
+        "异常检测算法"
+      ],
+      "resources": [
+        "数字信号处理",
+        "生物医学信号分析",
+        "机器学习算法"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "嵌入式软件开发",
+      "description": "开发设备固件和通信协议",
+      "duration": "4周",
+      "tasks": [
+        "固件架构设计",
+        "实时信号处理",
+        "无线通信实现",
+        "电源管理优化"
+      ],
+      "resources": [
+        "嵌入式C编程",
+        "实时操作系统",
+        "无线通信协议"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-5",
+      "title": "移动应用开发与测试",
+      "description": "开发移动应用并进行系统集成测试",
+      "duration": "3周",
+      "tasks": [
+        "移动应用界面设计",
+        "数据可视化实现",
+        "云端数据同步",
+        "系统集成测试"
+      ],
+      "resources": [
+        "移动应用开发",
+        "用户界面设计",
+        "软件测试方法"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "心电信号处理MATLAB代码",
+      "language": "matlab",
+      "code": "function [processed_ecg, hr, hrv_metrics] = ECGSignalProcessing(raw_ecg, fs)\n% 心电信号处理主函数\n% 输入: raw_ecg - 原始心电信号\n%       fs - 采样频率 (Hz)\n% 输出: processed_ecg - 处理后的心电信号\n%       hr - 心率 (bpm)\n%       hrv_metrics - 心率变异性指标\n\n%% 参数设置\nif nargin < 2\n    fs = 1000;  % 默认采样频率1000Hz\nend\n\nfprintf('=== 心电信号处理分析 ===\\n');\nfprintf('信号长度: %.1f s\\n', length(raw_ecg)/fs);\nfprintf('采样频率: %d Hz\\n', fs);\n\n%% 1. 预处理 - 去除基线漂移和噪声\nfprintf('\\n=== 信号预处理 ===\\n');\n\n% 去除基线漂移（高通滤波，截止频率0.5Hz）\n[b_hp, a_hp] = butter(4, 0.5/(fs/2), 'high');\necg_hp = filtfilt(b_hp, a_hp, raw_ecg);\nfprintf('基线漂移去除完成\\n');\n\n% 去除高频噪声（低通滤波，截止频率40Hz）\n[b_lp, a_lp] = butter(4, 40/(fs/2), 'low');\necg_filtered = filtfilt(b_lp, a_lp, ecg_hp);\nfprintf('高频噪声滤除完成\\n');\n\n% 50Hz陷波滤波器（去除工频干扰）\n[b_notch, a_notch] = iirnotch(50/(fs/2), 50/(fs/2)/10);\nprocessed_ecg = filtfilt(b_notch, a_notch, ecg_filtered);\nfprintf('工频干扰去除完成\\n');\n\n%% 2. QRS波检测\nfprintf('\\n=== QRS波检测 ===\\n');\n\n% Pan-Tompkins算法实现\n[qrs_peaks, qrs_locs] = detectQRS(processed_ecg, fs);\nnum_beats = length(qrs_locs);\nfprintf('检测到QRS波: %d个\\n', num_beats);\n\nif num_beats < 2\n    warning('检测到的QRS波数量不足，无法进行后续分析');\n    hr = NaN;\n    hrv_metrics = struct();\n    return;\nend\n\n%% 3. 心率计算\nfprintf('\\n=== 心率分析 ===\\n');\n\n% 计算RR间期\nrr_intervals = diff(qrs_locs) / fs;  % 转换为秒\nrr_intervals_ms = rr_intervals * 1000;  % 转换为毫秒\n\n% 去除异常RR间期（基于统计方法）\n[rr_clean, outlier_idx] = removeRROutliers(rr_intervals_ms);\nfprintf('去除异常RR间期: %d个\\n', sum(outlier_idx));\n\n% 计算平均心率\nif ~isempty(rr_clean)\n    hr = 60000 / mean(rr_clean);  % bpm\n    fprintf('平均心率: %.1f bpm\\n', hr);\nelse\n    hr = NaN;\n    fprintf('无法计算心率\\n');\nend\n\n%% 4. 心率变异性分析\nfprintf('\\n=== 心率变异性分析 ===\\n');\n\nif length(rr_clean) >= 10\n    hrv_metrics = calculateHRVMetrics(rr_clean);\n    \n    fprintf('时域指标:\\n');\n    fprintf('  SDNN: %.2f ms\\n', hrv_metrics.SDNN);\n    fprintf('  RMSSD: %.2f ms\\n', hrv_metrics.RMSSD);\n    fprintf('  pNN50: %.2f%%\\n', hrv_metrics.pNN50);\n    \n    fprintf('频域指标:\\n');\n    fprintf('  VLF功率: %.2f ms²\\n', hrv_metrics.VLF_power);\n    fprintf('  LF功率: %.2f ms²\\n', hrv_metrics.LF_power);\n    fprintf('  HF功率: %.2f ms²\\n', hrv_metrics.HF_power);\n    fprintf('  LF/HF比值: %.2f\\n', hrv_metrics.LF_HF_ratio);\nelse\n    hrv_metrics = struct();\n    fprintf('RR间期数量不足，无法进行HRV分析\\n');\nend\n\n%% 5. 心律失常检测\nfprintf('\\n=== 心律失常检测 ===\\n');\n\n[arrhythmia_detected, arrhythmia_type] = detectArrhythmia(rr_clean, processed_ecg, qrs_locs, fs);\n\nif arrhythmia_detected\n    fprintf('检测到心律失常: %s\\n', arrhythmia_type);\nelse\n    fprintf('未检测到明显心律失常\\n');\nend\n\n%% 6. 信号质量评估\nfprintf('\\n=== 信号质量评估 ===\\n');\n\nsignal_quality = assessSignalQuality(processed_ecg, qrs_locs, fs);\nfprintf('信号质量评分: %.2f/10\\n', signal_quality);\n\nif signal_quality >= 8\n    fprintf('信号质量: 优秀\\n');\nelseif signal_quality >= 6\n    fprintf('信号质量: 良好\\n');\nelseif signal_quality >= 4\n    fprintf('信号质量: 一般\\n');\nelse\n    fprintf('信号质量: 较差\\n');\nend\n\n%% 7. 结果可视化\nplotECGResults(raw_ecg, processed_ecg, qrs_locs, rr_clean, hrv_metrics, fs);\n\nend\n\n%% QRS波检测函数（Pan-Tompkins算法）\nfunction [peaks, locs] = detectQRS(ecg, fs)\n\n% 带通滤波器 (5-15 Hz)\n[b_bp, a_bp] = butter(4, [5 15]/(fs/2), 'bandpass');\necg_bp = filtfilt(b_bp, a_bp, ecg);\n\n% 微分\necg_diff = diff(ecg_bp);\n\n% 平方\necg_squared = ecg_diff.^2;\n\n% 移动窗口积分\nwindow_size = round(0.15 * fs);  % 150ms窗口\necg_mwi = movmean(ecg_squared, window_size);\n\n% 自适应阈值检测\n[peaks, locs] = findpeaks(ecg_mwi, 'MinPeakHeight', 0.3*max(ecg_mwi), ...\n                          'MinPeakDistance', round(0.2*fs));\n\n% 在原始信号中精确定位QRS波峰\nfor i = 1:length(locs)\n    search_start = max(1, locs(i) - round(0.05*fs));\n    search_end = min(length(ecg), locs(i) + round(0.05*fs));\n    [~, local_max] = max(abs(ecg(search_start:search_end)));\n    locs(i) = search_start + local_max - 1;\nend\n\npeaks = ecg(locs);\n\nend\n\n%% 去除RR间期异常值\nfunction [rr_clean, outlier_idx] = removeRROutliers(rr_intervals)\n\n% 使用四分位数方法检测异常值\nQ1 = prctile(rr_intervals, 25);\nQ3 = prctile(rr_intervals, 75);\nIQR = Q3 - Q1;\n\n% 定义异常值范围\nlower_bound = Q1 - 1.5 * IQR;\nupper_bound = Q3 + 1.5 * IQR;\n\n% 标记异常值\noutlier_idx = (rr_intervals < lower_bound) | (rr_intervals > upper_bound);\n\n% 去除异常值\nrr_clean = rr_intervals(~outlier_idx);\n\n% 额外的生理学约束（RR间期应在300-2000ms之间）\nphysio_outliers = (rr_clean < 300) | (rr_clean > 2000);\nrr_clean = rr_clean(~physio_outliers);\n\nend\n\n%% 计算HRV指标\nfunction hrv_metrics = calculateHRVMetrics(rr_intervals)\n\n%% 时域指标\n% SDNN: RR间期标准差\nhrv_metrics.SDNN = std(rr_intervals);\n\n% RMSSD: 相邻RR间期差值的均方根\nrr_diff = diff(rr_intervals);\nhrv_metrics.RMSSD = sqrt(mean(rr_diff.^2));\n\n% pNN50: 相邻RR间期差值>50ms的百分比\nnn50 = sum(abs(rr_diff) > 50);\nhrv_metrics.pNN50 = (nn50 / length(rr_diff)) * 100;\n\n%% 频域指标\n% 重采样到4Hz\nfs_resample = 4;  % Hz\ntime_original = cumsum([0; rr_intervals(1:end-1)]) / 1000;  % 转换为秒\ntime_resample = 0:1/fs_resample:time_original(end);\n\n% 三次样条插值\nrr_interp = interp1(time_original, rr_intervals, time_resample, 'spline');\n\n% 去趋势\nrr_detrend = detrend(rr_interp);\n\n% 计算功率谱密度\n[psd, freq] = pwelch(rr_detrend, [], [], [], fs_resample);\n\n% 频段划分\nvlf_band = (freq >= 0.003) & (freq < 0.04);   % VLF: 0.003-0.04 Hz\nlf_band = (freq >= 0.04) & (freq < 0.15);     % LF: 0.04-0.15 Hz\nhf_band = (freq >= 0.15) & (freq < 0.4);      % HF: 0.15-0.4 Hz\n\n% 计算各频段功率\nhrv_metrics.VLF_power = trapz(freq(vlf_band), psd(vlf_band));\nhrv_metrics.LF_power = trapz(freq(lf_band), psd(lf_band));\nhrv_metrics.HF_power = trapz(freq(hf_band), psd(hf_band));\n\n% LF/HF比值\nhrv_metrics.LF_HF_ratio = hrv_metrics.LF_power / hrv_metrics.HF_power;\n\n% 总功率\nhrv_metrics.total_power = hrv_metrics.VLF_power + hrv_metrics.LF_power + hrv_metrics.HF_power;\n\nend\n\n%% 心律失常检测\nfunction [detected, arrhythmia_type] = detectArrhythmia(rr_intervals, ecg, qrs_locs, fs)\n\ndetected = false;\narrhythmia_type = 'Normal';\n\n% 心动过速检测 (HR > 100 bpm)\nmean_hr = 60000 / mean(rr_intervals);\nif mean_hr > 100\n    detected = true;\n    arrhythmia_type = 'Tachycardia';\n    return;\nend\n\n% 心动过缓检测 (HR < 60 bpm)\nif mean_hr < 60\n    detected = true;\n    arrhythmia_type = 'Bradycardia';\n    return;\nend\n\n% 房颤检测（基于RR间期不规律性）\nrr_variability = std(rr_intervals) / mean(rr_intervals);\nif rr_variability > 0.15  % 阈值可调整\n    detected = true;\n    arrhythmia_type = 'Atrial Fibrillation';\n    return;\nend\n\n% 室性早搏检测（基于QRS波形态）\nfor i = 2:length(qrs_locs)-1\n    % 提取QRS复合波\n    qrs_start = max(1, qrs_locs(i) - round(0.05*fs));\n    qrs_end = min(length(ecg), qrs_locs(i) + round(0.05*fs));\n    qrs_complex = ecg(qrs_start:qrs_end);\n    \n    % 检查QRS宽度（室性早搏通常QRS较宽）\n    qrs_width = length(qrs_complex) / fs * 1000;  % ms\n    if qrs_width > 120  % 120ms阈值\n        detected = true;\n        arrhythmia_type = 'Premature Ventricular Contraction';\n        return;\n    end\nend\n\nend\n\n%% 信号质量评估\nfunction quality_score = assessSignalQuality(ecg, qrs_locs, fs)\n\n% 初始化评分\nquality_score = 10;\n\n% 1. 信噪比评估\nsnr = calculateSNR(ecg, qrs_locs, fs);\nif snr < 10\n    quality_score = quality_score - 3;\nelseif snr < 20\n    quality_score = quality_score - 1;\nend\n\n% 2. QRS检测一致性\nrr_intervals = diff(qrs_locs) / fs * 1000;\nrr_cv = std(rr_intervals) / mean(rr_intervals);\nif rr_cv > 0.3\n    quality_score = quality_score - 2;\nelseif rr_cv > 0.2\n    quality_score = quality_score - 1;\nend\n\n% 3. 基线稳定性\nbaseline_drift = assessBaselineDrift(ecg, fs);\nif baseline_drift > 0.1\n    quality_score = quality_score - 2;\nelseif baseline_drift > 0.05\n    quality_score = quality_score - 1;\nend\n\n% 4. 伪迹检测\nartifact_ratio = detectArtifacts(ecg, fs);\nif artifact_ratio > 0.2\n    quality_score = quality_score - 3;\nelseif artifact_ratio > 0.1\n    quality_score = quality_score - 1;\nend\n\n% 确保评分在0-10范围内\nquality_score = max(0, min(10, quality_score));\n\nend\n\n%% 计算信噪比\nfunction snr = calculateSNR(ecg, qrs_locs, fs)\n\n% 提取QRS复合波作为信号\nsignal_power = 0;\nfor i = 1:length(qrs_locs)\n    qrs_start = max(1, qrs_locs(i) - round(0.05*fs));\n    qrs_end = min(length(ecg), qrs_locs(i) + round(0.05*fs));\n    qrs_segment = ecg(qrs_start:qrs_end);\n    signal_power = signal_power + mean(qrs_segment.^2);\nend\nsignal_power = signal_power / length(qrs_locs);\n\n% 提取噪声（T-P段）\nnoise_segments = [];\nfor i = 1:length(qrs_locs)-1\n    tp_start = qrs_locs(i) + round(0.2*fs);\n    tp_end = qrs_locs(i+1) - round(0.1*fs);\n    if tp_end > tp_start\n        noise_segments = [noise_segments; ecg(tp_start:tp_end)];\n    end\nend\n\nif ~isempty(noise_segments)\n    noise_power = mean(noise_segments.^2);\n    snr = 10 * log10(signal_power / noise_power);\nelse\n    snr = 20;  % 默认值\nend\n\nend\n\n%% 评估基线漂移\nfunction drift = assessBaselineDrift(ecg, fs)\n\n% 使用低通滤波器提取基线\n[b, a] = butter(4, 0.5/(fs/2), 'low');\nbaseline = filtfilt(b, a, ecg);\n\n% 计算基线变化幅度\ndrift = std(baseline) / std(ecg);\n\nend\n\n%% 检测伪迹\nfunction artifact_ratio = detectArtifacts(ecg, fs)\n\n% 检测饱和伪迹\nsaturation_threshold = 0.95 * max(abs(ecg));\nsaturated_samples = sum(abs(ecg) > saturation_threshold);\n\n% 检测突变伪迹\necg_diff = abs(diff(ecg));\nmotion_threshold = 5 * std(ecg_diff);\nmotion_artifacts = sum(ecg_diff > motion_threshold);\n\n% 计算伪迹比例\ntotal_artifacts = saturated_samples + motion_artifacts;\nartifact_ratio = total_artifacts / length(ecg);\n\nend\n\n%% 结果可视化\nfunction plotECGResults(raw_ecg, processed_ecg, qrs_locs, rr_intervals, hrv_metrics, fs)\n\nfigure('Position', [100, 100, 1400, 1000]);\n\n% 时间轴\nt_raw = (0:length(raw_ecg)-1) / fs;\nt_processed = (0:length(processed_ecg)-1) / fs;\n\n% 原始信号\nsubplot(3,3,1);\nplot(t_raw, raw_ecg, 'b-', 'LineWidth', 1);\ntitle('原始心电信号');\nxlabel('时间 (s)');\nylabel('幅值 (mV)');\ngrid on;\n\n% 处理后信号和QRS检测\nsubplot(3,3,2);\nplot(t_processed, processed_ecg, 'b-', 'LineWidth', 1);\nhold on;\nplot(qrs_locs/fs, processed_ecg(qrs_locs), 'ro', 'MarkerSize', 8, 'MarkerFaceColor', 'r');\ntitle('处理后信号与QRS检测');\nxlabel('时间 (s)');\nylabel('幅值 (mV)');\nlegend('ECG信号', 'QRS波', 'Location', 'best');\ngrid on;\n\n% RR间期时间序列\nsubplot(3,3,3);\nplot(1:length(rr_intervals), rr_intervals, 'g-o', 'LineWidth', 1.5);\ntitle('RR间期时间序列');\nxlabel('心跳序号');\nylabel('RR间期 (ms)');\ngrid on;\n\n% RR间期直方图\nsubplot(3,3,4);\nhist(rr_intervals, 20);\ntitle('RR间期分布');\nxlabel('RR间期 (ms)');\nylabel('频次');\ngrid on;\n\n% 心率变异性时域指标\nsubplot(3,3,5);\nif ~isempty(fieldnames(hrv_metrics))\n    bar([hrv_metrics.SDNN, hrv_metrics.RMSSD]);\n    set(gca, 'XTickLabel', {'SDNN', 'RMSSD'});\n    ylabel('时间 (ms)');\n    title('HRV时域指标');\nelse\n    text(0.5, 0.5, '数据不足', 'HorizontalAlignment', 'center');\n    title('HRV时域指标');\nend\ngrid on;\n\n% 心率变异性频域指标\nsubplot(3,3,6);\nif ~isempty(fieldnames(hrv_metrics)) && isfield(hrv_metrics, 'LF_power')\n    pie([hrv_metrics.VLF_power, hrv_metrics.LF_power, hrv_metrics.HF_power], ...\n        {'VLF', 'LF', 'HF'});\n    title('HRV频域功率分布');\nelse\n    text(0.5, 0.5, '数据不足', 'HorizontalAlignment', 'center');\n    title('HRV频域功率分布');\nend\n\n% Poincaré图\nsubplot(3,3,7);\nif length(rr_intervals) > 1\n    scatter(rr_intervals(1:end-1), rr_intervals(2:end), 'filled');\n    xlabel('RR(n) (ms)');\n    ylabel('RR(n+1) (ms)');\n    title('Poincaré图');\n    axis equal;\nelse\n    text(0.5, 0.5, '数据不足', 'HorizontalAlignment', 'center');\n    title('Poincaré图');\nend\ngrid on;\n\n% 心率趋势\nsubplot(3,3,8);\nif length(rr_intervals) > 1\n    hr_trend = 60000 ./ rr_intervals;\n    plot(1:length(hr_trend), hr_trend, 'r-', 'LineWidth', 1.5);\n    xlabel('心跳序号');\n    ylabel('瞬时心率 (bpm)');\n    title('心率趋势');\nelse\n    text(0.5, 0.5, '数据不足', 'HorizontalAlignment', 'center');\n    title('心率趋势');\nend\ngrid on;\n\n% 统计信息\nsubplot(3,3,9);\naxis off;\nif ~isempty(rr_intervals)\n    mean_hr = 60000 / mean(rr_intervals);\n    info_text = sprintf(['统计信息:\\n' ...\n                        '平均心率: %.1f bpm\\n' ...\n                        '心跳总数: %d\\n' ...\n                        '记录时长: %.1f s'], ...\n                       mean_hr, length(rr_intervals), length(processed_ecg)/fs);\nelse\n    info_text = '无有效数据';\nend\ntext(0.1, 0.8, info_text, 'FontSize', 12, 'VerticalAlignment', 'top');\n\nsgtitle('心电信号处理结果', 'FontSize', 16, 'FontWeight', 'bold');\n\nend\n\n%% 示例使用\n% 生成模拟心电信号\nfs = 1000;  % 采样频率\nduration = 30;  % 信号长度30秒\nt = 0:1/fs:duration-1/fs;\n\n% 模拟正常心电信号\nhr_bpm = 75;  % 心率75 bpm\nhr_hz = hr_bpm / 60;\n\n% 生成QRS复合波\nqrs_times = 0:1/hr_hz:duration;\nqrs_times = qrs_times(qrs_times < duration);\n\necg_signal = zeros(size(t));\nfor i = 1:length(qrs_times)\n    qrs_idx = round(qrs_times(i) * fs) + 1;\n    if qrs_idx <= length(t)\n        % 简化的QRS波形\n        qrs_width = round(0.1 * fs);\n        qrs_start = max(1, qrs_idx - qrs_width/2);\n        qrs_end = min(length(t), qrs_idx + qrs_width/2);\n        qrs_indices = qrs_start:qrs_end;\n        \n        % 生成QRS波形（简化为三角波）\n        qrs_shape = 1 - 2*abs((qrs_indices - qrs_idx) / (qrs_width/2));\n        qrs_shape(qrs_shape < 0) = 0;\n        \n        ecg_signal(qrs_indices) = qrs_signal(qrs_indices) + qrs_shape;\n    end\nend\n\n% 添加噪声和基线漂移\nnoise = 0.1 * randn(size(ecg_signal));\nbaseline_drift = 0.2 * sin(2*pi*0.1*t);\nraw_ecg = ecg_signal + noise + baseline_drift;\n\n% 运行心电信号处理\n[processed_ecg, hr, hrv_metrics] = ECGSignalProcessing(raw_ecg, fs);\n\n% 显示结果\nfprintf('\\n=== 处理结果总结 ===\\n');\nfprintf('检测心率: %.1f bpm\\n', hr);\nif ~isempty(fieldnames(hrv_metrics))\n    fprintf('SDNN: %.2f ms\\n', hrv_metrics.SDNN);\n    fprintf('RMSSD: %.2f ms\\n', hrv_metrics.RMSSD);\nend",
+      "description": "完整的心电信号处理MATLAB程序，包含滤波、QRS检测、心率分析和心率变异性计算",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "Arduino心电采集代码",
+      "language": "cpp",
+      "code": "/*\n * 便携式心电监护设备 - Arduino代码\n * 功能：心电信号采集、实时处理、无线传输\n * 硬件：Arduino Nano 33 BLE + AD8232心电前端\n */\n\n#include <ArduinoBLE.h>\n#include <Arduino_LSM9DS1.h>\n#include <SPI.h>\n#include <SD.h>\n\n// 硬件引脚定义\n#define ECG_INPUT A0        // 心电信号输入\n#define LO_PLUS 2          // 导联脱落检测+\n#define LO_MINUS 3         // 导联脱落检测-\n#define LED_STATUS 13      // 状态指示LED\n#define BUZZER_PIN 4       // 蜂鸣器\n#define BATTERY_PIN A1     // 电池电压检测\n#define SD_CS_PIN 10       // SD卡片选\n\n// 采样参数\n#define SAMPLING_RATE 1000     // 采样频率 1000Hz\n#define BUFFER_SIZE 1000       // 缓冲区大小\n#define WINDOW_SIZE 200        // 滑动窗口大小\n\n// 滤波器参数\n#define FILTER_ORDER 4\n#define NOTCH_FREQ 50         // 陷波频率 50Hz\n#define HIGHPASS_CUTOFF 0.5   // 高通截止频率\n#define LOWPASS_CUTOFF 40     // 低通截止频率\n\n// 心率检测参数\n#define QRS_THRESHOLD 512     // QRS检测阈值\n#define MIN_RR_INTERVAL 300   // 最小RR间期 (ms)\n#define MAX_RR_INTERVAL 2000  // 最大RR间期 (ms)\n\n// 全局变量\nint ecg_buffer[BUFFER_SIZE];\nint filtered_buffer[BUFFER_SIZE];\nint buffer_index = 0;\nbool buffer_full = false;\n\n// 心率检测变量\nunsigned long last_qrs_time = 0;\nint heart_rate = 0;\nint rr_intervals[10];\nint rr_index = 0;\nbool qrs_detected = false;\n\n// 滤波器变量\nfloat hp_filter_x[FILTER_ORDER + 1] = {0};\nfloat hp_filter_y[FILTER_ORDER + 1] = {0};\nfloat lp_filter_x[FILTER_ORDER + 1] = {0};\nfloat lp_filter_y[FILTER_ORDER + 1] = {0};\nfloat notch_filter_x[3] = {0};\nfloat notch_filter_y[3] = {0};\n\n// 滤波器系数（预计算）\nconst float hp_b[] = {0.9565, -3.8261, 5.7391, -3.8261, 0.9565};\nconst float hp_a[] = {1.0000, -3.8667, 5.6265, -3.6331, 0.8732};\n\nconst float lp_b[] = {0.0067, 0.0269, 0.0404, 0.0269, 0.0067};\nconst float lp_a[] = {1.0000, -2.3741, 2.3147, -1.0547, 0.1874};\n\nconst float notch_b[] = {0.9565, -1.9131, 0.9565};\nconst float notch_a[] = {1.0000, -1.9131, 0.9131};\n\n// BLE服务和特征\nBLEService ecgService(\"12345678-1234-1234-1234-123456789abc\");\nBLECharacteristic ecgCharacteristic(\"87654321-4321-4321-4321-cba987654321\", \n                                    BLERead | BLENotify, 20);\nBLECharacteristic heartRateCharacteristic(\"2A37\", BLERead | BLENotify, 2);\n\n// 系统状态\nenum SystemState {\n  INIT,\n  CALIBRATING,\n  MONITORING,\n  ERROR\n};\n\nSystemState current_state = INIT;\nbool leads_connected = false;\nfloat battery_voltage = 0;\n\n// 定时器变量\nunsigned long last_sample_time = 0;\nunsigned long last_ble_update = 0;\nunsigned long last_status_update = 0;\nunsigned long calibration_start_time = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  \n  // 初始化引脚\n  pinMode(ECG_INPUT, INPUT);\n  pinMode(LO_PLUS, INPUT);\n  pinMode(LO_MINUS, INPUT);\n  pinMode(LED_STATUS, OUTPUT);\n  pinMode(BUZZER_PIN, OUTPUT);\n  pinMode(BATTERY_PIN, INPUT);\n  \n  // 初始化SD卡\n  if (!SD.begin(SD_CS_PIN)) {\n    Serial.println(\"SD卡初始化失败\");\n  }\n  \n  // 初始化IMU（用于运动伪迹检测）\n  if (!IMU.begin()) {\n    Serial.println(\"IMU初始化失败\");\n  }\n  \n  // 初始化BLE\n  if (!BLE.begin()) {\n    Serial.println(\"BLE初始化失败\");\n    current_state = ERROR;\n    return;\n  }\n  \n  // 设置BLE\n  BLE.setLocalName(\"ECG Monitor\");\n  BLE.setAdvertisedService(ecgService);\n  ecgService.addCharacteristic(ecgCharacteristic);\n  ecgService.addCharacteristic(heartRateCharacteristic);\n  BLE.addService(ecgService);\n  BLE.advertise();\n  \n  Serial.println(\"心电监护设备启动完成\");\n  current_state = CALIBRATING;\n  calibration_start_time = millis();\n}\n\nvoid loop() {\n  unsigned long current_time = millis();\n  \n  // 状态机处理\n  switch (current_state) {\n    case INIT:\n      // 初始化已在setup()中完成\n      break;\n      \n    case CALIBRATING:\n      handleCalibration(current_time);\n      break;\n      \n    case MONITORING:\n      handleMonitoring(current_time);\n      break;\n      \n    case ERROR:\n      handleError(current_time);\n      break;\n  }\n  \n  // 定期更新系统状态\n  if (current_time - last_status_update >= 1000) {\n    updateSystemStatus();\n    last_status_update = current_time;\n  }\n  \n  // 处理BLE连接\n  BLE.poll();\n}\n\n// 校准处理\nvoid handleCalibration(unsigned long current_time) {\n  // 检查导联连接\n  checkLeadConnection();\n  \n  if (leads_connected) {\n    // 采集校准数据\n    if (current_time - last_sample_time >= 1) {  // 1ms采样间隔\n      int ecg_value = analogRead(ECG_INPUT);\n      \n      // 存储到缓冲区\n      ecg_buffer[buffer_index] = ecg_value;\n      buffer_index = (buffer_index + 1) % BUFFER_SIZE;\n      \n      if (buffer_index == 0) {\n        buffer_full = true;\n      }\n      \n      last_sample_time = current_time;\n    }\n    \n    // 校准完成条件：5秒且缓冲区已满\n    if (current_time - calibration_start_time >= 5000 && buffer_full) {\n      current_state = MONITORING;\n      Serial.println(\"校准完成，开始监护\");\n      playTone(1000, 200);  // 提示音\n    }\n  } else {\n    // 导联未连接，重置校准\n    calibration_start_time = current_time;\n    buffer_index = 0;\n    buffer_full = false;\n  }\n}\n\n// 监护处理\nvoid handleMonitoring(unsigned long current_time) {\n  // 检查导联连接\n  checkLeadConnection();\n  \n  if (!leads_connected) {\n    current_state = CALIBRATING;\n    calibration_start_time = current_time;\n    Serial.println(\"导联脱落，重新校准\");\n    return;\n  }\n  \n  // 心电信号采集\n  if (current_time - last_sample_time >= 1) {  // 1ms采样间隔\n    int ecg_value = analogRead(ECG_INPUT);\n    \n    // 实时滤波\n    int filtered_value = applyFilters(ecg_value);\n    \n    // 存储到缓冲区\n    ecg_buffer[buffer_index] = ecg_value;\n    filtered_buffer[buffer_index] = filtered_value;\n    buffer_index = (buffer_index + 1) % BUFFER_SIZE;\n    \n    // QRS检测\n    detectQRS(filtered_value, current_time);\n    \n    last_sample_time = current_time;\n  }\n  \n  // BLE数据传输\n  if (current_time - last_ble_update >= 10) {  // 100Hz传输频率\n    sendBLEData();\n    last_ble_update = current_time;\n  }\n  \n  // 数据记录到SD卡\n  logDataToSD(current_time);\n}\n\n// 错误处理\nvoid handleError(unsigned long current_time) {\n  // 错误指示\n  digitalWrite(LED_STATUS, (current_time / 500) % 2);  // 快速闪烁\n  \n  // 尝试恢复\n  if (current_time % 5000 == 0) {\n    current_state = INIT;\n    Serial.println(\"尝试系统恢复\");\n  }\n}\n\n// 检查导联连接\nvoid checkLeadConnection() {\n  bool lo_plus = digitalRead(LO_PLUS);\n  bool lo_minus = digitalRead(LO_MINUS);\n  \n  leads_connected = !lo_plus && !lo_minus;\n  \n  if (!leads_connected) {\n    Serial.println(\"导联脱落\");\n  }\n}\n\n// 应用数字滤波器\nint applyFilters(int input) {\n  float output = input;\n  \n  // 高通滤波器（去除基线漂移）\n  output = applyIIRFilter(output, hp_filter_x, hp_filter_y, hp_b, hp_a, FILTER_ORDER);\n  \n  // 低通滤波器（去除高频噪声）\n  output = applyIIRFilter(output, lp_filter_x, lp_filter_y, lp_b, lp_a, FILTER_ORDER);\n  \n  // 陷波滤波器（去除50Hz工频干扰）\n  output = applyIIRFilter(output, notch_filter_x, notch_filter_y, notch_b, notch_a, 2);\n  \n  return (int)output;\n}\n\n// IIR滤波器实现\nfloat applyIIRFilter(float input, float* x_buffer, float* y_buffer, \n                     const float* b_coeffs, const float* a_coeffs, int order) {\n  // 移位输入缓冲区\n  for (int i = order; i > 0; i--) {\n    x_buffer[i] = x_buffer[i-1];\n  }\n  x_buffer[0] = input;\n  \n  // 计算输出\n  float output = 0;\n  for (int i = 0; i <= order; i++) {\n    output += b_coeffs[i] * x_buffer[i];\n  }\n  for (int i = 1; i <= order; i++) {\n    output -= a_coeffs[i] * y_buffer[i];\n  }\n  \n  // 移位输出缓冲区\n  for (int i = order; i > 0; i--) {\n    y_buffer[i] = y_buffer[i-1];\n  }\n  y_buffer[0] = output;\n  \n  return output;\n}\n\n// QRS波检测\nvoid detectQRS(int filtered_value, unsigned long current_time) {\n  static int derivative_buffer[5] = {0};\n  static int squared_buffer[WINDOW_SIZE] = {0};\n  static int window_index = 0;\n  static int moving_average = 0;\n  static int threshold = QRS_THRESHOLD;\n  static bool refractory_period = false;\n  static unsigned long refractory_start = 0;\n  \n  // 微分\n  int derivative = filtered_value - derivative_buffer[4];\n  for (int i = 4; i > 0; i--) {\n    derivative_buffer[i] = derivative_buffer[i-1];\n  }\n  derivative_buffer[0] = filtered_value;\n  \n  // 平方\n  int squared = derivative * derivative / 1000;  // 缩放避免溢出\n  \n  // 移动窗口积分\n  moving_average -= squared_buffer[window_index];\n  squared_buffer[window_index] = squared;\n  moving_average += squared;\n  window_index = (window_index + 1) % WINDOW_SIZE;\n  \n  int mwi_output = moving_average / WINDOW_SIZE;\n  \n  // 不应期检查\n  if (refractory_period) {\n    if (current_time - refractory_start >= 200) {  // 200ms不应期\n      refractory_period = false;\n    } else {\n      return;\n    }\n  }\n  \n  // QRS检测\n  if (mwi_output > threshold && !qrs_detected) {\n    qrs_detected = true;\n    refractory_period = true;\n    refractory_start = current_time;\n    \n    // 计算心率\n    if (last_qrs_time > 0) {\n      unsigned long rr_interval = current_time - last_qrs_time;\n      \n      if (rr_interval >= MIN_RR_INTERVAL && rr_interval <= MAX_RR_INTERVAL) {\n        // 存储RR间期\n        rr_intervals[rr_index] = rr_interval;\n        rr_index = (rr_index + 1) % 10;\n        \n        // 计算平均心率\n        calculateHeartRate();\n      }\n    }\n    \n    last_qrs_time = current_time;\n    \n    // 自适应阈值\n    threshold = mwi_output * 0.6;\n    \n    Serial.print(\"QRS检测，心率: \");\n    Serial.println(heart_rate);\n  }\n  \n  // 重置QRS检测标志\n  if (mwi_output < threshold * 0.5) {\n    qrs_detected = false;\n  }\n}\n\n// 计算心率\nvoid calculateHeartRate() {\n  int valid_intervals = 0;\n  unsigned long total_interval = 0;\n  \n  for (int i = 0; i < 10; i++) {\n    if (rr_intervals[i] > 0) {\n      total_interval += rr_intervals[i];\n      valid_intervals++;\n    }\n  }\n  \n  if (valid_intervals > 0) {\n    unsigned long avg_interval = total_interval / valid_intervals;\n    heart_rate = 60000 / avg_interval;  // 转换为bpm\n    \n    // 心率范围检查\n    if (heart_rate < 40 || heart_rate > 200) {\n      heart_rate = 0;  // 无效心率\n    }\n  }\n}\n\n// 发送BLE数据\nvoid sendBLEData() {\n  if (BLE.connected()) {\n    // 发送心电数据\n    uint8_t ecg_data[20];\n    int data_index = (buffer_index - 10 + BUFFER_SIZE) % BUFFER_SIZE;\n    \n    for (int i = 0; i < 10; i++) {\n      int value = filtered_buffer[(data_index + i) % BUFFER_SIZE];\n      ecg_data[i*2] = value & 0xFF;\n      ecg_data[i*2 + 1] = (value >> 8) & 0xFF;\n    }\n    \n    ecgCharacteristic.writeValue(ecg_data, 20);\n    \n    // 发送心率数据\n    uint8_t hr_data[2];\n    hr_data[0] = 0;  // 标志位\n    hr_data[1] = heart_rate;\n    heartRateCharacteristic.writeValue(hr_data, 2);\n  }\n}\n\n// 记录数据到SD卡\nvoid logDataToSD(unsigned long current_time) {\n  static unsigned long last_log_time = 0;\n  \n  if (current_time - last_log_time >= 1000) {  // 每秒记录一次\n    File dataFile = SD.open(\"ecg_data.csv\", FILE_WRITE);\n    \n    if (dataFile) {\n      dataFile.print(current_time);\n      dataFile.print(\",\");\n      dataFile.print(heart_rate);\n      dataFile.print(\",\");\n      dataFile.print(battery_voltage);\n      dataFile.print(\",\");\n      dataFile.println(leads_connected ? 1 : 0);\n      dataFile.close();\n    }\n    \n    last_log_time = current_time;\n  }\n}\n\n// 更新系统状态\nvoid updateSystemStatus() {\n  // 读取电池电压\n  int battery_raw = analogRead(BATTERY_PIN);\n  battery_voltage = (battery_raw * 3.3 * 2) / 1024.0;  // 电压分压\n  \n  // 电池电量检查\n  if (battery_voltage < 3.0) {\n    Serial.println(\"电池电量低\");\n    playTone(2000, 100);\n  }\n  \n  // 状态LED指示\n  switch (current_state) {\n    case CALIBRATING:\n      digitalWrite(LED_STATUS, (millis() / 1000) % 2);  // 慢闪\n      break;\n    case MONITORING:\n      if (leads_connected) {\n        digitalWrite(LED_STATUS, HIGH);  // 常亮\n      } else {\n        digitalWrite(LED_STATUS, (millis() / 200) % 2);  // 快闪\n      }\n      break;\n    case ERROR:\n      digitalWrite(LED_STATUS, (millis() / 100) % 2);  // 极快闪\n      break;\n  }\n  \n  // 串口状态输出\n  Serial.print(\"状态: \");\n  Serial.print(current_state);\n  Serial.print(\", 心率: \");\n  Serial.print(heart_rate);\n  Serial.print(\", 电池: \");\n  Serial.print(battery_voltage);\n  Serial.print(\"V, 导联: \");\n  Serial.println(leads_connected ? \"连接\" : \"脱落\");\n}\n\n// 播放提示音\nvoid playTone(int frequency, int duration) {\n  tone(BUZZER_PIN, frequency, duration);\n}\n\n// 运动伪迹检测\nbool detectMotionArtifact() {\n  float x, y, z;\n  \n  if (IMU.accelerationAvailable()) {\n    IMU.readAcceleration(x, y, z);\n    \n    // 计算加速度幅值\n    float magnitude = sqrt(x*x + y*y + z*z);\n    \n    // 运动阈值检测\n    if (magnitude > 1.5) {  // 1.5g阈值\n      return true;\n    }\n  }\n  \n  return false;\n}\n\n// 心律失常检测\nvoid detectArrhythmia() {\n  static int hr_history[10] = {0};\n  static int hr_index = 0;\n  \n  // 存储心率历史\n  hr_history[hr_index] = heart_rate;\n  hr_index = (hr_index + 1) % 10;\n  \n  // 计算心率变异性\n  int hr_sum = 0;\n  int valid_count = 0;\n  \n  for (int i = 0; i < 10; i++) {\n    if (hr_history[i] > 0) {\n      hr_sum += hr_history[i];\n      valid_count++;\n    }\n  }\n  \n  if (valid_count >= 5) {\n    int avg_hr = hr_sum / valid_count;\n    \n    // 心动过速检测\n    if (avg_hr > 100) {\n      Serial.println(\"警告：心动过速\");\n      playTone(1500, 500);\n    }\n    \n    // 心动过缓检测\n    if (avg_hr < 60) {\n      Serial.println(\"警告：心动过缓\");\n      playTone(800, 500);\n    }\n  }\n}",
+      "description": "Arduino心电监护设备完整代码，包含信号采集、实时处理、QRS检测和无线传输",
+      "difficulty": "hard",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "硬件设计文件",
+      "type": "hardware",
+      "url": "https://github.com/example/ecg-hardware",
+      "description": "包含电路原理图、PCB设计和元器件清单",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "信号处理算法库",
+      "type": "software",
+      "url": "https://github.com/example/ecg-algorithms",
+      "description": "心电信号处理和分析算法实现",
+      "isPremium": true
+    },
+    {
+      "id": "resource-3",
+      "title": "移动应用开发指南",
+      "type": "documentation",
+      "url": "https://docs.example.com/mobile-app",
+      "description": "心电监护移动应用开发教程",
+      "isPremium": false
+    },
+    {
+      "id": "resource-4",
+      "title": "医疗器械法规标准",
+      "type": "documentation",
+      "url": "https://www.fda.gov/medical-devices",
+      "description": "医疗器械设计和认证相关法规",
+      "isPremium": false
+    }
+  ],
+  "mentorSupport": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "张教授",
+        "title": "生物医学工程博士",
+        "expertise": ["医疗器械设计", "生物信号处理"],
+        "rating": 4.9
+      },
+      {
+        "name": "李工程师",
+        "title": "医疗器械研发工程师",
+        "expertise": ["嵌入式系统", "产品开发"],
+        "rating": 4.8
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": "https://forum.example.com/bme-projects",
+    "discord": "https://discord.gg/bme-community",
+    "studyGroups": 15
+  }
+}

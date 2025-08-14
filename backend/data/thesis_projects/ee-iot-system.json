@@ -1,0 +1,227 @@
+{
+  "id": "ee-iot-system",
+  "title": "基于LoRa的智能农业监测系统",
+  "type": "project",
+  "category": "电子工程",
+  "difficulty": "advanced",
+  "duration": "14-18周",
+  "provider": "电子工程学院",
+  "description": "设计并实现一个基于LoRa通信技术的智能农业环境监测系统，包括传感器节点、网关设备和云端数据平台",
+  "tags": ["LoRa", "STM32", "传感器", "PCB设计", "云平台", "数据分析"],
+  "features": ["无线通信", "环境监测", "数据采集", "远程控制", "智能分析"],
+  "icon": "🌱",
+  "participants": 1567,
+  "rating": 4.8,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "originalPrice": 799,
+  "currentPrice": 599,
+  "environmentType": "hybrid",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "电子工程学院",
+    "type": "物联网工程师认证"
+  },
+  "prerequisites": ["电路分析", "单片机原理", "C语言编程", "数字电路"],
+  "outcomes": [
+    "掌握LoRa通信技术",
+    "熟练进行PCB设计",
+    "理解物联网系统架构",
+    "获得嵌入式开发能力"
+  ],
+  "majorRelevance": {
+    "电子工程": 98,
+    "通信工程": 95,
+    "自动化": 90,
+    "计算机科学与技术": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 280,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 85,
+    "analytical": 90
+  },
+  "detailedDescription": "本项目旨在开发一套完整的智能农业监测解决方案。系统采用LoRa长距离低功耗通信技术，实现大范围农田环境数据的实时采集和传输。硬件部分包括基于STM32的传感器节点设计、LoRa网关开发和PCB电路板设计。软件部分涵盖嵌入式固件开发、云端数据处理平台和移动端监控应用。通过这个项目，学生将全面掌握物联网系统的设计与实现，从硬件电路到软件平台的完整技术栈。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "系统需求分析与方案设计",
+      "description": "分析智能农业监测需求，设计系统整体架构和通信方案",
+      "duration": "3周",
+      "tasks": [
+        "需求调研分析",
+        "系统架构设计",
+        "通信协议选择",
+        "硬件方案设计"
+      ],
+      "resources": [
+        "物联网系统设计",
+        "LoRa技术原理",
+        "农业监测需求分析"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "硬件电路设计与实现",
+      "description": "设计传感器节点和网关设备的硬件电路，完成PCB设计",
+      "duration": "6周",
+      "tasks": [
+        "传感器接口电路设计",
+        "LoRa通信模块集成",
+        "电源管理电路设计",
+        "PCB布局布线"
+      ],
+      "resources": [
+        "Altium Designer教程",
+        "PCB设计规范",
+        "电路仿真分析"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "嵌入式软件开发",
+      "description": "开发传感器节点和网关的嵌入式固件程序",
+      "duration": "5周",
+      "tasks": [
+        "STM32固件开发",
+        "传感器数据采集",
+        "LoRa通信协议实现",
+        "低功耗优化"
+      ],
+      "resources": [
+        "STM32开发指南",
+        "嵌入式C编程",
+        "LoRa协议栈"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "云端平台与应用开发",
+      "description": "开发数据处理平台和移动监控应用",
+      "duration": "4周",
+      "tasks": [
+        "云端数据平台搭建",
+        "数据分析算法实现",
+        "移动应用开发",
+        "系统集成测试"
+      ],
+      "resources": [
+        "云平台开发",
+        "移动应用开发",
+        "数据分析方法"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "LoRa传感器节点固件",
+      "language": "c",
+      "code": "#include \"stm32f1xx_hal.h\"\n#include \"sx1276.h\"\n#include \"sensors.h\"\n\n// 传感器数据结构\ntypedef struct {\n    uint16_t node_id;\n    float temperature;\n    float humidity;\n    float soil_moisture;\n    uint16_t light_intensity;\n    uint8_t battery_level;\n    uint32_t timestamp;\n} sensor_data_t;\n\n// LoRa配置参数\n#define LORA_FREQUENCY          470000000  // 470MHz\n#define LORA_TX_POWER           14         // 14dBm\n#define LORA_BANDWIDTH          0          // 125kHz\n#define LORA_SPREADING_FACTOR   7\n#define LORA_CODING_RATE        1\n\n// 全局变量\nsensor_data_t sensor_data;\nSX1276_t lora_module;\n\nvoid system_init(void) {\n    // 系统时钟配置\n    HAL_Init();\n    SystemClock_Config();\n    \n    // GPIO初始化\n    MX_GPIO_Init();\n    MX_SPI1_Init();\n    MX_USART1_UART_Init();\n    \n    // LoRa模块初始化\n    SX1276_init(&lora_module, LORA_FREQUENCY, LORA_TX_POWER,\n                LORA_BANDWIDTH, LORA_SPREADING_FACTOR, LORA_CODING_RATE);\n    \n    // 传感器初始化\n    sensors_init();\n    \n    printf(\"Smart Agriculture Node Initialized\\r\\n\");\n}\n\nvoid collect_sensor_data(void) {\n    sensor_data.node_id = 0x0001;\n    sensor_data.temperature = read_temperature();\n    sensor_data.humidity = read_humidity();\n    sensor_data.soil_moisture = read_soil_moisture();\n    sensor_data.light_intensity = read_light_intensity();\n    sensor_data.battery_level = read_battery_level();\n    sensor_data.timestamp = HAL_GetTick();\n    \n    printf(\"Data collected: T=%.1f°C, H=%.1f%%, SM=%.1f%%, L=%d\\r\\n\",\n           sensor_data.temperature, sensor_data.humidity,\n           sensor_data.soil_moisture, sensor_data.light_intensity);\n}\n\nvoid transmit_data(void) {\n    uint8_t tx_buffer[sizeof(sensor_data_t)];\n    memcpy(tx_buffer, &sensor_data, sizeof(sensor_data_t));\n    \n    // 发送数据\n    if (SX1276_transmit(&lora_module, tx_buffer, sizeof(sensor_data_t), 5000) == SX1276_OK) {\n        printf(\"Data transmitted successfully\\r\\n\");\n        HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_SET);\n        HAL_Delay(100);\n        HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_RESET);\n    } else {\n        printf(\"Transmission failed\\r\\n\");\n    }\n}\n\nvoid enter_sleep_mode(void) {\n    // 关闭外设以节省功耗\n    sensors_power_down();\n    SX1276_sleep(&lora_module);\n    \n    // 配置唤醒定时器（30分钟）\n    HAL_RTCEx_SetWakeUpTimer(&hrtc, 1800, RTC_WAKEUPCLOCK_CK_SPRE_16BITS);\n    \n    // 进入停止模式\n    HAL_PWR_EnterSTOPMode(PWR_LOWPOWERREGULATOR_ON, PWR_STOPENTRY_WFI);\n}\n\nint main(void) {\n    system_init();\n    \n    while (1) {\n        // 采集传感器数据\n        collect_sensor_data();\n        \n        // 发送数据\n        transmit_data();\n        \n        // 进入低功耗模式\n        enter_sleep_mode();\n        \n        // 系统唤醒后重新初始化时钟\n        SystemClock_Config();\n    }\n}",
+      "description": "基于STM32的LoRa传感器节点固件，实现数据采集和无线传输",
+      "difficulty": "hard",
+      "runnable": false
+    },
+    {
+      "id": "example-2",
+      "title": "LoRa网关数据处理",
+      "language": "python",
+      "code": "import serial\nimport json\nimport struct\nimport time\nimport requests\nfrom datetime import datetime\nimport sqlite3\nimport logging\n\n# 配置日志\nlogging.basicConfig(level=logging.INFO)\nlogger = logging.getLogger(__name__)\n\nclass LoRaGateway:\n    def __init__(self, serial_port='/dev/ttyUSB0', baud_rate=115200):\n        self.serial_port = serial_port\n        self.baud_rate = baud_rate\n        self.ser = None\n        self.cloud_url = 'https://api.smartfarm.com/data'\n        self.api_key = 'your_api_key_here'\n        \n        # 初始化本地数据库\n        self.init_database()\n        \n    def init_database(self):\n        \"\"\"初始化本地SQLite数据库\"\"\"\n        self.conn = sqlite3.connect('sensor_data.db')\n        cursor = self.conn.cursor()\n        cursor.execute('''\n            CREATE TABLE IF NOT EXISTS sensor_readings (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                node_id INTEGER,\n                temperature REAL,\n                humidity REAL,\n                soil_moisture REAL,\n                light_intensity INTEGER,\n                battery_level INTEGER,\n                timestamp INTEGER,\n                received_at DATETIME DEFAULT CURRENT_TIMESTAMP,\n                uploaded BOOLEAN DEFAULT FALSE\n            )\n        ''')\n        self.conn.commit()\n        \n    def connect_serial(self):\n        \"\"\"连接串口\"\"\"\n        try:\n            self.ser = serial.Serial(self.serial_port, self.baud_rate, timeout=1)\n            logger.info(f\"Connected to {self.serial_port}\")\n            return True\n        except Exception as e:\n            logger.error(f\"Failed to connect to serial port: {e}\")\n            return False\n            \n    def parse_sensor_data(self, raw_data):\n        \"\"\"解析传感器数据\"\"\"\n        try:\n            # 假设数据格式：node_id(2) + temp(4) + hum(4) + soil(4) + light(2) + battery(1) + timestamp(4)\n            if len(raw_data) >= 21:\n                data = struct.unpack('<HfffHBL', raw_data[:21])\n                return {\n                    'node_id': data[0],\n                    'temperature': round(data[1], 2),\n                    'humidity': round(data[2], 2),\n                    'soil_moisture': round(data[3], 2),\n                    'light_intensity': data[4],\n                    'battery_level': data[5],\n                    'timestamp': data[6]\n                }\n        except Exception as e:\n            logger.error(f\"Failed to parse sensor data: {e}\")\n        return None\n        \n    def store_data_locally(self, data):\n        \"\"\"存储数据到本地数据库\"\"\"\n        try:\n            cursor = self.conn.cursor()\n            cursor.execute('''\n                INSERT INTO sensor_readings \n                (node_id, temperature, humidity, soil_moisture, \n                 light_intensity, battery_level, timestamp)\n                VALUES (?, ?, ?, ?, ?, ?, ?)\n            ''', (\n                data['node_id'], data['temperature'], data['humidity'],\n                data['soil_moisture'], data['light_intensity'],\n                data['battery_level'], data['timestamp']\n            ))\n            self.conn.commit()\n            logger.info(f\"Data stored locally for node {data['node_id']}\")\n            return cursor.lastrowid\n        except Exception as e:\n            logger.error(f\"Failed to store data locally: {e}\")\n            return None\n            \n    def upload_to_cloud(self, data):\n        \"\"\"上传数据到云端\"\"\"\n        try:\n            headers = {\n                'Content-Type': 'application/json',\n                'Authorization': f'Bearer {self.api_key}'\n            }\n            \n            payload = {\n                'device_id': f\"node_{data['node_id']:04d}\",\n                'measurements': data,\n                'received_at': datetime.now().isoformat()\n            }\n            \n            response = requests.post(\n                self.cloud_url, \n                json=payload, \n                headers=headers, \n                timeout=10\n            )\n            \n            if response.status_code == 200:\n                logger.info(f\"Data uploaded successfully for node {data['node_id']}\")\n                return True\n            else:\n                logger.error(f\"Upload failed: {response.status_code}\")\n                return False\n                \n        except Exception as e:\n            logger.error(f\"Failed to upload data: {e}\")\n            return False\n            \n    def process_data(self, data):\n        \"\"\"处理接收到的数据\"\"\"\n        # 数据验证\n        if self.validate_data(data):\n            # 存储到本地\n            record_id = self.store_data_locally(data)\n            \n            # 尝试上传到云端\n            if self.upload_to_cloud(data) and record_id:\n                # 标记为已上传\n                cursor = self.conn.cursor()\n                cursor.execute(\n                    'UPDATE sensor_readings SET uploaded = TRUE WHERE id = ?',\n                    (record_id,)\n                )\n                self.conn.commit()\n                \n            # 检查异常值并发送告警\n            self.check_alerts(data)\n            \n    def validate_data(self, data):\n        \"\"\"验证数据有效性\"\"\"\n        if not data:\n            return False\n            \n        # 温度范围检查\n        if not (-40 <= data['temperature'] <= 80):\n            logger.warning(f\"Temperature out of range: {data['temperature']}\")\n            return False\n            \n        # 湿度范围检查\n        if not (0 <= data['humidity'] <= 100):\n            logger.warning(f\"Humidity out of range: {data['humidity']}\")\n            return False\n            \n        return True\n        \n    def check_alerts(self, data):\n        \"\"\"检查告警条件\"\"\"\n        alerts = []\n        \n        # 温度告警\n        if data['temperature'] > 35 or data['temperature'] < 5:\n            alerts.append(f\"Temperature alert: {data['temperature']}°C\")\n            \n        # 土壤湿度告警\n        if data['soil_moisture'] < 20:\n            alerts.append(f\"Low soil moisture: {data['soil_moisture']}%\")\n            \n        # 电池电量告警\n        if data['battery_level'] < 20:\n            alerts.append(f\"Low battery: {data['battery_level']}%\")\n            \n        # 发送告警\n        for alert in alerts:\n            logger.warning(f\"ALERT - Node {data['node_id']}: {alert}\")\n            self.send_alert_notification(data['node_id'], alert)\n            \n    def send_alert_notification(self, node_id, message):\n        \"\"\"发送告警通知\"\"\"\n        # 这里可以集成短信、邮件或推送通知\n        logger.info(f\"Alert notification sent for node {node_id}: {message}\")\n        \n    def run(self):\n        \"\"\"运行网关主循环\"\"\"\n        if not self.connect_serial():\n            return\n            \n        logger.info(\"LoRa Gateway started\")\n        \n        try:\n            while True:\n                if self.ser.in_waiting > 0:\n                    # 读取串口数据\n                    raw_data = self.ser.read(self.ser.in_waiting)\n                    \n                    # 解析数据\n                    sensor_data = self.parse_sensor_data(raw_data)\n                    \n                    if sensor_data:\n                        logger.info(f\"Received data from node {sensor_data['node_id']}\")\n                        self.process_data(sensor_data)\n                        \n                time.sleep(0.1)\n                \n        except KeyboardInterrupt:\n            logger.info(\"Gateway stopped by user\")\n        except Exception as e:\n            logger.error(f\"Gateway error: {e}\")\n        finally:\n            if self.ser:\n                self.ser.close()\n            self.conn.close()\n\nif __name__ == '__main__':\n    gateway = LoRaGateway()\n    gateway.run()",
+      "description": "Python实现的LoRa网关程序，负责数据接收、处理和云端上传",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "硬件设计文件",
+      "type": "hardware",
+      "url": "https://github.com/example/lora-agriculture-hardware",
+      "description": "包含原理图、PCB文件和BOM清单",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "固件源码",
+      "type": "code",
+      "url": "https://github.com/example/lora-agriculture-firmware",
+      "description": "STM32固件源码和开发工具链",
+      "isPremium": true
+    },
+    {
+      "id": "resource-3",
+      "title": "云端平台",
+      "type": "platform",
+      "url": "https://cloud.smartfarm.com",
+      "description": "数据可视化和分析平台",
+      "isPremium": true
+    },
+    {
+      "id": "resource-4",
+      "title": "开发板套件",
+      "type": "hardware",
+      "url": "https://shop.example.com/lora-dev-kit",
+      "description": "包含STM32开发板、LoRa模块和传感器",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么硬件基础？",
+      "answer": "需要掌握基本的电路分析、单片机编程和PCB设计知识。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "LoRa通信距离有多远？",
+      "answer": "在开阔环境下可达10-15公里，实际应用中通常为2-5公里。",
+      "category": "技术问题"
+    },
+    {
+      "id": "faq-3",
+      "question": "系统功耗如何？",
+      "answer": "采用低功耗设计，传感器节点可使用电池供电6-12个月。",
+      "category": "技术问题"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "物联网工程师",
+      "avatar": "👨‍🔧",
+      "rating": 5,
+      "comment": "项目很有实用价值，学到了完整的物联网系统开发流程，现在在做智慧农业项目！",
+      "date": "2024-01-18",
+      "helpful": 45
+    },
+    {
+      "id": "review-2",
+      "userName": "硬件工程师",
+      "avatar": "👩‍🔧",
+      "rating": 5,
+      "comment": "PCB设计部分很详细，LoRa通信稳定可靠，学会了很多实用技巧。",
+      "date": "2024-01-15",
+      "helpful": 32
+    }
+  ],
+  "environment": {
+    "id": "env-2",
+    "name": "物联网开发环境",
+    "type": "hybrid",
+    "url": "https://iot.example.com/dev-env",
+    "embedUrl": "https://ide.example.com/iot-workspace",
+    "authRequired": true,
+    "features": ["Keil MDK", "Altium Designer", "仿真器", "硬件调试"]
+  }
+}

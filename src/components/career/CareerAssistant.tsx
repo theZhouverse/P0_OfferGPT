@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { User } from '../../types';
 
@@ -48,6 +48,10 @@ interface ValuableSkill {
 const CareerAssistant: React.FC<CareerAssistantProps> = ({ user, onCareerSelect }) => {
   const [selectedCareer, setSelectedCareer] = useState<string>('');
   const [activeTab, setActiveTab] = useState('overview');
+  const [careerOptions, setCareerOptions] = useState<CareerOption[]>([]);
+  const [valuableSkills, setValuableSkills] = useState<ValuableSkill[]>([]);
+  const [marketTrends, setMarketTrends] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
 
   // 模拟用户信息
   const userInfo = {
@@ -58,45 +62,54 @@ const CareerAssistant: React.FC<CareerAssistantProps> = ({ user, onCareerSelect 
     interests: ['前端开发', '数据分析', '人工智能']
   };
 
-  // 职业选项数据
-  const careerOptions: CareerOption[] = [
-    {
-      id: 'frontend',
-      title: 'Web前端开发工程师',
-      description: '负责网站和应用的用户界面开发，创造优秀的用户体验',
-      requirements: ['HTML/CSS/JavaScript', 'React/Vue框架', '响应式设计', '前端工程化'],
-      prospects: '随着移动互联网发展，前端开发需求持续增长，职业发展路径清晰',
-      averageSalary: '12-25K',
-      icon: '💻',
-      color: 'blue',
-      matchScore: 92,
-      gaps: ['缺少实际项目经验', '对前端工程化工具不够熟悉', '需要提升设计审美能力']
-    },
-    {
-      id: 'miniprogram',
-      title: '小程序开发工程师',
-      description: '专注于微信小程序、支付宝小程序等移动端应用开发',
-      requirements: ['小程序框架', 'JavaScript', '移动端适配', 'API接口对接'],
-      prospects: '小程序生态持续繁荣，企业数字化转型的重要岗位',
-      averageSalary: '10-20K',
-      icon: '📱',
-      color: 'green',
-      matchScore: 85,
-      gaps: ['小程序开发经验不足', '对移动端性能优化了解有限', '缺少商业项目实战']
-    },
-    {
-      id: 'testing',
-      title: '软件测试工程师',
-      description: '确保软件质量，设计测试方案，执行测试用例',
-      requirements: ['测试理论', '自动化测试', 'Bug管理', '性能测试'],
-      prospects: '软件质量要求提升，测试工程师需求稳定增长',
-      averageSalary: '8-18K',
-      icon: '🔍',
-      color: 'purple',
-      matchScore: 78,
-      gaps: ['自动化测试工具使用不熟练', '性能测试经验缺乏', '测试用例设计能力待提升']
-    }
-  ];
+  // 获取职业数据
+  useEffect(() => {
+    const fetchCareerData = async () => {
+      try {
+        setLoading(true);
+        
+        // 获取职业选项
+        const careerResponse = await fetch('http://localhost:5000/api/career/options');
+        const careerData = await careerResponse.json();
+        setCareerOptions(careerData);
+        
+        // 获取有价值技能
+        const skillsResponse = await fetch('http://localhost:5000/api/career/skills');
+        const skillsData = await skillsResponse.json();
+        setValuableSkills(skillsData);
+        
+        // 获取市场趋势
+        const trendsResponse = await fetch('http://localhost:5000/api/career/trends');
+        const trendsData = await trendsResponse.json();
+        setMarketTrends(trendsData);
+        
+      } catch (error) {
+        console.error('获取职业数据失败:', error);
+        // 使用默认数据作为后备
+        setCareerOptions([
+          {
+            id: 'frontend',
+            title: 'Web前端开发工程师',
+            description: '负责网站和应用的用户界面开发，创造优秀的用户体验',
+            requirements: ['HTML/CSS/JavaScript', 'React/Vue框架', '响应式设计', '前端工程化'],
+            prospects: '随着移动互联网发展，前端开发需求持续增长，职业发展路径清晰',
+            averageSalary: '12-25K',
+            icon: '💻',
+            color: 'blue',
+            matchScore: 92,
+            gaps: ['缺少实际项目经验', '对前端工程化工具不够熟悉', '需要提升设计审美能力']
+          }
+        ]);
+        setValuableSkills([
+          { rank: 1, skill: 'AI/机器学习', salaryBonus: '+40%', demandGrowth: '+156%', color: 'red' }
+        ]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    fetchCareerData();
+  }, []);
 
   // HR真相数据
   const hrInsights: HRInsight[] = [
@@ -152,14 +165,17 @@ const CareerAssistant: React.FC<CareerAssistantProps> = ({ user, onCareerSelect 
     }
   ];
 
-  // 最值钱技能数据
-  const valuableSkills: ValuableSkill[] = [
-    { rank: 1, skill: 'AI/机器学习', salaryBonus: '+40%', demandGrowth: '+156%', color: 'red' },
-    { rank: 2, skill: '云计算架构', salaryBonus: '+35%', demandGrowth: '+128%', color: 'blue' },
-    { rank: 3, skill: '数据分析', salaryBonus: '+30%', demandGrowth: '+98%', color: 'green' },
-    { rank: 4, skill: '产品思维', salaryBonus: '+25%', demandGrowth: '+87%', color: 'purple' },
-    { rank: 5, skill: '全栈开发', salaryBonus: '+20%', demandGrowth: '+76%', color: 'orange' }
-  ];
+  // 加载状态处理
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">正在加载职业数据...</p>
+        </div>
+      </div>
+    );
+  }
 
   const selectedCareerData = careerOptions.find(career => career.id === selectedCareer);
 

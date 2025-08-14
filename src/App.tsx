@@ -11,8 +11,7 @@ import ResumeUpload from './components/resume/ResumeUpload';
 import ResumeEditor from './components/resume/ResumeEditor';
 import ResumeAnalysis from './components/resume/ResumeAnalysis';
 import AnalysisReport from './components/analysis/AnalysisReport';
-import PracticeSpace from './components/practice/PracticeSpace';
-import PracticeDetail from './components/practice/PracticeDetail';
+import DynamicPracticeRoutes from './components/practice/DynamicPracticeRoutes';
 import ThesisInspiration from './components/thesis/ThesisInspiration';
 import ThesisDetail from './components/thesis/ThesisDetail';
 import JobNavigation from './components/career/JobNavigation';
@@ -29,10 +28,11 @@ function App() {
   const [unlockedFeatures, setUnlockedFeatures] = useState<string[]>([]);
   const [initialRoute, setInitialRoute] = useState('/profile'); // 添加初始路由状态
 
-  // 检查是否是从长首页跳转过来的
+  // 检查是否是从长首页跳转过来的，或者直接访问特定路由
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
     const fromLanding = urlParams.get('from') === 'landing';
+    const currentPath = window.location.pathname;
     
     if (fromLanding) {
       // 如果是从长首页跳转过来的，设置标记并显示二维码页面
@@ -40,6 +40,18 @@ function App() {
       setCurrentView('qr-login');
       // 清除URL参数，避免刷新时重复处理
       window.history.replaceState({}, document.title, window.location.pathname);
+    } else if (currentPath !== '/' && currentPath !== '/login') {
+      // 如果用户直接访问特定路由（不是首页或登录页），直接进入主应用
+      setCurrentView('main-app');
+      // 清除初始路由，避免重定向
+      setInitialRoute('');
+      // 模拟一个默认用户，避免需要登录
+        setUser({
+          name: '访客用户',
+          email: 'guest@example.com',
+          avatar: '',
+          university: '访客大学'
+        });
     }
   }, []);
 
@@ -129,8 +141,7 @@ function App() {
           } />
           <Route path="/resume" element={<ResumeWorkshop user={user} onAnalysisComplete={handleAnalysisComplete} onUnlockFeatures={handleUnlockFeatures} />} />
           <Route path="/analysis" element={<ResumeAnalysis />} />
-          <Route path="/practice" element={<PracticeSpace />} />
-          <Route path="/practice/detail/:projectId" element={<PracticeDetail />} />
+          <Route path="/practice/*" element={<DynamicPracticeRoutes />} />
           <Route path="/thesis" element={<ThesisInspiration />} />
           <Route path="/thesis/detail/:projectId" element={<ThesisDetail />} />
           <Route path="/job-navigation" element={<JobNavigation user={user} />} />

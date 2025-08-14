@@ -1,0 +1,50 @@
+{
+  "id": "multimodal-ai",
+  "title": "多模态AI创作平台开发",
+  "type": "project",
+  "category": "🎨 AI创作hhhh",
+  "difficulty": "intermediate",
+  "duration": "8周",
+  "provider": "创意科技学院",
+  "description": "整合文本、图像、音频AI能力，打造全能创作工具，适合内容创作者和开发者",
+  "tags": ["React", "Python", "FastAPI", "PostgreSQL", "Redis", "WebSocket"],
+  "features": [
+    "模板库丰富",
+    "实时预览",
+    "云端存储",
+    "团队协作",
+    "版权保护"
+  ],
+  "icon": "🎨",
+  "participants": 1756,
+  "rating": 4.8,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": false,
+  "isFree": false,
+  "originalPrice": 1599,
+  "currentPrice": 1199,
+  "environmentType": "browser",
+  "learningMode": "collaborative",
+  "certification": {
+    "available": true,
+    "provider": "创意科技学院",
+    "type": "多模态AI创作认证"
+  },
+  "prerequisites": ["前端开发基础", "Python编程", "API设计经验"],
+  "outcomes": [
+    "开发完整的AI创作平台",
+    "掌握多种AI模型的使用",
+    "理解创作工具的产品逻辑",
+    "具备AI产品设计能力",
+    "获得创作平台项目经验"
+  ],
+  "majorRelevance": {
+    "计算机科学": 85,
+    "数字媒体": 95,
+    "艺术设计": 90,
+    "产品设计": 88
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 128
+}

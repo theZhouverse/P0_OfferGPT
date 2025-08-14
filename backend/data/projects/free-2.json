@@ -1,0 +1,226 @@
+{
+  "id": "free-2",
+  "title": "智能图书推荐系统",
+  "type": "project",
+  "category": "AI技术",
+  "difficulty": "advanced",
+  "duration": "6-8周",
+  "provider": "AI技术学院",
+  "description": "基于机器学习的图书推荐系统，使用协同过滤和内容过滤算法",
+  "tags": ["Python", "Scikit-learn", "Flask", "MySQL"],
+  "features": ["推荐算法", "用户画像", "数据可视化", "API接口"],
+  "icon": "📚",
+  "participants": 1245,
+  "rating": 4.6,
+  "hotness": 88,
+  "isNew": false,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "self-paced",
+  "certification": {
+    "available": true,
+    "provider": "AI技术学院",
+    "type": "机器学习项目认证"
+  },
+  "prerequisites": ["Python基础", "机器学习概念"],
+  "outcomes": [
+    "掌握推荐算法原理",
+    "构建完整推荐系统",
+    "理解用户画像技术",
+    "获得机器学习项目经验"
+  ],
+  "majorRelevance": {
+    "计算机科学": 95,
+    "数据科学": 90,
+    "信息管理": 75,
+    "图书馆学": 80
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 96,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 60,
+    "analytical": 90
+  },
+  "detailedDescription": "这是一个基于机器学习的智能图书推荐系统项目。你将学习如何使用协同过滤和内容过滤算法来构建个性化推荐引擎。项目包含数据预处理、特征工程、模型训练、评估优化等完整的机器学习流程。同时你还将学会如何将机器学习模型部署为Web服务，提供RESTful API接口。项目使用真实的图书数据集，让你体验从数据到产品的完整开发过程。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "数据收集与预处理",
+      "description": "获取图书数据集，进行数据清洗和预处理",
+      "duration": "1周",
+      "tasks": [
+        "下载图书评分数据集",
+        "数据探索性分析",
+        "处理缺失值和异常值",
+        "数据格式标准化"
+      ],
+      "resources": [
+        "Pandas数据处理教程",
+        "数据可视化指南",
+        "图书数据集说明"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "协同过滤算法实现",
+      "description": "实现基于用户和基于物品的协同过滤算法",
+      "duration": "2周",
+      "tasks": [
+        "用户相似度计算",
+        "物品相似度计算",
+        "评分预测算法",
+        "推荐列表生成"
+      ],
+      "resources": [
+        "协同过滤算法原理",
+        "Scikit-learn使用指南",
+        "相似度计算方法"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "内容过滤算法开发",
+      "description": "基于图书内容特征构建推荐模型",
+      "duration": "2周",
+      "tasks": [
+        "文本特征提取",
+        "TF-IDF向量化",
+        "内容相似度计算",
+        "混合推荐策略"
+      ],
+      "resources": [
+        "自然语言处理基础",
+        "TF-IDF算法详解",
+        "特征工程实践"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "Web服务部署",
+      "description": "将推荐模型部署为Web API服务",
+      "duration": "1周",
+      "tasks": [
+        "Flask Web框架搭建",
+        "API接口设计",
+        "模型序列化保存",
+        "性能优化测试"
+      ],
+      "resources": [
+        "Flask开发教程",
+        "RESTful API设计",
+        "模型部署最佳实践"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "协同过滤推荐算法",
+      "language": "python",
+      "code": "import numpy as np\nfrom sklearn.metrics.pairwise import cosine_similarity\n\nclass CollaborativeFiltering:\n    def __init__(self, ratings_matrix):\n        self.ratings = ratings_matrix\n        self.user_similarity = None\n        self.item_similarity = None\n    \n    def compute_user_similarity(self):\n        # 计算用户相似度矩阵\n        self.user_similarity = cosine_similarity(self.ratings)\n        # 将对角线设为0，避免推荐用户已评分的物品\n        np.fill_diagonal(self.user_similarity, 0)\n    \n    def predict_rating(self, user_id, item_id, k=10):\n        # 找到最相似的k个用户\n        similar_users = np.argsort(self.user_similarity[user_id])[::-1][:k]\n        \n        # 计算加权平均评分\n        numerator = 0\n        denominator = 0\n        \n        for similar_user in similar_users:\n            if self.ratings[similar_user, item_id] > 0:\n                similarity = self.user_similarity[user_id, similar_user]\n                numerator += similarity * self.ratings[similar_user, item_id]\n                denominator += similarity\n        \n        if denominator == 0:\n            return 0\n        \n        return numerator / denominator\n    \n    def recommend_items(self, user_id, n_recommendations=10):\n        # 获取用户未评分的物品\n        unrated_items = np.where(self.ratings[user_id] == 0)[0]\n        \n        # 预测评分\n        predictions = []\n        for item_id in unrated_items:\n            pred_rating = self.predict_rating(user_id, item_id)\n            predictions.append((item_id, pred_rating))\n        \n        # 按预测评分排序\n        predictions.sort(key=lambda x: x[1], reverse=True)\n        \n        return predictions[:n_recommendations]",
+      "description": "基于用户的协同过滤推荐算法实现",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "Flask API服务",
+      "language": "python",
+      "code": "from flask import Flask, request, jsonify\nimport pickle\nimport numpy as np\n\napp = Flask(__name__)\n\n# 加载训练好的模型\nwith open('recommendation_model.pkl', 'rb') as f:\n    model = pickle.load(f)\n\n@app.route('/recommend', methods=['POST'])\ndef get_recommendations():\n    try:\n        data = request.get_json()\n        user_id = data.get('user_id')\n        num_recommendations = data.get('num_recommendations', 10)\n        \n        if user_id is None:\n            return jsonify({'error': '缺少用户ID'}), 400\n        \n        # 获取推荐结果\n        recommendations = model.recommend_items(user_id, num_recommendations)\n        \n        # 格式化返回结果\n        result = []\n        for item_id, score in recommendations:\n            result.append({\n                'item_id': int(item_id),\n                'predicted_rating': float(score),\n                'confidence': min(score / 5.0, 1.0)\n            })\n        \n        return jsonify({\n            'user_id': user_id,\n            'recommendations': result,\n            'total_count': len(result)\n        })\n    \n    except Exception as e:\n        return jsonify({'error': str(e)}), 500\n\n@app.route('/health', methods=['GET'])\ndef health_check():\n    return jsonify({'status': 'healthy', 'model_loaded': model is not None})\n\nif __name__ == '__main__':\n    app.run(debug=True, host='0.0.0.0', port=5000)",
+      "description": "Flask Web API服务，提供图书推荐接口",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "图书评分数据集",
+      "type": "dataset",
+      "url": "https://files.grouplens.org/datasets/movielens/ml-latest-small.zip",
+      "description": "包含用户图书评分的真实数据集，用于训练推荐模型",
+      "size": "1MB",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "推荐系统理论文档",
+      "type": "document",
+      "url": "https://docs.example.com/recommendation-theory",
+      "description": "详细介绍协同过滤和内容过滤算法的理论基础",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "模型评估工具",
+      "type": "tool",
+      "url": "https://github.com/example/recommendation-evaluation",
+      "description": "用于评估推荐系统性能的工具包",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么机器学习基础？",
+      "answer": "需要了解基本的机器学习概念，如监督学习、无监督学习等。建议先学习Python和Scikit-learn基础。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目使用什么数据集？",
+      "answer": "使用公开的图书评分数据集，包含真实的用户评分数据，数据量适中，适合学习使用。",
+      "category": "数据"
+    },
+    {
+      "id": "faq-3",
+      "question": "完成后能应用到实际项目吗？",
+      "answer": "完全可以！项目提供完整的推荐系统架构，可以直接应用到电商、内容平台等实际场景中。",
+      "category": "应用"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "数据小王",
+      "avatar": "👨‍🔬",
+      "rating": 5,
+      "comment": "非常实用的机器学习项目！从理论到实践都讲得很清楚，特别是算法实现部分。",
+      "date": "2024-01-12",
+      "helpful": 28
+    },
+    {
+      "id": "review-2",
+      "userName": "AI爱好者",
+      "avatar": "👩‍💻",
+      "rating": 4,
+      "comment": "项目很有挑战性，学到了很多推荐算法的知识。建议增加更多的可视化内容。",
+      "date": "2024-01-08",
+      "helpful": 22
+    },
+    {
+      "id": "review-3",
+      "userName": "算法工程师",
+      "avatar": "🧑‍💻",
+      "rating": 5,
+      "comment": "作为面试准备非常棒，涵盖了推荐系统的核心算法，帮我拿到了算法工程师offer！",
+      "date": "2024-01-05",
+      "helpful": 35
+    }
+  ],
+  "environment": {
+    "id": "env-2",
+    "name": "Python机器学习环境",
+    "type": "browser",
+    "embedUrl": "https://colab.research.google.com/drive/recommendation-system",
+    "authRequired": false,
+    "features": ["Jupyter Notebook", "预装ML库", "GPU支持", "数据可视化"]
+  }
+}

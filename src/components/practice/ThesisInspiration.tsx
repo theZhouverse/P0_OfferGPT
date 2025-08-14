@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { thesisAPI } from '../../services/api';
 
 interface ThesisProject {
   id: string;
@@ -17,122 +19,52 @@ interface ThesisProject {
 }
 
 const ThesisInspiration: React.FC = () => {
+  const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [showPremiumModal, setShowPremiumModal] = useState(false);
+  const [freeProjects, setFreeProjects] = useState<ThesisProject[]>([]);
+  const [premiumProjects, setPremiumProjects] = useState<ThesisProject[]>([]);
+  const [categories, setCategories] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  // 免费精选项目
-  const freeProjects: ThesisProject[] = [
-    {
-      id: 'free-1',
-      title: '基于Python的数据可视化分析系统',
-      category: '数据科学',
-      difficulty: 'beginner',
-      duration: '2-3周',
-      tags: ['Python', 'Pandas', 'Matplotlib', '数据分析'],
-      description: '使用Python构建一个完整的数据分析和可视化系统，适合初学者入门',
-      features: ['完整源码', '详细教程', '数据集提供', '在线答疑'],
-      isPremium: false,
-      hotness: 85
-    },
-    {
-      id: 'free-2',
-      title: '微信小程序校园二手交易平台',
-      category: '移动开发',
-      difficulty: 'intermediate',
-      duration: '3-4周',
-      tags: ['微信小程序', 'JavaScript', '云开发'],
-      description: '完整的校园二手交易平台，包含用户管理、商品发布、交易流程',
-      features: ['完整源码', '部署指南', '功能演示', '技术支持'],
-      isPremium: false,
-      hotness: 92
-    },
-    {
-      id: 'free-3',
-      title: '基于Vue.js的个人博客系统',
-      category: 'Web开发',
-      difficulty: 'beginner',
-      duration: '2周',
-      tags: ['Vue.js', 'Node.js', 'MongoDB'],
-      description: '现代化的个人博客系统，支持文章发布、评论、标签管理',
-      features: ['响应式设计', '后台管理', 'SEO优化', '部署教程'],
-      isPremium: false,
-      hotness: 78
-    }
-  ];
+  // 从 API 获取项目数据和分类数据
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        
+        // 一次性获取所有项目数据
+        const [freeResponse, premiumResponse] = await Promise.all([
+          thesisAPI.getProjects({ tab: 'free' }),
+          thesisAPI.getProjects({ tab: 'premium' })
+        ]);
+        
+        const freeProjectsArray = Object.values(freeResponse.data || {}) as ThesisProject[];
+        const premiumProjectsArray = Object.values(premiumResponse.data || {}) as ThesisProject[];
+        
+        setFreeProjects(freeProjectsArray);
+        setPremiumProjects(premiumProjectsArray);
+        
+        // 从项目数据中提取分类信息
+        const allProjects = [...freeProjectsArray, ...premiumProjectsArray];
+        const uniqueCategories = Array.from(new Set(allProjects.map(project => project.category)));
+        setCategories(['全部', ...uniqueCategories]);
+        
+        // 设置默认选中的分类为 'all'
+        setSelectedCategory('all');
+        
+      } catch (err) {
+        console.error('Failed to fetch thesis data:', err);
+        setError('获取数据失败，请稍后重试');
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  // 付费精选项目（最新最酷）
-  const premiumProjects: ThesisProject[] = [
-    {
-      id: 'premium-1',
-      title: '基于GPT-4的智能代码审查助手',
-      category: 'AI应用',
-      difficulty: 'advanced',
-      duration: '4-6周',
-      tags: ['GPT-4', 'Python', 'AST', '代码分析'],
-      description: '结合最新GPT-4 API，构建智能代码审查系统，自动检测代码问题并提供优化建议',
-      features: ['GPT-4 API集成', '多语言支持', '实时分析', '报告生成', '阿里云算力支持'],
-      isPremium: true,
-      originalPrice: 299,
-      currentPrice: 9.9,
-      hotness: 98,
-      isNew: true
-    },
-    {
-      id: 'premium-2',
-      title: 'Stable Diffusion艺术创作平台',
-      category: 'AI艺术',
-      difficulty: 'advanced',
-      duration: '5-7周',
-      tags: ['Stable Diffusion', 'PyTorch', 'Web界面', 'GPU加速'],
-      description: '基于最新Stable Diffusion模型的艺术创作平台，支持文本生图、图像编辑等功能',
-      features: ['最新SD模型', 'LoRA训练', 'Web界面', 'GPU云算力', '商业级部署'],
-      isPremium: true,
-      originalPrice: 399,
-      currentPrice: 9.9,
-      hotness: 96,
-      isNew: true
-    },
-    {
-      id: 'premium-3',
-      title: '基于LangChain的智能文档问答系统',
-      category: 'AI应用',
-      difficulty: 'advanced',
-      duration: '4-5周',
-      tags: ['LangChain', 'Vector DB', 'RAG', 'ChatGPT'],
-      description: '企业级文档智能问答系统，支持多格式文档解析和智能检索',
-      features: ['LangChain框架', '向量数据库', 'RAG架构', '企业部署', '性能优化'],
-      isPremium: true,
-      originalPrice: 349,
-      currentPrice: 9.9,
-      hotness: 94,
-      isNew: true
-    },
-    {
-      id: 'premium-4',
-      title: '区块链NFT交易平台（Web3.0）',
-      category: '区块链',
-      difficulty: 'advanced',
-      duration: '6-8周',
-      tags: ['Solidity', 'Web3.js', 'IPFS', 'MetaMask'],
-      description: '完整的NFT铸造和交易平台，包含智能合约、前端界面和IPFS存储',
-      features: ['智能合约开发', 'Web3集成', 'IPFS存储', '钱包连接', '测试网部署'],
-      isPremium: true,
-      originalPrice: 499,
-      currentPrice: 9.9,
-      hotness: 89,
-      isNew: true
-    }
-  ];
-
-  const categories = [
-    { id: 'all', name: '全部', icon: '🎯' },
-    { id: 'AI应用', name: 'AI应用', icon: '🤖' },
-    { id: 'Web开发', name: 'Web开发', icon: '🌐' },
-    { id: '移动开发', name: '移动开发', icon: '📱' },
-    { id: '数据科学', name: '数据科学', icon: '📊' },
-    { id: 'AI艺术', name: 'AI艺术', icon: '🎨' },
-    { id: '区块链', name: '区块链', icon: '⛓️' }
-  ];
+    fetchData();
+  }, []);
 
   const filteredFreeProjects = selectedCategory === 'all' 
     ? freeProjects 
@@ -203,26 +135,56 @@ const ThesisInspiration: React.FC = () => {
       <div className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex flex-wrap gap-2 justify-center">
-            {categories.map(category => (
-              <button
-                key={category.id}
-                onClick={() => setSelectedCategory(category.id)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                  selectedCategory === category.id
-                    ? 'bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-lg'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                }`}
-              >
-                <span className="mr-1">{category.icon}</span>
-                {category.name}
-              </button>
-            ))}
+            {categories.map((category, index) => {
+              const categoryKey = index === 0 ? 'all' : category;
+              const displayName = category;
+              return (
+                <button
+                  key={categoryKey}
+                  onClick={() => setSelectedCategory(categoryKey)}
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                    selectedCategory === categoryKey
+                      ? 'bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-lg'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  }`}
+                >
+                  {displayName}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-12">
-        {/* 免费精选区域 */}
+        {/* 加载状态 */}
+        {loading && (
+          <div className="text-center py-12">
+            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
+            <p className="mt-4 text-gray-600">正在加载项目数据...</p>
+          </div>
+        )}
+
+        {/* 错误状态 */}
+        {error && (
+          <div className="text-center py-12">
+            <div className="bg-red-50 border border-red-200 rounded-lg p-6 max-w-md mx-auto">
+              <div className="text-red-600 text-lg font-semibold mb-2">加载失败</div>
+              <p className="text-red-600 mb-4">{error}</p>
+              <button 
+                onClick={() => window.location.reload()}
+                className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors"
+              >
+                重新加载
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* 正常内容 */}
+         {!loading && !error && (
+         <>
+         {/* 免费精选区域 */}
         <section className="mb-16">
           <div className="flex items-center justify-between mb-8">
             <div>
@@ -263,15 +225,15 @@ const ThesisInspiration: React.FC = () => {
                   </p>
 
                   <div className="flex flex-wrap gap-1 mb-4">
-                    {project.tags.slice(0, 3).map(tag => (
+                    {project.tags && project.tags.slice(0, 3).map(tag => (
                       <span key={tag} className="bg-blue-50 text-blue-600 px-2 py-1 rounded text-xs">
                         {tag}
                       </span>
                     ))}
-                    {project.tags.length > 3 && (
-                      <span className="text-gray-400 text-xs">+{project.tags.length - 3}</span>
-                    )}
-                  </div>
+                    {project.tags && project.tags.length > 3 && (
+                       <span className="text-gray-400 text-xs">+{project.tags.length - 3}</span>
+                     )}
+                   </div>
 
                   <div className="space-y-2 mb-4">
                     {project.features.slice(0, 2).map(feature => (
@@ -282,7 +244,10 @@ const ThesisInspiration: React.FC = () => {
                     ))}
                   </div>
 
-                  <button className="w-full bg-gradient-to-r from-green-500 to-emerald-500 text-white py-2 rounded-lg hover:from-green-600 hover:to-emerald-600 transition-all font-medium">
+                  <button 
+                    onClick={() => navigate(`/thesis/detail/${project.id}`)}
+                    className="w-full bg-gradient-to-r from-green-500 to-emerald-500 text-white py-2 rounded-lg hover:from-green-600 hover:to-emerald-600 transition-all font-medium"
+                  >
                     🎯 立即开始
                   </button>
                 </div>
@@ -369,7 +334,7 @@ const ThesisInspiration: React.FC = () => {
                   </p>
 
                   <div className="flex flex-wrap gap-1 mb-4">
-                    {project.tags.map(tag => (
+                    {project.tags && project.tags.map(tag => (
                       <span key={tag} className="bg-purple-50 text-purple-600 px-2 py-1 rounded text-xs">
                         {tag}
                       </span>
@@ -396,7 +361,7 @@ const ThesisInspiration: React.FC = () => {
                   </div>
 
                   <button 
-                    onClick={() => setShowPremiumModal(true)}
+                    onClick={() => navigate(`/thesis/detail/${project.id}`)}
                     className="w-full bg-gradient-to-r from-purple-500 to-blue-500 text-white py-3 rounded-lg hover:from-purple-600 hover:to-blue-600 transition-all font-medium shadow-lg"
                   >
                     🚀 立即解锁 (¥9.9)
@@ -450,6 +415,7 @@ const ThesisInspiration: React.FC = () => {
             </div>
           </div>
         </section>
+        </>)}
       </div>
 
       {/* 付费弹窗 */}

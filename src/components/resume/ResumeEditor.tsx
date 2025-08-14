@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { UserInfo } from './TemplateSelection';
 import { useNavigate } from 'react-router-dom';
+import { resumeAPI } from '../../services/api';
 // 删除这两行错误的import
 // import circleImage from 'public/圈.png';
 // import avatarImage from 'public/头加身子.png';
@@ -84,98 +85,64 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
   
   // 新增：GIF播放状态
   const [showGifAnimation, setShowGifAnimation] = useState(false);
+  
+  // API数据状态
+  const [baseContent, setBaseContent] = useState<ResumeContent | null>(null);
+  const [optimizationVersions, setOptimizationVersions] = useState<OptimizationVersion[]>([]);
+  const [suggestions, setSuggestions] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const [baseContent] = useState<ResumeContent>({
-    personalInfo: {
-      name: userInfo?.name || user?.name || '',
-      phone: userInfo?.phone || '',
-      email: userInfo?.email || '',
-      university: userInfo?.university || user?.university || '',
-      major: userInfo?.major || '',
-      graduationDate: '2024年6月'
-    },
-    education: `${userInfo?.university || '清华大学'} | ${userInfo?.major || '计算机科学与技术'} | 本科 | 2020.09-2024.06\nGPA: 3.6/4.0 | 主修课程：数据结构、算法设计、软件工程`,
-    experience: '暂无实习经历，建议完成相关实践项目',
-    projects: '校园失物招领小程序 | 个人项目 | 2023.09-2023.11\n基于微信小程序开发，实现物品发布、搜索、认领功能',
-    skills: 'JavaScript, HTML/CSS, 微信小程序, Git',
-    awards: '校级三好学生、程序设计竞赛参与奖'
-  });
-
-  // 模拟的优化版本数据
-  const optimizationVersions: OptimizationVersion[] = [
-    {
-      id: 'version1',
-      title: '技术导向版',
-      description: '突出技术能力和项目经验',
-      score: 85,
-      highlights: ['技术栈完整', '项目描述详细', '代码能力突出'],
-      content: {
-        ...baseContent,
-        projects: '校园失物招领小程序 | 个人项目 | 2023.09-2023.11\n• 使用微信小程序原生框架开发，实现物品发布、搜索、认领功能\n• 采用云开发模式，集成云数据库和云存储\n• 实现图片上传、地理位置定位、消息推送等核心功能\n• 用户量达到500+，日活跃用户50+',
-        skills: 'JavaScript, HTML/CSS, 微信小程序开发, 云开发, Git版本控制, 数据库设计'
+  // 加载数据的useEffect
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        setIsLoading(true);
+        
+        // 生成基础简历内容
+        const baseContentData = await resumeAPI.generateContent({
+          name: userInfo?.name || user?.name || '',
+          phone: userInfo?.phone || '',
+          email: userInfo?.email || '',
+          university: userInfo?.university || user?.university || '清华大学',
+          major: userInfo?.major || '计算机科学与技术'
+        });
+        setBaseContent(baseContentData);
+        
+        // 获取优化版本
+        const versionsData = await resumeAPI.getOptimizationVersions();
+        setOptimizationVersions(versionsData);
+        
+        // 获取优化建议
+        const suggestionsData = await resumeAPI.getOptimizationSuggestions();
+        setSuggestions(suggestionsData);
+        
+      } catch (error) {
+        console.error('Failed to load resume data:', error);
+        // 如果API失败，设置默认值
+        setBaseContent({
+          personalInfo: {
+            name: userInfo?.name || user?.name || '',
+            phone: userInfo?.phone || '',
+            email: userInfo?.email || '',
+            university: userInfo?.university || user?.university || '清华大学',
+            major: userInfo?.major || '计算机科学与技术',
+            graduationDate: '2024年6月'
+          },
+          education: `${userInfo?.university || '清华大学'} | ${userInfo?.major || '计算机科学与技术'} | 本科 | 2020.09-2024.06\nGPA: 3.6/4.0 | 主修课程：数据结构、算法设计、软件工程`,
+          experience: '暂无实习经历，建议完成相关实践项目',
+          projects: '校园失物招领小程序 | 个人项目 | 2023.09-2023.11\n基于微信小程序开发，实现物品发布、搜索、认领功能',
+          skills: 'JavaScript, HTML/CSS, 微信小程序, Git',
+          awards: '校级三好学生、程序设计竞赛参与奖'
+        });
+        setOptimizationVersions([]);
+        setSuggestions([]);
+      } finally {
+        setIsLoading(false);
       }
-    },
-    {
-      id: 'version2', 
-      title: '综合能力版',
-      description: '平衡技术与软技能展示',
-      score: 78,
-      highlights: ['全面发展', '团队协作', '学习能力强'],
-      content: {
-        ...baseContent,
-        experience: '字节跳动 | 前端开发实习生 | 2023.06-2023.08\n• 参与抖音创作者平台功能开发，负责用户界面优化\n• 使用React和TypeScript开发，提升页面加载速度20%\n• 与产品经理和设计师协作，完成3个核心功能模块',
-        projects: '校园失物招领小程序 | 团队项目 | 2023.09-2023.11\n• 担任前端开发负责人，协调3人团队完成项目开发\n• 负责需求分析、技术选型和代码review\n• 项目获得校级创新创业大赛二等奖'
-      }
-    },
-    {
-      id: 'version3',
-      title: '潜力成长版', 
-      description: '强调学习能力和发展潜力',
-      score: 72,
-      highlights: ['学习能力', '成长潜力', '基础扎实'],
-      content: {
-        ...baseContent,
-        education: `${userInfo?.university || '清华大学'} | ${userInfo?.major || '计算机科学与技术'} | 本科 | 2020.09-2024.06\nGPA: 3.6/4.0 | 专业排名: 前20%\n主修课程：数据结构(95)、算法设计(92)、软件工程(90)、数据库系统(88)\n获得奖学金：学业优秀奖学金(2022年)`,
-        awards: '校级三好学生、程序设计竞赛参与奖、学业优秀奖学金、优秀团员'
-      }
-    }
-  ];
-
-  // 模拟的优化建议数据
-  const suggestions = [
-    {
-      id: 'project-detail',
-      title: '丰富项目经历描述',
-      description: '你的项目经历可以更加详细，突出技术难点和解决方案',
-      impact: '预计提升简历竞争力15%',
-      optimizedContent: {
-        projects: '校园失物招领小程序 | 个人项目 | 2023.09-2023.11\n• 技术栈：微信小程序 + 云开发 + JavaScript\n• 核心功能：物品发布、智能搜索、位置匹配、消息推送\n• 技术亮点：实现图片压缩算法，减少存储成本40%\n• 用户反馈：帮助找回物品200+件，用户满意度95%'
-      },
-      needsPractice: false
-    },
-    {
-      id: 'internship-experience',
-      title: '增加实习经历',
-      description: '建议完成一段相关实习，这将大大提升你的简历竞争力',
-      impact: '预计提升简历竞争力30%',
-      optimizedContent: {
-        experience: '推荐实习方向：前端开发、后端开发、产品助理\n建议实习时长：2-3个月\n重点关注：实际项目经验、团队协作、技术成长'
-      },
-      needsPractice: true,
-      practiceType: 'internship'
-    },
-    {
-      id: 'skill-enhancement',
-      title: '技能栈优化',
-      description: '建议学习更多主流技术栈，提升技术广度',
-      impact: '预计提升简历竞争力20%',
-      optimizedContent: {
-        skills: 'JavaScript, HTML/CSS, 微信小程序, Git, React, Node.js, MySQL, Python'
-      },
-      needsPractice: true,
-      practiceType: 'coding'
-    }
-  ];
+    };
+    
+    loadData();
+  }, [userInfo, user]);
 
   // 初始化聊天
   useEffect(() => {
@@ -479,7 +446,14 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
       setCurrentContent(optimizationVersions[0].content);
       setSelectedVersion(optimizationVersions[0].id);
     }
-  }, []);
+  }, [optimizationVersions, currentContent]);
+  
+  // 如果没有优化版本但有基础内容，使用基础内容
+  useEffect(() => {
+    if (!currentContent && baseContent && optimizationVersions.length === 0 && !isLoading) {
+      setCurrentContent(baseContent);
+    }
+  }, [baseContent, optimizationVersions, currentContent, isLoading]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100">
@@ -536,7 +510,15 @@ const ResumeEditor: React.FC<ResumeEditorProps> = ({
 
       {/* 主要内容区域 */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {!showOptimizationPage ? (
+        {isLoading ? (
+          /* 加载状态 */
+          <div className="flex items-center justify-center min-h-[400px]">
+            <div className="text-center">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
+              <p className="text-gray-600">正在加载简历数据...</p>
+            </div>
+          </div>
+        ) : !showOptimizationPage ? (
           /* 版本选择页面 - 左右分栏布局 */
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* 左侧：简历预览 */}

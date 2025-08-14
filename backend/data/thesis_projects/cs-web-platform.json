@@ -1,0 +1,204 @@
+{
+  "id": "cs-web-platform",
+  "title": "基于微服务架构的在线教育平台",
+  "type": "project",
+  "category": "计算机科学与技术",
+  "difficulty": "advanced",
+  "duration": "12-16周",
+  "provider": "计算机学院",
+  "description": "设计并实现一个基于微服务架构的在线教育平台，支持课程管理、用户认证、视频播放、作业提交等功能",
+  "tags": ["Spring Boot", "React", "Docker", "MySQL", "Redis", "Nginx"],
+  "features": ["微服务架构", "用户管理", "课程系统", "支付集成", "数据分析"],
+  "icon": "💻",
+  "participants": 2341,
+  "rating": 4.7,
+  "hotness": 89,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 699,
+  "currentPrice": 499,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "计算机学院",
+    "type": "全栈开发工程师认证"
+  },
+  "prerequisites": ["Java基础", "数据库原理", "Web开发基础", "软件工程"],
+  "outcomes": [
+    "掌握微服务架构设计",
+    "熟练使用Spring Boot和React",
+    "理解分布式系统原理",
+    "获得全栈开发能力"
+  ],
+  "majorRelevance": {
+    "计算机科学与技术": 98,
+    "软件工程": 95,
+    "信息管理": 85,
+    "电子商务": 75
+  },
+  "projectStatus": "active",
+  "estimatedHours": 220,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 80,
+    "analytical": 90
+  },
+  "detailedDescription": "本项目旨在构建一个现代化的在线教育平台，采用微服务架构确保系统的可扩展性和可维护性。前端使用React构建响应式用户界面，后端采用Spring Boot框架开发多个微服务，包括用户服务、课程服务、订单服务等。系统集成了视频播放、在线支付、数据分析等功能，并使用Docker进行容器化部署。通过这个项目，学生将全面掌握现代Web应用开发的核心技术和最佳实践。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "需求分析与系统设计",
+      "description": "分析在线教育平台的功能需求，设计系统架构和数据库模型",
+      "duration": "2周",
+      "tasks": [
+        "需求调研和分析",
+        "系统架构设计",
+        "数据库设计",
+        "API接口设计"
+      ],
+      "resources": [
+        "软件工程方法论",
+        "微服务架构指南",
+        "数据库设计规范"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "后端微服务开发",
+      "description": "使用Spring Boot开发各个微服务模块",
+      "duration": "6周",
+      "tasks": [
+        "用户认证服务",
+        "课程管理服务",
+        "订单支付服务",
+        "消息通知服务"
+      ],
+      "resources": [
+        "Spring Boot实战",
+        "微服务开发指南",
+        "RESTful API设计"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "前端界面开发",
+      "description": "使用React开发用户界面和管理后台",
+      "duration": "4周",
+      "tasks": [
+        "用户界面设计",
+        "管理后台开发",
+        "响应式布局",
+        "前后端联调"
+      ],
+      "resources": [
+        "React开发指南",
+        "UI/UX设计原则",
+        "前端工程化"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "系统集成与部署",
+      "description": "集成各个模块，进行系统测试和部署上线",
+      "duration": "4周",
+      "tasks": [
+        "系统集成测试",
+        "性能优化",
+        "Docker容器化",
+        "云端部署"
+      ],
+      "resources": [
+        "系统测试方法",
+        "Docker实战",
+        "云服务部署"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "用户认证微服务",
+      "language": "java",
+      "code": "@RestController\n@RequestMapping(\"/api/auth\")\npublic class AuthController {\n    \n    @Autowired\n    private UserService userService;\n    \n    @Autowired\n    private JwtTokenUtil jwtTokenUtil;\n    \n    @PostMapping(\"/login\")\n    public ResponseEntity<?> login(@RequestBody LoginRequest request) {\n        try {\n            // 验证用户凭据\n            User user = userService.authenticate(\n                request.getUsername(), \n                request.getPassword()\n            );\n            \n            // 生成JWT令牌\n            String token = jwtTokenUtil.generateToken(user);\n            \n            return ResponseEntity.ok(new JwtResponse(token, user));\n        } catch (AuthenticationException e) {\n            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)\n                .body(new ErrorResponse(\"认证失败\"));\n        }\n    }\n    \n    @PostMapping(\"/register\")\n    public ResponseEntity<?> register(@RequestBody RegisterRequest request) {\n        try {\n            // 验证注册信息\n            if (userService.existsByUsername(request.getUsername())) {\n                return ResponseEntity.badRequest()\n                    .body(new ErrorResponse(\"用户名已存在\"));\n            }\n            \n            // 创建新用户\n            User user = new User();\n            user.setUsername(request.getUsername());\n            user.setEmail(request.getEmail());\n            user.setPassword(passwordEncoder.encode(request.getPassword()));\n            \n            User savedUser = userService.save(user);\n            \n            return ResponseEntity.ok(new UserResponse(savedUser));\n        } catch (Exception e) {\n            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)\n                .body(new ErrorResponse(\"注册失败\"));\n        }\n    }\n}",
+      "description": "Spring Boot实现的用户认证微服务，包含登录和注册功能",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "React课程列表组件",
+      "language": "javascript",
+      "code": "import React, { useState, useEffect } from 'react';\nimport { Card, Button, Tag, Rate, Pagination } from 'antd';\nimport { PlayCircleOutlined, UserOutlined } from '@ant-design/icons';\nimport './CourseList.css';\n\nconst CourseList = () => {\n  const [courses, setCourses] = useState([]);\n  const [loading, setLoading] = useState(true);\n  const [currentPage, setCurrentPage] = useState(1);\n  const [total, setTotal] = useState(0);\n  const pageSize = 12;\n\n  useEffect(() => {\n    fetchCourses(currentPage);\n  }, [currentPage]);\n\n  const fetchCourses = async (page) => {\n    setLoading(true);\n    try {\n      const response = await fetch(\n        `/api/courses?page=${page}&size=${pageSize}`\n      );\n      const data = await response.json();\n      setCourses(data.courses);\n      setTotal(data.total);\n    } catch (error) {\n      console.error('获取课程列表失败:', error);\n    } finally {\n      setLoading(false);\n    }\n  };\n\n  const handleEnroll = async (courseId) => {\n    try {\n      const response = await fetch(`/api/enrollments`, {\n        method: 'POST',\n        headers: {\n          'Content-Type': 'application/json',\n          'Authorization': `Bearer ${localStorage.getItem('token')}`\n        },\n        body: JSON.stringify({ courseId })\n      });\n      \n      if (response.ok) {\n        message.success('报名成功！');\n        fetchCourses(currentPage);\n      }\n    } catch (error) {\n      message.error('报名失败，请重试');\n    }\n  };\n\n  return (\n    <div className=\"course-list\">\n      <div className=\"course-grid\">\n        {courses.map(course => (\n          <Card\n            key={course.id}\n            hoverable\n            loading={loading}\n            cover={\n              <div className=\"course-cover\">\n                <img src={course.thumbnail} alt={course.title} />\n                <div className=\"play-overlay\">\n                  <PlayCircleOutlined className=\"play-icon\" />\n                </div>\n              </div>\n            }\n            actions={[\n              <Button \n                type=\"primary\" \n                onClick={() => handleEnroll(course.id)}\n              >\n                立即报名\n              </Button>\n            ]}\n          >\n            <Card.Meta\n              title={course.title}\n              description={\n                <div>\n                  <p className=\"course-description\">\n                    {course.description}\n                  </p>\n                  <div className=\"course-meta\">\n                    <Rate disabled defaultValue={course.rating} />\n                    <span className=\"student-count\">\n                      <UserOutlined /> {course.studentCount}人学习\n                    </span>\n                  </div>\n                  <div className=\"course-tags\">\n                    {course.tags.map(tag => (\n                      <Tag key={tag} color=\"blue\">{tag}</Tag>\n                    ))}\n                  </div>\n                  <div className=\"course-price\">\n                    <span className=\"current-price\">¥{course.price}</span>\n                    {course.originalPrice && (\n                      <span className=\"original-price\">\n                        ¥{course.originalPrice}\n                      </span>\n                    )}\n                  </div>\n                </div>\n              }\n            />\n          </Card>\n        ))}\n      </div>\n      \n      <Pagination\n        current={currentPage}\n        total={total}\n        pageSize={pageSize}\n        onChange={setCurrentPage}\n        showSizeChanger={false}\n        showQuickJumper\n        showTotal={(total, range) => \n          `第 ${range[0]}-${range[1]} 条，共 ${total} 条`\n        }\n      />\n    </div>\n  );\n};\n\nexport default CourseList;",
+      "description": "React实现的课程列表组件，支持分页和报名功能",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "项目完整源码",
+      "type": "code",
+      "url": "https://github.com/example/online-education-platform",
+      "description": "包含前后端完整源码和部署脚本",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "系统架构文档",
+      "type": "document",
+      "url": "https://docs.example.com/architecture",
+      "description": "详细的系统架构设计文档和API文档",
+      "isPremium": true
+    },
+    {
+      "id": "resource-3",
+      "title": "开发环境配置",
+      "type": "environment",
+      "url": "https://cloud.example.com/dev-env",
+      "description": "预配置的开发环境，包含所有必要工具",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么技术基础？",
+      "answer": "需要掌握Java、JavaScript基础，了解数据库和Web开发概念。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目完成后能达到什么水平？",
+      "answer": "能够独立开发中大型Web应用，掌握微服务架构和全栈开发技能。",
+      "category": "能力提升"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "全栈开发者",
+      "avatar": "👨‍💻",
+      "rating": 5,
+      "comment": "项目很实用，学完后对微服务架构有了深入理解，找到了心仪的工作！",
+      "date": "2024-01-20",
+      "helpful": 38
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "全栈开发环境",
+    "type": "cloud",
+    "url": "https://dev.example.com/fullstack",
+    "embedUrl": "https://ide.example.com/fullstack-workspace",
+    "authRequired": true,
+    "features": ["IDE集成", "数据库", "容器支持", "版本控制"]
+  }
+}

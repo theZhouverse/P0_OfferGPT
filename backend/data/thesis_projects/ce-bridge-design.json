@@ -1,0 +1,245 @@
+{
+  "id": "ce-bridge-design",
+  "title": "大跨径钢桁架桥梁设计与分析",
+  "type": "project",
+  "category": "土木工程",
+  "difficulty": "advanced",
+  "duration": "18-22周",
+  "provider": "土木工程学院",
+  "description": "设计一座大跨径钢桁架桥梁，包括结构设计、荷载分析、有限元仿真和施工方案制定",
+  "tags": ["AutoCAD", "SAP2000", "MIDAS", "结构设计", "有限元分析", "施工技术"],
+  "features": ["结构设计", "荷载分析", "抗震设计", "施工仿真", "成本控制"],
+  "icon": "🌉",
+  "participants": 987,
+  "rating": 4.8,
+  "hotness": 85,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "originalPrice": 799,
+  "currentPrice": 599,
+  "environmentType": "hybrid",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "土木工程学院",
+    "type": "结构工程师认证"
+  },
+  "prerequisites": ["结构力学", "钢结构设计", "桥梁工程", "有限元方法"],
+  "outcomes": [
+    "掌握桥梁设计方法",
+    "熟练结构分析软件",
+    "理解抗震设计原理",
+    "获得工程实践能力"
+  ],
+  "majorRelevance": {
+    "土木工程": 98,
+    "建筑工程": 90,
+    "交通工程": 85,
+    "工程管理": 75
+  },
+  "projectStatus": "active",
+  "estimatedHours": 360,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 85,
+    "analytical": 98
+  },
+  "detailedDescription": "本项目以某城市跨江大桥为背景，设计一座主跨200米的钢桁架桥梁。项目涵盖桥梁总体设计、结构计算、抗震分析、施工组织等全过程。学生将使用AutoCAD进行工程制图，运用SAP2000和MIDAS进行结构分析，通过有限元方法验证设计的安全性和经济性。项目还包括施工方案设计、工程量计算、成本分析等工程实践内容。通过这个综合性项目，学生将全面掌握现代桥梁工程的设计理论和实践技能。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "工程概况与设计标准",
+      "description": "分析工程背景，确定设计标准和技术要求",
+      "duration": "3周",
+      "tasks": [
+        "工程地质调查分析",
+        "交通量预测",
+        "设计标准确定",
+        "总体方案比选"
+      ],
+      "resources": [
+        "桥梁工程规范",
+        "地质勘察报告",
+        "交通规划资料"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "桥梁总体设计",
+      "description": "完成桥梁总体布置和主要构件设计",
+      "duration": "6周",
+      "tasks": [
+        "桥梁总体布置",
+        "主桁架设计",
+        "桥面系设计",
+        "支座和伸缩缝设计"
+      ],
+      "resources": [
+        "钢结构设计规范",
+        "桥梁设计手册",
+        "AutoCAD制图标准"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "荷载分析与计算",
+      "description": "进行各种荷载组合下的结构分析计算",
+      "duration": "5周",
+      "tasks": [
+        "恒载和活载计算",
+        "风荷载分析",
+        "地震荷载计算",
+        "荷载组合设计"
+      ],
+      "resources": [
+        "桥梁荷载规范",
+        "抗震设计规范",
+        "SAP2000教程"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "有限元分析验证",
+      "description": "建立有限元模型，验证设计的安全性",
+      "duration": "4周",
+      "tasks": [
+        "有限元模型建立",
+        "静力分析",
+        "动力特性分析",
+        "稳定性分析"
+      ],
+      "resources": [
+        "MIDAS软件教程",
+        "有限元分析理论",
+        "结构动力学"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-5",
+      "title": "施工组织设计",
+      "description": "制定施工方案和组织计划",
+      "duration": "4周",
+      "tasks": [
+        "施工方法选择",
+        "施工进度计划",
+        "质量控制措施",
+        "安全技术措施"
+      ],
+      "resources": [
+        "桥梁施工规范",
+        "施工组织设计",
+        "工程项目管理"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "桥梁荷载计算MATLAB代码",
+      "language": "matlab",
+      "code": "function [LoadResults] = BridgeLoadAnalysis(BridgeData)\n% 桥梁荷载分析主函数\n% 输入: BridgeData - 桥梁基本参数结构体\n% 输出: LoadResults - 荷载分析结果\n\n%% 桥梁基本参数\nL = BridgeData.span;           % 主跨长度 (m)\nB = BridgeData.width;          % 桥面宽度 (m)\nH = BridgeData.height;         % 桥梁高度 (m)\nn_lanes = BridgeData.lanes;    % 车道数\n\n%% 材料参数\nsteel_density = 7850;          % 钢材密度 (kg/m³)\nconcrete_density = 2500;       % 混凝土密度 (kg/m³)\nE_steel = 2.06e11;             % 钢材弹性模量 (Pa)\nfy = 345e6;                    % 钢材屈服强度 (Pa)\n\n%% 1. 恒载计算\nfprintf('=== 恒载计算 ===\\n');\n\n% 主桁架自重\ntruss_weight = CalculateTrussWeight(L, H, steel_density);\nfprintf('主桁架自重: %.2f kN/m\\n', truss_weight/1000);\n\n% 桥面系自重\ndeck_weight = CalculateDeckWeight(B, concrete_density);\nfprintf('桥面系自重: %.2f kN/m\\n', deck_weight/1000);\n\n% 附属设施重量\naccessory_weight = B * 2.5 * 1000;  % 护栏、路面等 (N/m)\nfprintf('附属设施重量: %.2f kN/m\\n', accessory_weight/1000);\n\n% 总恒载\ntotal_dead_load = truss_weight + deck_weight + accessory_weight;\nfprintf('总恒载: %.2f kN/m\\n', total_dead_load/1000);\n\n%% 2. 活载计算\nfprintf('\\n=== 活载计算 ===\\n');\n\n% 车道荷载 (按中国规范)\nlane_load = 10.5 * 1000;       % 车道荷载 10.5 kN/m\nvehicle_load = 270 * 1000;     % 车辆荷载 270 kN\n\n% 多车道折减系数\nif n_lanes == 1\n    reduction_factor = 1.0;\nelseif n_lanes == 2\n    reduction_factor = 1.0;\nelseif n_lanes == 3\n    reduction_factor = 0.78;\nelse\n    reduction_factor = 0.67;\nend\n\n% 计算活载影响线\n[influence_line, x_coords] = CalculateInfluenceLine(L);\n\n% 最大弯矩和剪力\n[max_moment, max_shear] = CalculateMaxLiveLoad(L, lane_load, vehicle_load, ...\n                                               n_lanes, reduction_factor, influence_line);\n\nfprintf('最大活载弯矩: %.2f kN·m\\n', max_moment/1000);\nfprintf('最大活载剪力: %.2f kN\\n', max_shear/1000);\n\n%% 3. 风荷载计算\nfprintf('\\n=== 风荷载计算 ===\\n');\n\n% 基本风压 (按50年重现期)\nw0 = 0.6;  % kN/m² (根据地区确定)\n\n% 风荷载体型系数\nCd_truss = 1.3;    % 桁架\nCd_vehicle = 1.3;  % 车辆\n\n% 高度变化系数\nuz = 1.0 + 0.12 * log(H/10);  % 假设地面粗糙度B类\n\n% 桁架风荷载\nwind_truss = w0 * Cd_truss * uz * H * 1000;  % N/m\nfprintf('桁架风荷载: %.2f kN/m\\n', wind_truss/1000);\n\n% 车辆风荷载\nwind_vehicle = w0 * Cd_vehicle * uz * 3.0 * 1000;  % 假设车辆高度3m\nfprintf('车辆风荷载: %.2f kN/m\\n', wind_vehicle/1000);\n\n%% 4. 地震荷载计算\nfprintf('\\n=== 地震荷载计算 ===\\n');\n\n% 地震参数\nseismic_intensity = 7;         % 抗震设防烈度\nsite_class = 'II';             % 场地类别\ndamping_ratio = 0.05;          % 阻尼比\n\n% 设计基本地震加速度\nif seismic_intensity == 6\n    alpha_max = 0.05;\nelseif seismic_intensity == 7\n    alpha_max = 0.10;\nelseif seismic_intensity == 8\n    alpha_max = 0.20;\nelse\n    alpha_max = 0.40;\nend\n\n% 计算结构自振周期\n[periods, mode_shapes] = CalculateModalAnalysis(L, H, total_dead_load, E_steel);\nT1 = periods(1);  % 第一阶自振周期\nfprintf('结构第一阶自振周期: %.3f s\\n', T1);\n\n% 地震影响系数\nalpha = CalculateSeismicInfluenceCoeff(T1, alpha_max, site_class, damping_ratio);\nfprintf('地震影响系数: %.3f\\n', alpha);\n\n% 水平地震作用\nseismic_force = alpha * (total_dead_load + 0.5 * lane_load * n_lanes);\nfprintf('水平地震作用: %.2f kN/m\\n', seismic_force/1000);\n\n%% 5. 荷载组合\nfprintf('\\n=== 荷载组合 ===\\n');\n\n% 基本组合\ncomb1_moment = 1.2 * CalculateDeadLoadMoment(total_dead_load, L) + ...\n               1.4 * max_moment;\ncomb1_shear = 1.2 * CalculateDeadLoadShear(total_dead_load, L) + ...\n              1.4 * max_shear;\n\nfprintf('基本组合最大弯矩: %.2f kN·m\\n', comb1_moment/1000);\nfprintf('基本组合最大剪力: %.2f kN\\n', comb1_shear/1000);\n\n% 地震组合\ncomb2_moment = 1.0 * CalculateDeadLoadMoment(total_dead_load, L) + ...\n               0.5 * max_moment + ...\n               1.3 * CalculateSeismicMoment(seismic_force, L);\ncomb2_shear = 1.0 * CalculateDeadLoadShear(total_dead_load, L) + ...\n              0.5 * max_shear + ...\n              1.3 * CalculateSeismicShear(seismic_force, L);\n\nfprintf('地震组合最大弯矩: %.2f kN·m\\n', comb2_moment/1000);\nfprintf('地震组合最大剪力: %.2f kN\\n', comb2_shear/1000);\n\n%% 6. 截面验算\nfprintf('\\n=== 截面验算 ===\\n');\n\n% 主桁架上弦杆验算\nupper_chord_force = max(comb1_moment, comb2_moment) / (0.9 * H);\nfprintf('上弦杆最大轴力: %.2f kN\\n', upper_chord_force/1000);\n\n% 所需截面面积\nrequired_area = upper_chord_force / (0.85 * fy);\nfprintf('上弦杆所需截面面积: %.2f cm²\\n', required_area*10000);\n\n% 选择截面 (工字钢)\n[section_name, actual_area, Ix, Iy] = SelectSteelSection(required_area);\nfprintf('选择截面: %s\\n', section_name);\nfprintf('实际截面面积: %.2f cm²\\n', actual_area*10000);\n\n% 稳定性验算\n[buckling_check, slenderness_ratio] = BucklingCheck(upper_chord_force, ...\n                                                    actual_area, Ix, Iy, L/10, fy);\nfprintf('长细比: %.1f\\n', slenderness_ratio);\nif buckling_check\n    fprintf('稳定性验算: 满足要求\\n');\nelse\n    fprintf('稳定性验算: 不满足要求，需要调整截面\\n');\nend\n\n%% 7. 挠度验算\nfprintf('\\n=== 挠度验算 ===\\n');\n\n% 计算挠度\ndeflection = CalculateDeflection(total_dead_load, max_moment/L, L, E_steel, Ix);\nallowable_deflection = L / 250;  % 允许挠度 L/250\n\nfprintf('最大挠度: %.2f mm\\n', deflection*1000);\nfprintf('允许挠度: %.2f mm\\n', allowable_deflection*1000);\n\nif deflection <= allowable_deflection\n    fprintf('挠度验算: 满足要求\\n');\nelse\n    fprintf('挠度验算: 不满足要求，需要增加截面刚度\\n');\nend\n\n%% 输出结果\nLoadResults.dead_load = total_dead_load;\nLoadResults.live_load_moment = max_moment;\nLoadResults.live_load_shear = max_shear;\nLoadResults.wind_load = wind_truss + wind_vehicle;\nLoadResults.seismic_force = seismic_force;\nLoadResults.combination1_moment = comb1_moment;\nLoadResults.combination1_shear = comb1_shear;\nLoadResults.combination2_moment = comb2_moment;\nLoadResults.combination2_shear = comb2_shear;\nLoadResults.upper_chord_force = upper_chord_force;\nLoadResults.required_area = required_area;\nLoadResults.selected_section = section_name;\nLoadResults.deflection = deflection;\nLoadResults.buckling_check = buckling_check;\n\nend\n\n%% 辅助函数\n\n% 计算桁架自重\nfunction weight = CalculateTrussWeight(L, H, density)\n    % 简化计算：假设桁架钢材用量约为跨度的1.2倍\n    steel_length = L * 1.2;  % 总长度\n    cross_area = 0.02;       % 平均截面面积 m²\n    weight = steel_length * cross_area * density * 9.81;  % N/m\nend\n\n% 计算桥面系自重\nfunction weight = CalculateDeckWeight(B, density)\n    deck_thickness = 0.25;   % 桥面板厚度 m\n    weight = B * deck_thickness * density * 9.81;  % N/m\nend\n\n% 计算影响线\nfunction [influence_line, x] = CalculateInfluenceLine(L)\n    x = 0:L/100:L;\n    influence_line = zeros(size(x));\n    \n    for i = 1:length(x)\n        if x(i) <= L/2\n            influence_line(i) = x(i) * (L - x(i)) / L;\n        else\n            influence_line(i) = (L - x(i)) * x(i) / L;\n        end\n    end\n    \n    influence_line = influence_line * 4 / L;  % 归一化\nend\n\n% 计算最大活载效应\nfunction [max_moment, max_shear] = CalculateMaxLiveLoad(L, lane_load, ...\n                                                        vehicle_load, n_lanes, ...\n                                                        reduction_factor, influence_line)\n    % 车道荷载产生的弯矩\n    lane_moment = lane_load * reduction_factor * n_lanes * L^2 / 8;\n    \n    % 车辆荷载产生的弯矩（简化为集中力在跨中）\n    vehicle_moment = vehicle_load * reduction_factor * n_lanes * L / 4;\n    \n    max_moment = lane_moment + vehicle_moment;\n    \n    % 剪力计算\n    max_shear = (lane_load * L / 2 + vehicle_load) * reduction_factor * n_lanes;\nend\n\n% 模态分析\nfunction [periods, mode_shapes] = CalculateModalAnalysis(L, H, mass_per_length, E)\n    % 简化为单自由度系统\n    total_mass = mass_per_length * L / 9.81;  % 总质量\n    I = 0.1;  % 假设截面惯性矩 m⁴\n    k = 48 * E * I / L^3;  % 刚度\n    \n    omega = sqrt(k / total_mass);\n    periods = 2 * pi / omega;\n    mode_shapes = 1;  % 简化\nend\n\n% 地震影响系数\nfunction alpha = CalculateSeismicInfluenceCoeff(T, alpha_max, site_class, damping)\n    % 特征周期\n    if strcmp(site_class, 'I')\n        Tg = 0.25;\n    elseif strcmp(site_class, 'II')\n        Tg = 0.35;\n    elseif strcmp(site_class, 'III')\n        Tg = 0.45;\n    else\n        Tg = 0.65;\n    end\n    \n    % 阻尼调整系数\n    eta = 1 + 0.05 - damping;\n    if eta < 0.55\n        eta = 0.55;\n    end\n    \n    % 计算地震影响系数\n    if T <= 0.1\n        alpha = alpha_max;\n    elseif T <= Tg\n        alpha = alpha_max;\n    elseif T <= 5*Tg\n        alpha = alpha_max * (Tg/T)^0.9 * eta;\n    else\n        alpha = alpha_max * (Tg/T)^0.9 * eta * (5*Tg/T)^0.2;\n    end\nend\n\n% 其他计算函数...\nfunction moment = CalculateDeadLoadMoment(load, L)\n    moment = load * L^2 / 8;\nend\n\nfunction shear = CalculateDeadLoadShear(load, L)\n    shear = load * L / 2;\nend\n\nfunction moment = CalculateSeismicMoment(force, L)\n    moment = force * L^2 / 8;\nend\n\nfunction shear = CalculateSeismicShear(force, L)\n    shear = force * L / 2;\nend\n\nfunction [section_name, area, Ix, Iy] = SelectSteelSection(required_area)\n    % 工字钢截面库（简化）\n    sections = {\n        'I40a', 0.0078, 2.37e-4, 4.29e-5;\n        'I45a', 0.0092, 3.49e-4, 5.13e-5;\n        'I50a', 0.0107, 4.93e-4, 6.13e-5;\n        'I56a', 0.0123, 7.03e-4, 7.29e-5\n    };\n    \n    for i = 1:size(sections, 1)\n        if sections{i, 2} >= required_area\n            section_name = sections{i, 1};\n            area = sections{i, 2};\n            Ix = sections{i, 3};\n            Iy = sections{i, 4};\n            return;\n        end\n    end\n    \n    % 如果都不满足，选择最大的\n    section_name = sections{end, 1};\n    area = sections{end, 2};\n    Ix = sections{end, 3};\n    Iy = sections{end, 4};\nend\n\nfunction [check_result, lambda] = BucklingCheck(N, A, Ix, Iy, l, fy)\n    % 计算长细比\n    ix = sqrt(Ix / A);\n    iy = sqrt(Iy / A);\n    i_min = min(ix, iy);\n    lambda = l / i_min;\n    \n    % 稳定系数\n    if lambda <= 60\n        phi = 1 - 0.65 * (lambda/100)^2;\n    else\n        phi = 4000 / (lambda^2 + 40);\n    end\n    \n    % 稳定承载力\n    N_cr = phi * A * fy;\n    \n    check_result = N <= N_cr;\nend\n\nfunction deflection = CalculateDeflection(q, M, L, E, I)\n    % 简化挠度计算\n    deflection_dead = 5 * q * L^4 / (384 * E * I);\n    deflection_live = M * L^2 / (8 * E * I);\n    deflection = deflection_dead + deflection_live;\nend\n\n% 示例使用\nBridgeData.span = 200;      % 主跨200m\nBridgeData.width = 12;      % 桥宽12m\nBridgeData.height = 20;     % 桁架高度20m\nBridgeData.lanes = 2;       % 双车道\n\nresults = BridgeLoadAnalysis(BridgeData);\n\n% 绘制结果图表\nfigure;\nsubplot(2,2,1);\nbar([results.dead_load, results.live_load_moment/200, ...\n     results.wind_load, results.seismic_force]/1000);\nset(gca, 'XTickLabel', {'恒载', '活载', '风载', '地震'});\nylabel('荷载 (kN/m)');\ntitle('各类荷载对比');\n\nsubplot(2,2,2);\nbar([results.combination1_moment, results.combination2_moment]/1e6);\nset(gca, 'XTickLabel', {'基本组合', '地震组合'});\nylabel('弯矩 (kN·m)');\ntitle('荷载组合弯矩');\n\nsubplot(2,2,3);\nbar([results.required_area, results.selected_section.area]*10000);\nset(gca, 'XTickLabel', {'所需面积', '选用面积'});\nylabel('截面面积 (cm²)');\ntitle('截面设计');\n\nsubplot(2,2,4);\nbar([results.deflection*1000, 200000/250]);\nset(gca, 'XTickLabel', {'实际挠度', '允许挠度'});\nylabel('挠度 (mm)');\ntitle('挠度验算');",
+      "description": "桥梁荷载分析和截面设计的完整MATLAB程序，包含各种荷载计算和验算",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "SAP2000建模脚本",
+      "language": "vb",
+      "code": "' SAP2000 API VBA脚本 - 钢桁架桥梁建模\n' 本脚本用于自动创建桥梁有限元模型\n\nSub CreateTrussBridgeModel()\n    \n    Dim SapObject As cOAPI\n    Dim SapModel As cSapModel\n    Dim ret As Long\n    \n    ' 创建SAP2000对象\n    Set SapObject = CreateObject(\"CSI.SAP2000.API.SapObject\")\n    \n    ' 启动SAP2000应用程序\n    SapObject.ApplicationStart\n    \n    ' 创建SapModel对象\n    Set SapModel = SapObject.SapModel\n    \n    ' 初始化模型\n    ret = SapModel.InitializeNewModel\n    \n    ' 创建新的空白模型\n    ret = SapModel.File.NewBlank\n    \n    ' 设置单位为N, m, C\n    ret = SapModel.SetPresentUnits(eUnits_N_m_C)\n    \n    ' 桥梁参数\n    Dim span As Double\n    Dim height As Double\n    Dim width As Double\n    Dim numPanels As Integer\n    \n    span = 200#        ' 主跨长度 (m)\n    height = 20#       ' 桁架高度 (m)\n    width = 12#        ' 桥宽 (m)\n    numPanels = 20     ' 节间数\n    \n    Dim panelLength As Double\n    panelLength = span / numPanels\n    \n    ' 1. 创建节点\n    Call CreateNodes(SapModel, span, height, width, numPanels)\n    \n    ' 2. 创建框架单元\n    Call CreateFrameElements(SapModel, numPanels)\n    \n    ' 3. 定义材料\n    Call DefineMaterials(SapModel)\n    \n    ' 4. 定义截面\n    Call DefineSections(SapModel)\n    \n    ' 5. 分配截面\n    Call AssignSections(SapModel, numPanels)\n    \n    ' 6. 定义约束\n    Call DefineConstraints(SapModel, numPanels)\n    \n    ' 7. 定义荷载工况\n    Call DefineLoadPatterns(SapModel)\n    \n    ' 8. 分配荷载\n    Call AssignLoads(SapModel, span, numPanels)\n    \n    ' 9. 定义荷载组合\n    Call DefineLoadCombinations(SapModel)\n    \n    ' 10. 运行分析\n    Call RunAnalysis(SapModel)\n    \n    ' 刷新视图\n    ret = SapModel.View.RefreshView(0, False)\n    \n    MsgBox \"桥梁模型创建完成！\"\n    \nEnd Sub\n\n' 创建节点\nSub CreateNodes(SapModel As cSapModel, span As Double, height As Double, _\n                width As Double, numPanels As Integer)\n    \n    Dim ret As Long\n    Dim i As Integer\n    Dim x As Double, y As Double, z As Double\n    Dim nodeName As String\n    \n    ' 创建上弦杆节点\n    For i = 0 To numPanels\n        x = i * span / numPanels\n        y = 0#\n        z = height\n        nodeName = \"U\" & CStr(i + 1)\n        ret = SapModel.PointObj.AddCartesian(x, y, z, , nodeName)\n    Next i\n    \n    ' 创建下弦杆节点\n    For i = 0 To numPanels\n        x = i * span / numPanels\n        y = 0#\n        z = 0#\n        nodeName = \"L\" & CStr(i + 1)\n        ret = SapModel.PointObj.AddCartesian(x, y, z, , nodeName)\n    Next i\n    \n    ' 创建横向节点（双片桁架）\n    For i = 0 To numPanels\n        ' 上弦杆\n        x = i * span / numPanels\n        y = width\n        z = height\n        nodeName = \"U\" & CStr(i + 1) & \"R\"\n        ret = SapModel.PointObj.AddCartesian(x, y, z, , nodeName)\n        \n        ' 下弦杆\n        x = i * span / numPanels\n        y = width\n        z = 0#\n        nodeName = \"L\" & CStr(i + 1) & \"R\"\n        ret = SapModel.PointObj.AddCartesian(x, y, z, , nodeName)\n    Next i\n    \nEnd Sub\n\n' 创建框架单元\nSub CreateFrameElements(SapModel As cSapModel, numPanels As Integer)\n    \n    Dim ret As Long\n    Dim i As Integer\n    Dim point1 As String, point2 As String\n    Dim frameName As String\n    \n    ' 创建上弦杆\n    For i = 1 To numPanels\n        point1 = \"U\" & CStr(i)\n        point2 = \"U\" & CStr(i + 1)\n        frameName = \"UC\" & CStr(i)\n        ret = SapModel.FrameObj.AddByPoint(point1, point2, , , frameName)\n        \n        ' 右侧桁架\n        point1 = \"U\" & CStr(i) & \"R\"\n        point2 = \"U\" & CStr(i + 1) & \"R\"\n        frameName = \"UCR\" & CStr(i)\n        ret = SapModel.FrameObj.AddByPoint(point1, point2, , , frameName)\n    Next i\n    \n    ' 创建下弦杆\n    For i = 1 To numPanels\n        point1 = \"L\" & CStr(i)\n        point2 = \"L\" & CStr(i + 1)\n        frameName = \"LC\" & CStr(i)\n        ret = SapModel.FrameObj.AddByPoint(point1, point2, , , frameName)\n        \n        ' 右侧桁架\n        point1 = \"L\" & CStr(i) & \"R\"\n        point2 = \"L\" & CStr(i + 1) & \"R\"\n        frameName = \"LCR\" & CStr(i)\n        ret = SapModel.FrameObj.AddByPoint(point1, point2, , , frameName)\n    Next i\n    \n    ' 创建竖杆\n    For i = 1 To numPanels + 1\n        point1 = \"U\" & CStr(i)\n        point2 = \"L\" & CStr(i)\n        frameName = \"V\" & CStr(i)\n        ret = SapModel.FrameObj.AddByPoint(point1, point2, , , frameName)\n        \n        ' 右侧桁架\n        point1 = \"U\" & CStr(i) & \"R\"\n        point2 = \"L\" & CStr(i) & \"R\"\n        frameName = \"VR\" & CStr(i)\n        ret = SapModel.FrameObj.AddByPoint(point1, point2, , , frameName)\n    Next i\n    \n    ' 创建斜杆\n    For i = 1 To numPanels\n        ' 左侧桁架\n        point1 = \"U\" & CStr(i)\n        point2 = \"L\" & CStr(i + 1)\n        frameName = \"D\" & CStr(i)\n        ret = SapModel.FrameObj.AddByPoint(point1, point2, , , frameName)\n        \n        ' 右侧桁架\n        point1 = \"U\" & CStr(i) & \"R\"\n        point2 = \"L\" & CStr(i + 1) & \"R\"\n        frameName = \"DR\" & CStr(i)\n        ret = SapModel.FrameObj.AddByPoint(point1, point2, , , frameName)\n    Next i\n    \n    ' 创建横向联系\n    For i = 1 To numPanels + 1\n        ' 上弦杆横向联系\n        point1 = \"U\" & CStr(i)\n        point2 = \"U\" & CStr(i) & \"R\"\n        frameName = \"UB\" & CStr(i)\n        ret = SapModel.FrameObj.AddByPoint(point1, point2, , , frameName)\n        \n        ' 下弦杆横向联系\n        point1 = \"L\" & CStr(i)\n        point2 = \"L\" & CStr(i) & \"R\"\n        frameName = \"LB\" & CStr(i)\n        ret = SapModel.FrameObj.AddByPoint(point1, point2, , , frameName)\n    Next i\n    \nEnd Sub\n\n' 定义材料\nSub DefineMaterials(SapModel As cSapModel)\n    \n    Dim ret As Long\n    \n    ' 定义钢材 Q345\n    ret = SapModel.PropMaterial.SetMaterial(\"Q345\", eMatType_Steel)\n    ret = SapModel.PropMaterial.SetMPIsotropic(\"Q345\", 206000000000#, 0.3, 0.0000117)\n    ret = SapModel.PropMaterial.SetOSteel(\"Q345\", 345000000#, 345000000#, 0.02, 0.11, _\n                                          0.17, 0.0055, 0.0055)\n    ret = SapModel.PropMaterial.SetWeightAndMass(\"Q345\", 2, 7850)\n    \nEnd Sub\n\n' 定义截面\nSub DefineSections(SapModel As cSapModel)\n    \n    Dim ret As Long\n    \n    ' 上弦杆截面 - 工字钢I56a\n    ret = SapModel.PropFrame.SetISection(\"UC_Section\", \"Q345\", 0.56, 0.2, 0.013, 0.008, 0.015, 0.015)\n    \n    ' 下弦杆截面 - 工字钢I50a\n    ret = SapModel.PropFrame.SetISection(\"LC_Section\", \"Q345\", 0.5, 0.18, 0.012, 0.007, 0.014, 0.014)\n    \n    ' 竖杆截面 - 角钢L100×8\n    ret = SapModel.PropFrame.SetAngle(\"V_Section\", \"Q345\", 0.1, 0.1, 0.008, 0.008, 0.012, 0.012)\n    \n    ' 斜杆截面 - 角钢L125×10\n    ret = SapModel.PropFrame.SetAngle(\"D_Section\", \"Q345\", 0.125, 0.125, 0.01, 0.01, 0.015, 0.015)\n    \n    ' 横向联系截面 - 角钢L75×6\n    ret = SapModel.PropFrame.SetAngle(\"B_Section\", \"Q345\", 0.075, 0.075, 0.006, 0.006, 0.009, 0.009)\n    \nEnd Sub\n\n' 分配截面\nSub AssignSections(SapModel As cSapModel, numPanels As Integer)\n    \n    Dim ret As Long\n    Dim i As Integer\n    Dim frameName As String\n    \n    ' 分配上弦杆截面\n    For i = 1 To numPanels\n        frameName = \"UC\" & CStr(i)\n        ret = SapModel.FrameObj.SetSection(frameName, \"UC_Section\")\n        frameName = \"UCR\" & CStr(i)\n        ret = SapModel.FrameObj.SetSection(frameName, \"UC_Section\")\n    Next i\n    \n    ' 分配下弦杆截面\n    For i = 1 To numPanels\n        frameName = \"LC\" & CStr(i)\n        ret = SapModel.FrameObj.SetSection(frameName, \"LC_Section\")\n        frameName = \"LCR\" & CStr(i)\n        ret = SapModel.FrameObj.SetSection(frameName, \"LC_Section\")\n    Next i\n    \n    ' 分配竖杆截面\n    For i = 1 To numPanels + 1\n        frameName = \"V\" & CStr(i)\n        ret = SapModel.FrameObj.SetSection(frameName, \"V_Section\")\n        frameName = \"VR\" & CStr(i)\n        ret = SapModel.FrameObj.SetSection(frameName, \"V_Section\")\n    Next i\n    \n    ' 分配斜杆截面\n    For i = 1 To numPanels\n        frameName = \"D\" & CStr(i)\n        ret = SapModel.FrameObj.SetSection(frameName, \"D_Section\")\n        frameName = \"DR\" & CStr(i)\n        ret = SapModel.FrameObj.SetSection(frameName, \"D_Section\")\n    Next i\n    \n    ' 分配横向联系截面\n    For i = 1 To numPanels + 1\n        frameName = \"UB\" & CStr(i)\n        ret = SapModel.FrameObj.SetSection(frameName, \"B_Section\")\n        frameName = \"LB\" & CStr(i)\n        ret = SapModel.FrameObj.SetSection(frameName, \"B_Section\")\n    Next i\n    \nEnd Sub\n\n' 定义约束\nSub DefineConstraints(SapModel As cSapModel, numPanels As Integer)\n    \n    Dim ret As Long\n    Dim restraint(5) As Boolean\n    \n    ' 左端支座 - 固定支座\n    restraint(0) = True  ' UX\n    restraint(1) = True  ' UY\n    restraint(2) = True  ' UZ\n    restraint(3) = True  ' RX\n    restraint(4) = True  ' RY\n    restraint(5) = True  ' RZ\n    \n    ret = SapModel.PointObj.SetRestraint(\"L1\", restraint)\n    ret = SapModel.PointObj.SetRestraint(\"L1R\", restraint)\n    \n    ' 右端支座 - 滑动支座\n    restraint(0) = False ' UX - 允许水平滑动\n    restraint(1) = True  ' UY\n    restraint(2) = True  ' UZ\n    restraint(3) = True  ' RX\n    restraint(4) = True  ' RY\n    restraint(5) = True  ' RZ\n    \n    ret = SapModel.PointObj.SetRestraint(\"L\" & CStr(numPanels + 1), restraint)\n    ret = SapModel.PointObj.SetRestraint(\"L\" & CStr(numPanels + 1) & \"R\", restraint)\n    \nEnd Sub\n\n' 定义荷载工况\nSub DefineLoadPatterns(SapModel As cSapModel)\n    \n    Dim ret As Long\n    \n    ' 恒载\n    ret = SapModel.LoadPatterns.Add(\"DEAD\", eLoadPatternType_Dead)\n    \n    ' 活载\n    ret = SapModel.LoadPatterns.Add(\"LIVE\", eLoadPatternType_Live)\n    \n    ' 风载\n    ret = SapModel.LoadPatterns.Add(\"WIND\", eLoadPatternType_Wind)\n    \n    ' 地震载\n    ret = SapModel.LoadPatterns.Add(\"SEISMIC\", eLoadPatternType_Quake)\n    \nEnd Sub\n\n' 分配荷载\nSub AssignLoads(SapModel As cSapModel, span As Double, numPanels As Integer)\n    \n    Dim ret As Long\n    Dim i As Integer\n    Dim frameName As String\n    Dim loadValue As Double\n    \n    ' 恒载 - 结构自重由程序自动计算\n    ret = SapModel.LoadPatterns.SetSelfWTMultiplier(\"DEAD\", 1#)\n    \n    ' 恒载 - 桥面系重量\n    loadValue = -25000# ' N/m (向下)\n    For i = 1 To numPanels + 1\n        frameName = \"UB\" & CStr(i)\n        ret = SapModel.FrameObj.SetLoadDistributed(frameName, \"DEAD\", 1, 10, _\n                                                   0, 1, loadValue, loadValue)\n    Next i\n    \n    ' 活载 - 车道荷载\n    loadValue = -10500# ' N/m\n    For i = 1 To numPanels + 1\n        frameName = \"UB\" & CStr(i)\n        ret = SapModel.FrameObj.SetLoadDistributed(frameName, \"LIVE\", 1, 10, _\n                                                   0, 1, loadValue, loadValue)\n    Next i\n    \n    ' 风载 - 横向风荷载\n    loadValue = 1500# ' N/m (横向)\n    For i = 1 To numPanels\n        frameName = \"UC\" & CStr(i)\n        ret = SapModel.FrameObj.SetLoadDistributed(frameName, \"WIND\", 1, 11, _\n                                                   0, 1, loadValue, loadValue)\n        frameName = \"LC\" & CStr(i)\n        ret = SapModel.FrameObj.SetLoadDistributed(frameName, \"WIND\", 1, 11, _\n                                                   0, 1, loadValue, loadValue)\n    Next i\n    \nEnd Sub\n\n' 定义荷载组合\nSub DefineLoadCombinations(SapModel As cSapModel)\n    \n    Dim ret As Long\n    Dim caseType As eCNameType\n    Dim caseName As String\n    Dim scaleFactor As Double\n    \n    ' 基本组合\n    ret = SapModel.RespCombo.Add(\"COMB1\", 0)\n    \n    caseType = eCNameType_LoadCase\n    caseName = \"DEAD\"\n    scaleFactor = 1.2\n    ret = SapModel.RespCombo.SetCaseList(\"COMB1\", caseType, caseName, scaleFactor)\n    \n    caseName = \"LIVE\"\n    scaleFactor = 1.4\n    ret = SapModel.RespCombo.SetCaseList(\"COMB1\", caseType, caseName, scaleFactor)\n    \n    ' 地震组合\n    ret = SapModel.RespCombo.Add(\"COMB2\", 0)\n    \n    caseName = \"DEAD\"\n    scaleFactor = 1#\n    ret = SapModel.RespCombo.SetCaseList(\"COMB2\", caseType, caseName, scaleFactor)\n    \n    caseName = \"LIVE\"\n    scaleFactor = 0.5\n    ret = SapModel.RespCombo.SetCaseList(\"COMB2\", caseType, caseName, scaleFactor)\n    \n    caseName = \"SEISMIC\"\n    scaleFactor = 1.3\n    ret = SapModel.RespCombo.SetCaseList(\"COMB2\", caseType, caseName, scaleFactor)\n    \nEnd Sub\n\n' 运行分析\nSub RunAnalysis(SapModel As cSapModel)\n    \n    Dim ret As Long\n    \n    ' 设置分析选项\n    ret = SapModel.Analyze.SetRunCaseFlag(\"\", True, True)\n    \n    ' 运行分析\n    ret = SapModel.Analyze.RunAnalysis\n    \n    If ret = 0 Then\n        MsgBox \"分析完成成功！\"\n    Else\n        MsgBox \"分析失败，错误代码: \" & CStr(ret)\n    End If\n    \nEnd Sub",
+      "description": "SAP2000 API脚本，用于自动创建钢桁架桥梁有限元模型",
+      "difficulty": "hard",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "桥梁设计图纸",
+      "type": "design",
+      "url": "https://github.com/example/bridge-design",
+      "description": "包含AutoCAD设计图纸和结构详图",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "有限元分析模型",
+      "type": "model",
+      "url": "https://github.com/example/bridge-fem",
+      "description": "SAP2000和MIDAS分析模型文件",
+      "isPremium": true
+    },
+    {
+      "id": "resource-3",
+      "title": "施工组织设计",
+      "type": "document",
+      "url": "https://docs.example.com/construction-plan",
+      "description": "详细的施工方案和进度计划",
+      "isPremium": true
+    },
+    {
+      "id": "resource-4",
+      "title": "结构分析软件",
+      "type": "software",
+      "url": "https://software.example.com/structural",
+      "description": "SAP2000和MIDAS软件使用教程",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么软件基础？",
+      "answer": "需要掌握AutoCAD制图、SAP2000或MIDAS结构分析软件的基本操作。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "桥梁的设计荷载标准是什么？",
+      "answer": "按照《公路桥涵设计通用规范》，采用公路-I级荷载标准。",
+      "category": "技术标准"
+    },
+    {
+      "id": "faq-3",
+      "question": "如何进行抗震设计？",
+      "answer": "按照抗震设防烈度7度进行设计，考虑水平地震作用和竖向地震作用。",
+      "category": "设计方法"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "桥梁工程师",
+      "avatar": "👷‍♂️",
+      "rating": 5,
+      "comment": "项目很实用，从设计到施工都有涉及，对工程实践很有帮助！",
+      "date": "2024-01-20",
+      "helpful": 48
+    },
+    {
+      "id": "review-2",
+      "userName": "结构工程师",
+      "avatar": "👩‍🔬",
+      "rating": 5,
+      "comment": "有限元分析部分很详细，学会了很多结构分析的技巧。",
+      "date": "2024-01-18",
+      "helpful": 35
+    }
+  ],
+  "environment": {
+    "id": "env-4",
+    "name": "结构设计环境",
+    "type": "hybrid",
+    "url": "https://cad.example.com/autocad",
+    "embedUrl": "https://fem.example.com/sap2000",
+    "authRequired": true,
+    "features": ["AutoCAD", "SAP2000", "MIDAS", "MATLAB"]
+  }
+}

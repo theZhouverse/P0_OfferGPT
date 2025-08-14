@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { PlayIcon, BookOpenIcon, ClockIcon, CheckCircleIcon, XCircleIcon, ArrowPathIcon } from '@heroicons/react/24/outline';
 import { useNavigate } from 'react-router-dom';
+import { interviewAPI } from '../../services/api';
 
 interface Question {
   id: string;
@@ -24,61 +25,72 @@ const InterviewPrep: React.FC = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('questions');
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [questions, setQuestions] = useState<Question[]>([
-    {
-      id: '1',
-      category: '技术基础',
-      question: '请解释JavaScript中的闭包概念',
-      answer: '闭包是指有权访问另一个函数作用域中变量的函数。闭包的特点是可以访问外部函数的变量，即使外部函数已经执行完毕。',
-      difficulty: 'medium',
-      completed: true
-    },
-    {
-      id: '2',
-      category: '项目经验',
-      question: '描述一个你最有挑战性的项目',
-      answer: '在我的毕业设计项目中，我开发了一个实时聊天应用。最大的挑战是处理高并发连接和消息的实时传输...',
-      difficulty: 'hard',
-      completed: false
-    },
-    {
-      id: '3',
-      category: '算法题',
-      question: '如何实现一个LRU缓存？',
-      answer: '可以使用哈希表+双向链表的数据结构来实现LRU缓存，哈希表保证O(1)的查找时间，双向链表保证O(1)的插入和删除。',
-      difficulty: 'hard',
-      completed: false
-    }
-  ]);
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [mockInterviews, setMockInterviews] = useState<MockInterview[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const mockInterviews: MockInterview[] = [
-    {
-      id: '1',
-      title: '前端开发基础面试',
-      duration: '30分钟',
-      questions: 15,
-      difficulty: '中等',
-      description: '涵盖HTML、CSS、JavaScript基础知识'
-    },
-    {
-      id: '2',
-      title: 'React框架深度面试',
-      duration: '45分钟',
-      questions: 20,
-      difficulty: '困难',
-      description: '深入React生态系统，包括Hooks、状态管理等'
-    },
-    {
-      id: '3',
-      title: '算法与数据结构',
-      duration: '60分钟',
-      questions: 10,
-      difficulty: '困难',
-      description: '常见算法题和数据结构实现'
-    }
-  ];
+  // 从API获取面试数据
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const [questionsData, sessionsData, categoriesData] = await Promise.all([
+          interviewAPI.getQuestions(),
+          interviewAPI.getMockSessions(),
+          interviewAPI.getCategories()
+        ]);
+        
+        // 处理问题数据
+        const allQuestions: Question[] = [];
+        if (questionsData) {
+          Object.entries(questionsData).forEach(([category, questions]) => {
+            if (Array.isArray(questions)) {
+              questions.forEach((q: any) => {
+                allQuestions.push({
+                  id: q.id.toString(),
+                  category: q.category || category,
+                  question: q.question,
+                  answer: q.answer,
+                  difficulty: q.difficulty,
+                  completed: false
+                });
+              });
+            }
+          });
+        }
+        
+        setQuestions(allQuestions);
+        setMockInterviews(sessionsData?.sessions || []);
+      } catch (error) {
+        console.error('Failed to fetch interview data:', error);
+        throw new Error('无法加载面试数据，请检查网络连接或联系技术支持');
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
 
-  const categories = ['all', '技术基础', '项目经验', '算法题', '行为面试'];
+  // 面试分类数据
+  const [categories, setCategories] = useState<string[]>(['all']);
+  
+  // 获取分类数据
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const categoriesData = await interviewAPI.getCategories();
+        if (categoriesData && Array.isArray(categoriesData)) {
+          const categoryNames = ['all', ...categoriesData.map((cat: any) => cat.name || cat.id)];
+          setCategories(categoryNames);
+        }
+      } catch (error) {
+        console.error('Failed to fetch categories:', error);
+      }
+    };
+    fetchCategories();
+  }, []);
+
+  // categories 现在通过 state 管理
 
   const toggleQuestionComplete = (questionId: string) => {
     setQuestions(questions.map(q => 

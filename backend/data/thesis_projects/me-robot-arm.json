@@ -1,0 +1,245 @@
+{
+  "id": "me-robot-arm",
+  "title": "六自由度工业机械臂设计与控制",
+  "type": "project",
+  "category": "机械工程",
+  "difficulty": "advanced",
+  "duration": "16-20周",
+  "provider": "机械工程学院",
+  "description": "设计并制造一台六自由度工业机械臂，包括机械结构设计、运动学分析、控制系统开发和视觉引导系统",
+  "tags": ["SolidWorks", "MATLAB", "PLC", "伺服控制", "机器视觉", "有限元分析"],
+  "features": ["结构设计", "运动学分析", "轨迹规划", "视觉引导", "精密控制"],
+  "icon": "🦾",
+  "participants": 1234,
+  "rating": 4.9,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "originalPrice": 899,
+  "currentPrice": 699,
+  "environmentType": "hybrid",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "机械工程学院",
+    "type": "机器人工程师认证"
+  },
+  "prerequisites": ["机械设计基础", "控制理论", "MATLAB编程", "材料力学"],
+  "outcomes": [
+    "掌握机械臂设计方法",
+    "熟练运动学和动力学分析",
+    "理解现代控制理论",
+    "获得机器人工程能力"
+  ],
+  "majorRelevance": {
+    "机械工程": 98,
+    "自动化": 95,
+    "机器人工程": 98,
+    "电子工程": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 320,
+  "skillLevel": {
+    "technical": 98,
+    "creative": 90,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目旨在设计和制造一台高精度六自由度工业机械臂。项目涵盖机械结构设计、运动学和动力学分析、控制系统开发、机器视觉集成等多个方面。学生将使用SolidWorks进行三维建模和装配设计，通过ANSYS进行有限元分析验证结构强度，使用MATLAB进行运动学仿真和控制算法开发。硬件方面包括伺服电机选型、减速器设计、传感器集成等。软件方面涉及PLC编程、轨迹规划算法、机器视觉处理等。通过这个综合性项目，学生将全面掌握现代机器人系统的设计与实现。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "需求分析与概念设计",
+      "description": "分析工业应用需求，确定技术指标，完成机械臂概念设计",
+      "duration": "3周",
+      "tasks": [
+        "应用场景调研",
+        "技术指标确定",
+        "概念方案设计",
+        "可行性分析"
+      ],
+      "resources": [
+        "工业机器人应用",
+        "机械设计手册",
+        "概念设计方法"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "机械结构设计",
+      "description": "使用SolidWorks进行详细的机械结构设计和装配",
+      "duration": "6周",
+      "tasks": [
+        "关节结构设计",
+        "传动系统设计",
+        "三维建模装配",
+        "工程图绘制"
+      ],
+      "resources": [
+        "SolidWorks教程",
+        "机械设计原理",
+        "标准件手册"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "运动学分析与仿真",
+      "description": "建立数学模型，进行运动学和动力学分析",
+      "duration": "4周",
+      "tasks": [
+        "D-H参数建立",
+        "正逆运动学求解",
+        "动力学建模",
+        "MATLAB仿真验证"
+      ],
+      "resources": [
+        "机器人学导论",
+        "MATLAB Robotics Toolbox",
+        "运动学分析方法"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "控制系统开发",
+      "description": "设计控制算法，开发控制系统软硬件",
+      "duration": "5周",
+      "tasks": [
+        "控制算法设计",
+        "PLC程序开发",
+        "伺服系统调试",
+        "轨迹规划实现"
+      ],
+      "resources": [
+        "现代控制理论",
+        "PLC编程指南",
+        "伺服控制技术"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-5",
+      "title": "系统集成与测试",
+      "description": "完成系统集成，进行性能测试和优化",
+      "duration": "2周",
+      "tasks": [
+        "硬件系统集成",
+        "软件系统调试",
+        "性能测试验证",
+        "系统优化改进"
+      ],
+      "resources": [
+        "系统集成方法",
+        "测试验证规范",
+        "故障诊断技术"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "机械臂运动学MATLAB代码",
+      "language": "matlab",
+      "code": "function [T, J] = robot_kinematics(theta)\n% 六自由度机械臂运动学分析\n% 输入: theta - 关节角度向量 [theta1, theta2, theta3, theta4, theta5, theta6]\n% 输出: T - 末端执行器位姿矩阵, J - 雅可比矩阵\n\n% D-H参数定义 [a, alpha, d, theta]\n% a: 连杆长度, alpha: 连杆扭转角, d: 关节偏移, theta: 关节角\nDH = [\n    0,     pi/2,   0.3,   theta(1);    % 关节1\n    0.4,   0,      0,     theta(2);    % 关节2\n    0.3,   pi/2,   0,     theta(3);    % 关节3\n    0,     -pi/2,  0.4,   theta(4);    % 关节4\n    0,     pi/2,   0,     theta(5);    % 关节5\n    0,     0,      0.1,   theta(6)     % 关节6\n];\n\n% 初始化变换矩阵\nT = eye(4);\nT_matrices = cell(6, 1);\n\n% 计算各关节变换矩阵\nfor i = 1:6\n    a = DH(i, 1);\n    alpha = DH(i, 2);\n    d = DH(i, 3);\n    theta_i = DH(i, 4);\n    \n    % 标准D-H变换矩阵\n    T_i = [\n        cos(theta_i), -sin(theta_i)*cos(alpha),  sin(theta_i)*sin(alpha), a*cos(theta_i);\n        sin(theta_i),  cos(theta_i)*cos(alpha), -cos(theta_i)*sin(alpha), a*sin(theta_i);\n        0,             sin(alpha),               cos(alpha),              d;\n        0,             0,                        0,                       1\n    ];\n    \n    T_matrices{i} = T_i;\n    T = T * T_i;\nend\n\n% 计算雅可比矩阵\nJ = zeros(6, 6);\nT_temp = eye(4);\n\nfor i = 1:6\n    % 当前关节到基座的变换矩阵\n    if i > 1\n        T_temp = T_temp * T_matrices{i-1};\n    end\n    \n    % 提取旋转轴和位置\n    z_i = T_temp(1:3, 3);  % z轴方向\n    p_i = T_temp(1:3, 4);  % 位置\n    p_e = T(1:3, 4);       % 末端位置\n    \n    % 线速度雅可比\n    J(1:3, i) = cross(z_i, (p_e - p_i));\n    \n    % 角速度雅可比\n    J(4:6, i) = z_i;\nend\n\nend\n\n% 逆运动学求解函数\nfunction theta = inverse_kinematics(T_desired, theta_init)\n% 使用牛顿-拉夫逊法求解逆运动学\n% 输入: T_desired - 期望的末端位姿, theta_init - 初始关节角度\n% 输出: theta - 求解的关节角度\n\ntheta = theta_init;\nmax_iterations = 100;\ntolerance = 1e-6;\n\nfor iter = 1:max_iterations\n    % 计算当前位姿和雅可比矩阵\n    [T_current, J] = robot_kinematics(theta);\n    \n    % 计算位姿误差\n    pos_error = T_desired(1:3, 4) - T_current(1:3, 4);\n    \n    % 计算旋转误差（使用轴角表示）\n    R_error = T_desired(1:3, 1:3) * T_current(1:3, 1:3)';\n    [axis, angle] = rotation_to_axis_angle(R_error);\n    rot_error = axis * angle;\n    \n    % 组合误差向量\n    error = [pos_error; rot_error];\n    \n    % 检查收敛\n    if norm(error) < tolerance\n        fprintf('逆运动学收敛，迭代次数: %d\\n', iter);\n        return;\n    end\n    \n    % 计算关节角度增量\n    delta_theta = pinv(J) * error;\n    \n    % 更新关节角度\n    theta = theta + delta_theta';\n    \n    % 关节限位检查\n    theta = joint_limits_check(theta);\nend\n\nwarning('逆运动学未收敛');\nend\n\n% 轨迹规划函数\nfunction [q_traj, qd_traj, qdd_traj] = trajectory_planning(q_start, q_end, T_total, dt)\n% 五次多项式轨迹规划\n% 输入: q_start - 起始关节角度, q_end - 终止关节角度\n%       T_total - 总时间, dt - 时间步长\n% 输出: q_traj - 角度轨迹, qd_traj - 速度轨迹, qdd_traj - 加速度轨迹\n\nt = 0:dt:T_total;\nn_points = length(t);\nn_joints = length(q_start);\n\n% 初始化轨迹矩阵\nq_traj = zeros(n_joints, n_points);\nqd_traj = zeros(n_joints, n_points);\nqdd_traj = zeros(n_joints, n_points);\n\n% 边界条件：起始和终止速度、加速度为零\nqd_start = zeros(size(q_start));\nqd_end = zeros(size(q_end));\nqdd_start = zeros(size(q_start));\nqdd_end = zeros(size(q_end));\n\nfor j = 1:n_joints\n    % 五次多项式系数计算\n    A = [\n        1, 0, 0, 0, 0, 0;\n        0, 1, 0, 0, 0, 0;\n        0, 0, 2, 0, 0, 0;\n        1, T_total, T_total^2, T_total^3, T_total^4, T_total^5;\n        0, 1, 2*T_total, 3*T_total^2, 4*T_total^3, 5*T_total^4;\n        0, 0, 2, 6*T_total, 12*T_total^2, 20*T_total^3\n    ];\n    \n    b = [\n        q_start(j);\n        qd_start(j);\n        qdd_start(j);\n        q_end(j);\n        qd_end(j);\n        qdd_end(j)\n    ];\n    \n    coeffs = A \\ b;\n    \n    % 计算轨迹点\n    for i = 1:n_points\n        t_i = t(i);\n        \n        % 位置\n        q_traj(j, i) = coeffs(1) + coeffs(2)*t_i + coeffs(3)*t_i^2 + ...\n                       coeffs(4)*t_i^3 + coeffs(5)*t_i^4 + coeffs(6)*t_i^5;\n        \n        % 速度\n        qd_traj(j, i) = coeffs(2) + 2*coeffs(3)*t_i + 3*coeffs(4)*t_i^2 + ...\n                        4*coeffs(5)*t_i^3 + 5*coeffs(6)*t_i^4;\n        \n        % 加速度\n        qdd_traj(j, i) = 2*coeffs(3) + 6*coeffs(4)*t_i + ...\n                         12*coeffs(5)*t_i^2 + 20*coeffs(6)*t_i^3;\n    end\nend\n\nend\n\n% 动力学计算函数\nfunction tau = robot_dynamics(theta, theta_dot, theta_ddot)\n% 使用拉格朗日方法计算关节力矩\n% 输入: theta - 关节角度, theta_dot - 关节角速度, theta_ddot - 关节角加速度\n% 输出: tau - 关节力矩\n\n% 机械臂参数\nm = [5, 8, 3, 2, 1, 0.5];  % 连杆质量 (kg)\nL = [0.3, 0.4, 0.3, 0.4, 0, 0.1];  % 连杆长度 (m)\nI = [0.1, 0.2, 0.05, 0.02, 0.01, 0.005];  % 转动惯量 (kg*m^2)\ng = 9.81;  % 重力加速度\n\n% 计算质量矩阵M(theta)\nM = mass_matrix(theta, m, L, I);\n\n% 计算科里奥利和离心力矩阵C(theta, theta_dot)\nC = coriolis_matrix(theta, theta_dot, m, L);\n\n% 计算重力项G(theta)\nG = gravity_vector(theta, m, L, g);\n\n% 动力学方程: tau = M*theta_ddot + C*theta_dot + G\ntau = M * theta_ddot' + C * theta_dot' + G;\n\nend\n\n% 示例使用\ntheta = [0, pi/4, -pi/2, 0, pi/3, 0];  % 关节角度\n[T, J] = robot_kinematics(theta);\n\nfprintf('末端执行器位置: [%.3f, %.3f, %.3f]\\n', T(1:3, 4));\nfprintf('末端执行器姿态 (RPY): [%.3f, %.3f, %.3f]\\n', ...\n        rotm2eul(T(1:3, 1:3), 'ZYX'));\n\n% 轨迹规划示例\nq_start = [0, 0, 0, 0, 0, 0];\nq_end = [pi/2, pi/4, -pi/3, pi/6, pi/4, pi/6];\n[q_traj, qd_traj, qdd_traj] = trajectory_planning(q_start, q_end, 5, 0.01);\n\n% 绘制轨迹\nfigure;\nsubplot(3,1,1);\nplot(0:0.01:5, q_traj');\ntitle('关节角度轨迹');\nxlabel('时间 (s)');\nylabel('角度 (rad)');\nlegend('关节1', '关节2', '关节3', '关节4', '关节5', '关节6');\n\nsubplot(3,1,2);\nplot(0:0.01:5, qd_traj');\ntitle('关节角速度轨迹');\nxlabel('时间 (s)');\nylabel('角速度 (rad/s)');\n\nsubplot(3,1,3);\nplot(0:0.01:5, qdd_traj');\ntitle('关节角加速度轨迹');\nxlabel('时间 (s)');\nylabel('角加速度 (rad/s²)');",
+      "description": "六自由度机械臂的完整运动学和动力学分析MATLAB代码",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "PLC控制程序",
+      "language": "plc",
+      "code": "// 六自由度机械臂PLC控制程序\n// 使用结构化文本(ST)语言编写\n\nPROGRAM RobotArmControl\nVAR\n    // 系统状态变量\n    SystemState : INT := 0;  // 0:停止, 1:手动, 2:自动, 3:故障\n    EmergencyStop : BOOL := FALSE;\n    SystemReady : BOOL := FALSE;\n    \n    // 关节控制变量\n    Joint : ARRAY[1..6] OF JointControl;\n    \n    // 轨迹规划变量\n    TrajectoryActive : BOOL := FALSE;\n    TrajectoryStep : INT := 0;\n    TotalSteps : INT := 1000;\n    \n    // 位置反馈\n    CurrentPosition : ARRAY[1..6] OF REAL;\n    TargetPosition : ARRAY[1..6] OF REAL;\n    \n    // 速度和加速度限制\n    MaxVelocity : ARRAY[1..6] OF REAL := [90, 90, 90, 180, 180, 180];  // deg/s\n    MaxAcceleration : ARRAY[1..6] OF REAL := [180, 180, 180, 360, 360, 360];  // deg/s²\n    \n    // 安全限位\n    PositionLimitMin : ARRAY[1..6] OF REAL := [-180, -90, -180, -180, -90, -180];\n    PositionLimitMax : ARRAY[1..6] OF REAL := [180, 90, 180, 180, 90, 180];\n    \n    // 示教点位\n    TeachPoints : ARRAY[1..10] OF ARRAY[1..6] OF REAL;\n    CurrentTeachPoint : INT := 0;\n    \n    // 通信变量\n    HMI_Command : INT := 0;\n    HMI_Status : INT := 0;\n    \n    // 定时器\n    CycleTimer : TON;\n    SafetyTimer : TON;\nEND_VAR\n\n// 关节控制结构体\nTYPE JointControl :\nSTRUCT\n    Enable : BOOL;\n    Reset : BOOL;\n    MoveAbsolute : BOOL;\n    MoveRelative : BOOL;\n    Stop : BOOL;\n    \n    Position : REAL;\n    Velocity : REAL;\n    Acceleration : REAL;\n    Deceleration : REAL;\n    \n    ActualPosition : REAL;\n    ActualVelocity : REAL;\n    \n    InPosition : BOOL;\n    Moving : BOOL;\n    Error : BOOL;\n    ErrorID : WORD;\nEND_STRUCT\nEND_TYPE\n\n// 主程序\nBEGIN\n    // 安全检查\n    SafetyCheck();\n    \n    // 系统状态机\n    CASE SystemState OF\n        0: // 停止状态\n            StopAllJoints();\n            IF NOT EmergencyStop AND SystemReady THEN\n                IF HMI_Command = 1 THEN\n                    SystemState := 1;  // 切换到手动模式\n                    HMI_Command := 0;\n                ELSIF HMI_Command = 2 THEN\n                    SystemState := 2;  // 切换到自动模式\n                    HMI_Command := 0;\n                END_IF;\n            END_IF;\n            \n        1: // 手动模式\n            ManualControl();\n            IF HMI_Command = 0 THEN\n                SystemState := 0;  // 返回停止状态\n            ELSIF HMI_Command = 2 THEN\n                SystemState := 2;  // 切换到自动模式\n                HMI_Command := 0;\n            END_IF;\n            \n        2: // 自动模式\n            AutomaticControl();\n            IF HMI_Command = 0 THEN\n                SystemState := 0;  // 返回停止状态\n            ELSIF HMI_Command = 1 THEN\n                SystemState := 1;  // 切换到手动模式\n                HMI_Command := 0;\n            END_IF;\n            \n        3: // 故障状态\n            FaultHandling();\n            IF NOT EmergencyStop AND AllErrorsCleared() THEN\n                SystemState := 0;\n            END_IF;\n    END_CASE;\n    \n    // 更新HMI状态\n    HMI_Status := SystemState;\n    \n    // 关节控制循环\n    FOR i := 1 TO 6 DO\n        JointControl(i);\n    END_FOR;\n    \n    // 位置监控\n    PositionMonitoring();\n    \nEND_PROGRAM\n\n// 安全检查函数\nFUNCTION SafetyCheck : BOOL\nVAR\n    i : INT;\nBEGIN\n    // 急停检查\n    IF EmergencyStop THEN\n        SystemState := 3;\n        SafetyCheck := FALSE;\n        RETURN;\n    END_IF;\n    \n    // 位置限位检查\n    FOR i := 1 TO 6 DO\n        IF CurrentPosition[i] < PositionLimitMin[i] OR \n           CurrentPosition[i] > PositionLimitMax[i] THEN\n            SystemState := 3;\n            SafetyCheck := FALSE;\n            RETURN;\n        END_IF;\n    END_FOR;\n    \n    // 伺服驱动器状态检查\n    FOR i := 1 TO 6 DO\n        IF Joint[i].Error THEN\n            SystemState := 3;\n            SafetyCheck := FALSE;\n            RETURN;\n        END_IF;\n    END_FOR;\n    \n    SafetyCheck := TRUE;\nEND_FUNCTION\n\n// 手动控制函数\nFUNCTION ManualControl : BOOL\nVAR\n    i : INT;\nBEGIN\n    // 单关节点动控制\n    FOR i := 1 TO 6 DO\n        IF HMI_JogPositive[i] THEN\n            Joint[i].MoveRelative := TRUE;\n            Joint[i].Position := 1.0;  // 1度增量\n            Joint[i].Velocity := 10.0; // 慢速\n        ELSIF HMI_JogNegative[i] THEN\n            Joint[i].MoveRelative := TRUE;\n            Joint[i].Position := -1.0; // -1度增量\n            Joint[i].Velocity := 10.0; // 慢速\n        END_IF;\n    END_FOR;\n    \n    // 示教点记录\n    IF HMI_TeachRecord THEN\n        IF CurrentTeachPoint < 10 THEN\n            CurrentTeachPoint := CurrentTeachPoint + 1;\n            FOR i := 1 TO 6 DO\n                TeachPoints[CurrentTeachPoint][i] := CurrentPosition[i];\n            END_FOR;\n        END_IF;\n        HMI_TeachRecord := FALSE;\n    END_IF;\n    \n    // 示教点回放\n    IF HMI_TeachPlayback AND CurrentTeachPoint > 0 THEN\n        FOR i := 1 TO 6 DO\n            Joint[i].MoveAbsolute := TRUE;\n            Joint[i].Position := TeachPoints[CurrentTeachPoint][i];\n            Joint[i].Velocity := MaxVelocity[i] * 0.5; // 50%速度\n        END_FOR;\n    END_IF;\n    \n    ManualControl := TRUE;\nEND_FUNCTION\n\n// 自动控制函数\nFUNCTION AutomaticControl : BOOL\nVAR\n    i : INT;\n    AllInPosition : BOOL := TRUE;\nBEGIN\n    // 轨迹执行\n    IF TrajectoryActive THEN\n        // 检查所有关节是否到位\n        FOR i := 1 TO 6 DO\n            IF NOT Joint[i].InPosition THEN\n                AllInPosition := FALSE;\n            END_IF;\n        END_FOR;\n        \n        // 如果所有关节到位，执行下一步\n        IF AllInPosition AND TrajectoryStep < TotalSteps THEN\n            TrajectoryStep := TrajectoryStep + 1;\n            \n            // 计算下一个目标位置（简化的线性插值）\n            FOR i := 1 TO 6 DO\n                Joint[i].Position := TargetPosition[i] * \n                    REAL_TO_REAL(TrajectoryStep) / REAL_TO_REAL(TotalSteps);\n                Joint[i].MoveAbsolute := TRUE;\n                Joint[i].Velocity := MaxVelocity[i] * 0.8; // 80%速度\n            END_FOR;\n        ELSIF TrajectoryStep >= TotalSteps THEN\n            TrajectoryActive := FALSE;\n            TrajectoryStep := 0;\n        END_IF;\n    END_IF;\n    \n    // 自动程序启动\n    IF HMI_AutoStart AND NOT TrajectoryActive THEN\n        TrajectoryActive := TRUE;\n        TrajectoryStep := 0;\n        // 设置目标位置（示例：移动到预定义位置）\n        TargetPosition[1] := 90.0;\n        TargetPosition[2] := 45.0;\n        TargetPosition[3] := -90.0;\n        TargetPosition[4] := 0.0;\n        TargetPosition[5] := 45.0;\n        TargetPosition[6] := 0.0;\n    END_IF;\n    \n    AutomaticControl := TRUE;\nEND_FUNCTION\n\n// 关节控制函数\nFUNCTION JointControl : BOOL\nVAR_INPUT\n    JointNumber : INT;\nEND_VAR\nVAR\n    CurrentJoint : JointControl;\nBEGIN\n    CurrentJoint := Joint[JointNumber];\n    \n    // 使能控制\n    CurrentJoint.Enable := (SystemState > 0) AND NOT EmergencyStop;\n    \n    // 位置限制检查\n    IF CurrentJoint.Position < PositionLimitMin[JointNumber] THEN\n        CurrentJoint.Position := PositionLimitMin[JointNumber];\n    ELSIF CurrentJoint.Position > PositionLimitMax[JointNumber] THEN\n        CurrentJoint.Position := PositionLimitMax[JointNumber];\n    END_IF;\n    \n    // 速度限制\n    IF CurrentJoint.Velocity > MaxVelocity[JointNumber] THEN\n        CurrentJoint.Velocity := MaxVelocity[JointNumber];\n    END_IF;\n    \n    // 加速度限制\n    IF CurrentJoint.Acceleration > MaxAcceleration[JointNumber] THEN\n        CurrentJoint.Acceleration := MaxAcceleration[JointNumber];\n    END_IF;\n    \n    // 更新当前位置\n    CurrentPosition[JointNumber] := CurrentJoint.ActualPosition;\n    \n    // 写回关节控制结构\n    Joint[JointNumber] := CurrentJoint;\n    \n    JointControl := TRUE;\nEND_FUNCTION\n\n// 故障处理函数\nFUNCTION FaultHandling : BOOL\nBEGIN\n    // 停止所有运动\n    StopAllJoints();\n    \n    // 故障诊断和处理\n    IF HMI_FaultReset THEN\n        // 复位所有关节错误\n        FOR i := 1 TO 6 DO\n            Joint[i].Reset := TRUE;\n        END_FOR;\n        HMI_FaultReset := FALSE;\n    END_IF;\n    \n    FaultHandling := TRUE;\nEND_FUNCTION\n\n// 停止所有关节\nFUNCTION StopAllJoints : BOOL\nVAR\n    i : INT;\nBEGIN\n    FOR i := 1 TO 6 DO\n        Joint[i].Stop := TRUE;\n        Joint[i].MoveAbsolute := FALSE;\n        Joint[i].MoveRelative := FALSE;\n    END_FOR;\n    \n    StopAllJoints := TRUE;\nEND_FUNCTION\n\n// 检查所有错误是否清除\nFUNCTION AllErrorsCleared : BOOL\nVAR\n    i : INT;\nBEGIN\n    AllErrorsCleared := TRUE;\n    \n    FOR i := 1 TO 6 DO\n        IF Joint[i].Error THEN\n            AllErrorsCleared := FALSE;\n            RETURN;\n        END_IF;\n    END_FOR;\nEND_FUNCTION",
+      "description": "PLC结构化文本语言编写的机械臂控制程序，包含安全、手动、自动等模式",
+      "difficulty": "hard",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "机械设计图纸",
+      "type": "design",
+      "url": "https://github.com/example/robot-arm-design",
+      "description": "包含SolidWorks三维模型和工程图纸",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "控制系统代码",
+      "type": "code",
+      "url": "https://github.com/example/robot-arm-control",
+      "description": "MATLAB仿真代码和PLC控制程序",
+      "isPremium": true
+    },
+    {
+      "id": "resource-3",
+      "title": "硬件选型清单",
+      "type": "document",
+      "url": "https://docs.example.com/hardware-selection",
+      "description": "伺服电机、减速器、传感器等选型资料",
+      "isPremium": true
+    },
+    {
+      "id": "resource-4",
+      "title": "仿真环境",
+      "type": "software",
+      "url": "https://sim.example.com/robot-arm",
+      "description": "MATLAB Robotics Toolbox仿真环境",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么软件基础？",
+      "answer": "需要掌握SolidWorks三维建模、MATLAB编程和基本的PLC编程知识。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目的精度能达到多少？",
+      "answer": "设计目标是重复定位精度±0.1mm，绝对精度±0.5mm。",
+      "category": "技术指标"
+    },
+    {
+      "id": "faq-3",
+      "question": "需要实际制造吗？",
+      "answer": "可以选择仿真验证或实际制造，提供完整的加工图纸和装配指导。",
+      "category": "实施方式"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "机械工程师",
+      "avatar": "👨‍🔧",
+      "rating": 5,
+      "comment": "项目非常全面，从设计到控制都有涉及，学到了很多实用的工程技能！",
+      "date": "2024-01-22",
+      "helpful": 52
+    },
+    {
+      "id": "review-2",
+      "userName": "自动化工程师",
+      "avatar": "👩‍💻",
+      "rating": 5,
+      "comment": "控制系统设计很专业，MATLAB仿真和PLC编程都很实用，推荐！",
+      "date": "2024-01-19",
+      "helpful": 41
+    }
+  ],
+  "environment": {
+    "id": "env-3",
+    "name": "机械设计环境",
+    "type": "hybrid",
+    "url": "https://cad.example.com/solidworks",
+    "embedUrl": "https://sim.example.com/matlab-robotics",
+    "authRequired": true,
+    "features": ["SolidWorks", "MATLAB", "ANSYS", "PLC编程"]
+  }
+}

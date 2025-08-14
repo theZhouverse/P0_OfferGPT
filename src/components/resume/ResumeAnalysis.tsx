@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import { resumeAPI } from '../../services/api';
 
 interface OptimizationVersion {
   id: string;
@@ -10,70 +11,87 @@ interface OptimizationVersion {
   score: number;
 }
 
+interface ImprovementItem {
+  text: string;
+  action: string;
+}
+
+interface AnalysisData {
+  score: number;
+  strengths: string[];
+  improvements: ImprovementItem[];
+}
+
 const ResumeAnalysis: React.FC = () => {
   const navigate = useNavigate();
   const [showOptimizations, setShowOptimizations] = useState(false);
   const [selectedVersion, setSelectedVersion] = useState<string | null>(null);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [isOptimizing, setIsOptimizing] = useState(false);
+  const [analysisData, setAnalysisData] = useState<AnalysisData | null>(null);
+  const [optimizationVersions, setOptimizationVersions] = useState<OptimizationVersion[]>([]);
+  const [suggestions, setSuggestions] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const analysisData = {
-    score: 75,
-    strengths: [
-      '教育背景完整',
-      '技能描述清晰'
-    ],
-    improvements: [
-      { text: '项目经验描述过于简单', action: 'modify' },
-      { text: '缺少量化成果', action: 'optimize' },
-      { text: '格式不够专业', action: 'beautify' }
-    ]
-  };
-
-  const optimizationVersions: OptimizationVersion[] = [
-    {
-      id: 'v1',
-      title: '专业版本',
-      description: '突出技术能力和项目成果',
-      changes: ['增加量化数据', '优化项目描述', '突出技术栈'],
-      score: 85
-    },
-    {
-      id: 'v2', 
-      title: '创新版本',
-      description: '强调创新思维和解决问题能力',
-      changes: ['突出创新项目', '展示问题解决能力', '增加个人特色'],
-      score: 82
-    },
-    {
-      id: 'v3',
-      title: '全面版本', 
-      description: '平衡展示各方面能力',
-      changes: ['完善教育经历', '丰富实习经验', '增加软技能'],
-      score: 88
-    }
-  ];
-
-  const suggestions = [
-    {
-      id: 'project',
-      title: '完成Vue3项目实战',
-      description: '缺少前端框架实战经验，建议完成Vue3项目',
-      needsPractice: true
-    },
-    {
-      id: 'algorithm',
-      title: '提升算法能力',
-      description: '算法基础需要加强，建议刷题训练',
-      needsPractice: true
-    },
-    {
-      id: 'format',
-      title: '优化简历格式',
-      description: '调整排版和字体，提升视觉效果',
-      needsPractice: false
-    }
-  ];
+  // 获取简历分析数据
+  useEffect(() => {
+    const fetchAnalysisData = async () => {
+      try {
+        setLoading(true);
+        
+        // 获取简历分析结果
+        const analysisResult = await resumeAPI.analyzeResume({ resume: 'sample resume content' });
+        if (analysisResult) {
+          setAnalysisData({
+            score: analysisResult.score || 0,
+            strengths: analysisResult.strengths || [],
+            improvements: (analysisResult.improvements || []).map((item: any) => ({
+              text: item.text || item.description || '',
+              action: item.action || 'modify'
+            }))
+          });
+        } else {
+          throw new Error('Invalid analysis result');
+        }
+        
+        // 获取简历版本
+        const versionsData = await resumeAPI.getVersions();
+        if (versionsData && Array.isArray(versionsData)) {
+          setOptimizationVersions(versionsData.map((v: any) => ({
+            id: v.id,
+            title: v.title,
+            description: v.description,
+            changes: v.highlights || v.changes || [],
+            score: v.score || 0
+          })));
+        } else {
+          throw new Error('Invalid versions data');
+        }
+        
+        // 获取优化建议
+        const suggestionsData = await resumeAPI.getOptimization();
+        if (suggestionsData && Array.isArray(suggestionsData)) {
+          setSuggestions(suggestionsData.map((s: any) => ({
+            id: s.id,
+            title: s.title,
+            description: s.description,
+            needsPractice: s.priority === 'high' || s.needsPractice
+          })));
+        } else {
+          throw new Error('Invalid suggestions data');
+        }
+        
+      } catch (error) {
+        console.error('获取简历分析数据失败:', error);
+        setError('无法加载简历分析数据，请检查网络连接或联系技术支持');
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    fetchAnalysisData();
+  }, []);
 
   const handleGetOptimizations = () => {
     setIsOptimizing(true);
@@ -82,6 +100,46 @@ const ResumeAnalysis: React.FC = () => {
       setShowOptimizations(true);
     }, 2000);
   };
+
+  // 加载状态处理
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">正在分析简历...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="text-red-500 text-6xl mb-4">⚠️</div>
+          <h2 className="text-2xl font-bold text-gray-800 mb-2">加载失败</h2>
+          <p className="text-gray-600 mb-4">{error}</p>
+          <button 
+            onClick={() => window.location.reload()}
+            className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+          >
+            重新加载
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (!analysisData) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-gray-600">无法加载简历分析数据</p>
+        </div>
+      </div>
+    );
+  }
 
   const handleSelectVersion = (versionId: string) => {
     setSelectedVersion(versionId);
@@ -157,7 +215,7 @@ const ResumeAnalysis: React.FC = () => {
         className="bg-white rounded-xl p-4 shadow-md mb-4"
       >
         <h3 className="font-semibold text-green-600 mb-3">✅ 优点：</h3>
-        {analysisData.strengths.map((strength, index) => (
+        {analysisData.strengths.map((strength: string, index: number) => (
           <div key={index} className="flex items-center mb-2">
             <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
             <span className="text-gray-700">{strength}</span>
@@ -173,7 +231,7 @@ const ResumeAnalysis: React.FC = () => {
         className="bg-white rounded-xl p-4 shadow-md mb-6"
       >
         <h3 className="font-semibold text-orange-600 mb-3">⚠️ 待改进：</h3>
-        {analysisData.improvements.map((item, index) => (
+        {analysisData.improvements.map((item: ImprovementItem, index: number) => (
           <div key={index} className="flex items-center mb-3 last:mb-0">
             <div className="w-2 h-2 bg-orange-500 rounded-full mr-3"></div>
             <span className="text-gray-700 flex-1">{item.text}</span>

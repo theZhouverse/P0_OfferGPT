@@ -1,0 +1,225 @@
+{
+  "id": "free-3",
+  "title": "校园二手交易小程序",
+  "type": "project",
+  "category": "移动开发",
+  "difficulty": "beginner",
+  "duration": "3-4周",
+  "provider": "移动开发学院",
+  "description": "微信小程序开发的校园二手物品交易平台",
+  "tags": ["微信小程序", "JavaScript", "CSS", "云开发"],
+  "features": ["商品发布", "在线聊天", "支付功能", "地理定位"],
+  "icon": "📱",
+  "participants": 2156,
+  "rating": 4.7,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "collaborative",
+  "certification": {
+    "available": false,
+    "provider": "移动开发学院",
+    "type": "小程序开发证书"
+  },
+  "prerequisites": ["JavaScript基础", "小程序开发基础"],
+  "outcomes": [
+    "掌握微信小程序开发",
+    "学会云开发技术",
+    "理解移动端UI设计",
+    "获得完整小程序项目经验"
+  ],
+  "majorRelevance": {
+    "计算机科学": 85,
+    "软件工程": 90,
+    "移动开发": 95,
+    "电子商务": 80
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 80,
+  "skillLevel": {
+    "technical": 75,
+    "creative": 85,
+    "analytical": 70
+  },
+  "detailedDescription": "这是一个完整的校园二手交易小程序项目，专为大学生设计的二手物品交易平台。项目采用微信小程序原生开发，结合微信云开发技术，实现了商品发布、浏览、搜索、在线聊天、支付等完整功能。通过这个项目，你将学会小程序的页面设计、组件开发、数据绑定、API调用等核心技能，同时掌握云开发的数据库操作、云函数编写、文件存储等后端技术。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "小程序基础搭建",
+      "description": "创建小程序项目，设计页面结构和导航",
+      "duration": "1周",
+      "tasks": [
+        "注册小程序账号",
+        "创建项目结构",
+        "设计页面布局",
+        "配置导航栏"
+      ],
+      "resources": [
+        "微信小程序官方文档",
+        "小程序开发工具使用指南",
+        "UI设计规范"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "商品管理功能",
+      "description": "实现商品发布、编辑、删除等核心功能",
+      "duration": "1周",
+      "tasks": [
+        "商品发布页面",
+        "图片上传功能",
+        "商品列表展示",
+        "商品详情页面"
+      ],
+      "resources": [
+        "小程序表单组件",
+        "图片处理API",
+        "数据绑定教程"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "云开发集成",
+      "description": "集成微信云开发，实现数据存储和云函数",
+      "duration": "1周",
+      "tasks": [
+        "初始化云开发",
+        "设计数据库结构",
+        "编写云函数",
+        "实现数据同步"
+      ],
+      "resources": [
+        "云开发快速入门",
+        "数据库操作指南",
+        "云函数开发教程"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "高级功能开发",
+      "description": "添加聊天、支付、定位等高级功能",
+      "duration": "1周",
+      "tasks": [
+        "实时聊天功能",
+        "微信支付集成",
+        "地理定位服务",
+        "消息推送"
+      ],
+      "resources": [
+        "WebSocket通信",
+        "微信支付API",
+        "地图服务接入"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "商品列表组件",
+      "language": "javascript",
+      "code": "// pages/goods/list.js\nPage({\n  data: {\n    goodsList: [],\n    loading: true,\n    hasMore: true\n  },\n\n  onLoad() {\n    this.loadGoodsList();\n  },\n\n  // 加载商品列表\n  async loadGoodsList() {\n    try {\n      wx.showLoading({ title: '加载中...' });\n      \n      const db = wx.cloud.database();\n      const result = await db.collection('goods')\n        .where({\n          status: 'active'\n        })\n        .orderBy('createTime', 'desc')\n        .limit(20)\n        .get();\n\n      this.setData({\n        goodsList: result.data,\n        loading: false\n      });\n    } catch (error) {\n      console.error('加载商品列表失败:', error);\n      wx.showToast({\n        title: '加载失败',\n        icon: 'error'\n      });\n    } finally {\n      wx.hideLoading();\n    }\n  },\n\n  // 跳转到商品详情\n  onGoodsClick(e) {\n    const goodsId = e.currentTarget.dataset.id;\n    wx.navigateTo({\n      url: `/pages/goods/detail?id=${goodsId}`\n    });\n  },\n\n  // 下拉刷新\n  onPullDownRefresh() {\n    this.loadGoodsList().then(() => {\n      wx.stopPullDownRefresh();\n    });\n  }\n});",
+      "description": "小程序商品列表页面的核心逻辑实现",
+      "difficulty": "medium",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "云函数-商品发布",
+      "language": "javascript",
+      "code": "// 云函数 publishGoods\nconst cloud = require('wx-server-sdk');\n\ncloud.init({\n  env: cloud.DYNAMIC_CURRENT_ENV\n});\n\nconst db = cloud.database();\n\nexports.main = async (event, context) => {\n  const wxContext = cloud.getWXContext();\n  const { title, description, price, images, category } = event;\n\n  try {\n    // 数据验证\n    if (!title || !description || !price) {\n      return {\n        success: false,\n        message: '商品信息不完整'\n      };\n    }\n\n    // 创建商品记录\n    const result = await db.collection('goods').add({\n      data: {\n        title,\n        description,\n        price: parseFloat(price),\n        images: images || [],\n        category,\n        sellerId: wxContext.OPENID,\n        status: 'active',\n        createTime: db.serverDate(),\n        updateTime: db.serverDate(),\n        viewCount: 0,\n        favoriteCount: 0\n      }\n    });\n\n    return {\n      success: true,\n      goodsId: result._id,\n      message: '商品发布成功'\n    };\n  } catch (error) {\n    console.error('发布商品失败:', error);\n    return {\n      success: false,\n      message: '发布失败，请重试'\n    };\n  }\n};",
+      "description": "处理商品发布的云函数实现",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "小程序项目模板",
+      "type": "code",
+      "url": "https://github.com/example/campus-market-miniprogram",
+      "description": "完整的小程序项目模板，包含基础页面和组件",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "UI设计素材包",
+      "type": "document",
+      "url": "https://design.example.com/miniprogram-ui",
+      "description": "小程序UI设计规范和图标素材包",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "云开发配置指南",
+      "type": "document",
+      "url": "https://docs.example.com/cloud-development",
+      "description": "详细的云开发环境配置和使用指南",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么开发基础？",
+      "answer": "需要JavaScript基础和基本的前端开发知识。如果没有小程序开发经验，建议先学习小程序基础教程。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目开发需要多少费用？",
+      "answer": "小程序注册和云开发都有免费额度，对于学习项目来说完全够用，无需额外费用。",
+      "category": "费用"
+    },
+    {
+      "id": "faq-3",
+      "question": "完成后可以上线吗？",
+      "answer": "可以！项目包含完整的功能和规范的代码结构，通过微信审核后即可正式上线运营。",
+      "category": "上线"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "小程序新手",
+      "avatar": "👨‍🎓",
+      "rating": 5,
+      "comment": "非常适合初学者的项目！从零开始学会了小程序开发，现在已经能独立开发小程序了。",
+      "date": "2024-01-14",
+      "helpful": 26
+    },
+    {
+      "id": "review-2",
+      "userName": "移动开发者",
+      "avatar": "👩‍💻",
+      "rating": 4,
+      "comment": "项目很实用，涵盖了小程序开发的核心功能。建议增加更多的动画效果教程。",
+      "date": "2024-01-11",
+      "helpful": 19
+    },
+    {
+      "id": "review-3",
+      "userName": "创业学生",
+      "avatar": "🧑‍💼",
+      "rating": 5,
+      "comment": "基于这个项目开发了我们学校的二手交易平台，现在用户已经超过1000人了！",
+      "date": "2024-01-09",
+      "helpful": 42
+    }
+  ],
+  "environment": {
+    "id": "env-3",
+    "name": "微信开发者工具",
+    "type": "external",
+    "url": "https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html",
+    "authRequired": true,
+    "features": ["代码编辑", "实时预览", "调试工具", "云开发集成"]
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "id": "premium-1",
+  "title": "企业级微服务架构系统",
+  "type": "project",
+  "category": "后端开发",
+  "difficulty": "advanced",
+  "duration": "8-12周",
+  "provider": "企业技术学院",
+  "description": "基于Spring Cloud的企业级微服务架构，包含完整的DevOps流程",
+  "tags": ["Spring Cloud", "Docker", "Kubernetes", "Redis", "MySQL"],
+  "features": ["微服务架构", "容器化部署", "监控告警", "自动化测试"],
+  "icon": "🏗️",
+  "participants": 2134,
+  "rating": 4.9,
+  "hotness": 96,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "originalPrice": 499,
+  "currentPrice": 299,
+  "environmentType": "hybrid",
+  "learningMode": "collaborative",
+  "certification": {
+    "available": true,
+    "provider": "企业技术学院",
+    "type": "微服务架构认证"
+  },
+  "prerequisites": ["Java基础", "Spring框架", "Docker基础"],
+  "outcomes": [
+    "掌握微服务架构设计",
+    "熟练使用容器化技术",
+    "构建完整DevOps流程",
+    "获得企业级项目经验"
+  ],
+  "majorRelevance": {
+    "计算机科学": 95,
+    "软件工程": 98,
+    "信息系统": 85,
+    "数据工程": 80
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 160,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 75,
+    "analytical": 90
+  },
+  "detailedDescription": "这是一个企业级微服务架构系统的完整实战项目，基于Spring Cloud生态构建现代化的分布式系统。项目涵盖了微服务拆分、服务注册与发现、配置中心、API网关、熔断降级、分布式事务、消息队列等核心技术。同时集成了Docker容器化、Kubernetes编排、Jenkins CI/CD、监控告警等DevOps实践。通过这个项目，你将获得真正的企业级开发经验，掌握大型分布式系统的设计和实现能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "微服务架构设计",
+      "description": "学习微服务架构原理，设计系统整体架构",
+      "duration": "2周",
+      "tasks": [
+        "微服务拆分策略",
+        "服务边界定义",
+        "数据库设计",
+        "API接口设计"
+      ],
+      "resources": [
+        "微服务架构模式",
+        "DDD领域驱动设计",
+        "Spring Cloud官方文档"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "核心服务开发",
+      "description": "开发用户服务、订单服务、商品服务等核心微服务",
+      "duration": "3周",
+      "tasks": [
+        "Spring Boot服务开发",
+        "服务注册与发现",
+        "配置中心集成",
+        "数据库操作"
+      ],
+      "resources": [
+        "Spring Boot实战",
+        "Eureka服务注册",
+        "Config配置中心"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "服务治理与监控",
+      "description": "实现API网关、熔断降级、链路追踪等服务治理功能",
+      "duration": "3周",
+      "tasks": [
+        "Gateway网关配置",
+        "Hystrix熔断器",
+        "Sleuth链路追踪",
+        "监控告警系统"
+      ],
+      "resources": [
+        "Spring Cloud Gateway",
+        "Hystrix使用指南",
+        "Zipkin链路追踪"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "容器化部署",
+      "description": "使用Docker和Kubernetes实现容器化部署和编排",
+      "duration": "2周",
+      "tasks": [
+        "Docker镜像构建",
+        "Kubernetes集群搭建",
+        "服务编排配置",
+        "CI/CD流水线"
+      ],
+      "resources": [
+        "Docker实战指南",
+        "Kubernetes入门",
+        "Jenkins流水线"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "微服务基础架构",
+      "language": "java",
+      "code": "@SpringBootApplication\n@EnableEurekaClient\n@EnableFeignClients\npublic class UserServiceApplication {\n\n    public static void main(String[] args) {\n        SpringApplication.run(UserServiceApplication.class, args);\n    }\n\n    @Bean\n    @LoadBalanced\n    public RestTemplate restTemplate() {\n        return new RestTemplate();\n    }\n}\n\n@RestController\n@RequestMapping(\"/api/users\")\npublic class UserController {\n\n    @Autowired\n    private UserService userService;\n\n    @Autowired\n    private OrderServiceClient orderServiceClient;\n\n    @GetMapping(\"/{id}\")\n    public ResponseEntity<User> getUser(@PathVariable Long id) {\n        User user = userService.findById(id);\n        if (user != null) {\n            return ResponseEntity.ok(user);\n        }\n        return ResponseEntity.notFound().build();\n    }\n\n    @GetMapping(\"/{id}/orders\")\n    public ResponseEntity<List<Order>> getUserOrders(@PathVariable Long id) {\n        List<Order> orders = orderServiceClient.getOrdersByUserId(id);\n        return ResponseEntity.ok(orders);\n    }\n\n    @PostMapping\n    public ResponseEntity<User> createUser(@RequestBody User user) {\n        User savedUser = userService.save(user);\n        return ResponseEntity.status(HttpStatus.CREATED).body(savedUser);\n    }\n}",
+      "description": "微服务用户服务的基础架构和控制器实现",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "Feign客户端配置",
+      "language": "java",
+      "code": "@FeignClient(name = \"order-service\", fallback = OrderServiceFallback.class)\npublic interface OrderServiceClient {\n\n    @GetMapping(\"/api/orders/user/{userId}\")\n    List<Order> getOrdersByUserId(@PathVariable(\"userId\") Long userId);\n\n    @PostMapping(\"/api/orders\")\n    Order createOrder(@RequestBody Order order);\n\n    @GetMapping(\"/api/orders/{id}\")\n    Order getOrderById(@PathVariable(\"id\") Long id);\n}\n\n@Component\npublic class OrderServiceFallback implements OrderServiceClient {\n\n    @Override\n    public List<Order> getOrdersByUserId(Long userId) {\n        // 降级处理：返回空列表或缓存数据\n        return Collections.emptyList();\n    }\n\n    @Override\n    public Order createOrder(Order order) {\n        // 降级处理：返回错误状态的订单\n        Order fallbackOrder = new Order();\n        fallbackOrder.setStatus(\"FAILED\");\n        fallbackOrder.setMessage(\"服务暂时不可用，请稍后重试\");\n        return fallbackOrder;\n    }\n\n    @Override\n    public Order getOrderById(Long id) {\n        return null;\n    }\n}",
+      "description": "Feign客户端配置和熔断降级处理",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "微服务项目源码",
+      "type": "code",
+      "url": "https://github.com/example/enterprise-microservices",
+      "description": "完整的企业级微服务项目源码，包含所有服务和配置",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "架构设计文档",
+      "type": "document",
+      "url": "https://docs.example.com/microservices-architecture",
+      "description": "详细的系统架构设计文档和技术选型说明",
+      "isPremium": true
+    },
+    {
+      "id": "resource-3",
+      "title": "部署脚本包",
+      "type": "tool",
+      "url": "https://deploy.example.com/k8s-scripts",
+      "description": "Kubernetes部署脚本和Docker配置文件",
+      "isPremium": true
+    },
+    {
+      "id": "resource-4",
+      "title": "性能测试工具",
+      "type": "tool",
+      "url": "https://tools.example.com/performance-test",
+      "description": "JMeter性能测试脚本和压测工具",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么技术基础？",
+      "answer": "需要扎实的Java基础、Spring框架经验，以及基本的Linux和Docker知识。建议有1-2年的后端开发经验。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目的技术栈有哪些？",
+      "answer": "主要使用Spring Cloud、Docker、Kubernetes、Redis、MySQL、RabbitMQ、Elasticsearch等企业级技术栈。",
+      "category": "技术栈"
+    },
+    {
+      "id": "faq-3",
+      "question": "完成后能达到什么水平？",
+      "answer": "能够独立设计和开发企业级微服务系统，具备大型分布式系统的架构能力，满足高级后端工程师的技能要求。",
+      "category": "能力提升"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "架构师老王",
+      "avatar": "👨‍💼",
+      "rating": 5,
+      "comment": "非常专业的企业级项目！涵盖了微服务的方方面面，学完后技术水平有了质的提升。",
+      "date": "2024-01-16",
+      "helpful": 45
+    },
+    {
+      "id": "review-2",
+      "userName": "后端工程师",
+      "avatar": "👩‍💻",
+      "rating": 5,
+      "comment": "项目很有挑战性，但收获巨大。导师指导很专业，解决了很多实际开发中的问题。",
+      "date": "2024-01-13",
+      "helpful": 38
+    },
+    {
+      "id": "review-3",
+      "userName": "技术总监",
+      "avatar": "🧑‍💼",
+      "rating": 5,
+      "comment": "基于这个项目的经验，成功跳槽到了大厂做架构师，薪资翻倍！非常值得投资。",
+      "date": "2024-01-10",
+      "helpful": 52
+    }
+  ],
+  "environment": {
+    "id": "env-4",
+    "name": "企业级开发环境",
+    "type": "hybrid",
+    "url": "https://cloud.example.com/enterprise-env",
+    "embedUrl": "https://ide.example.com/microservices-workspace",
+    "authRequired": true,
+    "features": ["云端IDE", "K8s集群", "监控面板", "CI/CD流水线"]
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "id": "fin-risk-management",
+  "title": "基于机器学习的银行信贷风险评估模型研究",
+  "category": "金融学",
+  "difficulty": "medium",
+  "estimatedTime": "4-5个月",
+  "description": "构建基于机器学习算法的银行信贷风险评估模型，通过分析借款人的财务数据、信用历史和宏观经济指标，预测违约概率并制定风险管理策略。项目结合金融理论与数据科学技术，提升信贷决策的准确性和效率。",
+  "objectives": [
+    "掌握信贷风险管理的理论基础和实践方法",
+    "学习机器学习在金融风险评估中的应用",
+    "培养金融数据分析和建模能力",
+    "了解银行信贷业务流程和监管要求",
+    "提升量化金融分析和决策支持能力"
+  ],
+  "keyTechnologies": [
+    "信贷风险管理理论",
+    "机器学习算法(随机森林、XGBoost、神经网络)",
+    "特征工程和数据预处理",
+    "模型评估和验证",
+    "Python金融数据分析",
+    "风险度量和压力测试",
+    "监管合规和巴塞尔协议"
+  ],
+  "practiceSteps": [
+    {
+      "step": 1,
+      "title": "文献调研和理论基础",
+      "description": "研究信贷风险管理理论、机器学习在金融中的应用和相关监管要求",
+      "duration": "2周",
+      "deliverables": ["文献综述报告", "理论框架梳理", "研究方案设计"]
+    },
+    {
+      "step": 2,
+      "title": "数据收集和预处理",
+      "description": "收集信贷数据、宏观经济数据，进行数据清洗和特征工程",
+      "duration": "3周",
+      "deliverables": ["数据集构建", "特征工程报告", "数据质量评估"]
+    },
+    {
+      "step": 3,
+      "title": "探索性数据分析",
+      "description": "分析数据分布特征、相关性和违约模式，识别关键风险因子",
+      "duration": "2周",
+      "deliverables": ["EDA报告", "风险因子识别", "数据可视化"]
+    },
+    {
+      "step": 4,
+      "title": "基准模型构建",
+      "description": "构建传统统计模型(逻辑回归)作为基准，评估基础性能",
+      "duration": "2周",
+      "deliverables": ["逻辑回归模型", "基准性能评估", "模型解释分析"]
+    },
+    {
+      "step": 5,
+      "title": "机器学习模型开发",
+      "description": "开发多种机器学习模型，包括随机森林、XGBoost和神经网络",
+      "duration": "4周",
+      "deliverables": ["多种ML模型", "超参数优化", "模型集成策略"]
+    },
+    {
+      "step": 6,
+      "title": "模型评估和验证",
+      "description": "使用多种评估指标对模型进行全面评估，进行稳定性测试",
+      "duration": "2周",
+      "deliverables": ["模型评估报告", "稳定性测试", "模型比较分析"]
+    },
+    {
+      "step": 7,
+      "title": "风险管理应用",
+      "description": "将模型应用于信贷决策，设计风险定价和额度管理策略",
+      "duration": "3周",
+      "deliverables": ["风险定价模型", "决策支持系统", "业务应用方案"]
+    },
+    {
+      "step": 8,
+      "title": "论文撰写和答辩",
+      "description": "整理研究成果，撰写毕业论文并准备答辩",
+      "duration": "4周",
+      "deliverables": ["毕业论文", "答辩PPT", "研究总结"]
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "金融风险管理教程",
+      "type": "documentation",
+      "url": "https://docs.example.com/financial-risk",
+      "description": "全面的金融风险管理理论和实践指南",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "机器学习金融应用案例",
+      "type": "documentation",
+      "url": "https://docs.example.com/ml-finance",
+      "description": "机器学习在金融领域的应用案例和代码示例",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "金融数据API接口",
+      "type": "api",
+      "url": "https://api.example.com/financial-data",
+      "description": "实时金融数据API，包含股票、债券、宏观经济数据",
+      "isPremium": true
+    },
+    {
+      "id": "resource-4",
+      "title": "巴塞尔协议III指南",
+      "type": "documentation",
+      "url": "https://docs.example.com/basel-iii",
+      "description": "银行监管和风险管理的国际标准指南",
+      "isPremium": false
+    }
+  ],
+  "mentorSupport": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "王教授",
+        "title": "金融学博士",
+        "expertise": ["风险管理", "量化金融", "机器学习"],
+        "rating": 4.9
+      },
+      {
+        "name": "李分析师",
+        "title": "高级风险分析师",
+        "expertise": ["信贷风险", "模型验证"],
+        "rating": 4.7
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": "https://forum.example.com/finance",
+    "discord": "https://discord.gg/quantitative-finance",
+    "studyGroups": 15
+  }
+}

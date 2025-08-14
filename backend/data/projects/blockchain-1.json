@@ -1,0 +1,234 @@
+{
+  "id": "blockchain-1",
+  "title": "去中心化投票系统",
+  "type": "project",
+  "category": "区块链",
+  "difficulty": "advanced",
+  "duration": "6-8周",
+  "provider": "区块链技术学院",
+  "description": "基于以太坊的去中心化投票系统，确保投票的透明性和不可篡改性",
+  "tags": ["Solidity", "Web3.js", "React", "Ethereum", "MetaMask"],
+  "features": ["智能合约", "去中心化", "投票透明", "不可篡改"],
+  "icon": "⛓️",
+  "participants": 567,
+  "rating": 4.5,
+  "hotness": 85,
+  "isNew": false,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "hybrid",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "区块链技术学院",
+    "type": "区块链开发者认证"
+  },
+  "prerequisites": ["区块链基础", "Solidity编程", "Web3开发"],
+  "outcomes": [
+    "掌握智能合约开发",
+    "理解去中心化应用架构",
+    "构建完整DApp项目",
+    "获得区块链项目经验"
+  ],
+  "majorRelevance": {
+    "计算机科学": 90,
+    "金融科技": 95,
+    "信息安全": 85,
+    "数字经济": 80
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 112,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 70,
+    "analytical": 85
+  },
+  "detailedDescription": "这是一个基于以太坊区块链的去中心化投票系统项目，使用Solidity智能合约确保投票过程的透明性和不可篡改性。项目包含完整的前端界面开发，使用React和Web3.js与区块链交互。你将学习智能合约的设计模式、安全性考虑、Gas优化等核心技术。项目还涵盖了MetaMask钱包集成、事件监听、状态管理等实用技能。通过这个项目，你将获得完整的区块链DApp开发经验，掌握从智能合约到前端界面的全栈开发能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "区块链基础理论",
+      "description": "学习区块链原理、以太坊架构和智能合约基础",
+      "duration": "1周",
+      "tasks": [
+        "区块链工作原理",
+        "以太坊虚拟机EVM",
+        "智能合约概念",
+        "开发环境搭建"
+      ],
+      "resources": [
+        "区块链技术指南",
+        "以太坊白皮书",
+        "Solidity官方文档"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "智能合约开发",
+      "description": "使用Solidity开发投票智能合约",
+      "duration": "3周",
+      "tasks": [
+        "投票合约设计",
+        "安全性考虑",
+        "合约测试编写",
+        "Gas优化技巧"
+      ],
+      "resources": [
+        "Solidity编程指南",
+        "智能合约安全",
+        "Truffle框架"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "前端界面开发",
+      "description": "使用React和Web3.js构建用户界面",
+      "duration": "2周",
+      "tasks": [
+        "React组件设计",
+        "Web3.js集成",
+        "MetaMask连接",
+        "交易状态管理"
+      ],
+      "resources": [
+        "React开发指南",
+        "Web3.js文档",
+        "MetaMask集成"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "部署与测试",
+      "description": "将DApp部署到测试网络并进行完整测试",
+      "duration": "2周",
+      "tasks": [
+        "测试网部署",
+        "功能测试验证",
+        "用户体验优化",
+        "项目文档编写"
+      ],
+      "resources": [
+        "以太坊测试网",
+        "DApp部署指南",
+        "项目文档模板"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "投票智能合约",
+      "language": "solidity",
+      "code": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\n\ncontract VotingSystem {\n    struct Candidate {\n        uint id;\n        string name;\n        uint voteCount;\n    }\n    \n    struct Voter {\n        bool authorized;\n        bool voted;\n        uint vote;\n    }\n    \n    address public owner;\n    string public electionName;\n    \n    mapping(address => Voter) public voters;\n    Candidate[] public candidates;\n    uint public totalVotes;\n    \n    modifier ownerOnly() {\n        require(msg.sender == owner, \"Only owner can perform this action\");\n        _;\n    }\n    \n    constructor(string memory _name) {\n        owner = msg.sender;\n        electionName = _name;\n    }\n    \n    function addCandidate(string memory _name) public ownerOnly {\n        candidates.push(Candidate(candidates.length, _name, 0));\n    }\n    \n    function authorize(address _person) public ownerOnly {\n        voters[_person].authorized = true;\n    }\n    \n    function vote(uint _candidateId) public {\n        require(!voters[msg.sender].voted, \"You have already voted\");\n        require(voters[msg.sender].authorized, \"You are not authorized to vote\");\n        require(_candidateId < candidates.length, \"Invalid candidate\");\n        \n        voters[msg.sender].vote = _candidateId;\n        voters[msg.sender].voted = true;\n        \n        candidates[_candidateId].voteCount++;\n        totalVotes++;\n    }\n    \n    function getCandidatesCount() public view returns(uint) {\n        return candidates.length;\n    }\n    \n    function getCandidate(uint _candidateId) public view returns(uint, string memory, uint) {\n        require(_candidateId < candidates.length, \"Invalid candidate\");\n        Candidate memory candidate = candidates[_candidateId];\n        return (candidate.id, candidate.name, candidate.voteCount);\n    }\n}",
+      "description": "基于Solidity的去中心化投票智能合约实现",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "Web3前端集成",
+      "language": "javascript",
+      "code": "import React, { useState, useEffect } from 'react';\nimport Web3 from 'web3';\nimport VotingContract from './contracts/VotingSystem.json';\n\nconst VotingApp = () => {\n  const [web3, setWeb3] = useState(null);\n  const [accounts, setAccounts] = useState([]);\n  const [contract, setContract] = useState(null);\n  const [candidates, setCandidates] = useState([]);\n  const [hasVoted, setHasVoted] = useState(false);\n  const [isAuthorized, setIsAuthorized] = useState(false);\n\n  useEffect(() => {\n    initWeb3();\n  }, []);\n\n  const initWeb3 = async () => {\n    if (window.ethereum) {\n      const web3Instance = new Web3(window.ethereum);\n      try {\n        await window.ethereum.enable();\n        setWeb3(web3Instance);\n        \n        const accounts = await web3Instance.eth.getAccounts();\n        setAccounts(accounts);\n        \n        const networkId = await web3Instance.eth.net.getId();\n        const deployedNetwork = VotingContract.networks[networkId];\n        \n        if (deployedNetwork) {\n          const contractInstance = new web3Instance.eth.Contract(\n            VotingContract.abi,\n            deployedNetwork.address\n          );\n          setContract(contractInstance);\n          \n          loadCandidates(contractInstance);\n          checkVoterStatus(contractInstance, accounts[0]);\n        }\n      } catch (error) {\n        console.error('Error connecting to MetaMask:', error);\n      }\n    } else {\n      alert('Please install MetaMask!');\n    }\n  };\n\n  const loadCandidates = async (contractInstance) => {\n    const candidatesCount = await contractInstance.methods.getCandidatesCount().call();\n    const candidatesList = [];\n    \n    for (let i = 0; i < candidatesCount; i++) {\n      const candidate = await contractInstance.methods.getCandidate(i).call();\n      candidatesList.push({\n        id: candidate[0],\n        name: candidate[1],\n        voteCount: candidate[2]\n      });\n    }\n    \n    setCandidates(candidatesList);\n  };\n\n  const checkVoterStatus = async (contractInstance, account) => {\n    const voter = await contractInstance.methods.voters(account).call();\n    setIsAuthorized(voter.authorized);\n    setHasVoted(voter.voted);\n  };\n\n  const vote = async (candidateId) => {\n    if (!isAuthorized) {\n      alert('You are not authorized to vote!');\n      return;\n    }\n    \n    if (hasVoted) {\n      alert('You have already voted!');\n      return;\n    }\n\n    try {\n      await contract.methods.vote(candidateId).send({ from: accounts[0] });\n      setHasVoted(true);\n      loadCandidates(contract);\n      alert('Vote cast successfully!');\n    } catch (error) {\n      console.error('Error voting:', error);\n      alert('Error casting vote!');\n    }\n  };\n\n  return (\n    <div className=\"voting-app\">\n      <h1>Decentralized Voting System</h1>\n      \n      {!isAuthorized && (\n        <div className=\"alert alert-warning\">\n          You are not authorized to vote in this election.\n        </div>\n      )}\n      \n      {hasVoted && (\n        <div className=\"alert alert-success\">\n          Thank you for voting! You have already cast your vote.\n        </div>\n      )}\n      \n      <div className=\"candidates-list\">\n        <h2>Candidates</h2>\n        {candidates.map((candidate) => (\n          <div key={candidate.id} className=\"candidate-card\">\n            <h3>{candidate.name}</h3>\n            <p>Votes: {candidate.voteCount}</p>\n            {isAuthorized && !hasVoted && (\n              <button \n                onClick={() => vote(candidate.id)}\n                className=\"btn btn-primary\"\n              >\n                Vote\n              </button>\n            )}\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n};\n\nexport default VotingApp;",
+      "description": "React前端与智能合约交互的完整实现",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "区块链投票系统源码",
+      "type": "code",
+      "url": "https://github.com/example/blockchain-voting-system",
+      "description": "完整的去中心化投票系统项目源码",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "智能合约安全指南",
+      "type": "document",
+      "url": "https://docs.example.com/smart-contract-security",
+      "description": "智能合约开发安全最佳实践指南",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "以太坊开发工具包",
+      "type": "tool",
+      "url": "https://tools.example.com/ethereum-devkit",
+      "description": "包含Truffle、Ganache等开发工具",
+      "isPremium": false
+    },
+    {
+      "id": "resource-4",
+      "title": "测试网络配置",
+      "type": "environment",
+      "url": "https://testnet.example.com/setup",
+      "description": "Ropsten、Rinkeby等测试网络配置指南",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么基础知识？",
+      "answer": "需要JavaScript编程基础、基本的区块链概念理解，以及对智能合约的初步认识。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "开发成本高吗？",
+      "answer": "项目使用测试网络开发，无需真实ETH，只需要少量测试币即可完成所有功能开发。",
+      "category": "成本问题"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目有什么实际应用价值？",
+      "answer": "可以应用于企业内部投票、社区治理、股东决策等场景，具有很强的实用性。",
+      "category": "应用价值"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "区块链开发者",
+      "avatar": "👨‍💻",
+      "rating": 5,
+      "comment": "非常实用的区块链项目！从智能合约到前端都有详细讲解，学完后对DApp开发有了全面理解。",
+      "date": "2024-01-14",
+      "helpful": 28
+    },
+    {
+      "id": "review-2",
+      "userName": "Web3工程师",
+      "avatar": "👩‍💻",
+      "rating": 4,
+      "comment": "项目设计很好，涵盖了区块链开发的核心技术。安全性考虑很全面，值得学习。",
+      "date": "2024-01-11",
+      "helpful": 22
+    },
+    {
+      "id": "review-3",
+      "userName": "技术爱好者",
+      "avatar": "🧑‍🎓",
+      "rating": 4,
+      "comment": "作为区块链入门项目很不错，代码清晰易懂，文档也很详细。",
+      "date": "2024-01-09",
+      "helpful": 18
+    }
+  ],
+  "environment": {
+    "id": "env-6",
+    "name": "区块链开发环境",
+    "type": "hybrid",
+    "url": "https://blockchain.example.com/dev-env",
+    "embedUrl": "https://remix.example.com/solidity-ide",
+    "authRequired": false,
+    "features": ["Remix IDE", "测试网络", "MetaMask集成", "智能合约调试"]
+  }
+}

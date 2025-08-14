@@ -1,4 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { resumeAPI } from '../../services/api';
 import AiAvatar from '../assistant/AiAvatar';
 
 interface Project {
@@ -36,9 +39,12 @@ interface ResumeManagerProps {
 type WorkflowStep = 'welcome' | 'template-selection' | 'resume-editing';
 
 const ResumeManager: React.FC<ResumeManagerProps> = ({ onResumeUpdate }) => {
+  const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState<WorkflowStep>('welcome');
   const [selectedTemplate, setSelectedTemplate] = useState<ResumeTemplate | null>(null);
   const [isAiTyping, setIsAiTyping] = useState(false);
+  const [templates, setTemplates] = useState<ResumeTemplate[]>([]);
+  const [loading, setLoading] = useState(true);
 
   const [resumeData, setResumeData] = useState<ResumeData>({
     personalInfo: {
@@ -66,8 +72,8 @@ const ResumeManager: React.FC<ResumeManagerProps> = ({ onResumeUpdate }) => {
   const [showUpdateNotification, setShowUpdateNotification] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
 
-  // 简历模板数据
-  const resumeTemplates: ResumeTemplate[] = [
+  // 默认简历模板数据（作为fallback）
+  const defaultTemplates: ResumeTemplate[] = [
     {
       id: 'modern',
       name: '现代简约模板',
@@ -90,6 +96,23 @@ const ResumeManager: React.FC<ResumeManagerProps> = ({ onResumeUpdate }) => {
       style: 'creative'
     }
   ];
+
+  // 从API获取简历模板数据
+  useEffect(() => {
+    const fetchTemplates = async () => {
+      try {
+        setLoading(true);
+        const templatesData = await resumeAPI.getTemplates();
+        setTemplates(templatesData.templates || defaultTemplates);
+      } catch (error) {
+        console.error('Failed to fetch resume templates:', error);
+        setTemplates(defaultTemplates);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchTemplates();
+  }, []);
 
   // 处理步骤切换
   const handleStepChange = (step: WorkflowStep) => {
@@ -209,7 +232,13 @@ const ResumeManager: React.FC<ResumeManagerProps> = ({ onResumeUpdate }) => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {resumeTemplates.map((template) => (
+            {loading ? (
+              <div className="col-span-3 text-center py-8">
+                <i className="fas fa-spinner fa-spin text-2xl text-purple-500 mb-4"></i>
+                <p className="text-gray-600">正在加载模板...</p>
+              </div>
+            ) : (
+              templates.map((template) => (
               <div
                 key={template.id}
                 className="border-2 border-gray-200 rounded-xl p-6 hover:border-purple-400 hover:shadow-lg transition-all duration-300 cursor-pointer group"
@@ -226,7 +255,8 @@ const ResumeManager: React.FC<ResumeManagerProps> = ({ onResumeUpdate }) => {
                   </button>
                 </div>
               </div>
-            ))}
+            ))
+            )}
           </div>
         </div>
 

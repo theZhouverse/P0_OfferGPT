@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { thesisAPI } from '../../services/api';
 
 interface ThesisTopic {
   id: string;
@@ -21,8 +22,28 @@ const ThesisRecommend: React.FC = () => {
   const [expandedTopic, setExpandedTopic] = useState<string | null>(null);
   const [customTopic, setCustomTopic] = useState('');
   const [showCustomInput, setShowCustomInput] = useState(false);
+  const [topics, setTopics] = useState<ThesisTopic[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const topics: ThesisTopic[] = [
+  // 从API获取论文推荐数据
+  useEffect(() => {
+    const fetchRecommendations = async () => {
+      try {
+        setLoading(true);
+        const data = await thesisAPI.getRecommendations();
+        setTopics(data || defaultTopics);
+      } catch (error) {
+        console.error('Failed to fetch thesis recommendations:', error);
+        setTopics(defaultTopics);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchRecommendations();
+  }, []);
+
+  // 最小化fallback数据
+  const defaultTopics: ThesisTopic[] = [
     {
       id: '1',
       title: '基于深度学习的图像识别系统',
@@ -30,49 +51,8 @@ const ThesisRecommend: React.FC = () => {
       innovation: 4,
       difficulty: 3,
       description: '设计并实现一个基于深度学习的图像识别系统，能够准确识别多种物体类别。',
-      outline: [
-        '第一章：绪论',
-        '第二章：相关技术研究',
-        '第三章：系统设计与架构',
-        '第四章：算法实现与优化',
-        '第五章：实验结果与分析',
-        '第六章：总结与展望'
-      ],
+      outline: ['第一章：绪论', '第二章：相关技术研究', '第三章：系统设计与架构'],
       techStack: ['Python', 'TensorFlow', 'OpenCV', 'Flask']
-    },
-    {
-      id: '2',
-      title: '区块链技术在供应链管理中的应用研究',
-      popularity: 4,
-      innovation: 5,
-      difficulty: 4,
-      description: '研究区块链技术如何提高供应链管理的透明度和可追溯性。',
-      outline: [
-        '第一章：研究背景与意义',
-        '第二章：区块链技术原理',
-        '第三章：供应链管理现状分析',
-        '第四章：基于区块链的供应链系统设计',
-        '第五章：系统实现与测试',
-        '第六章：结论与建议'
-      ],
-      techStack: ['Solidity', 'Web3.js', 'Node.js', 'React']
-    },
-    {
-      id: '3',
-      title: '智能推荐系统的设计与实现',
-      popularity: 4,
-      innovation: 3,
-      difficulty: 3,
-      description: '基于协同过滤和内容过滤的混合推荐算法研究与应用。',
-      outline: [
-        '第一章：引言',
-        '第二章：推荐系统理论基础',
-        '第三章：算法设计与改进',
-        '第四章：系统架构与实现',
-        '第五章：性能评估与优化',
-        '第六章：总结与未来工作'
-      ],
-      techStack: ['Python', 'Pandas', 'Scikit-learn', 'Django']
     }
   ];
 

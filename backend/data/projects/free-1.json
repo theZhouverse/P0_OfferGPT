@@ -1,0 +1,225 @@
+{
+  "id": "free-1",
+  "title": "React个人博客系统",
+  "type": "project",
+  "category": "全栈开发",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "开源社区",
+  "description": "使用React和Node.js构建的全栈个人博客系统，包含文章管理、评论系统等功能",
+  "tags": ["React", "Node.js", "MongoDB", "Express", "JWT"],
+  "features": ["文章管理", "用户认证", "评论系统", "响应式设计"],
+  "icon": "📝",
+  "participants": 3245,
+  "rating": 4.7,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "self-paced",
+  "certification": {
+    "available": false,
+    "provider": "开源社区",
+    "type": "项目完成证书"
+  },
+  "prerequisites": ["JavaScript基础", "React基础", "Node.js基础"],
+  "outcomes": [
+    "掌握React全栈开发",
+    "理解前后端分离架构",
+    "学会用户认证实现",
+    "获得完整项目开发经验"
+  ],
+  "majorRelevance": {
+    "计算机科学": 90,
+    "软件工程": 95,
+    "信息系统": 85,
+    "数字媒体": 70
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 120,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 70,
+    "analytical": 75
+  },
+  "detailedDescription": "这是一个完整的全栈博客系统项目，你将从零开始构建一个现代化的个人博客平台。项目采用React作为前端框架，Node.js + Express作为后端服务，MongoDB作为数据库。通过这个项目，你将学会如何设计RESTful API、实现用户认证系统、构建响应式前端界面，以及部署全栈应用。项目包含完整的CRUD操作、文件上传、评论系统等实用功能。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "项目初始化与环境搭建",
+      "description": "创建项目结构，配置开发环境，安装必要依赖",
+      "duration": "1周",
+      "tasks": [
+        "创建React项目",
+        "搭建Node.js后端",
+        "配置MongoDB数据库",
+        "设置开发工具链"
+      ],
+      "resources": [
+        "React官方文档",
+        "Node.js入门指南",
+        "MongoDB安装教程"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "后端API开发",
+      "description": "设计并实现RESTful API，包括用户认证和文章管理",
+      "duration": "2周",
+      "tasks": [
+        "设计数据模型",
+        "实现用户注册登录",
+        "开发文章CRUD接口",
+        "添加JWT认证"
+      ],
+      "resources": [
+        "Express.js文档",
+        "JWT认证教程",
+        "Mongoose使用指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "前端界面开发",
+      "description": "构建响应式用户界面，实现前后端数据交互",
+      "duration": "2周",
+      "tasks": [
+        "设计页面布局",
+        "实现组件化开发",
+        "集成API调用",
+        "添加状态管理"
+      ],
+      "resources": [
+        "React Hooks教程",
+        "CSS Grid布局",
+        "Axios使用指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "功能完善与测试",
+      "description": "添加评论系统、文件上传等高级功能，进行全面测试",
+      "duration": "1周",
+      "tasks": [
+        "实现评论功能",
+        "添加图片上传",
+        "编写单元测试",
+        "性能优化"
+      ],
+      "resources": [
+        "Jest测试框架",
+        "文件上传最佳实践",
+        "React性能优化"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "用户认证中间件",
+      "language": "javascript",
+      "code": "const jwt = require('jsonwebtoken');\n\nconst authMiddleware = (req, res, next) => {\n  const token = req.header('Authorization')?.replace('Bearer ', '');\n  \n  if (!token) {\n    return res.status(401).json({ message: '访问被拒绝，缺少token' });\n  }\n  \n  try {\n    const decoded = jwt.verify(token, process.env.JWT_SECRET);\n    req.user = decoded;\n    next();\n  } catch (error) {\n    res.status(400).json({ message: '无效的token' });\n  }\n};\n\nmodule.exports = authMiddleware;",
+      "description": "JWT认证中间件，用于保护需要登录的API端点",
+      "difficulty": "medium",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "React文章组件",
+      "language": "jsx",
+      "code": "import React, { useState, useEffect } from 'react';\nimport axios from 'axios';\n\nconst ArticleList = () => {\n  const [articles, setArticles] = useState([]);\n  const [loading, setLoading] = useState(true);\n\n  useEffect(() => {\n    const fetchArticles = async () => {\n      try {\n        const response = await axios.get('/api/articles');\n        setArticles(response.data);\n      } catch (error) {\n        console.error('获取文章失败:', error);\n      } finally {\n        setLoading(false);\n      }\n    };\n\n    fetchArticles();\n  }, []);\n\n  if (loading) return <div>加载中...</div>;\n\n  return (\n    <div className=\"article-list\">\n      {articles.map(article => (\n        <div key={article._id} className=\"article-card\">\n          <h3>{article.title}</h3>\n          <p>{article.summary}</p>\n          <span>{new Date(article.createdAt).toLocaleDateString()}</span>\n        </div>\n      ))}\n    </div>\n  );\n};\n\nexport default ArticleList;",
+      "description": "React文章列表组件，展示博客文章并处理加载状态",
+      "difficulty": "easy",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "项目源码模板",
+      "type": "code",
+      "url": "https://github.com/example/react-blog-template",
+      "description": "完整的项目初始模板，包含基础结构和配置",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "数据库设计文档",
+      "type": "document",
+      "url": "https://docs.example.com/database-design",
+      "description": "详细的数据库表结构设计和关系说明",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "API接口文档",
+      "type": "document",
+      "url": "https://api.example.com/docs",
+      "description": "完整的RESTful API接口文档和使用示例",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "这个项目适合初学者吗？",
+      "answer": "需要有JavaScript、React和Node.js的基础知识。如果你是完全的初学者，建议先学习相关基础课程。",
+      "category": "难度"
+    },
+    {
+      "id": "faq-2",
+      "question": "完成项目需要多长时间？",
+      "answer": "根据你的编程经验和投入时间，通常需要6-8周。每周投入15-20小时的学习时间。",
+      "category": "时间"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目完成后能获得什么？",
+      "answer": "你将获得一个完整的全栈项目经验，可以作为作品集展示给雇主，同时掌握现代Web开发的核心技能。",
+      "category": "收获"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "张同学",
+      "avatar": "👨‍💻",
+      "rating": 5,
+      "comment": "非常棒的项目！通过实际开发学到了很多实用技能，特别是JWT认证和API设计部分。",
+      "date": "2024-01-15",
+      "helpful": 23
+    },
+    {
+      "id": "review-2",
+      "userName": "李开发",
+      "avatar": "👩‍💻",
+      "rating": 4,
+      "comment": "项目结构清晰，步骤详细。唯一的建议是希望能增加更多的CSS样式示例。",
+      "date": "2024-01-10",
+      "helpful": 18
+    },
+    {
+      "id": "review-3",
+      "userName": "王前端",
+      "avatar": "🧑‍💻",
+      "rating": 5,
+      "comment": "作为求职作品集非常合适，面试官对这个项目很感兴趣，成功帮我拿到了offer！",
+      "date": "2024-01-08",
+      "helpful": 31
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "React开发环境",
+    "type": "browser",
+    "embedUrl": "https://codesandbox.io/embed/react-blog-template",
+    "authRequired": false,
+    "features": ["在线编辑", "实时预览", "代码提示", "版本控制"]
+  }
+}

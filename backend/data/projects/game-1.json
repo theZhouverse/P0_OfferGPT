@@ -1,0 +1,234 @@
+{
+  "id": "game-1",
+  "title": "2D平台跳跃游戏",
+  "type": "project",
+  "category": "游戏开发",
+  "difficulty": "intermediate",
+  "duration": "4-6周",
+  "provider": "游戏开发学院",
+  "description": "使用Unity引擎开发的2D平台跳跃游戏，包含完整的游戏机制和关卡设计",
+  "tags": ["Unity", "C#", "2D游戏", "物理引擎", "动画系统"],
+  "features": ["角色控制", "关卡设计", "音效系统", "存档功能"],
+  "icon": "🎮",
+  "participants": 1456,
+  "rating": 4.6,
+  "hotness": 82,
+  "isNew": false,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "local",
+  "learningMode": "collaborative",
+  "certification": {
+    "available": false,
+    "provider": "",
+    "type": ""
+  },
+  "prerequisites": ["C#基础", "Unity基础", "游戏设计理念"],
+  "outcomes": [
+    "掌握Unity游戏开发",
+    "理解2D游戏机制设计",
+    "学会关卡设计方法",
+    "获得完整游戏项目经验"
+  ],
+  "majorRelevance": {
+    "计算机科学": 85,
+    "数字媒体": 95,
+    "艺术设计": 90,
+    "交互设计": 88
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 80,
+  "skillLevel": {
+    "technical": 80,
+    "creative": 95,
+    "analytical": 70
+  },
+  "detailedDescription": "这是一个使用Unity引擎开发的2D平台跳跃游戏项目，涵盖了游戏开发的核心技术和设计理念。项目包含角色控制系统、物理引擎应用、动画系统、音效集成、关卡设计等完整的游戏开发流程。你将学习Unity编辑器的使用、C#脚本编程、2D精灵动画、碰撞检测、游戏状态管理等核心技能。项目还包括游戏UI设计、存档系统、关卡编辑器等高级功能。通过这个项目，你将获得完整的2D游戏开发经验，掌握从概念设计到最终发布的全流程技能。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "Unity基础与项目搭建",
+      "description": "学习Unity编辑器使用和项目基础搭建",
+      "duration": "1周",
+      "tasks": [
+        "Unity界面熟悉",
+        "项目结构设计",
+        "基础场景搭建",
+        "资源导入管理"
+      ],
+      "resources": [
+        "Unity官方教程",
+        "2D游戏开发指南",
+        "项目模板下载"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "角色控制系统",
+      "description": "开发玩家角色的移动、跳跃和动画系统",
+      "duration": "2周",
+      "tasks": [
+        "角色移动脚本",
+        "跳跃机制实现",
+        "动画状态机",
+        "输入系统集成"
+      ],
+      "resources": [
+        "C#脚本编程",
+        "Unity动画系统",
+        "物理引擎应用"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "关卡设计与游戏机制",
+      "description": "设计游戏关卡和实现核心游戏机制",
+      "duration": "2周",
+      "tasks": [
+        "关卡布局设计",
+        "敌人AI系统",
+        "收集品机制",
+        "游戏状态管理"
+      ],
+      "resources": [
+        "关卡设计原理",
+        "游戏机制设计",
+        "AI编程基础"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "完善与发布",
+      "description": "添加音效、UI界面和游戏发布",
+      "duration": "1周",
+      "tasks": [
+        "音效系统集成",
+        "UI界面设计",
+        "存档功能实现",
+        "游戏打包发布"
+      ],
+      "resources": [
+        "Unity音频系统",
+        "UI设计指南",
+        "游戏发布流程"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "角色控制器",
+      "language": "csharp",
+      "code": "using UnityEngine;\n\npublic class PlayerController : MonoBehaviour\n{\n    [Header(\"Movement Settings\")]\n    public float moveSpeed = 5f;\n    public float jumpForce = 10f;\n    \n    [Header(\"Ground Check\")]\n    public Transform groundCheck;\n    public float groundCheckRadius = 0.2f;\n    public LayerMask groundLayerMask;\n    \n    private Rigidbody2D rb;\n    private Animator animator;\n    private bool isGrounded;\n    private bool facingRight = true;\n    \n    void Start()\n    {\n        rb = GetComponent<Rigidbody2D>();\n        animator = GetComponent<Animator>();\n    }\n    \n    void Update()\n    {\n        // 检查是否在地面\n        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayerMask);\n        \n        // 获取输入\n        float horizontalInput = Input.GetAxis(\"Horizontal\");\n        \n        // 移动\n        Move(horizontalInput);\n        \n        // 跳跃\n        if (Input.GetButtonDown(\"Jump\") && isGrounded)\n        {\n            Jump();\n        }\n        \n        // 更新动画\n        UpdateAnimations(horizontalInput);\n    }\n    \n    void Move(float horizontalInput)\n    {\n        // 水平移动\n        rb.velocity = new Vector2(horizontalInput * moveSpeed, rb.velocity.y);\n        \n        // 翻转角色\n        if (horizontalInput > 0 && !facingRight)\n        {\n            Flip();\n        }\n        else if (horizontalInput < 0 && facingRight)\n        {\n            Flip();\n        }\n    }\n    \n    void Jump()\n    {\n        rb.velocity = new Vector2(rb.velocity.x, jumpForce);\n        animator.SetTrigger(\"Jump\");\n    }\n    \n    void Flip()\n    {\n        facingRight = !facingRight;\n        Vector3 scale = transform.localScale;\n        scale.x *= -1;\n        transform.localScale = scale;\n    }\n    \n    void UpdateAnimations(float horizontalInput)\n    {\n        animator.SetFloat(\"Speed\", Mathf.Abs(horizontalInput));\n        animator.SetBool(\"IsGrounded\", isGrounded);\n        animator.SetFloat(\"VelocityY\", rb.velocity.y);\n    }\n    \n    void OnDrawGizmosSelected()\n    {\n        if (groundCheck != null)\n        {\n            Gizmos.color = isGrounded ? Color.green : Color.red;\n            Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);\n        }\n    }\n}",
+      "description": "完整的2D角色控制器，包含移动、跳跃和动画",
+      "difficulty": "medium",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "游戏管理器",
+      "language": "csharp",
+      "code": "using UnityEngine;\nusing UnityEngine.SceneManagement;\n\npublic class GameManager : MonoBehaviour\n{\n    [Header(\"Game Settings\")]\n    public int totalLives = 3;\n    public int score = 0;\n    public int coinsCollected = 0;\n    \n    [Header(\"UI References\")]\n    public GameObject gameOverPanel;\n    public GameObject pausePanel;\n    public TMPro.TextMeshProUGUI scoreText;\n    public TMPro.TextMeshProUGUI livesText;\n    public TMPro.TextMeshProUGUI coinsText;\n    \n    private int currentLives;\n    private bool isPaused = false;\n    private bool gameOver = false;\n    \n    public static GameManager Instance;\n    \n    void Awake()\n    {\n        // 单例模式\n        if (Instance == null)\n        {\n            Instance = this;\n            DontDestroyOnLoad(gameObject);\n        }\n        else\n        {\n            Destroy(gameObject);\n        }\n    }\n    \n    void Start()\n    {\n        currentLives = totalLives;\n        UpdateUI();\n    }\n    \n    void Update()\n    {\n        // 暂停游戏\n        if (Input.GetKeyDown(KeyCode.Escape))\n        {\n            if (isPaused)\n                ResumeGame();\n            else\n                PauseGame();\n        }\n    }\n    \n    public void AddScore(int points)\n    {\n        score += points;\n        UpdateUI();\n    }\n    \n    public void CollectCoin()\n    {\n        coinsCollected++;\n        AddScore(10);\n        UpdateUI();\n    }\n    \n    public void LoseLife()\n    {\n        if (gameOver) return;\n        \n        currentLives--;\n        UpdateUI();\n        \n        if (currentLives <= 0)\n        {\n            GameOver();\n        }\n        else\n        {\n            // 重新开始当前关卡\n            RestartLevel();\n        }\n    }\n    \n    public void GameOver()\n    {\n        gameOver = true;\n        Time.timeScale = 0f;\n        gameOverPanel.SetActive(true);\n    }\n    \n    public void PauseGame()\n    {\n        isPaused = true;\n        Time.timeScale = 0f;\n        pausePanel.SetActive(true);\n    }\n    \n    public void ResumeGame()\n    {\n        isPaused = false;\n        Time.timeScale = 1f;\n        pausePanel.SetActive(false);\n    }\n    \n    public void RestartLevel()\n    {\n        Time.timeScale = 1f;\n        SceneManager.LoadScene(SceneManager.GetActiveScene().name);\n    }\n    \n    public void LoadNextLevel()\n    {\n        int nextSceneIndex = SceneManager.GetActiveScene().buildIndex + 1;\n        if (nextSceneIndex < SceneManager.sceneCountInBuildSettings)\n        {\n            SceneManager.LoadScene(nextSceneIndex);\n        }\n        else\n        {\n            // 游戏完成\n            Debug.Log(\"Game Completed!\");\n        }\n    }\n    \n    public void ReturnToMainMenu()\n    {\n        Time.timeScale = 1f;\n        SceneManager.LoadScene(0); // 假设主菜单是第一个场景\n    }\n    \n    void UpdateUI()\n    {\n        if (scoreText != null)\n            scoreText.text = \"Score: \" + score;\n        \n        if (livesText != null)\n            livesText.text = \"Lives: \" + currentLives;\n        \n        if (coinsText != null)\n            coinsText.text = \"Coins: \" + coinsCollected;\n    }\n}",
+      "description": "游戏管理器，处理分数、生命值和游戏状态",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "Unity 2D游戏项目源码",
+      "type": "code",
+      "url": "https://github.com/example/unity-2d-platformer",
+      "description": "完整的2D平台跳跃游戏项目源码和资源",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "游戏美术资源包",
+      "type": "asset",
+      "url": "https://assets.example.com/2d-game-sprites",
+      "description": "包含角色、背景、道具等游戏美术资源",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "音效素材库",
+      "type": "audio",
+      "url": "https://audio.example.com/game-sounds",
+      "description": "游戏音效和背景音乐素材库",
+      "isPremium": false
+    },
+    {
+      "id": "resource-4",
+      "title": "关卡设计工具",
+      "type": "tool",
+      "url": "https://tools.example.com/level-editor",
+      "description": "Unity关卡编辑器工具和使用指南",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么软件和硬件？",
+      "answer": "需要安装Unity编辑器（免费版即可），建议使用Windows或Mac系统，4GB以上内存。",
+      "category": "技术要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "没有美术基础可以学吗？",
+      "answer": "可以的！项目提供完整的美术资源，重点学习编程和游戏机制设计，不需要自己制作美术资源。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-3",
+      "question": "完成后能发布游戏吗？",
+      "answer": "当然可以！项目包含完整的发布流程指导，可以发布到各大游戏平台。",
+      "category": "项目成果"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "游戏开发新手",
+      "avatar": "👨‍💻",
+      "rating": 5,
+      "comment": "非常适合入门的游戏开发项目！从零开始学会了Unity，现在已经能独立开发小游戏了。",
+      "date": "2024-01-13",
+      "helpful": 35
+    },
+    {
+      "id": "review-2",
+      "userName": "独立游戏开发者",
+      "avatar": "👩‍🎨",
+      "rating": 5,
+      "comment": "项目结构很清晰，代码质量很高。学完后对2D游戏开发有了系统的理解。",
+      "date": "2024-01-10",
+      "helpful": 42
+    },
+    {
+      "id": "review-3",
+      "userName": "计算机专业学生",
+      "avatar": "🧑‍🎓",
+      "rating": 4,
+      "comment": "作为毕设项目很不错，涵盖了游戏开发的各个方面，导师也很满意。",
+      "date": "2024-01-07",
+      "helpful": 28
+    }
+  ],
+  "environment": {
+    "id": "env-7",
+    "name": "Unity游戏开发环境",
+    "type": "local",
+    "url": "https://unity.com/download",
+    "embedUrl": "",
+    "authRequired": false,
+    "features": ["Unity编辑器", "Visual Studio", "版本控制", "资源管理"]
+  }
+}

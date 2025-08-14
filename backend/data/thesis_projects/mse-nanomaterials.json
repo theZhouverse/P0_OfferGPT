@@ -1,0 +1,138 @@
+{
+  "id": "mse-nanomaterials",
+  "title": "石墨烯基复合材料的制备与性能研究",
+  "category": "材料科学与工程",
+  "difficulty": "hard",
+  "estimatedTime": "5-6个月",
+  "description": "研究石墨烯基复合材料的制备工艺、微观结构表征和宏观性能测试，探索纳米材料在复合材料中的增强机理。项目结合理论分析、实验制备和性能测试，培养材料科学研究的综合能力。",
+  "objectives": [
+    "掌握纳米材料的基本理论和制备方法",
+    "学习材料表征技术和测试方法",
+    "了解复合材料的设计原理和制备工艺",
+    "培养材料性能分析和数据处理能力",
+    "提升科研实验和创新思维能力"
+  ],
+  "keyTechnologies": [
+    "石墨烯制备与功能化",
+    "复合材料制备工艺",
+    "材料表征技术(SEM、TEM、XRD、拉曼)",
+    "力学性能测试",
+    "热学性能测试",
+    "电学性能测试",
+    "数据分析与建模"
+  ],
+  "practiceSteps": [
+    {
+      "step": 1,
+      "title": "文献调研与理论学习",
+      "description": "深入研究石墨烯和复合材料的相关理论，了解最新研究进展",
+      "duration": "3周",
+      "deliverables": ["文献综述报告", "理论基础总结", "实验方案设计"]
+    },
+    {
+      "step": 2,
+      "title": "石墨烯制备与表征",
+      "description": "采用化学气相沉积或液相剥离法制备石墨烯，并进行结构表征",
+      "duration": "4周",
+      "deliverables": ["石墨烯样品", "表征测试报告", "制备工艺优化"]
+    },
+    {
+      "step": 3,
+      "title": "复合材料制备",
+      "description": "设计并制备不同石墨烯含量的复合材料样品",
+      "duration": "3周",
+      "deliverables": ["复合材料样品", "制备工艺记录", "样品编号系统"]
+    },
+    {
+      "step": 4,
+      "title": "微观结构表征",
+      "description": "使用SEM、TEM、XRD等技术分析复合材料的微观结构",
+      "duration": "3周",
+      "deliverables": ["显微结构图像", "相结构分析", "界面结合分析"]
+    },
+    {
+      "step": 5,
+      "title": "力学性能测试",
+      "description": "测试复合材料的拉伸、弯曲、冲击等力学性能",
+      "duration": "2周",
+      "deliverables": ["力学测试数据", "应力-应变曲线", "性能对比分析"]
+    },
+    {
+      "step": 6,
+      "title": "功能性能测试",
+      "description": "测试材料的导电、导热、阻燃等功能性能",
+      "duration": "2周",
+      "deliverables": ["功能性能数据", "性能机理分析", "应用潜力评估"]
+    },
+    {
+      "step": 7,
+      "title": "数据分析与建模",
+      "description": "分析实验数据，建立结构-性能关系模型",
+      "duration": "2周",
+      "deliverables": ["数据分析报告", "性能预测模型", "优化建议"]
+    },
+    {
+      "step": 8,
+      "title": "论文撰写答辩",
+      "description": "整理研究成果，撰写毕业论文并准备答辩",
+      "duration": "3周",
+      "deliverables": ["毕业论文", "答辩PPT", "研究总结"]
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "纳米材料制备技术手册",
+      "type": "documentation",
+      "url": "https://docs.example.com/nanomaterials",
+      "description": "详细的纳米材料制备方法和工艺参数指导",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "材料表征技术教程",
+      "type": "documentation",
+      "url": "https://docs.example.com/characterization",
+      "description": "SEM、TEM、XRD等表征技术的操作指南",
+      "isPremium": true
+    },
+    {
+      "id": "resource-3",
+      "title": "复合材料数据库",
+      "type": "database",
+      "url": "https://database.example.com/composites",
+      "description": "复合材料性能数据库和文献资源",
+      "isPremium": true
+    },
+    {
+      "id": "resource-4",
+      "title": "材料测试标准",
+      "type": "documentation",
+      "url": "https://standards.example.com/materials",
+      "description": "材料性能测试的国际标准和规范",
+      "isPremium": false
+    }
+  ],
+  "mentorSupport": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "张教授",
+        "title": "材料科学与工程博士",
+        "expertise": ["纳米材料", "复合材料", "材料表征"],
+        "rating": 4.9
+      },
+      {
+        "name": "李研究员",
+        "title": "材料工程专家",
+        "expertise": ["石墨烯", "功能材料", "工艺优化"],
+        "rating": 4.8
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": "https://forum.example.com/materials",
+    "discord": "https://discord.gg/materials-science",
+    "studyGroups": 12
+  }
+}

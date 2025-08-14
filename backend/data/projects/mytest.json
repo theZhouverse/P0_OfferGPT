@@ -1,0 +1,48 @@
+{
+  "id": "mytest",
+  "title": "我的测试项目",
+  "type": "project",
+  "category": "💻 前端开发",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "OfferGPT",
+  "description": "这是一个测试项目，用于测试OfferGPT的项目功能",
+  "tags": ["React", "Node.js", "MongoDB", "Express", "TypeScript"],
+  "features": [
+    "在线编程环境",
+    "实时代码预览",
+    "导师在线指导",
+    "项目作品集",
+    "就业推荐"
+  ],
+  "icon": "⚛️",
+  "participants": 2847,
+  "rating": 4.8,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "environmentType": "browser",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "OfferGPT",
+    "type": "React全栈开发认证"
+  },
+  "prerequisites": ["HTML/CSS基础", "JavaScript基础", "编程思维"],
+  "outcomes": [
+    "掌握React核心概念和Hooks",
+    "熟练使用Node.js开发后端API",
+    "掌握MongoDB数据库操作",
+    "具备全栈项目开发能力",
+    "获得完整项目作品"
+  ],
+  "majorRelevance": {
+    "计算机科学": 95,
+    "软件工程": 98,
+    "信息技术": 90,
+    "数字媒体": 75
+  },
+  "projectStatus": "active",
+  "estimatedHours": 96
+}

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { projectAPI } from '../../services/api';
 
 interface Project {
   id: string;
@@ -19,69 +20,40 @@ interface ProjectRecommendProps {
 
 const ProjectRecommend: React.FC<ProjectRecommendProps> = ({ careerDirection = 'frontend' }) => {
   const [expandedProject, setExpandedProject] = useState<string | null>(null);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [typeLabels, setTypeLabels] = useState<Record<string, string>>({});
+  const [typeColors, setTypeColors] = useState<Record<string, string>>({});
+  const [loading, setLoading] = useState(true);
   
-  // 根据职业方向定制项目推荐
-  const getProjectsByCareer = (career: string): Project[] => {
-    const frontendProjects: Project[] = [
-      {
-        id: 'vue-admin',
-        title: '基于Vue3和Element-Plus的后台管理系统项目',
-        icon: '🎯',
-        difficulty: 4,
-        duration: '2-3周',
-        skills: ['Vue3', 'Element-Plus', 'TypeScript', 'Axios', 'Vue Router'],
-        description: '构建一个完整的企业级后台管理系统，包含用户管理、权限控制、数据可视化等核心功能。',
-        target: '快速掌握主流框架',
-        type: 'core',
-        features: ['用户权限管理', '数据表格操作', '图表可视化', '响应式布局', '路由守卫']
-      },
-      {
-        id: 'react-dashboard',
-        title: 'React驱动的数据可视化大屏应用',
-        icon: '📊',
-        difficulty: 4,
-        duration: '2-3周',
-        skills: ['React', 'ECharts', 'Ant Design', 'Redux', 'WebSocket'],
-        description: '开发一个实时数据监控大屏，展示业务数据的动态变化和趋势分析。',
-        target: '提升数据处理与展现能力',
-        type: 'expand',
-        features: ['实时数据更新', '多种图表类型', '大屏适配', '数据钻取', '告警系统']
-      },
-      {
-        id: 'js-tetris',
-        title: '原生JavaScript实现的网页版俄罗斯方块',
-        icon: '🎮',
-        difficulty: 3,
-        duration: '1-2周',
-        skills: ['JavaScript', 'Canvas', 'CSS3', 'HTML5', '算法逻辑'],
-        description: '使用原生JavaScript和Canvas实现经典的俄罗斯方块游戏，巩固基础编程能力。',
-        target: '夯实底层逻辑',
-        type: 'basic',
-        features: ['游戏逻辑实现', 'Canvas绘图', '键盘事件处理', '计分系统', '动画效果']
+  // 从API获取项目推荐数据
+  useEffect(() => {
+    const fetchProjectRecommendations = async () => {
+      try {
+        setLoading(true);
+        const data = await projectAPI.getRecommendations(careerDirection);
+        if (data && data.projects && Array.isArray(data.projects)) {
+          setProjects(data.projects);
+          setTypeLabels(data.type_labels || {});
+          setTypeColors(data.type_colors || {});
+        } else {
+          throw new Error('Invalid project recommendations data format');
+        }
+      } catch (error) {
+        console.error('Failed to fetch project recommendations:', error);
+        throw new Error('无法加载项目推荐数据，请检查网络连接或联系技术支持');
+      } finally {
+        setLoading(false);
       }
-    ];
-
-    return frontendProjects;
-  };
-
-  const projects = getProjectsByCareer(careerDirection);
+    };
+    fetchProjectRecommendations();
+  }, [careerDirection]);
 
   const getTypeLabel = (type: string) => {
-    switch (type) {
-      case 'core': return '🎯 核心推荐';
-      case 'expand': return '🚀 拓展推荐';
-      case 'basic': return '🔧 基础巩固';
-      default: return '📋 推荐';
-    }
+    return typeLabels[type] || '📋 推荐';
   };
 
   const getTypeColor = (type: string) => {
-    switch (type) {
-      case 'core': return 'from-red-500 to-pink-500';
-      case 'expand': return 'from-blue-500 to-cyan-500';
-      case 'basic': return 'from-green-500 to-emerald-500';
-      default: return 'from-gray-500 to-gray-600';
-    }
+    return typeColors[type] || 'from-gray-500 to-gray-600';
   };
 
   const renderStars = (count: number) => {
@@ -104,6 +76,17 @@ const ProjectRecommend: React.FC<ProjectRecommendProps> = ({ careerDirection = '
   const toggleExpanded = (projectId: string) => {
     setExpandedProject(expandedProject === projectId ? null : projectId);
   };
+
+  if (loading) {
+    return (
+      <div className="max-w-6xl mx-auto p-6 flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">加载项目推荐数据中...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-6xl mx-auto p-6">

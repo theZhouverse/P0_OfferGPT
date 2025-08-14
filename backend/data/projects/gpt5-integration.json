@@ -1,0 +1,122 @@
+{
+  "id": "gpt5-integration",
+  "title": "GPT-5 API集成实战",
+  "type": "practice",
+  "category": "🤖 AI开发",
+  "difficulty": "intermediate",
+  "duration": "4周",
+  "provider": "AI学院",
+  "description": "体验GPT-5的动态思维调整，构建智能对话应用，掌握最新AI交互技术",
+  "tags": ["GPT-5", "API集成", "JavaScript", "React", "AI对话"],
+  "features": [
+    "GPT-5 API集成",
+    "智能对话系统",
+    "实时响应处理",
+    "动态思维调整",
+    "现代化界面设计"
+  ],
+  "icon": "🤖",
+  "participants": 1856,
+  "rating": 4.8,
+  "hotness": 95,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "environmentType": "browser",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "AI学院",
+    "type": "GPT-5集成开发认证"
+  },
+  "prerequisites": ["JavaScript基础", "React基础", "API使用经验"],
+  "outcomes": [
+    "掌握GPT-5 API集成技术",
+    "构建智能对话应用",
+    "理解AI交互设计原理",
+    "具备AI产品开发能力",
+    "获得前沿技术实战经验"
+  ],
+  "majorRelevance": {
+    "计算机科学": 95,
+    "人工智能": 98,
+    "软件工程": 90,
+    "前端开发": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 80,
+  "weeklyPlan": [
+    {
+      "id": "1",
+      "title": "GPT-5 API基础",
+      "description": "学习GPT-5 API的基本使用方法",
+      "duration": "1周",
+      "type": "theory",
+      "tasks": [
+        "GPT-5 API概述",
+        "API密钥配置",
+        "基础调用示例",
+        "参数配置详解"
+      ],
+      "resources": ["GPT-5 API文档", "配置指南", "示例代码"]
+    },
+    {
+      "id": "2",
+      "title": "智能对话系统开发",
+      "description": "构建完整的智能对话应用",
+      "duration": "2周",
+      "type": "practice",
+      "tasks": [
+        "React项目搭建",
+        "对话界面设计",
+        "API集成实现",
+        "错误处理机制"
+      ],
+      "resources": ["React开发指南", "界面设计模板", "API集成示例"]
+    },
+    {
+      "id": "3",
+      "title": "高级功能实现",
+      "description": "实现动态思维调整等高级功能",
+      "duration": "1周",
+      "type": "practice",
+      "tasks": [
+        "流式响应处理",
+        "上下文管理",
+        "动态参数调整",
+        "性能优化"
+      ],
+      "resources": ["高级功能文档", "性能优化指南", "最佳实践"]
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "1",
+      "title": "GPT-5基础集成示例",
+      "language": "javascript",
+      "difficulty": "easy",
+      "description": "展示如何在React应用中集成GPT-5 API",
+      "code": "import React, { useState } from 'react';\nimport axios from 'axios';\n\nconst ChatComponent = () => {\n  const [message, setMessage] = useState('');\n  const [response, setResponse] = useState('');\n  const [loading, setLoading] = useState(false);\n\n  const sendMessage = async () => {\n    setLoading(true);\n    try {\n      const result = await axios.post('/api/gpt5/chat', {\n        message: message,\n        model: 'gpt-5-turbo',\n        temperature: 0.7\n      });\n      setResponse(result.data.response);\n    } catch (error) {\n      console.error('API调用失败:', error);\n    } finally {\n      setLoading(false);\n    }\n  };\n\n  return (\n    <div className=\"chat-container\">\n      <input \n        value={message}\n        onChange={(e) => setMessage(e.target.value)}\n        placeholder=\"输入您的问题...\"\n      />\n      <button onClick={sendMessage} disabled={loading}>\n        {loading ? '思考中...' : '发送'}\n      </button>\n      {response && (\n        <div className=\"response\">\n          <p>{response}</p>\n        </div>\n      )}\n    </div>\n  );\n};\n\nexport default ChatComponent;",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "1",
+      "title": "GPT-5集成开发包",
+      "type": "code",
+      "url": "/downloads/gpt5-integration-kit.zip",
+      "description": "包含完整的集成示例和工具库",
+      "size": "8.5MB",
+      "isPremium": false
+    }
+  ],
+  "environment": {
+    "id": "gpt5-integration-env",
+    "name": "GPT-5集成开发环境",
+    "type": "browser",
+    "embedUrl": "/environment/gpt5-integration",
+    "authRequired": false,
+    "features": ["在线编辑器", "API测试工具", "实时预览", "调试控制台"]
+  }
+}

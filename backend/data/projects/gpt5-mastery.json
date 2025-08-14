@@ -1,0 +1,110 @@
+{
+  "id": "gpt5-mastery",
+  "title": "GPT-5应用开发实战",
+  "type": "practice",
+  "category": "🤖 AI开发",
+  "difficulty": "intermediate",
+  "duration": "6周",
+  "provider": "AI学院",
+  "description": "深入学习GPT-5的核心功能，从基础API调用到高级应用开发，掌握最前沿的AI技术应用",
+  "tags": ["GPT-5", "Python", "API", "自然语言处理", "AI应用"],
+  "features": [
+    "最新GPT-5技术",
+    "实战项目驱动",
+    "专家导师指导",
+    "社区学习支持",
+    "就业推荐服务"
+  ],
+  "icon": "🤖",
+  "participants": 3247,
+  "rating": 4.9,
+  "hotness": 98,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "originalPrice": 2999,
+  "currentPrice": 1999,
+  "environmentType": "browser",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "AI学院",
+    "type": "GPT-5应用开发认证"
+  },
+  "prerequisites": ["Python基础", "API使用经验", "机器学习概念"],
+  "outcomes": [
+    "掌握GPT-5核心API使用",
+    "开发智能对话应用",
+    "实现多模态AI功能",
+    "具备AI产品开发能力",
+    "获得前沿技术认证"
+  ],
+  "majorRelevance": {
+    "计算机科学": 95,
+    "人工智能": 98,
+    "软件工程": 90,
+    "数据科学": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 120,
+  "weeklyPlan": [
+    {
+      "id": "1",
+      "title": "GPT-5基础入门",
+      "description": "学习GPT-5基础概念和API使用",
+      "duration": "1周",
+      "type": "theory",
+      "tasks": [
+        "GPT-5 API基础概念",
+        "开发环境配置",
+        "第一个GPT-5应用",
+        "提示工程基础"
+      ],
+      "resources": ["GPT-5官方文档", "环境搭建视频", "API密钥申请指南"]
+    },
+    {
+      "id": "2",
+      "title": "智能对话系统开发",
+      "description": "开发完整的对话系统",
+      "duration": "1周",
+      "type": "practice",
+      "tasks": [
+        "对话上下文管理",
+        "流式响应处理",
+        "用户界面设计",
+        "错误处理机制"
+      ],
+      "resources": ["对话系统设计模式", "流式处理示例代码"]
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "1",
+      "title": "GPT-5基础调用示例",
+      "language": "javascript",
+      "difficulty": "easy",
+      "description": "展示如何调用GPT-5 API进行基础对话",
+      "code": "import OpenAI from 'openai';\n\nconst client = new OpenAI({\n  apiKey: process.env.OPENAI_API_KEY,\n});\n\nasync function chatWithGPT5(message) {\n  try {\n    const response = await client.chat.completions.create({\n      model: \"gpt-5-turbo\",\n      messages: [\n        {\n          role: \"system\",\n          content: \"你是一个专业的AI助手，请提供有用的回答。\"\n        },\n        {\n          role: \"user\",\n          content: message\n        }\n      ],\n      max_tokens: 1000,\n      temperature: 0.7,\n    });\n    \n    return response.choices[0].message.content;\n  } catch (error) {\n    console.error('GPT-5调用失败:', error);\n    throw error;\n  }\n}",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "1",
+      "title": "GPT-5开发工具包",
+      "type": "code",
+      "url": "/downloads/gpt5-toolkit.zip",
+      "description": "包含完整的开发工具和示例代码",
+      "size": "15.2MB",
+      "isPremium": false
+    }
+  ],
+  "environment": {
+    "id": "gpt5-env",
+    "name": "GPT-5开发环境",
+    "type": "browser",
+    "embedUrl": "/environment/gpt5",
+    "authRequired": true,
+    "features": ["代码编辑器", "API测试", "实时预览", "调试工具"]
+  }
+}

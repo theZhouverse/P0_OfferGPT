@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import { practiceEnvironmentAPI } from '../../services/api';
 
 // 增强的项目接口
 interface PracticeProject {
@@ -70,10 +71,18 @@ const PracticeSpace: React.FC = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'projects' | 'environments' | 'personalized' | 'progress'>('projects');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedJobCategory, setSelectedJobCategory] = useState('all'); // 新增职业分类筛选
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string[]>([]);
   const [selectedEnvironment, setSelectedEnvironment] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<'hotness' | 'rating' | 'duration' | 'relevance'>('relevance');
+  
+  // 项目数据状态
+  const [practiceProjects, setPracticeProjects] = useState<PracticeProject[]>([]);
+  const [projectCategories, setProjectCategories] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [categoriesLoading, setCategoriesLoading] = useState(true);
   
   const [userProfile] = useState({
     major: '中文系',
@@ -83,120 +92,76 @@ const PracticeSpace: React.FC = () => {
     timeAvailable: 'part-time' // full-time, part-time, weekend
   });
 
-  // 增强的项目数据
-  const practiceProjects: PracticeProject[] = [
-    {
-      id: 'ai-writing-1',
-      title: '金庸武侠风格AI写作工作室',
-      type: 'environment',
-      category: 'AI应用',
-      difficulty: 'beginner',
-      duration: '30分钟',
-      provider: 'OfferGPT AI实验室',
-      description: '体验AI如何模仿金庸的武侠小说风格，学习人物塑造、情节设计、语言特色等写作技巧',
-      tags: ['文学创作', 'AI写作', '武侠小说', '风格模仿'],
-      features: ['一键启动环境', '风格分析报告', '创作指导', '作品保存'],
-      icon: '⚔️',
-      participants: 1247,
-      rating: 4.8,
-      hotness: 95,
-      isHot: true,
-      isFree: true,
-      environmentType: 'browser',
-      learningMode: 'guided',
-      certification: {
-        available: true,
-        provider: 'OfferGPT',
-        type: 'AI写作助手认证'
-      },
-      prerequisites: ['基础中文写作能力'],
-      outcomes: ['掌握AI写作工具使用', '理解文学风格分析', '创作个人作品'],
-      majorRelevance: {
-        '中文系': 95,
-        '新闻系': 85,
-        '广告系': 75
-      },
-      projectStatus: 'completed',
-      estimatedHours: 0.5,
-      skillLevel: {
-        technical: 20,
-        creative: 90,
-        analytical: 60
+  // 从API获取项目数据
+  useEffect(() => {
+    const fetchProjects = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        const projectList = await practiceEnvironmentAPI.getPracticeProjects();
+        setPracticeProjects(projectList);
+      } catch (error) {
+        console.error('Failed to fetch practice projects:', error);
+        setError('无法加载项目列表');
+      } finally {
+        setLoading(false);
       }
-    },
-    {
-      id: 'data-storytelling',
-      title: '数据新闻可视化叙事平台',
-      type: 'project',
-      category: '数据科学',
-      difficulty: 'intermediate',
-      duration: '2-3周',
-      provider: '数据新闻实验室',
-      description: '学习如何用数据讲故事，制作交互式新闻可视化作品，适合文科背景学生',
-      tags: ['数据可视化', '新闻叙事', 'D3.js', '交互设计'],
-      features: ['零编程基础', '模板库', '数据源接入', '发布平台'],
-      icon: '📊',
-      participants: 892,
-      rating: 4.7,
-      hotness: 88,
-      isNew: true,
-      isFree: true,
-      environmentType: 'hybrid',
-      learningMode: 'self-paced',
-      prerequisites: ['基础数据理解', '新闻敏感度'],
-      outcomes: ['制作数据可视化作品', '掌握叙事技巧', '理解数据分析'],
-      majorRelevance: {
-        '中文系': 80,
-        '新闻系': 95,
-        '社会学': 85
-      },
-      projectStatus: 'development',
-      estimatedHours: 40,
-      skillLevel: {
-        technical: 40,
-        creative: 80,
-        analytical: 85
+    };
+
+    fetchProjects();
+  }, []);
+
+  // 获取项目分类数据
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        setCategoriesLoading(true);
+        const response = await practiceEnvironmentAPI.getPracticeCategories();
+        setProjectCategories(response.categories || []);
+      } catch (err) {
+        console.error('Error fetching categories:', err);
+        // 如果获取分类失败，使用默认分类
+        setProjectCategories(['前端开发', 'AI开发', 'AI创作']);
+      } finally {
+        setCategoriesLoading(false);
       }
-    },
-    {
-      id: 'content-ai-platform',
-      title: '智能内容创作平台开发',
-      type: 'project',
-      category: 'Web开发',
-      difficulty: 'intermediate',
-      duration: '4-5周',
-      provider: '全栈学院',
-      description: '构建集成多种AI模型的内容创作平台，包含文本生成、图像创作、视频编辑功能',
-      tags: ['React', 'AI集成', '内容管理', 'API开发'],
-      features: ['AI模型集成', '用户系统', '作品管理', '协作功能'],
-      icon: '🤖',
-      participants: 756,
-      rating: 4.6,
-      hotness: 92,
-      isFree: true,
-      environmentType: 'external',
-      learningMode: 'collaborative',
-      certification: {
-        available: true,
-        provider: '全栈学院',
-        type: 'AI产品开发认证'
-      },
-      prerequisites: ['基础编程概念', '产品思维'],
-      outcomes: ['开发完整Web应用', '掌握AI API使用', '理解产品设计'],
-      majorRelevance: {
-        '中文系': 75,
-        '计算机系': 95,
-        '设计系': 85
-      },
-      projectStatus: 'planning',
-      estimatedHours: 80,
-      skillLevel: {
-        technical: 70,
-        creative: 60,
-        analytical: 50
-      }
-    }
-  ];
+    };
+
+    fetchCategories();
+  }, []);
+
+  // 如果正在加载，显示加载状态
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">加载项目数据中...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // 如果加载失败，显示错误状态
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
+        <div className="text-center">
+          <div className="text-red-500 text-6xl mb-4">⚠️</div>
+          <h2 className="text-2xl font-bold text-gray-800 mb-2">加载失败</h2>
+          <p className="text-gray-600 mb-4">{error}</p>
+          <button 
+            onClick={() => window.location.reload()} 
+            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+          >
+            重新加载
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // 项目数据现在从API动态获取，不再硬编码
 
   // 环境配置
   const environments: EnvironmentConfig[] = [
@@ -241,15 +206,17 @@ const PracticeSpace: React.FC = () => {
     let score = 0;
     
     // 专业匹配度 (40%)
-    const majorMatch = project.majorRelevance[userProfile.major] || 0;
+    const majorMatch = project.majorRelevance?.[userProfile.major] || 0;
     score += majorMatch * 0.4;
     
     // 兴趣匹配度 (30%)
-    const interestMatch = project.tags.filter(tag => 
-      userProfile.interests.some(interest => 
-        tag.toLowerCase().includes(interest.toLowerCase())
-      )
-    ).length / project.tags.length * 100;
+    const tags = project.tags || [];
+    const interestMatch = tags.length > 0 ? 
+      tags.filter(tag => 
+        userProfile.interests.some(interest => 
+          tag.toLowerCase().includes(interest.toLowerCase())
+        )
+      ).length / tags.length * 100 : 0;
     score += interestMatch * 0.3;
     
     // 难度适配 (20%)
@@ -258,7 +225,8 @@ const PracticeSpace: React.FC = () => {
     score += difficultyMatch * 0.2;
     
     // 热度加成 (10%)
-    score += project.hotness * 0.1;
+    const hotness = project.hotness || 0;
+    score += hotness * 0.1;
     
     return Math.round(score);
   };
@@ -270,6 +238,11 @@ const PracticeSpace: React.FC = () => {
     // 分类筛选
     if (selectedCategory !== 'all') {
       filtered = filtered.filter(p => p.category === selectedCategory);
+    }
+    
+    // 职业分类筛选
+    if (selectedJobCategory !== 'all') {
+      filtered = filtered.filter(p => p.category === selectedJobCategory);
     }
     
     // 难度筛选
@@ -287,7 +260,7 @@ const PracticeSpace: React.FC = () => {
       filtered = filtered.filter(p => 
         p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()))
+        (p.tags && p.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase())))
       );
     }
     
@@ -351,7 +324,7 @@ const PracticeSpace: React.FC = () => {
                 </span>
                 <span className="flex items-center">
                   <span className="mr-1">⏱️</span>
-                  {project.estimatedHours}h
+                  {project.estimatedHours || 0}h
                 </span>
                 <span className="flex items-center">
                   <span className="mr-1">{getEnvironmentIcon(project.environmentType)}</span>
@@ -367,7 +340,7 @@ const PracticeSpace: React.FC = () => {
             <div className="ml-4 text-right">
               <div className="flex items-center text-orange-500 text-sm mb-1">
                 <span className="mr-1">🔥</span>
-                <span>{project.hotness}%</span>
+                <span>{project.hotness || 0}%</span>
               </div>
               {!project.isFree && (
                 <div className="text-right">
@@ -380,19 +353,19 @@ const PracticeSpace: React.FC = () => {
 
           {/* 技能标签 */}
           <div className="flex flex-wrap gap-1 mb-4">
-            {project.tags.slice(0, 3).map((tag, tagIndex) => (
+            {project.tags && project.tags.slice(0, 3).map((tag, tagIndex) => (
               <span key={tagIndex} className="bg-blue-50 text-blue-600 px-2 py-1 rounded text-xs">
                 {tag}
               </span>
             ))}
-            {project.tags.length > 3 && (
+            {project.tags && project.tags.length > 3 && (
               <span className="text-xs text-gray-400">+{project.tags.length - 3}</span>
             )}
           </div>
 
           {/* 学习成果 */}
           <div className="space-y-2 mb-4">
-            {project.outcomes.slice(0, 2).map((outcome, outcomeIndex) => (
+            {project.outcomes && project.outcomes.slice(0, 2).map((outcome, outcomeIndex) => (
               <div key={outcomeIndex} className="flex items-center text-sm text-gray-600">
                 <span className="w-1.5 h-1.5 bg-green-500 rounded-full mr-2"></span>
                 {outcome}
@@ -547,45 +520,7 @@ const PracticeSpace: React.FC = () => {
                   </div>
                 </motion.div>
 
-                {/* AI合规与安全实践 */}
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  className="bg-white bg-opacity-90 rounded-xl p-4 cursor-pointer hover:bg-opacity-100 transition-all duration-300"
-                  onClick={() => navigate('/practice/detail/ai-compliance')}
-                >
-                  <div className="flex items-start space-x-3">
-                    <div className="bg-red-500 rounded-full p-2 flex-shrink-0">
-                      <span className="text-white text-sm">🛡️</span>
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center space-x-2 mb-2">
-                        <span className="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full font-semibold">
-                          政策解读
-                        </span>
-                        <span className="text-purple-500 text-xs">📈 趋势</span>
-                      </div>
-                      <h4 className="font-bold text-gray-800 text-sm mb-2">
-                        AI合规检测工具开发
-                      </h4>
-                      <p className="text-gray-600 text-xs leading-relaxed mb-3">
-                        基于最新法规要求，开发AI内容安全检测系统，掌握合规技术要点
-                      </p>
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center space-x-2">
-                          <span className="text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded">跨专业</span>
-                          <span className="text-xs text-gray-500">1-2周</span>
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-blue-600 text-xs font-semibold">立即开始实践 →</span>
-                        <div className="flex items-center space-x-1">
-                          <span className="text-yellow-500 text-xs">⭐</span>
-                          <span className="text-gray-500 text-xs">4.7分</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
+
 
                 {/* 多模态AI创作平台 */}
                 <motion.div
@@ -756,7 +691,44 @@ const PracticeSpace: React.FC = () => {
           >
             {/* 高级筛选面板 */}
             <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-lg font-bold text-gray-800 mb-4">🔍 智能筛选</h3>
+              <div className="flex items-center gap-6 mb-4">
+                <h3 className="text-lg font-bold text-gray-800">🔍 智能筛选</h3>
+                <h3 className="text-lg font-bold text-gray-800">🗂️ 项目分类导航</h3>
+              </div>
+              
+              {/* 项目分类导航 */}
+              <div className="mb-6">
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    onClick={() => setSelectedJobCategory('all')}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                      selectedJobCategory === 'all'
+                        ? 'bg-purple-600 text-white'
+                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    }`}
+                  >
+                    全部分类
+                  </button>
+                  {categoriesLoading ? (
+                     <div className="px-4 py-2 text-sm text-gray-500">加载分类中...</div>
+                   ) : (
+                     projectCategories.map((category) => (
+                       <button
+                         key={category}
+                         onClick={() => setSelectedJobCategory(category)}
+                         className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                           selectedJobCategory === category
+                             ? 'bg-purple-600 text-white'
+                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                         }`}
+                       >
+                         {category}
+                       </button>
+                     ))
+                   )}
+                </div>
+              </div>
+              
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 {/* 搜索框 */}
                 <div>

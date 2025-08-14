@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { personalCenterAPI } from '../../services/api';
 
 interface PersonalCenterProps {
   user: any;
@@ -47,9 +48,43 @@ const PersonalCenter: React.FC<PersonalCenterProps> = ({ user }) => {
   const [showWelcome, setShowWelcome] = useState(true);
   const [selectedTimeRange, setSelectedTimeRange] = useState<TimeRange>('week');
   const [selectedRankingTab, setSelectedRankingTab] = useState<RankingTab>('overall');
+  const [taskProgress, setTaskProgress] = useState<TaskProgress[]>([]);
+  const [rankingData, setRankingData] = useState<Record<RankingTab, RankingUser[]>>({ overall: [], weekly: [], monthly: [] });
+  const [userStats, setUserStats] = useState<any>({});
+  const [loading, setLoading] = useState(true);
 
-  // 任务进度数据
-  const taskProgress: TaskProgress[] = [
+  // 从API获取数据
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const [tasksData, statsData, rankingDataResponse] = await Promise.all([
+          personalCenterAPI.getTasks(),
+          personalCenterAPI.getStats(),
+          personalCenterAPI.getRanking()
+        ]);
+        setTaskProgress(tasksData.task_progress || []);
+        setUserStats(statsData.user_stats || {});
+        setRankingData({
+          overall: rankingDataResponse.ranking_data || [],
+          weekly: rankingDataResponse.ranking_data || [],
+          monthly: rankingDataResponse.ranking_data || []
+        });
+      } catch (error) {
+        console.error('Failed to fetch personal center data:', error);
+        // 使用默认数据作为fallback
+        setTaskProgress(defaultTaskProgress);
+        setUserStats(defaultUserStats);
+        setRankingData(defaultRankingData);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
+
+  // 默认任务进度数据
+  const defaultTaskProgress: TaskProgress[] = [
     {
       id: 'career-test',
       name: '求职反套路测试',
@@ -92,8 +127,8 @@ const PersonalCenter: React.FC<PersonalCenterProps> = ({ user }) => {
     }
   ];
 
-  // 排行榜数据
-  const rankingData: Record<RankingTab, RankingUser[]> = {
+  // 默认排行榜数据
+  const defaultRankingData: Record<RankingTab, RankingUser[]> = {
     overall: [
       { id: '1', name: '张同学', avatar: '👨‍💻', score: 2850, level: 15, badge: '🥇' },
       { id: '2', name: '李同学', avatar: '👩‍💻', score: 2720, level: 14, badge: '🥈' },
@@ -119,8 +154,8 @@ const PersonalCenter: React.FC<PersonalCenterProps> = ({ user }) => {
     ]
   };
 
-  // 扩展用户数据
-  const userStats = {
+  // 默认用户数据
+  const defaultUserStats = {
     resumeScore: 75,
     projectsCompleted: 3,
     testsCompleted: 1,
@@ -614,7 +649,7 @@ const PersonalCenter: React.FC<PersonalCenterProps> = ({ user }) => {
                       <div>
                         <h4 className="text-xs font-semibold text-gray-700 mb-2">技术栈:</h4>
                         <div className="flex flex-wrap gap-1">
-                          {project.tags.map((tag, index) => (
+                          {project.tags && project.tags.map((tag, index) => (
                             <span key={index} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">
                               {tag}
                             </span>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { writingAPI } from '../../services/api';
 
 interface WritingStyle {
   id: string;
@@ -27,69 +28,29 @@ const AIWritingLab: React.FC = () => {
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedContent, setGeneratedContent] = useState<GeneratedContent | null>(null);
   const [showAnalysis, setShowAnalysis] = useState(false);
+  const [writingStyles, setWritingStyles] = useState<WritingStyle[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const writingStyles: WritingStyle[] = [
-    {
-      id: 'jinyong',
-      name: '金庸武侠风格',
-      author: '金庸',
-      description: '气势磅礴的武侠世界，深厚的文化底蕴，复杂的人物关系',
-      characteristics: ['江湖恩怨', '武功描写', '历史背景', '儒家思想', '爱恨情仇'],
-      icon: '⚔️',
-      color: 'red',
-      example: '令狐冲见那人身形飘忽，剑法精妙，心中暗赞："好剑法！"当即使出独孤九剑中的"破剑式"...'
-    },
-    {
-      id: 'gulong',
-      name: '古龙武侠风格',
-      author: '古龙',
-      description: '简洁有力的文字，悬疑推理的情节，现代感的对话',
-      characteristics: ['简洁文字', '悬疑推理', '现代对话', '孤独英雄', '哲理思考'],
-      icon: '🗡️',
-      color: 'blue',
-      example: '刀已出鞘。刀光如闪电，快得让人看不清楚。但是，更快的是人。'
-    },
-    {
-      id: 'zhengyuanjie',
-      name: '郑渊洁童话风格',
-      author: '郑渊洁',
-      description: '天马行空的想象力，深刻的社会寓意，幽默风趣的语言',
-      characteristics: ['奇幻想象', '社会寓意', '幽默语言', '儿童视角', '成人思考'],
-      icon: '🦄',
-      color: 'purple',
-      example: '皮皮鲁发现他的铅笔盒里住着一个小人，这个小人自称是"作业精灵"，专门帮助不爱写作业的孩子...'
-    },
-    {
-      id: 'luxun',
-      name: '鲁迅杂文风格',
-      author: '鲁迅',
-      description: '犀利的社会批判，深刻的思想内涵，独特的讽刺手法',
-      characteristics: ['社会批判', '讽刺手法', '深刻思考', '文言白话', '民族觉醒'],
-      icon: '📝',
-      color: 'gray',
-      example: '我向来是不惮以最坏的恶意，来推测中国人的，然而我还不料，也不信竟会下劣凶残到这地步。'
-    },
-    {
-      id: 'qiong_yao',
-      name: '琼瑶言情风格',
-      author: '琼瑶',
-      description: '浪漫唯美的爱情故事，细腻的情感描写，诗意的语言',
-      characteristics: ['浪漫爱情', '细腻情感', '诗意语言', '唯美意境', '命运多舛'],
-      icon: '💕',
-      color: 'pink',
-      example: '雨，还在下着。她站在窗前，望着朦胧的远山，心中涌起一阵莫名的惆怅...'
-    },
-    {
-      id: 'wang_xiaobo',
-      name: '王小波幽默风格',
-      author: '王小波',
-      description: '机智幽默的语言，理性思辨的态度，独特的叙述视角',
-      characteristics: ['机智幽默', '理性思辨', '独特视角', '自由精神', '反讽手法'],
-      icon: '😄',
-      color: 'yellow',
-      example: '我正在出神地想这些无聊的问题，忽然发现有人在看我。抬头一看，是个女孩子...'
-    }
-  ];
+  // 从API获取写作风格数据
+  useEffect(() => {
+    const fetchWritingStyles = async () => {
+      try {
+        setLoading(true);
+        const stylesData = await writingAPI.getStyles();
+        if (stylesData && Array.isArray(stylesData)) {
+          setWritingStyles(stylesData);
+        } else {
+          throw new Error('Invalid writing styles data format');
+        }
+      } catch (error) {
+        console.error('Failed to fetch writing styles:', error);
+        throw new Error('无法加载写作风格数据，请检查网络连接或联系技术支持');
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchWritingStyles();
+  }, []);
 
   const handleStyleSelect = (style: WritingStyle) => {
     setSelectedStyle(style);
@@ -102,70 +63,41 @@ const AIWritingLab: React.FC = () => {
 
     setIsGenerating(true);
     
-    // 模拟AI生成过程
-    await new Promise(resolve => setTimeout(resolve, 3000));
-    
-    // 模拟生成的内容
-    const mockContent = generateMockContent(selectedStyle, userPrompt);
-    setGeneratedContent(mockContent);
-    setIsGenerating(false);
+    try {
+      const result = await writingAPI.generateContent({
+        style: selectedStyle.id,
+        prompt: userPrompt
+      });
+      
+      if (result) {
+        setGeneratedContent({
+          style: result.style,
+          content: result.content,
+          analysis: result.analysis || []
+        });
+      } else {
+        throw new Error('Failed to generate content');
+      }
+    } catch (error) {
+      console.error('Failed to generate content:', error);
+      throw new Error('内容生成失败，请重试或联系技术支持');
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
-  const generateMockContent = (style: WritingStyle, prompt: string): GeneratedContent => {
-    const contents = {
-      jinyong: `${prompt}的故事在江湖中传开了。那是一个风雨交加的夜晚，月黑风高，正是江湖儿女行走的好时候。只见一道人影如鬼魅般掠过屋顶，轻功之高，当世罕见。此人正是${prompt}中的主角，身负血海深仇，却又心怀天下苍生。他的剑法融合了华山派的精妙与武当派的内力，每一招都蕴含着深厚的武学造诣。江湖人称他为"${prompt}剑客"，闻名遐迩。`,
-      gulong: `${prompt}。很简单的三个字。但是，这三个字背后，却隐藏着一个惊天的秘密。没有人知道这个秘密。除了他。他站在雨中，雨水顺着他的脸颊流下。他在等一个人。一个永远不会来的人。因为那个人，已经死了。死在三年前的那个夜晚。`,
-      zhengyuanjie: `在${prompt}的世界里，所有的动物都会说话，所有的玩具都有生命。小明发现了这个秘密，是在他七岁生日那天。当他许愿希望玩具们能陪他说话时，奇迹真的发生了！他的泰迪熊突然开口说："小明，我们一直都想和你说话呢！"从那天起，小明的生活变得无比精彩，但他也发现了一个大人们不知道的秘密...`,
-      luxun: `关于${prompt}这件事，我想大多数人是不会在意的。他们忙着生计，忙着应酬，忙着各种各样的事情，唯独不忙着思考。这正是我们这个时代的悲哀。人们宁愿相信谎言，也不愿意面对真相。因为真相往往是残酷的，而谎言却可以给人以虚假的安慰。`,
-      qiong_yao: `${prompt}的故事，就像一首忧伤的诗。她站在梧桐叶落的小径上，秋风轻抚着她的长发。那双美丽的眼睛里，盛满了说不出的哀愁。她在等待，等待那个曾经许诺要给她一生幸福的人。可是，时光荏苒，花开花落，他却始终没有出现。也许，这就是命运的安排吧...`,
-      wang_xiaobo: `说到${prompt}这个问题，我觉得挺有意思的。大多数人对此的看法都很奇怪，好像这是一个很严肃的问题似的。其实仔细想想，这不过是生活中的一个小插曲罢了。我们总是喜欢把简单的事情复杂化，然后再为这种复杂化而苦恼。这大概就是人类的天性吧。`
-    };
+  // 移除硬编码的内容生成函数，现在通过API获取
 
-    const analyses = {
-      jinyong: [
-        '运用了典型的武侠小说开头："风雨交加的夜晚"',
-        '融入了门派设定和武功体系',
-        '体现了"侠之大者，为国为民"的价值观',
-        '使用了古典文学的语言风格'
-      ],
-      gulong: [
-        '采用了古龙式的短句和断句',
-        '营造了悬疑和神秘的氛围',
-        '体现了孤独英雄的主题',
-        '运用了"留白"的叙述技巧'
-      ],
-      zhengyuanjie: [
-        '展现了天马行空的想象力',
-        '从儿童视角切入故事',
-        '包含了成长和发现的主题',
-        '语言简洁明快，适合儿童阅读'
-      ],
-      luxun: [
-        '运用了犀利的社会批判笔法',
-        '体现了对民众麻木的思考',
-        '使用了对比和讽刺的手法',
-        '语言简练而富有力量'
-      ],
-      qiong_yao: [
-        '营造了唯美浪漫的意境',
-        '运用了大量的景物描写',
-        '体现了细腻的情感表达',
-        '语言富有诗意和韵律感'
-      ],
-      wang_xiaobo: [
-        '体现了理性思辨的态度',
-        '运用了幽默和自嘲的语调',
-        '展现了独特的思维方式',
-        '语言轻松而富有哲理'
-      ]
-    };
-
-    return {
-      style: style.name,
-      content: contents[style.id as keyof typeof contents],
-      analysis: analyses[style.id as keyof typeof analyses]
-    };
-  };
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">加载写作风格数据中...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">

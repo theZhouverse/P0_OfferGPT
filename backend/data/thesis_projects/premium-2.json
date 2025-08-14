@@ -1,0 +1,236 @@
+{
+  "id": "premium-2",
+  "title": "深度学习图像识别系统",
+  "type": "project",
+  "category": "人工智能",
+  "difficulty": "advanced",
+  "duration": "10-14周",
+  "provider": "AI技术学院",
+  "description": "基于深度学习的图像识别和分类系统，支持多种模型训练",
+  "tags": ["PyTorch", "OpenCV", "FastAPI", "Docker", "GPU"],
+  "features": ["模型训练", "图像预处理", "API服务", "性能优化"],
+  "icon": "🤖",
+  "participants": 1856,
+  "rating": 4.8,
+  "hotness": 94,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "originalPrice": 599,
+  "currentPrice": 399,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "AI技术学院",
+    "type": "深度学习工程师认证"
+  },
+  "prerequisites": ["Python基础", "深度学习理论", "线性代数"],
+  "outcomes": [
+    "掌握深度学习模型设计",
+    "熟练使用PyTorch框架",
+    "构建完整的AI应用系统",
+    "获得AI工程师技能认证"
+  ],
+  "majorRelevance": {
+    "计算机科学": 95,
+    "人工智能": 98,
+    "数据科学": 90,
+    "软件工程": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 180,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 85,
+    "analytical": 95
+  },
+  "detailedDescription": "这是一个基于深度学习的图像识别系统项目，使用PyTorch框架构建卷积神经网络模型。项目涵盖了数据预处理、模型设计、训练优化、模型部署等完整流程。你将学习如何使用ResNet、VGG、Inception等经典网络架构，掌握迁移学习、数据增强、模型压缩等高级技术。项目还包括使用FastAPI构建REST API服务，实现模型的在线推理和部署。通过这个项目，你将获得完整的深度学习工程实践经验。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "深度学习基础",
+      "description": "学习深度学习理论基础和PyTorch框架使用",
+      "duration": "2周",
+      "tasks": [
+        "神经网络原理",
+        "PyTorch基础操作",
+        "数据加载和预处理",
+        "模型构建基础"
+      ],
+      "resources": [
+        "深度学习入门",
+        "PyTorch官方教程",
+        "计算机视觉基础"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "图像分类模型",
+      "description": "构建和训练图像分类的卷积神经网络模型",
+      "duration": "4周",
+      "tasks": [
+        "CNN网络设计",
+        "数据增强技术",
+        "模型训练和调优",
+        "性能评估分析"
+      ],
+      "resources": [
+        "CNN架构详解",
+        "模型训练技巧",
+        "数据增强方法"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "高级技术应用",
+      "description": "学习迁移学习、模型集成等高级深度学习技术",
+      "duration": "3周",
+      "tasks": [
+        "迁移学习实践",
+        "模型集成方法",
+        "超参数优化",
+        "模型压缩技术"
+      ],
+      "resources": [
+        "迁移学习指南",
+        "模型优化技术",
+        "AutoML工具"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "系统部署上线",
+      "description": "使用FastAPI构建API服务并部署到云端",
+      "duration": "3周",
+      "tasks": [
+        "FastAPI服务开发",
+        "模型推理优化",
+        "Docker容器化",
+        "云端部署配置"
+      ],
+      "resources": [
+        "FastAPI开发指南",
+        "模型部署实践",
+        "云服务配置"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "CNN模型构建",
+      "language": "python",
+      "code": "import torch\nimport torch.nn as nn\nimport torch.nn.functional as F\n\nclass ImageClassifier(nn.Module):\n    def __init__(self, num_classes=10):\n        super(ImageClassifier, self).__init__()\n        \n        # 卷积层\n        self.conv1 = nn.Conv2d(3, 32, kernel_size=3, padding=1)\n        self.conv2 = nn.Conv2d(32, 64, kernel_size=3, padding=1)\n        self.conv3 = nn.Conv2d(64, 128, kernel_size=3, padding=1)\n        \n        # 池化层\n        self.pool = nn.MaxPool2d(2, 2)\n        \n        # 全连接层\n        self.fc1 = nn.Linear(128 * 4 * 4, 512)\n        self.fc2 = nn.Linear(512, num_classes)\n        \n        # Dropout层\n        self.dropout = nn.Dropout(0.5)\n        \n    def forward(self, x):\n        # 卷积 + 激活 + 池化\n        x = self.pool(F.relu(self.conv1(x)))\n        x = self.pool(F.relu(self.conv2(x)))\n        x = self.pool(F.relu(self.conv3(x)))\n        \n        # 展平\n        x = x.view(-1, 128 * 4 * 4)\n        \n        # 全连接层\n        x = F.relu(self.fc1(x))\n        x = self.dropout(x)\n        x = self.fc2(x)\n        \n        return x\n\n# 模型实例化\nmodel = ImageClassifier(num_classes=10)\nprint(model)",
+      "description": "使用PyTorch构建卷积神经网络进行图像分类",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "FastAPI推理服务",
+      "language": "python",
+      "code": "from fastapi import FastAPI, File, UploadFile\nfrom PIL import Image\nimport torch\nimport torchvision.transforms as transforms\nimport io\nimport json\n\napp = FastAPI(title=\"图像分类API\")\n\n# 加载预训练模型\nmodel = torch.load('model.pth', map_location='cpu')\nmodel.eval()\n\n# 图像预处理\ntransform = transforms.Compose([\n    transforms.Resize((224, 224)),\n    transforms.ToTensor(),\n    transforms.Normalize(mean=[0.485, 0.456, 0.406], \n                        std=[0.229, 0.224, 0.225])\n])\n\n# 类别标签\nclass_names = ['cat', 'dog', 'bird', 'car', 'flower']\n\n@app.post(\"/predict/\")\nasync def predict_image(file: UploadFile = File(...)):\n    try:\n        # 读取上传的图像\n        image_data = await file.read()\n        image = Image.open(io.BytesIO(image_data)).convert('RGB')\n        \n        # 预处理\n        input_tensor = transform(image).unsqueeze(0)\n        \n        # 模型推理\n        with torch.no_grad():\n            outputs = model(input_tensor)\n            probabilities = torch.nn.functional.softmax(outputs[0], dim=0)\n            \n        # 获取预测结果\n        top_prob, top_class = torch.topk(probabilities, 1)\n        predicted_class = class_names[top_class.item()]\n        confidence = top_prob.item()\n        \n        return {\n            \"predicted_class\": predicted_class,\n            \"confidence\": round(confidence, 4),\n            \"all_probabilities\": {\n                class_names[i]: round(prob.item(), 4) \n                for i, prob in enumerate(probabilities)\n            }\n        }\n        \n    except Exception as e:\n        return {\"error\": str(e)}\n\nif __name__ == \"__main__\":\n    import uvicorn\n    uvicorn.run(app, host=\"0.0.0.0\", port=8000)",
+      "description": "使用FastAPI构建图像分类推理服务",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "深度学习项目源码",
+      "type": "code",
+      "url": "https://github.com/example/deep-learning-image-classification",
+      "description": "完整的深度学习图像识别项目源码和数据集",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "预训练模型库",
+      "type": "model",
+      "url": "https://models.example.com/pretrained-models",
+      "description": "包含ResNet、VGG、Inception等预训练模型",
+      "isPremium": true
+    },
+    {
+      "id": "resource-3",
+      "title": "GPU云端环境",
+      "type": "environment",
+      "url": "https://cloud.example.com/gpu-workspace",
+      "description": "配置好的GPU云端开发环境，支持模型训练",
+      "isPremium": true
+    },
+    {
+      "id": "resource-4",
+      "title": "数据集下载",
+      "type": "dataset",
+      "url": "https://data.example.com/image-datasets",
+      "description": "精选的图像分类数据集，包含标注信息",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么硬件配置？",
+      "answer": "建议使用GPU进行模型训练，至少需要8GB显存。我们提供云端GPU环境，无需本地配置。",
+      "category": "硬件要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目适合什么基础的学员？",
+      "answer": "需要Python编程基础和基本的深度学习理论知识，适合有一定编程经验的学员。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-3",
+      "question": "完成后能达到什么水平？",
+      "answer": "能够独立设计和训练深度学习模型，具备AI工程师的核心技能，可以胜任计算机视觉相关工作。",
+      "category": "能力提升"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "AI工程师小李",
+      "avatar": "👨‍💻",
+      "rating": 5,
+      "comment": "项目非常实用！从理论到实践都很全面，学完后成功转行做AI工程师。",
+      "date": "2024-01-15",
+      "helpful": 42
+    },
+    {
+      "id": "review-2",
+      "userName": "数据科学家",
+      "avatar": "👩‍🔬",
+      "rating": 5,
+      "comment": "深度学习的内容很深入，GPU环境配置很方便，导师指导也很专业。",
+      "date": "2024-01-12",
+      "helpful": 35
+    },
+    {
+      "id": "review-3",
+      "userName": "算法工程师",
+      "avatar": "🧑‍💼",
+      "rating": 4,
+      "comment": "项目质量很高，学到了很多实用的深度学习技巧，对工作帮助很大。",
+      "date": "2024-01-08",
+      "helpful": 28
+    }
+  ],
+  "environment": {
+    "id": "env-5",
+    "name": "AI开发环境",
+    "type": "cloud",
+    "url": "https://ai.example.com/gpu-workspace",
+    "embedUrl": "https://jupyter.example.com/deep-learning-lab",
+    "authRequired": true,
+    "features": ["GPU加速", "Jupyter Lab", "预装框架", "数据集访问"]
+  }
+}
