@@ -1,0 +1,204 @@
+{
+  "id": "mechanics-fea-optimization",
+  "title": "基于有限元分析的机械结构优化设计系统",
+  "type": "project",
+  "category": "理论与应用力学",
+  "difficulty": "advanced",
+  "duration": "12-16周",
+  "provider": "力学与工程学院",
+  "description": "设计并实现一个基于有限元分析的机械结构优化设计系统，通过数值模拟和优化算法对机械结构进行性能分析和优化设计",
+  "tags": ["Python", "FEniCS", "NumPy", "Scipy", "React", "Three.js", "Docker"],
+  "features": ["有限元建模", "结构分析", "优化算法", "可视化展示", "参数化设计"],
+  "icon": "⚙️",
+  "participants": 654,
+  "rating": 4.9,
+  "hotness": 91,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 899,
+  "currentPrice": 699,
+  "environmentType": "hybrid",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "力学与工程学院",
+    "type": "计算力学工程师认证"
+  },
+  "prerequisites": ["理论力学", "材料力学", "有限元方法", "Python编程", "数值分析"],
+  "outcomes": [
+    "掌握有限元分析技术",
+    "熟练使用计算力学软件",
+    "理解结构优化方法",
+    "获得工程仿真实践能力"
+  ],
+  "majorRelevance": {
+    "理论与应用力学": 98,
+    "机械工程": 90,
+    "航空航天工程": 85,
+    "土木工程": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 300,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 80,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目旨在构建一个基于有限元分析的机械结构优化设计系统，通过数值模拟和优化算法对机械结构进行性能分析和优化设计。项目包括有限元建模、结构分析、优化算法实现、可视化系统开发等环节。学生将使用Python及其科学计算库（如FEniCS、NumPy、Scipy）进行有限元分析，使用React和Three.js构建前端可视化界面，实现结构参数化建模、静力学/动力学分析、拓扑优化等功能。通过这个项目，学生将深入理解计算力学的核心技术，掌握有限元分析在工程中的应用方法，并获得机械结构优化设计的实践经验。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "有限元理论基础与系统设计",
+      "description": "研究有限元方法理论，设计系统架构",
+      "duration": "3周",
+      "tasks": [
+        "有限元方法理论研究",
+        "系统架构设计",
+        "模块划分与接口设计",
+        "技术选型"
+      ],
+      "resources": [
+        "有限元方法教材",
+        "计算力学手册",
+        "软件工程方法论"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "有限元分析核心模块开发",
+      "description": "实现有限元分析的核心计算模块",
+      "duration": "5周",
+      "tasks": [
+        "网格生成算法实现",
+        "单元刚度矩阵计算",
+        "边界条件处理",
+        "线性方程组求解"
+      ],
+      "resources": [
+        "FEniCS开发指南",
+        "数值分析算法",
+        "并行计算技术"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "结构优化算法实现",
+      "description": "实现结构优化算法",
+      "duration": "4周",
+      "tasks": [
+        "优化目标函数定义",
+        "约束条件处理",
+        "优化算法实现（如拓扑优化）",
+        "灵敏度分析"
+      ],
+      "resources": [
+        "结构优化理论",
+        "优化算法手册",
+        "灵敏度分析方法"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "可视化系统与集成测试",
+      "description": "开发可视化系统，集成各模块进行测试",
+      "duration": "4周",
+      "tasks": [
+        "三维可视化实现",
+        "结果后处理开发",
+        "系统集成测试",
+        "案例验证与优化"
+      ],
+      "resources": [
+        "Three.js开发指南",
+        "科学可视化技术",
+        "系统测试方法"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "二维梁单元有限元分析",
+      "language": "python",
+      "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy.sparse import csr_matrix\nfrom scipy.sparse.linalg import spsolve\n\n# 梁单元类\nclass BeamElement:\n    def __init__(self, E, I, L, angle=0):\n        self.E = E  # 弹性模量\n        self.I = I  # 截面惯性矩\n        self.L = L  # 长度\n        self.angle = angle  # 倾角\n        \n    def stiffness_matrix(self):\n        \"\"\"计算局部坐标系下的单元刚度矩阵\"\"\"\n        k = self.E * self.I / self.L**3\n        K_local = np.array([\n            [12,     6*self.L,   -12,    6*self.L],\n            [6*self.L, 4*self.L**2, -6*self.L, 2*self.L**2],\n            [-12,    -6*self.L,    12,   -6*self.L],\n            [6*self.L, 2*self.L**2, -6*self.L, 4*self.L**2]\n        ])\n        return k * K_local\n    \n    def transformation_matrix(self):\n        \"\"\"计算坐标转换矩阵\"\"\"\n        c = np.cos(self.angle)\n        s = np.sin(self.angle)\n        T = np.array([\n            [c, s, 0, 0],\n            [-s, c, 0, 0],\n            [0, 0, c, s],\n            [0, 0, -s, c]\n        ])\n        return T\n    \n    def global_stiffness(self):\n        \"\"\"计算全局坐标系下的单元刚度矩阵\"\"\"\n        K_local = self.stiffness_matrix()\n        T = self.transformation_matrix()\n        return T.T @ K_local @ T\n\n# 简单梁结构分析\ndef beam_analysis():\n    # 定义材料属性\n    E = 200e9  # 钢的弹性模量 (Pa)\n    I = 1e-6   # 截面惯性矩 (m^4)\n    L = 1.0    # 梁长度 (m)\n    \n    # 创建单元\n    element = BeamElement(E, I, L)\n    K = element.global_stiffness()\n    \n    # 组装总体刚度矩阵\n    n_dof = 4  # 每个节点2个自由度\n    K_global = csr_matrix((n_dof, n_dof))\n    K_global += K\n    \n    # 应用边界条件（左端固定）\n    fixed_dofs = [0, 1]  # 固定左端节点的位移和转角\n    free_dofs = [2, 3]   # 自由度\n    \n    # 载荷向量（右端受向下的力）\n    F = np.zeros(n_dof)\n    F[2] = -1000  # 向下1000N\n    \n    # 求解\n    K_reduced = K_global[np.ix_(free_dofs, free_dofs)]\n    F_reduced = F[free_dofs]\n    \n    U_free = spsolve(K_reduced, F_reduced)\n    \n    # 组装完整位移向量\n    U = np.zeros(n_dof)\n    U[free_dofs] = U_free\n    \n    print(\"节点位移:\")\n    print(f\"右端垂直位移: {U[2]:.6f} m\")\n    print(f\"右端转角: {U[3]:.6f} rad\")\n    \n    # 计算反力\n    R = K_global @ U - F\n    print(\"\\n支座反力:\")\n    print(f\"左端垂直反力: {R[0]:.2f} N\")\n    print(f\"左端弯矩: {R[1]:.2f} N·m\")\n    \n    return U, R\n\n# 执行分析\ndisplacements, reactions = beam_analysis()\n\n# 绘制变形图\nx = np.linspace(0, 1, 100)\ny = displacements[2] * (3*x**2 - 2*x**3)  # 简化的变形曲线\n\nplt.figure(figsize=(10, 6))\nplt.plot(x, y, 'b-', linewidth=2, label='变形曲线')\nplt.plot([0, 1], [0, 0], 'k--', alpha=0.5, label='原始位置')\nplt.xlabel('位置 (m)')\nplt.ylabel('垂直位移 (m)')\nplt.title('梁结构变形分析')\nplt.legend()\nplt.grid(True)\nplt.show()",
+      "description": "使用Python实现二维梁单元的有限元分析",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "结构拓扑优化算法",
+      "language": "python",
+      "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy.sparse import coo_matrix\nfrom scipy.sparse.linalg import spsolve\n\ndef topology_optimization(nelx, nely, volfrac, penal, rmin):\n    \"\"\"拓扑优化主函数\"\"\"\n    # 初始化设计变量\n    x = volfrac * np.ones((nely, nelx))\n    \n    # 有限元分析参数\n    nele = nelx * nely\n    \n    # 迭代优化\n    change = 1.0\n    loop = 0\n    \n    while change > 0.01 and loop < 200:\n        loop += 1\n        xold = x.copy()\n        \n        # 1. 有限元分析\n        U = fea(nelx, nely, x, penal)\n        \n        # 2. 灵敏度分析\n        dc = sensitivity(nelx, nely, x, U, penal)\n        \n        # 3. 灵敏度过滤\n        dc = filter_sensitivities(nelx, nely, rmin, x, dc)\n        \n        # 4. 优化准则法更新设计变量\n        x = oc(nelx, nely, x, volfrac, dc)\n        \n        # 计算变化\n        change = np.max(np.abs(x - xold))\n        \n        print(f\"迭代 {loop}: 最大变化 = {change:.3f}\")\n        \n        # 每10次迭代显示一次结果\n        if loop % 10 == 0:\n            plt.figure(figsize=(8, 8))\n            plt.imshow(-x, cmap='gray', interpolation='none')\n            plt.title(f'拓扑优化结果 - 迭代 {loop}')\n            plt.axis('off')\n            plt.show()\n    \n    return x\n\ndef fea(nelx, nely, x, penal):\n    \"\"\"有限元分析\"\"\"\n    # 简化的有限元分析\n    # 这里使用简化的刚度矩阵和载荷\n    \n    # 组装全局刚度矩阵\n    K = assemble_stiffness(nelx, nely, x, penal)\n    \n    # 载荷向量（中点受载）\n    F = np.zeros(2*(nelx+1)*(nely+1))\n    F[2*(nelx//2*(nely+1)+nely//2)] = -1  # 向下的单位力\n    \n    # 边界条件（底部固定）\n    fixed_dofs = []\n    for i in range(nelx+1):\n        fixed_dofs.extend([2*i, 2*i+1])  # 底部节点固定\n    \n    free_dofs = [i for i in range(len(F)) if i not in fixed_dofs]\n    \n    # 求解\n    K_reduced = K[np.ix_(free_dofs, free_dofs)]\n    F_reduced = F[free_dofs]\n    \n    U_reduced = spsolve(K_reduced, F_reduced)\n    \n    # 组装完整位移向量\n    U = np.zeros(len(F))\n    U[free_dofs] = U_reduced\n    \n    return U\n\ndef assemble_stiffness(nelx, nely, x, penal):\n    \"\"\"组装全局刚度矩阵\"\"\"\n    # 简化的刚度矩阵组装\n    # 实际应用中需要根据单元类型计算\n    \n    n_nodes = (nelx + 1) * (nely + 1)\n    n_dof = 2 * n_nodes\n    \n    # 使用稀疏矩阵存储\n    rows = []\n    cols = []\n    data = []\n    \n    # 遍历单元\n    for elx in range(nelx):\n        for ely in range(nely):\n            # 单元节点编号\n            n1 = ely * (nelx + 1) + elx\n            n2 = n1 + 1\n            n3 = n1 + (nelx + 1)\n            n4 = n3 + 1\n            \n            # 单元自由度\n            dofs = [2*n1, 2*n1+1, 2*n2, 2*n2+1, 2*n3, 2*n3+1, 2*n4, 2*n4+1]\n            \n            # 简化的单元刚度矩阵（实际应基于单元类型计算）\n            ke = np.eye(8) * x[ely, elx]**penal\n            \n            # 组装到全局矩阵\n            for i in range(8):\n                for j in range(8):\n                    rows.append(dofs[i])\n                    cols.append(dofs[j])\n                    data.append(ke[i, j])\n    \n    # 创建稀疏矩阵\n    K = coo_matrix((data, (rows, cols)), shape=(n_dof, n_dof)).tocsr()\n    \n    return K\n\ndef sensitivity(nelx, nely, x, U, penal):\n    \"\"\"计算灵敏度\"\"\"\n    # 简化的灵敏度计算\n    dc = np.ones((nely, nelx))\n    \n    # 实际应用中需要基于应变能计算\n    for elx in range(nelx):\n        for ely in range(nely):\n            # 获取单元位移\n            n1 = ely * (nelx + 1) + elx\n            n2 = n1 + 1\n            n3 = n1 + (nelx + 1)\n            n4 = n3 + 1\n            \n            ue = U[[2*n1, 2*n1+1, 2*n2, 2*n2+1, 2*n3, 2*n3+1, 2*n4, 2*n4+1]]\n            \n            # 简化的应变能计算\n            strain_energy = np.sum(ue**2)\n            dc[ely, elx] = -penal * x[ely, elx]**(penal-1) * strain_energy\n    \n    return dc\n\ndef filter_sensitivities(nelx, nely, rmin, x, dc):\n    \"\"\"灵敏度过滤\"\"\"\n    dcn = np.zeros((nely, nelx))\n    \n    for i in range(nelx):\n        for j in range(nely):\n            sum = 0.0\n            for k in range(max(0, i-int(rmin)), min(nelx, i+int(rmin)+1)):\n                for l in range(max(0, j-int(rmin)), min(nely, j+int(rmin)+1)):\n                    weight = max(0, rmin - np.sqrt((i-k)**2 + (j-l)**2))\n                    sum += weight\n                    dcn[j, i] += weight * x[l, k] * dc[l, k]\n            \n            if sum > 0:\n                dcn[j, i] /= sum * x[j, i]\n    \n    return dcn\n\ndef oc(nelx, nely, x, volfrac, dc):\n    \"\"\"优化准则法更新设计变量\"\"\"\n    l1 = 0\n    l2 = 1e9\n    move = 0.2\n    \n    while (l2 - l1) > 1e-4:\n        lmid = 0.5 * (l2 + l1)\n        xnew = np.maximum(0.001, np.maximum(x - move, np.minimum(1.0, np.minimum(x + move, x * np.sqrt(-dc/lmid)))))\n        \n        if np.sum(xnew) - volfrac * nelx * nely > 0:\n            l1 = lmid\n        else:\n            l2 = lmid\n    \n    return xnew\n\n# 运行拓扑优化\nnelx = 60  # x方向单元数\nnely = 20  # y方向单元数\nvolfrac = 0.5  # 体积分数\npenal = 3.0  # 惩罚因子\nrmin = 1.5  # 过滤半径\n\nresult = topology_optimization(nelx, nely, volfrac, penal, rmin)\n\n# 显示最终结果\nplt.figure(figsize=(10, 5))\nplt.imshow(-result, cmap='gray', interpolation='none')\nplt.title('拓扑优化最终结果')\nplt.axis('off')\nplt.show()",
+      "description": "使用Python实现结构拓扑优化算法",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "项目完整源码",
+      "type": "code",
+      "url": "https://github.com/example/mechanics-fea",
+      "description": "包含有限元分析、优化算法和可视化的完整源码",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "有限元案例库",
+      "type": "dataset",
+      "url": "https://data.example.com/mechanics",
+      "description": "用于测试和验证的有限元分析案例",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "计算力学教程",
+      "type": "document",
+      "url": "https://docs.example.com/computational-mechanics",
+      "description": "详细的计算力学理论和实践指南",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要哪些力学基础？",
+      "answer": "需要掌握理论力学、材料力学、有限元方法等力学基础知识，了解数值分析方法。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目完成后可以从事哪些工作？",
+      "answer": "可以从事CAE工程师、结构分析工程师、计算力学研究员、仿真工程师等职位。",
+      "category": "职业发展"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "结构分析工程师",
+      "avatar": "👨‍🔧",
+      "rating": 5,
+      "comment": "项目非常专业！学后将有限元分析成功应用于实际产品设计，优化效果显著！",
+      "date": "2024-02-18",
+      "helpful": 49
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "计算力学开发环境",
+    "type": "hybrid",
+    "url": "https://dev.example.com/mechanics",
+    "embedUrl": "https://ide.example.com/mechanics-workspace",
+    "authRequired": true,
+    "features": ["Jupyter Notebook", "Python科学栈", "FEniCS支持", "三维可视化"]
+  }
+}

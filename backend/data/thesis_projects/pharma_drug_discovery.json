@@ -1,0 +1,204 @@
+{
+  "id": "pharma-drug-discovery",
+  "title": "基于机器学习的药物-靶点相互作用预测系统",
+  "type": "project",
+  "category": "药学",
+  "difficulty": "advanced",
+  "duration": "12-16周",
+  "provider": "药学院",
+  "description": "设计并实现一个基于机器学习的药物-靶点相互作用预测系统，通过分析药物分子结构和靶点蛋白信息，预测药物与靶点的相互作用，为药物研发提供支持",
+  "tags": ["Python", "RDKit", "Scikit-learn", "TensorFlow", "Pandas", "Matplotlib", "Flask"],
+  "features": ["分子结构处理", "特征工程", "模型训练", "相互作用预测", "可视化分析"],
+  "icon": "💊",
+  "participants": 1876,
+  "rating": 4.8,
+  "hotness": 93,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 899,
+  "currentPrice": 699,
+  "environmentType": "local",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "药学院",
+    "type": "药物信息学工程师认证"
+  },
+  "prerequisites": ["药物化学", "分子生物学", "生物化学", "Python编程基础", "统计学基础"],
+  "outcomes": [
+    "掌握药物信息学方法",
+    "熟练使用机器学习预测药物相互作用",
+    "理解分子特征提取技术",
+    "获得药物研发数据分析能力"
+  ],
+  "majorRelevance": {
+    "药学": 98,
+    "药物化学": 95,
+    "药理学": 90,
+    "生物信息学": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 270,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 75,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目旨在构建一个基于机器学习的药物-靶点相互作用预测系统，通过分析药物分子结构和靶点蛋白信息，预测药物与靶点的相互作用，为药物研发提供支持。项目包括数据收集与预处理、分子特征提取、模型构建与训练、预测系统实现等环节。学生将使用Python及其科学计算库（如RDKit、Pandas、Scikit-learn、TensorFlow）进行开发，处理真实药物数据集，构建预测模型，并通过Web界面实现用户交互。通过这个项目，学生将深入理解药物研发中的计算方法，掌握机器学习在药物发现中的应用技术，并获得药物数据分析与建模的实践经验。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "药物数据收集与预处理",
+      "description": "收集药物分子结构和靶点蛋白数据，进行数据清洗和预处理",
+      "duration": "3周",
+      "tasks": [
+        "获取药物分子数据库",
+        "获取靶点蛋白序列数据",
+        "数据清洗与标准化",
+        "探索性数据分析"
+      ],
+      "resources": [
+        "药物数据库指南",
+        "分子生物学基础",
+        "Python数据处理技术"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "分子特征提取与工程",
+      "description": "提取药物分子和靶点蛋白的特征，进行特征工程",
+      "duration": "4周",
+      "tasks": [
+        "分子描述符计算",
+        "分子指纹生成",
+        "靶点蛋白特征提取",
+        "特征选择与降维"
+      ],
+      "resources": [
+        "RDKit使用手册",
+        "生物信息学方法",
+        "特征工程技术"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "机器学习模型构建",
+      "description": "构建并训练药物-靶点相互作用预测模型",
+      "duration": "5周",
+      "tasks": [
+        "传统机器学习模型训练",
+        "深度学习模型构建",
+        "模型参数优化",
+        "集成学习方法"
+      ],
+      "resources": [
+        "机器学习实战",
+        "深度学习框架",
+        "超参数调优技术"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "系统实现与验证",
+      "description": "实现完整的预测系统并进行验证",
+      "duration": "4周",
+      "tasks": [
+        "Web系统开发",
+        "预测接口实现",
+        "结果可视化",
+        "系统测试与优化"
+      ],
+      "resources": [
+        "Web开发基础",
+        "Flask框架教程",
+        "科学可视化技术"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "分子描述符计算",
+      "language": "python",
+      "code": "from rdkit import Chem\nfrom rdkit.Chem import Descriptors, rdMolDescriptors\nimport pandas as pd\nimport numpy as np\n\n# 计算药物分子描述符\ndef calculate_molecular_descriptors(smiles):\n    mol = Chem.MolFromSmiles(smiles)\n    if mol is None:\n        return None\n    \n    descriptors = {\n        'MolWt': Descriptors.MolWt(mol),\n        'LogP': Descriptors.MolLogP(mol),\n        'TPSA': Descriptors.TPSA(mol),\n        'NumHDonors': Descriptors.NumHDonors(mol),\n        'NumHAcceptors': Descriptors.NumHAcceptors(mol),\n        'NumRotatableBonds': Descriptors.NumRotatableBonds(mol),\n        'RingCount': Descriptors.RingCount(mol),\n        'QED': Descriptors.qed(mol),\n        'SA_Score': Descriptors.CalcSAScore(mol)\n    }\n    \n    # 计算Morgan指纹\n    fp = rdMolDescriptors.GetMorganFingerprintAsBitVect(mol, radius=2, nBits=2048)\n    descriptors.update({f'Bit_{i}': int(bit) for i, bit in enumerate(fp)})\n    \n    return descriptors\n\n# 示例药物分子列表\ndrug_smiles = [\n    'CC(=O)OC1=CC=CC=C1C(=O)O',  # 阿司匹林\n    'CN1C=NC2=C1C(=O)N(C(=O)N2C)C',  # 咖啡因\n    'CC(C)CC1=CC=C(C=C1)C(C)C(=O)O'  # 布洛芬\n]\n\n# 计算所有药物的描述符\ndescriptor_data = []\nfor smiles in drug_smiles:\n    desc = calculate_molecular_descriptors(smiles)\n    if desc is not None:\n        descriptor_data.append(desc)\n\n# 转换为DataFrame\ndf = pd.DataFrame(descriptor_data)\nprint(\"药物分子描述符计算结果:\")\nprint(df[['MolWt', 'LogP', 'TPSA', 'QED']])",
+      "description": "使用RDKit计算药物分子的物理化学描述符",
+      "difficulty": "medium",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "药物-靶点相互作用预测模型",
+      "language": "python",
+      "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score, roc_auc_score, confusion_matrix\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n\n# 加载药物-靶点相互作用数据\ndata = pd.read_csv('drug_target_interactions.csv')\n\n# 准备特征和标签\nX = data.drop('interaction', axis=1)  # 特征：药物描述符+靶点特征\ny = data['interaction']  # 标签：相互作用(1)或无相互作用(0)\n\n# 划分训练集和测试集\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y\n)\n\n# 初始化随机森林模型\nrf_model = RandomForestClassifier(\n    n_estimators=200,\n    max_depth=15,\n    min_samples_split=5,\n    random_state=42,\n    n_jobs=-1\n)\n\n# 训练模型\nrf_model.fit(X_train, y_train)\n\n# 预测\ny_pred = rf_model.predict(X_test)\ny_proba = rf_model.predict_proba(X_test)[:, 1]\n\n# 评估模型\naccuracy = accuracy_score(y_test, y_pred)\nauc = roc_auc_score(y_test, y_proba)\n\nprint(f\"模型准确率: {accuracy:.4f}\")\nprint(f\"ROC AUC: {auc:.4f}\")\n\n# 混淆矩阵\ncm = confusion_matrix(y_test, y_pred)\nplt.figure(figsize=(8, 6))\nsns.heatmap(cm, annot=True, fmt='d', cmap='Blues', \n            xticklabels=['无相互作用', '有相互作用'],\n            yticklabels=['无相互作用', '有相互作用'])\nplt.xlabel('预测标签')\nplt.ylabel('真实标签')\nplt.title('药物-靶点相互作用预测混淆矩阵')\nplt.show()\n\n# 特征重要性\nimportances = rf_model.feature_importances_\nindices = np.argsort(importances)[::-1][:20]  # 取前20个重要特征\n\nplt.figure(figsize=(12, 8))\nplt.title('特征重要性')\nplt.bar(range(20), importances[indices], align='center')\nplt.xticks(range(20), X.columns[indices], rotation=45, ha='right')\nplt.tight_layout()\nplt.show()",
+      "description": "使用随机森林预测药物与靶点的相互作用",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "项目完整源码",
+      "type": "code",
+      "url": "https://github.com/example/drug-target-prediction",
+      "description": "包含数据处理、模型训练和系统实现的完整源码",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "药物数据库",
+      "type": "dataset",
+      "url": "https://data.example.com/pharma",
+      "description": "药物分子结构和靶点蛋白数据集",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "分子可视化工具",
+      "type": "tool",
+      "url": "https://tools.example.com/molviewer",
+      "description": "交互式药物分子结构可视化工具",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要哪些药学基础？",
+      "answer": "需要掌握药物化学、分子生物学和生物化学的基本知识，了解药物-靶点相互作用原理。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目完成后可以从事哪些工作？",
+      "answer": "可以从事药物信息学研究员、计算药物设计师、药物研发数据分析师等职位。",
+      "category": "职业发展"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "药物研发科学家",
+      "avatar": "👩‍🔬",
+      "rating": 5,
+      "comment": "项目非常实用！学后将机器学习成功应用于先导化合物筛选，显著提高了药物研发效率！",
+      "date": "2024-02-20",
+      "helpful": 63
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "药物计算环境",
+    "type": "local",
+    "url": "https://dev.example.com/pharma",
+    "embedUrl": "https://ide.example.com/pharma-workspace",
+    "authRequired": true,
+    "features": ["Jupyter Notebook", "Python科学栈", "RDKit支持", "分子可视化"]
+  }
+}

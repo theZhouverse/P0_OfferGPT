@@ -1,0 +1,204 @@
+{
+  "id": "physics-cosmic-simulation",
+  "title": "基于粒子模拟的宇宙大爆炸模型可视化",
+  "type": "project",
+  "category": "物理学",
+  "difficulty": "advanced",
+  "duration": "12-16周",
+  "provider": "物理学院",
+  "description": "设计并实现一个基于粒子系统的宇宙大爆炸模拟模型，通过数值计算和可视化技术展示宇宙从大爆炸到现在的演化过程",
+  "tags": ["Python", "NumPy", "Matplotlib", "PyOpenGL", "CUDA", "Astropy"],
+  "features": ["粒子物理模拟", "宇宙膨胀建模", "引力相互作用", "实时可视化", "数据分析"],
+  "icon": "🌌",
+  "participants": 876,
+  "rating": 4.9,
+  "hotness": 95,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 899,
+  "currentPrice": 699,
+  "environmentType": "hybrid",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "物理学院",
+    "type": "计算物理工程师认证"
+  },
+  "prerequisites": ["理论力学", "电动力学", "量子力学基础", "Python编程", "数值分析"],
+  "outcomes": [
+    "掌握计算物理模拟技术",
+    "理解宇宙学基本原理",
+    "熟练使用科学计算工具",
+    "获得物理可视化能力"
+  ],
+  "majorRelevance": {
+    "物理学": 98,
+    "天体物理学": 95,
+    "计算科学": 90,
+    "应用数学": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 260,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 85,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目旨在构建一个基于粒子系统的宇宙大爆炸模拟模型，通过数值计算和可视化技术展示宇宙从大爆炸到现在的演化过程。项目包括物理模型构建、粒子系统设计、数值求解和结果可视化等环节。学生将使用Python及其科学计算库（如NumPy, SciPy）进行物理模拟，使用Matplotlib或PyOpenGL进行可视化，并可能使用CUDA进行GPU加速计算。通过这个项目，学生将深入理解宇宙学基本原理，掌握计算物理的核心技术，并获得物理模拟与可视化的实践经验。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "宇宙学模型构建",
+      "description": "研究宇宙学基本原理，构建简化的宇宙大爆炸物理模型",
+      "duration": "3周",
+      "tasks": [
+        "宇宙学原理研究",
+        "弗里德曼方程推导",
+        "粒子系统建模",
+        "初始条件设定"
+      ],
+      "resources": [
+        "宇宙学导论",
+        "广义相对论基础",
+        "计算物理方法"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "数值算法设计",
+      "description": "设计并实现求解宇宙演化方程的数值算法",
+      "duration": "4周",
+      "tasks": [
+        "微分方程数值解法",
+        "粒子运动积分算法",
+        "引力相互作用计算",
+        "并行计算设计"
+      ],
+      "resources": [
+        "数值分析教材",
+        "高性能计算技术",
+        "CUDA编程指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "物理模拟实现",
+      "description": "实现基于粒子系统的宇宙演化模拟",
+      "duration": "5周",
+      "tasks": [
+        "粒子系统初始化",
+        "膨胀过程模拟",
+        "结构形成模拟",
+        "GPU加速实现"
+      ],
+      "resources": [
+        "Python科学计算",
+        "粒子系统设计",
+        "并行计算实践"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "可视化与数据分析",
+      "description": "实现模拟结果的可视化和数据分析",
+      "duration": "4周",
+      "tasks": [
+        "3D可视化实现",
+        "演化过程动画",
+        "统计分析与验证",
+        "结果展示与报告"
+      ],
+      "resources": [
+        "科学可视化技术",
+        "Matplotlib高级应用",
+        "数据分析方法"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "宇宙膨胀模拟核心算法",
+      "language": "python",
+      "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy.integrate import odeint\n\n# 宇宙学参数\nH0 = 70.0  # 哈勃常数 (km/s/Mpc)\nOmega_m = 0.3  # 物质密度参数\nOmega_lambda = 0.7  # 暗能量密度参数\n\ndef friedmann(a, t):\n    \"\"\"弗里德曼方程\"\"\"\n    H = H0 * np.sqrt(Omega_m/a**3 + Omega_lambda)\n    return H * a\n\n# 时间范围 (Gyr)\nt = np.linspace(0.01, 13.8, 1000)\n\n# 初始条件\na0 = 1e-3  # 初始尺度因子\n\n# 求解微分方程\na = odeint(friedmann, a0, t)\n\n# 绘制结果\nplt.figure(figsize=(10, 6))\nplt.plot(t, a[:,0], 'b-', linewidth=2)\nplt.xlabel('时间 (Gyr)')\nplt.ylabel('尺度因子 a(t)')\nplt.title('宇宙膨胀模拟')\nplt.grid(True)\nplt.show()",
+      "description": "使用弗里德曼方程模拟宇宙膨胀过程",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "粒子系统引力计算",
+      "language": "python",
+      "code": "import numpy as np\nfrom numba import jit\n\n@jit(nopython=True)\ndef calculate_forces(positions, masses, G, softening):\n    \"\"\"计算粒子间的引力相互作用\"\"\"\n    n = len(positions)\n    forces = np.zeros((n, 3))\n    \n    for i in range(n):\n        for j in range(n):\n            if i != j:\n                # 计算距离向量\n                dr = positions[j] - positions[i]\n                r = np.sqrt(np.sum(dr**2) + softening**2)\n                \n                # 计算引力大小\n                force_mag = G * masses[i] * masses[j] / r**3\n                \n                # 计算引力向量\n                forces[i] += force_mag * dr\n    \n    return forces\n\n# 模拟参数\nn_particles = 1000\nG = 6.67430e-11  # 引力常数\nsoftening = 0.1  # 软化参数\n\n# 随机初始化粒子位置和质量\nnp.random.seed(42)\npositions = np.random.randn(n_particles, 3) * 10\nmasses = np.random.rand(n_particles) * 1e10\n\n# 计算引力\nforces = calculate_forces(positions, masses, G, softening)\n\nprint(f\"最大引力: {np.max(np.linalg.norm(forces, axis=1)):.2e} N\")\nprint(f\"计算完成，共处理 {n_particles} 个粒子\")",
+      "description": "使用Numba加速的粒子引力计算",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "项目完整源码",
+      "type": "code",
+      "url": "https://github.com/example/cosmic-simulation",
+      "description": "包含物理模拟和可视化的完整源码",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "宇宙学数据集",
+      "type": "dataset",
+      "url": "https://data.example.com/cosmology",
+      "description": "用于验证模拟结果的宇宙学观测数据",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "高性能计算指南",
+      "type": "document",
+      "url": "https://docs.example.com/hpc",
+      "description": "GPU加速和并行计算的技术指南",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要哪些物理基础？",
+      "answer": "需要掌握理论力学、电动力学、量子力学基础和宇宙学基本原理。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目完成后可以从事哪些工作？",
+      "answer": "可以从事计算物理研究员、天体物理学家、科学计算工程师等职位。",
+      "category": "职业发展"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "天体物理研究员",
+      "avatar": "👨‍🔬",
+      "rating": 5,
+      "comment": "项目非常震撼！通过模拟直观理解了宇宙演化，成功申请到博士项目！",
+      "date": "2024-03-10",
+      "helpful": 52
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "科学计算环境",
+    "type": "hybrid",
+    "url": "https://dev.example.com/physics",
+    "embedUrl": "https://ide.example.com/physics-workspace",
+    "authRequired": true,
+    "features": ["Jupyter Notebook", "Python科学栈", "GPU支持", "可视化工具"]
+  }
+}

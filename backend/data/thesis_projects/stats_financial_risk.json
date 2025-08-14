@@ -1,0 +1,204 @@
+{
+  "id": "stats-financial-risk",
+  "title": "基于统计模型的金融风险预测系统",
+  "type": "project",
+  "category": "统计学",
+  "difficulty": "advanced",
+  "duration": "12-16周",
+  "provider": "统计学院",
+  "description": "设计并实现一个基于统计模型的金融风险预测系统，通过分析历史金融数据，构建预测模型评估金融风险",
+  "tags": ["Python", "R", "Pandas", "Scikit-learn", "Matplotlib", "Flask", "SQL"],
+  "features": ["数据预处理", "统计建模", "风险评估", "预测分析", "可视化展示"],
+  "icon": "📈",
+  "participants": 1432,
+  "rating": 4.8,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 799,
+  "currentPrice": 599,
+  "environmentType": "local",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "统计学院",
+    "type": "金融风险分析师认证"
+  },
+  "prerequisites": ["概率论与数理统计", "回归分析", "时间序列分析", "Python编程基础", "数据库基础"],
+  "outcomes": [
+    "掌握金融风险建模方法",
+    "熟练使用统计软件进行数据分析",
+    "理解风险预测模型构建",
+    "获得金融数据分析能力"
+  ],
+  "majorRelevance": {
+    "统计学": 98,
+    "金融学": 90,
+    "数学": 85,
+    "计算机科学": 75
+  },
+  "projectStatus": "active",
+  "estimatedHours": 250,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 70,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目旨在构建一个基于统计模型的金融风险预测系统，通过分析历史金融数据（如股票价格、利率、信用记录等），构建预测模型评估金融风险。项目包括数据收集与清洗、探索性数据分析、统计模型构建、模型验证与优化、风险预测系统实现等环节。学生将使用Python和R语言及其统计分析库（如Pandas, Scikit-learn, statsmodels）进行开发，处理真实金融数据集，构建风险预测模型，并通过可视化工具展示分析结果。通过这个项目，学生将深入理解金融风险的核心统计方法，掌握统计建模在金融领域的应用，并获得金融数据分析与建模的实践经验。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "金融数据收集与预处理",
+      "description": "收集金融数据，进行数据清洗和预处理",
+      "duration": "3周",
+      "tasks": [
+        "金融数据获取（股票、债券、信用数据）",
+        "数据清洗（处理缺失值、异常值）",
+        "特征工程（构建风险指标）",
+        "探索性数据分析"
+      ],
+      "resources": [
+        "金融数据库指南",
+        "数据预处理技术",
+        "Python数据分析手册"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "统计模型构建",
+      "description": "构建金融风险预测的统计模型",
+      "duration": "5周",
+      "tasks": [
+        "回归模型构建（线性回归、逻辑回归）",
+        "时间序列分析（ARIMA、GARCH）",
+        "风险度量模型（VaR、CVaR）",
+        "机器学习模型（随机森林、XGBoost）"
+      ],
+      "resources": [
+        "统计建模方法",
+        "时间序列分析",
+        "金融风险管理理论"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "模型验证与优化",
+      "description": "验证模型性能并进行优化",
+      "duration": "4周",
+      "tasks": [
+        "模型评估指标计算",
+        "交叉验证",
+        "超参数调优",
+        "模型集成"
+      ],
+      "resources": [
+        "模型评估方法",
+        "交叉验证技术",
+        "优化算法"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "系统实现与部署",
+      "description": "实现完整的金融风险预测系统",
+      "duration": "4周",
+      "tasks": [
+        "预测系统开发",
+        "结果可视化",
+        "Web界面实现",
+        "系统测试与部署"
+      ],
+      "resources": [
+        "Flask开发教程",
+        "数据可视化技术",
+        "Web部署方法"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "金融数据预处理与探索性分析",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n\n# 加载金融数据\ndata = pd.read_csv('financial_data.csv')\n\n# 数据预处理\ndata = data.dropna()  # 删除缺失值\ndata = data[data['price'] > 0]  # 过滤异常值\n\n# 计算日收益率\ndata['return'] = data['price'].pct_change()\n\n# 计算波动率\ndata['volatility'] = data['return'].rolling(window=30).std() * np.sqrt(252)\n\n# 探索性数据分析\nplt.figure(figsize=(12, 8))\n\n# 价格走势图\nplt.subplot(2, 2, 1)\nplt.plot(data['date'], data['price'])\nplt.title('价格走势')\nplt.xlabel('日期')\nplt.ylabel('价格')\n\n# 收益率分布\nplt.subplot(2, 2, 2)\nsns.histplot(data['return'].dropna(), kde=True)\nplt.title('收益率分布')\n\n# 波动率走势\nplt.subplot(2, 2, 3)\nplt.plot(data['date'], data['volatility'])\nplt.title('波动率走势')\nplt.xlabel('日期')\nplt.ylabel('波动率')\n\n# 相关性热力图\nplt.subplot(2, 2, 4)\ncorr_matrix = data[['price', 'return', 'volatility', 'volume']].corr()\nsns.heatmap(corr_matrix, annot=True, cmap='coolwarm')\nplt.title('相关性热力图')\n\nplt.tight_layout()\nplt.show()\n\n# 保存处理后的数据\ndata.to_csv('processed_financial_data.csv', index=False)\nprint(\"数据预处理完成，保存为 processed_financial_data.csv\")",
+      "description": "使用Python进行金融数据预处理和探索性数据分析",
+      "difficulty": "medium",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "风险价值(VaR)计算模型",
+      "language": "python",
+      "code": "import numpy as np\nimport pandas as pd\nimport scipy.stats as stats\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestRegressor\nfrom sklearn.metrics import mean_squared_error\n\n# 加载处理后的数据\ndata = pd.read_csv('processed_financial_data.csv')\n\n# 计算历史模拟法VaR\ndef historical_var(returns, alpha=0.05):\n    return np.percentile(returns, alpha * 100)\n\n# 计算参数法VaR（正态分布）\ndef parametric_var(returns, alpha=0.05):\n    mu = np.mean(returns)\n    sigma = np.std(returns)\n    var = stats.norm.ppf(alpha, mu, sigma)\n    return var\n\n# 计算蒙特卡洛模拟VaR\ndef monte_carlo_var(returns, alpha=0.05, n_simulations=10000):\n    mu = np.mean(returns)\n    sigma = np.std(returns)\n    simulations = np.random.normal(mu, sigma, n_simulations)\n    var = np.percentile(simulations, alpha * 100)\n    return var\n\n# 准备数据\nreturns = data['return'].dropna()\n\n# 计算不同方法的VaR\nhist_var = historical_var(returns)\npara_var = parametric_var(returns)\nmc_var = monte_carlo_var(returns)\n\nprint(f\"历史模拟法VaR(95%): {hist_var:.4f}\")\nprint(f\"参数法VaR(95%): {para_var:.4f}\")\nprint(f\"蒙特卡洛法VaR(95%): {mc_var:.4f}\")\n\n# 构建机器学习预测模型\n# 准备特征和目标\nfeatures = ['volatility', 'volume', 'price']\ntarget = 'return'\n\nX = data[features].dropna()\ny = data[target].loc[X.index]\n\n# 划分训练集和测试集\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42\n)\n\n# 训练随机森林模型\nrf_model = RandomForestRegressor(n_estimators=100, random_state=42)\nrf_model.fit(X_train, y_train)\n\n# 预测\ny_pred = rf_model.predict(X_test)\n\n# 评估模型\nmse = mean_squared_error(y_test, y_pred)\nrmse = np.sqrt(mse)\n\nprint(f\"模型RMSE: {rmse:.4f}\")\n\n# 可视化预测结果\nplt.figure(figsize=(10, 6))\nplt.scatter(y_test, y_pred, alpha=0.5)\nplt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], 'r--', lw=2)\nplt.xlabel('实际收益率')\nplt.ylabel('预测收益率')\nplt.title('收益率预测结果')\nplt.grid(True)\nplt.show()\n\n# 特征重要性\nimportances = rf_model.feature_importances_\nindices = np.argsort(importances)[::-1]\n\nplt.figure(figsize=(8, 5))\nplt.title('特征重要性')\nplt.bar(range(X.shape[1]), importances[indices], align='center')\nplt.xticks(range(X.shape[1]), [features[i] for i in indices])\nplt.tight_layout()\nplt.show()",
+      "description": "使用Python计算风险价值(VaR)并构建预测模型",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "项目完整源码",
+      "type": "code",
+      "url": "https://github.com/example/financial-risk-prediction",
+      "description": "包含数据处理、模型训练和系统实现的完整源码",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "金融数据集",
+      "type": "dataset",
+      "url": "https://data.example.com/finance",
+      "description": "用于训练和测试的金融数据集",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "统计建模指南",
+      "type": "document",
+      "url": "https://docs.example.com/statistical-modeling",
+      "description": "详细的统计建模方法指南和案例分析",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要哪些统计学基础？",
+      "answer": "需要掌握概率论与数理统计、回归分析、时间序列分析等统计学基础知识。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目完成后可以从事哪些工作？",
+      "answer": "可以从事金融风险分析师、数据分析师、量化分析师、统计建模工程师等职位。",
+      "category": "职业发展"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "金融风险分析师",
+      "avatar": "👨‍💼",
+      "rating": 5,
+      "comment": "项目非常实用！学后将统计模型成功应用于信用风险评估，大幅提高了预测准确性！",
+      "date": "2024-02-25",
+      "helpful": 58
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "统计分析环境",
+    "type": "local",
+    "url": "https://dev.example.com/statistics",
+    "embedUrl": "https://ide.example.com/stats-workspace",
+    "authRequired": true,
+    "features": ["Jupyter Notebook", "Python科学栈", "R语言支持", "数据库连接"]
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "id": "med-imaging-diagnosis",
+  "title": "基于深度学习的医学影像智能诊断系统",
+  "type": "project",
+  "category": "基础医学",
+  "difficulty": "advanced",
+  "duration": "12-16周",
+  "provider": "医学院",
+  "description": "设计并实现一个基于深度学习的医学影像智能诊断系统，通过分析X光片、CT、MRI等医学影像，自动识别疾病特征并提供辅助诊断建议",
+  "tags": ["Python", "TensorFlow", "PyTorch", "OpenCV", "DICOM", "Flask", "Docker"],
+  "features": ["医学影像预处理", "深度学习模型训练", "疾病特征识别", "辅助诊断建议", "可视化分析"],
+  "icon": "🩺",
+  "participants": 1456,
+  "rating": 4.9,
+  "hotness": 96,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 999,
+  "currentPrice": 799,
+  "environmentType": "hybrid",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "医学院",
+    "type": "医学AI工程师认证"
+  },
+  "prerequisites": ["医学影像学", "病理学基础", "Python编程", "机器学习基础", "深度学习基础"],
+  "outcomes": [
+    "掌握医学影像处理技术",
+    "熟练使用深度学习进行疾病诊断",
+    "理解医学AI系统开发流程",
+    "获得医学数据分析能力"
+  ],
+  "majorRelevance": {
+    "基础医学": 98,
+    "临床医学": 95,
+    "医学影像学": 90,
+    "生物医学工程": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 300,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 80,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目旨在构建一个基于深度学习的医学影像智能诊断系统，通过分析X光片、CT、MRI等医学影像，自动识别疾病特征并提供辅助诊断建议。项目包括医学影像数据获取与预处理、深度学习模型构建与训练、诊断系统开发与验证等环节。学生将使用Python及其深度学习框架（如TensorFlow、PyTorch）进行开发，处理真实医学影像数据集，构建疾病诊断模型，并通过Web界面实现医生交互。通过这个项目，学生将深入理解医学AI的核心技术，掌握深度学习在医学影像分析中的应用方法，并获得医学数据建模与系统开发的实践经验。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "医学影像数据获取与预处理",
+      "description": "获取医学影像数据集，进行数据清洗和预处理",
+      "duration": "3周",
+      "tasks": [
+        "获取公开医学影像数据集",
+        "DICOM格式转换与解析",
+        "影像标准化处理",
+        "数据增强与标注"
+      ],
+      "resources": [
+        "医学影像数据库指南",
+        "DICOM标准文档",
+        "OpenCV图像处理技术"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "深度学习模型构建",
+      "description": "构建并训练医学影像分析模型",
+      "duration": "5周",
+      "tasks": [
+        "CNN模型设计",
+        "迁移学习应用",
+        "模型训练与调优",
+        "多模态数据融合"
+      ],
+      "resources": [
+        "深度学习框架教程",
+        "医学影像分析论文",
+        "模型优化技术"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "诊断系统开发",
+      "description": "开发医学影像诊断系统",
+      "duration": "5周",
+      "tasks": [
+        "影像预处理模块",
+        "疾病检测算法",
+        "诊断建议生成",
+        "结果可视化实现"
+      ],
+      "resources": [
+        "Flask Web开发",
+        "医学可视化工具",
+        "API设计规范"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "系统测试与验证",
+      "description": "进行系统测试和医学验证",
+      "duration": "3周",
+      "tasks": [
+        "模型性能评估",
+        "临床验证测试",
+        "系统优化部署",
+        "用户反馈收集"
+      ],
+      "resources": [
+        "医学评估标准",
+        "系统测试方法",
+        "容器化部署技术"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "医学影像预处理",
+      "language": "python",
+      "code": "import pydicom\nimport numpy as np\nimport cv2\nimport matplotlib.pyplot as plt\n\n# 读取DICOM文件\ndef load_dicom(file_path):\n    ds = pydicom.dcmread(file_path)\n    img = ds.pixel_array\n    return img\n\n# 影像预处理\ndef preprocess_image(img, target_size=(256, 256)):\n    # 归一化\n    img = (img - np.min(img)) / (np.max(img) - np.min(img)) * 255\n    img = img.astype(np.uint8)\n    \n    # 调整大小\n    img = cv2.resize(img, target_size)\n    \n    # 对比度增强\n    clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))\n    img = clahe.apply(img)\n    \n    return img\n\n# 示例处理\ndicom_path = \"medical_image.dcm\"\noriginal_img = load_dicom(dicom_path)\nprocessed_img = preprocess_image(original_img)\n\n# 可视化结果\nplt.figure(figsize=(12, 6))\nplt.subplot(1, 2, 1)\nplt.imshow(original_img, cmap='gray')\nplt.title('原始影像')\nplt.subplot(1, 2, 2)\nplt.imshow(processed_img, cmap='gray')\nplt.title('预处理后影像')\nplt.tight_layout()\nplt.show()",
+      "description": "使用pydicom和OpenCV处理医学影像数据",
+      "difficulty": "medium",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "疾病诊断CNN模型",
+      "language": "python",
+      "code": "import tensorflow as tf\nfrom tensorflow.keras import layers, models\nimport numpy as np\n\n# 创建CNN模型\ndef create_medical_diagnosis_model(input_shape, num_classes):\n    model = models.Sequential([\n        # 输入层\n        layers.Input(shape=input_shape),\n        layers.Reshape((input_shape[0], input_shape[1], 1)),\n        \n        # 卷积块1\n        layers.Conv2D(32, (3, 3), activation='relu', padding='same'),\n        layers.BatchNormalization(),\n        layers.MaxPooling2D((2, 2)),\n        \n        # 卷积块2\n        layers.Conv2D(64, (3, 3), activation='relu', padding='same'),\n        layers.BatchNormalization(),\n        layers.MaxPooling2D((2, 2)),\n        \n        # 卷积块3\n        layers.Conv2D(128, (3, 3), activation='relu', padding='same'),\n        layers.BatchNormalization(),\n        layers.MaxPooling2D((2, 2)),\n        \n        # 全连接层\n        layers.Flatten(),\n        layers.Dense(256, activation='relu'),\n        layers.Dropout(0.5),\n        layers.Dense(128, activation='relu'),\n        layers.Dropout(0.3),\n        \n        # 输出层\n        layers.Dense(num_classes, activation='softmax')\n    ])\n    \n    return model\n\n# 模型参数\ninput_shape = (256, 256)  # 影像尺寸\nnum_classes = 3  # 疾病类别数\nmodel = create_medical_diagnosis_model(input_shape, num_classes)\n\n# 编译模型\nmodel.compile(\n    optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),\n    loss='sparse_categorical_crossentropy',\n    metrics=['accuracy', tf.keras.metrics.AUC()]\n)\n\n# 模型摘要\nmodel.summary()\n\n# 模拟训练数据\nX_train = np.random.rand(100, 256, 256)  # 100个样本\ny_train = np.random.randint(0, 3, 100)    # 3个类别\n\n# 训练模型\nhistory = model.fit(\n    X_train, y_train,\n    epochs=10,\n    batch_size=16,\n    validation_split=0.2,\n    verbose=1\n)\n\n# 评估模型\nloss, accuracy, auc = model.evaluate(X_train, y_train)\nprint(f\"模型性能 - 损失: {loss:.4f}, 准确率: {accuracy:.4f}, AUC: {auc:.4f}\")",
+      "description": "使用CNN模型进行医学影像疾病诊断",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "项目完整源码",
+      "type": "code",
+      "url": "https://github.com/example/medical-imaging-diagnosis",
+      "description": "包含数据处理、模型训练和系统实现的完整源码",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "医学影像数据集",
+      "type": "dataset",
+      "url": "https://data.example.com/medical-imaging",
+      "description": "公开医学影像数据集（如ChestX-ray14、BraTS等）",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "医学影像标注工具",
+      "type": "tool",
+      "url": "https://tools.example.com/annotation",
+      "description": "交互式医学影像标注工具",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要哪些医学基础？",
+      "answer": "需要掌握医学影像学、病理学基础和疾病诊断的基本知识，了解医学影像特征。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目完成后可以从事哪些工作？",
+      "answer": "可以从事医学AI研究员、医学影像分析师、医疗数据科学家等职位。",
+      "category": "职业发展"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "医学影像科医生",
+      "avatar": "👨‍⚕️",
+      "rating": 5,
+      "comment": "项目非常实用！学后将深度学习成功应用于肺结节检测，诊断效率提高了30%！",
+      "date": "2024-03-15",
+      "helpful": 72
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "医学AI开发环境",
+    "type": "hybrid",
+    "url": "https://dev.example.com/medical-ai",
+    "embedUrl": "https://ide.example.com/medical-workspace",
+    "authRequired": true,
+    "features": ["Jupyter Notebook", "Python科学栈", "GPU支持", "DICOM处理"]
+  }
+}

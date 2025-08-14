@@ -1,0 +1,234 @@
+{
+  "id": "sales-rep-1",
+  "title": "销售代表实战训练",
+  "type": "project",
+  "category": "销售与市场营销",
+  "difficulty": "intermediate",
+  "duration": "4-6周",
+  "provider": "销售技能发展中心",
+  "description": "模拟真实销售场景的实战项目，培养客户沟通、产品推广和成交技巧",
+  "tags": ["客户沟通", "销售技巧", "产品演示", "CRM系统", "谈判策略"],
+  "features": ["实战模拟", "客户画像分析", "销售漏斗管理", "成交技巧训练"],
+  "icon": "💼",
+  "participants": 324,
+  "rating": 4.2,
+  "hotness": 78,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "online",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "销售技能发展中心",
+    "type": "销售专员认证"
+  },
+  "prerequisites": ["基础沟通技巧", "产品知识", "市场基础"],
+  "outcomes": [
+    "掌握客户需求分析方法",
+    "提升产品演示能力",
+    "熟练运用销售谈判技巧",
+    "建立有效客户关系管理"
+  ],
+  "majorRelevance": {
+    "市场营销": 95,
+    "工商管理": 90,
+    "国际贸易": 85,
+    "电子商务": 80
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 64,
+  "skillLevel": {
+    "technical": 60,
+    "creative": 85,
+    "analytical": 75
+  },
+  "detailedDescription": "这是一个面向销售代表岗位的实战训练项目，通过模拟真实销售场景，帮助学员掌握完整的销售流程。项目包含客户开发、需求分析、产品演示、价格谈判、成交跟进等核心环节。学员将学习如何建立客户信任、处理异议、使用CRM系统管理客户关系，并通过角色扮演和实战演练提升销售技巧。项目特别强调沟通心理学应用和销售漏斗管理，帮助学员建立系统化的销售思维。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "销售基础理论",
+      "description": "学习销售流程、客户心理学和沟通技巧基础",
+      "duration": "1周",
+      "tasks": [
+        "销售漏斗理论",
+        "客户购买心理分析",
+        "有效沟通技巧",
+        "销售礼仪规范"
+      ],
+      "resources": [
+        "SPIN销售法指南",
+        "客户心理学手册",
+        "销售沟通技巧视频"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "客户开发与需求分析",
+      "description": "学习客户画像分析和需求挖掘技巧",
+      "duration": "1.5周",
+      "tasks": [
+        "目标客户定位",
+        "客户画像制作",
+        "需求挖掘话术",
+        "客户分级管理"
+      ],
+      "resources": [
+        "客户画像模板",
+        "需求分析工具包",
+        "CRM系统操作指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "产品演示与价值呈现",
+      "description": "掌握产品演示技巧和价值主张表达",
+      "duration": "1.5周",
+      "tasks": [
+        "产品FAB分析法",
+        "演示场景设计",
+        "异议处理技巧",
+        "价值呈现话术"
+      ],
+      "resources": [
+        "产品演示脚本模板",
+        "FAB分析案例",
+        "异议处理话术库"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "谈判与成交实战",
+      "description": "通过角色扮演练习谈判技巧和成交策略",
+      "duration": "1周",
+      "tasks": [
+        "价格谈判策略",
+        "成交信号识别",
+        "逼单技巧应用",
+        "客户关系维护"
+      ],
+      "resources": [
+        "谈判策略手册",
+        "成交技巧案例集",
+        "客户维护计划模板"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "客户沟通话术模板",
+      "language": "markdown",
+      "code": "# 客户需求挖掘话术模板\n\n## 开场白\n\"您好，我是[公司名称]的销售顾问[姓名]。了解到贵公司正在[行业领域]，我们专注于帮助类似企业解决[客户痛点]...\"\n\n## 需求挖掘问题\n1. \"目前您在[业务领域]遇到的主要挑战是什么？\"\n2. \"这些挑战对您的业务造成了哪些具体影响？\"\n3. \"您之前尝试过哪些解决方案？效果如何？\"\n4. \"理想的解决方案应该具备哪些特点？\"\n\n## 价值呈现\n\"我们的产品通过[核心功能]可以帮助您：\n- 减少[痛点1]约[数据]%\n- 提升[收益点]约[数据]%\n- 节省[成本项]约[数据]%\n\n## 异议处理\n**价格异议**：\n\"我理解您对价格的考虑。实际上，我们的客户通常在使用[时间]后就能通过[价值点]收回成本，长期来看投资回报率可达[数据]%...\"",
+      "description": "销售沟通中的需求挖掘和价值呈现话术模板",
+      "difficulty": "medium",
+      "runnable": false
+    },
+    {
+      "id": "example-2",
+      "title": "销售数据分析公式",
+      "language": "excel",
+      "code": "销售漏斗分析公式：\n\n1. 转化率计算：\n   =B2/A2  （阶段转化率=当前阶段数量/上一阶段数量）\n\n2. 客户价值评估：\n   =平均订单金额*购买频率*客户生命周期\n   \n3. 销售预测：\n   =SUMIF(日期范围,\">=\"&TODAY(),预计成交金额)*成交率\n\n4. 客户分级公式：\n   =IF(AND(购买频率>5,客单价>1000),\"A类客户\",\n     IF(AND(购买频率>2,客单价>500),\"B类客户\",\"C类客户\"))",
+      "description": "销售数据分析中的关键计算公式",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "销售话术库",
+      "type": "document",
+      "url": "https://docs.example.com/sales-scripts",
+      "description": "包含各行业销售场景的沟通话术模板",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "CRM系统模拟器",
+      "type": "tool",
+      "url": "https://crm.example.com/simulator",
+      "description": "在线CRM系统操作模拟环境",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "客户画像分析工具",
+      "type": "tool",
+      "url": "https://tools.example.com/customer-profile",
+      "description": "创建和管理客户画像的在线工具",
+      "isPremium": false
+    },
+    {
+      "id": "resource-4",
+      "title": "销售谈判案例集",
+      "type": "document",
+      "url": "https://docs.example.com/negotiation-cases",
+      "description": "真实销售谈判场景案例分析",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "没有销售经验可以参加吗？",
+      "answer": "可以！项目从基础理论开始，循序渐进，适合零基础学员。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "需要准备哪些工具？",
+      "answer": "只需电脑和网络连接，所有工具都提供在线版本。",
+      "category": "准备事项"
+    },
+    {
+      "id": "faq-3",
+      "question": "如何获得实战经验？",
+      "answer": "通过角色扮演、模拟销售场景和真实案例分析获得实战经验。",
+      "category": "学习方式"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "市场营销专业学生",
+      "avatar": "👩‍🎓",
+      "rating": 5,
+      "comment": "非常实用的销售训练！角色扮演环节让我真正体验了销售场景，学到了很多实战技巧。",
+      "date": "2024-03-15",
+      "helpful": 32
+    },
+    {
+      "id": "review-2",
+      "userName": "应届毕业生",
+      "avatar": "👨‍💼",
+      "rating": 4,
+      "comment": "项目设计很系统，从理论到实践覆盖全面。特别是客户需求分析部分，对我的面试帮助很大。",
+      "date": "2024-03-12",
+      "helpful": 28
+    },
+    {
+      "id": "review-3",
+      "userName": "销售新人",
+      "avatar": "👩‍💼",
+      "rating": 4,
+      "comment": "话术模板和异议处理技巧非常实用，入职后直接就能用！",
+      "date": "2024-03-10",
+      "helpful": 24
+    }
+  ],
+  "environment": {
+    "id": "env-7",
+    "name": "销售模拟训练平台",
+    "type": "online",
+    "url": "https://sales.example.com/training-platform",
+    "embedUrl": "https://simulator.example.com/sales-scenario",
+    "authRequired": false,
+    "features": ["角色扮演模拟", "CRM系统模拟", "销售场景库", "实时反馈系统"]
+  }
+}

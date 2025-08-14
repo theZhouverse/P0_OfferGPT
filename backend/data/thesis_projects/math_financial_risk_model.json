@@ -1,0 +1,204 @@
+{
+  "id": "math-financial-risk-model",
+  "title": "基于机器学习的金融风险预测模型",
+  "type": "project",
+  "category": "数学与应用数学",
+  "difficulty": "advanced",
+  "duration": "12-16周",
+  "provider": "数学学院",
+  "description": "设计并实现一个基于机器学习的金融风险预测模型，使用数学建模和算法优化技术，对金融数据进行风险评估和预测",
+  "tags": ["Python", "TensorFlow", "Pandas", "NumPy", "Scikit-learn", "Matplotlib"],
+  "features": ["数据预处理", "特征工程", "模型训练", "风险评估", "可视化分析"],
+  "icon": "📊",
+  "participants": 1234,
+  "rating": 4.8,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 799,
+  "currentPrice": 599,
+  "environmentType": "local",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "数学学院",
+    "type": "数据分析师认证"
+  },
+  "prerequisites": ["高等数学", "线性代数", "概率论与数理统计", "Python编程基础"],
+  "outcomes": [
+    "掌握机器学习核心算法",
+    "熟练使用Python数据分析库",
+    "理解金融风险模型",
+    "获得数据科学实战能力"
+  ],
+  "majorRelevance": {
+    "数学与应用数学": 95,
+    "统计学": 90,
+    "金融学": 85,
+    "计算机科学": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 240,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 75,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目旨在构建一个金融风险预测模型，运用数学建模和机器学习技术，对金融数据进行深入分析和风险预测。项目包括数据收集与清洗、特征工程、模型选择与训练、模型评估与优化等环节。学生将使用Python及其科学计算库（如Pandas, NumPy, Scikit-learn, TensorFlow）进行开发，最终实现一个能够预测金融风险的系统，并通过可视化工具展示分析结果。通过这个项目，学生将全面掌握数据科学的核心技术和金融风险建模的实践方法。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "金融数据收集与预处理",
+      "description": "收集金融数据，进行数据清洗和预处理",
+      "duration": "3周",
+      "tasks": [
+        "数据获取（如股票、信贷数据）",
+        "数据清洗（处理缺失值、异常值）",
+        "数据标准化和归一化",
+        "探索性数据分析"
+      ],
+      "resources": [
+        "金融数据分析指南",
+        "Python数据处理手册",
+        "统计学基础"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "特征工程与数据探索",
+      "description": "进行特征工程，提取关键特征并进行数据探索",
+      "duration": "3周",
+      "tasks": [
+        "特征选择与提取",
+        "特征缩放与转换",
+        "相关性分析",
+        "数据可视化"
+      ],
+      "resources": [
+        "特征工程方法",
+        "数据可视化工具",
+        "统计学习理论"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "机器学习模型构建与训练",
+      "description": "构建并训练多种机器学习模型",
+      "duration": "4周",
+      "tasks": [
+        "逻辑回归模型",
+        "决策树与随机森林",
+        "支持向量机",
+        "神经网络模型"
+      ],
+      "resources": [
+        "机器学习实战",
+        "深度学习框架",
+        "模型评估方法"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "模型评估与优化",
+      "description": "评估模型性能，进行模型优化和部署",
+      "duration": "4周",
+      "tasks": [
+        "模型评估指标计算",
+        "超参数调优",
+        "模型集成",
+        "系统部署与测试"
+      ],
+      "resources": [
+        "模型优化技术",
+        "超参数调优方法",
+        "系统部署指南"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "数据预处理与特征工程",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nfrom sklearn.preprocessing import StandardScaler, MinMaxScaler\nfrom sklearn.model_selection import train_test_split\n\n# 加载数据\ndata = pd.read_csv('financial_data.csv')\n\n# 数据清洗\ndata = data.dropna()  # 删除缺失值\ndata = data[data['amount'] > 0]  # 过滤异常值\n\n# 特征工程\nfeatures = ['age', 'income', 'loan_amount', 'credit_history']\nX = data[features]\ny = data['default']\n\n# 数据标准化\nscaler = StandardScaler()\nX_scaled = scaler.fit_transform(X)\n\n# 划分训练集和测试集\nX_train, X_test, y_train, y_test = train_test_split(\n    X_scaled, y, test_size=0.2, random_state=42\n)\n\nprint(f\"训练集大小: {X_train.shape}\")\nprint(f\"测试集大小: {X_test.shape}\")",
+      "description": "使用Pandas和Scikit-learn进行数据预处理和特征工程",
+      "difficulty": "medium",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "随机森林模型训练与评估",
+      "language": "python",
+      "code": "from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score, confusion_matrix, classification_report\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n\n# 初始化随机森林模型\nrf_model = RandomForestClassifier(\n    n_estimators=100,\n    max_depth=10,\n    random_state=42\n)\n\n# 训练模型\nrf_model.fit(X_train, y_train)\n\n# 预测\ny_pred = rf_model.predict(X_test)\n\n# 评估模型\naccuracy = accuracy_score(y_test, y_pred)\nprint(f\"模型准确率: {accuracy:.4f}\")\n\n# 混淆矩阵\ncm = confusion_matrix(y_test, y_pred)\nplt.figure(figsize=(8, 6))\nsns.heatmap(cm, annot=True, fmt='d', cmap='Blues')\nplt.xlabel('预测标签')\nplt.ylabel('真实标签')\nplt.title('混淆矩阵')\nplt.show()\n\n# 分类报告\nprint(\"分类报告:\")\nprint(classification_report(y_test, y_pred))\n\n# 特征重要性\nimportances = rf_model.feature_importances_\nindices = np.argsort(importances)[::-1]\n\nplt.figure(figsize=(10, 6))\nplt.title('特征重要性')\nplt.bar(range(X_train.shape[1]), importances[indices], align='center')\nplt.xticks(range(X_train.shape[1]), [features[i] for i in indices], rotation=45)\nplt.tight_layout()\nplt.show()",
+      "description": "使用随机森林进行分类任务，并评估模型性能",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "项目完整源码",
+      "type": "code",
+      "url": "https://github.com/example/financial-risk-prediction",
+      "description": "包含数据处理、模型训练和评估的完整源码",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "金融数据集",
+      "type": "dataset",
+      "url": "https://data.example.com/financial",
+      "description": "用于训练和测试的金融数据集",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "模型部署指南",
+      "type": "document",
+      "url": "https://docs.example.com/deployment",
+      "description": "详细说明如何将模型部署为Web服务",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要哪些数学基础？",
+      "answer": "需要掌握线性代数、概率论与数理统计、最优化理论等数学知识。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目完成后可以从事哪些工作？",
+      "answer": "可以从事数据分析师、量化分析师、金融风控工程师等职位。",
+      "category": "职业发展"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "数据分析师",
+      "avatar": "👩‍💼",
+      "rating": 5,
+      "comment": "项目非常实用，学完后成功转行做金融风控，薪资翻倍！",
+      "date": "2024-02-15",
+      "helpful": 45
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "数据科学开发环境",
+    "type": "cloud",
+    "url": "https://dev.example.com/datascience",
+    "embedUrl": "https://ide.example.com/ds-workspace",
+    "authRequired": true,
+    "features": ["Jupyter Notebook", "Python环境", "GPU支持", "版本控制"]
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "id": "customer-service-1",
+  "title": "客服专员全流程实战",
+  "type": "project",
+  "category": "客户服务",
+  "difficulty": "intermediate",
+  "duration": "4-6周",
+  "provider": "客户服务培训中心",
+  "description": "模拟企业客服全流程，掌握客户沟通、问题处理、投诉管理和客户关系维护技能",
+  "tags": ["客户沟通", "问题处理", "投诉管理", "客户关系", "服务系统"],
+  "features": ["全流程模拟", "真实场景演练", "客服系统操作", "沟通技巧训练"],
+  "icon": "🎧",
+  "participants": 523,
+  "rating": 4.3,
+  "hotness": 78,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "online",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "客户服务培训中心",
+    "type": "客服专员认证"
+  },
+  "prerequisites": ["基础沟通能力", "办公软件操作", "服务意识"],
+  "outcomes": [
+    "掌握专业客户沟通技巧",
+    "提升问题解决能力",
+    "熟练处理客户投诉",
+    "建立有效客户关系管理"
+  ],
+  "majorRelevance": {
+    "市场营销": 90,
+    "工商管理": 85,
+    "心理学": 80,
+    "传播学": 75
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 64,
+  "skillLevel": {
+    "technical": 65,
+    "creative": 80,
+    "analytical": 75
+  },
+  "detailedDescription": "这是一个面向客服专员岗位的实战训练项目，通过模拟真实企业客服场景，帮助学员掌握完整的客户服务流程。项目涵盖客户沟通技巧、问题处理流程、投诉管理方法、客户关系维护、服务系统操作等核心环节。学员将学习如何使用客服系统处理客户咨询、解决复杂问题、处理客户投诉、建立客户档案，并通过角色扮演和实战演练提升服务质量。项目特别强调同理心沟通和问题解决能力，帮助学员建立以客户为中心的服务理念。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "客户沟通技巧",
+      "description": "学习专业客户沟通方法和礼仪规范",
+      "duration": "1周",
+      "tasks": [
+        "沟通礼仪训练",
+        "倾听技巧练习",
+        "提问方法掌握",
+        "语言表达优化"
+      ],
+      "resources": [
+        "沟通礼仪指南",
+        "倾听技巧手册",
+        "沟通话术库"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "问题处理流程",
+      "description": "掌握客户问题分类和标准化处理流程",
+      "duration": "1.5周",
+      "tasks": [
+        "问题分类识别",
+        "处理流程设计",
+        "解决方案制定",
+        "跟进机制建立"
+      ],
+      "resources": [
+        "问题分类表",
+        "处理流程图",
+        "解决方案模板"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "投诉管理与处理",
+      "description": "学习客户投诉处理技巧和情绪管理",
+      "duration": "1.5周",
+      "tasks": [
+        "投诉原因分析",
+        "情绪控制技巧",
+        "投诉处理流程",
+        "客户满意度恢复"
+      ],
+      "resources": [
+        "投诉处理指南",
+        "情绪管理手册",
+        "满意度提升策略"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "客户关系维护",
+      "description": "掌握客户关系管理和价值提升方法",
+      "duration": "1周",
+      "tasks": [
+        "客户档案建立",
+        "关系维护策略",
+        "客户价值提升",
+        "服务体验优化"
+      ],
+      "resources": [
+        "客户档案模板",
+        "关系维护计划",
+        "客户价值评估表"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "客服沟通话术模板",
+      "language": "markdown",
+      "code": "# 客服沟通话术模板\n\n## 开场白\n\"您好，感谢您致电[公司名称]客服中心，我是客服专员[姓名]，很高兴为您服务。请问有什么可以帮您？\"\n\n## 需求确认\n\"为了更好地为您服务，请允许我确认一下您的需求：您希望解决的问题是[复述问题]，对吗？\"\n\n## 问题处理中\n\"我理解您的情况，正在为您查询相关信息，请稍等片刻...\"\n\"感谢您的耐心等待，根据查询结果，[提供解决方案]\"\n\n## 异议处理\n**价格异议**：\n\"我理解您对价格的考虑。我们的产品/服务虽然价格略高，但在[质量/服务/功能]方面具有明显优势，长期来看性价比更高...\"\n\n**时间异议**：\n\"我理解您希望尽快解决。正常处理需要[时间]，我可以为您申请加急处理，预计[缩短时间]内完成...\"\n\n## 结束语\n\"请问还有其他可以帮您的吗？...感谢您的来电，祝您生活愉快，再见！\"\n\n## 投诉处理话术\n\"非常抱歉给您带来不便，我完全理解您的心情。请您放心，我会全力为您解决这个问题...\"\n\"为了更好地解决问题，能否请您提供更多细节？...我们会立即采取措施，并在[时间]内给您反馈...\"",
+      "description": "标准化的客服沟通话术模板",
+      "difficulty": "medium",
+      "runnable": false
+    },
+    {
+      "id": "example-2",
+      "title": "客户满意度调查表",
+      "language": "javascript",
+      "code": "// 客户满意度调查表生成器\nfunction generateSatisfactionSurvey(customerData) {\n  const survey = {\n    customerId: customerData.id,\n    serviceType: customerData.serviceType,\n    questions: [\n      {\n        id: 1,\n        type: 'rating',\n        question: '您对本次服务的整体满意度如何？',\n        scale: '1-5分',\n        required: true\n      },\n      {\n        id: 2,\n        type: 'rating',\n        question: '客服专员的专业程度如何？',\n        scale: '1-5分',\n        required: true\n      },\n      {\n        id: 3,\n        type: 'rating',\n        question: '问题解决的及时性如何？',\n        scale: '1-5分',\n        required: true\n      },\n      {\n        id: 4,\n        type: 'multiple',\n        question: '您认为哪些方面需要改进？',\n        options: ['响应速度', '服务态度', '专业水平', '解决方案', '其他'],\n        required: false\n      },\n      {\n        id: 5,\n        type: 'text',\n        question: '您还有其他建议或意见吗？',\n        required: false\n      }\n    ],\n    calculateScore: function(responses) {\n      const ratingQuestions = [1, 2, 3];\n      const totalRating = ratingQuestions.reduce((sum, qId) => {\n        return sum + (responses[qId] || 0);\n      }, 0);\n      const maxRating = ratingQuestions.length * 5;\n      return {\n        score: Math.round((totalRating / maxRating) * 100),\n        level: totalRating / maxRating >= 0.8 ? '优秀' : \n              totalRating / maxRating >= 0.6 ? '良好' : '需改进'\n      };\n    }\n  };\n  \n  return survey;\n}\n\n// 使用示例\nconst customerProfile = {\n  id: 'CUST001',\n  serviceType: '技术支持'\n};\n\nconst survey = generateSatisfactionSurvey(customerProfile);\nconsole.log(survey);\n\n// 模拟客户回答\nconst responses = {\n  1: 4,\n  2: 5,\n  3: 3,\n  4: ['响应速度'],\n  5: '希望增加在线客服渠道'\n};\n\nconst result = survey.calculateScore(responses);\nconsole.log('满意度评分:', result);",
+      "description": "客户满意度调查表生成和评分计算",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "客服系统模拟器",
+      "type": "tool",
+      "url": "https://crm.example.com/service-simulator",
+      "description": "在线客服系统操作模拟环境",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "沟通话术库",
+      "type": "document",
+      "url": "https://docs.example.com/scripts",
+      "description": "各场景客服沟通话术模板库",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "投诉处理指南",
+      "type": "document",
+      "url": "https://docs.example.com/complaint-handling",
+      "description": "客户投诉处理流程和技巧指南",
+      "isPremium": false
+    },
+    {
+      "id": "resource-4",
+      "title": "客户关系管理工具",
+      "type": "tool",
+      "url": "https://tools.example.com/crm",
+      "description": "客户档案管理和关系维护工具",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "没有客服经验可以参加吗？",
+      "answer": "可以！项目从基础沟通技巧开始，循序渐进，适合零基础学员。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "需要准备哪些工具？",
+      "answer": "所有客服系统都提供在线模拟版本，只需电脑和网络连接。",
+      "category": "准备事项"
+    },
+    {
+      "id": "faq-3",
+      "question": "如何获得实战经验？",
+      "answer": "通过角色扮演、模拟客服场景和真实案例分析获得实战经验。",
+      "category": "学习方式"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "客服新人",
+      "avatar": "👩‍💼",
+      "rating": 5,
+      "comment": "非常实用的客服训练！沟通话术模板和投诉处理技巧特别实用，入职后马上就能用。",
+      "date": "2024-04-20",
+      "helpful": 42
+    },
+    {
+      "id": "review-2",
+      "userName": "应届毕业生",
+      "avatar": "👨‍🎓",
+      "rating": 4,
+      "comment": "项目设计很系统，从沟通技巧到客户关系维护覆盖全面。客服系统模拟操作很真实！",
+      "date": "2024-04-18",
+      "helpful": 38
+    },
+    {
+      "id": "review-3",
+      "userName": "服务主管",
+      "avatar": "👩‍💻",
+      "rating": 4,
+      "comment": "客户满意度调查表生成器很专业，问题处理流程设计也很规范，对团队培训帮助很大。",
+      "date": "2024-04-15",
+      "helpful": 32
+    }
+  ],
+  "environment": {
+    "id": "env-13",
+    "name": "客服模拟训练平台",
+    "type": "online",
+    "url": "https://service.example.com/training-platform",
+    "embedUrl": "https://simulator.example.com/service-scenario",
+    "authRequired": false,
+    "features": ["客服系统模拟", "沟通训练工具", "投诉处理演练", "客户关系管理"]
+  }
+}

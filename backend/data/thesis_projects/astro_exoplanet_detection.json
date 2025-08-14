@@ -1,0 +1,204 @@
+{
+  "id": "astro-exoplanet-detection",
+  "title": "基于深度学习的系外行星探测系统",
+  "type": "project",
+  "category": "天文学",
+  "difficulty": "advanced",
+  "duration": "12-16周",
+  "provider": "天文学院",
+  "description": "设计并实现一个基于深度学习的系外行星探测系统，通过分析天文观测数据自动识别系外行星信号",
+  "tags": ["Python", "TensorFlow", "Astropy", "Scikit-learn", "Matplotlib", "Lightkurve"],
+  "features": ["天文数据处理", "光变曲线分析", "深度学习模型", "行星信号检测", "可视化分析"],
+  "icon": "🌠",
+  "participants": 1089,
+  "rating": 4.9,
+  "hotness": 94,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 899,
+  "currentPrice": 699,
+  "environmentType": "hybrid",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "天文学院",
+    "type": "天文数据分析师认证"
+  },
+  "prerequisites": ["天体物理基础", "观测天文学", "Python编程", "机器学习基础", "统计学"],
+  "outcomes": [
+    "掌握天文数据处理技术",
+    "熟练使用深度学习检测行星",
+    "理解光变曲线分析方法",
+    "获得天文数据挖掘能力"
+  ],
+  "majorRelevance": {
+    "天文学": 98,
+    "天体物理学": 95,
+    "空间科学": 90,
+    "数据科学": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 280,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 80,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目旨在构建一个基于深度学习的系外行星探测系统，通过分析天文望远镜（如开普勒、TESS）获取的光变曲线数据，自动识别系外行星信号。项目包括天文数据获取与预处理、光变曲线分析、深度学习模型构建、行星信号检测与验证等环节。学生将使用Python及其科学计算库（如Astropy、Lightkurve、TensorFlow）进行开发，处理真实天文数据集，构建行星检测模型，并通过可视化工具展示检测结果。通过这个项目，学生将深入理解系外行星探测方法，掌握深度学习在天文观测中的应用技术，并获得天文数据分析与建模的实践经验。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "天文数据获取与预处理",
+      "description": "获取系外行星探测任务数据，进行数据清洗和预处理",
+      "duration": "3周",
+      "tasks": [
+        "获取开普勒/TESS数据",
+        "光变曲线数据清洗",
+        "数据标准化处理",
+        "探索性数据分析"
+      ],
+      "resources": [
+        "天文数据库指南",
+        "光变曲线分析方法",
+        "Python数据处理技术"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "光变曲线特征提取",
+      "description": "从光变曲线中提取行星信号特征",
+      "duration": "4周",
+      "tasks": [
+        "周期检测算法实现",
+        "凌星信号特征提取",
+        "噪声过滤与增强",
+        "特征工程优化"
+      ],
+      "resources": [
+        "凌星法探测原理",
+        "信号处理技术",
+        "特征工程方法"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "深度学习模型构建",
+      "description": "构建并训练深度学习模型检测行星信号",
+      "duration": "5周",
+      "tasks": [
+        "CNN模型设计",
+        "时序模型构建",
+        "模型训练与调优",
+        "集成学习实现"
+      ],
+      "resources": [
+        "深度学习框架",
+        "时序数据分析",
+        "模型优化技术"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "系统实现与验证",
+      "description": "实现完整的行星检测系统并进行验证",
+      "duration": "4周",
+      "tasks": [
+        "检测系统集成",
+        "结果可视化实现",
+        "模型性能评估",
+        "系统测试与优化"
+      ],
+      "resources": [
+        "Web开发基础",
+        "科学可视化技术",
+        "模型验证方法"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "光变曲线预处理",
+      "language": "python",
+      "code": "import lightkurve as lk\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# 下载开普勒数据\ntpf = lk.search_targetpixelfile(\"Kepler-90\").download()\n\n# 提取光变曲线\nlc = tpf.to_lightcurve(aperture_mask=tpf.pipeline_mask)\n\n# 数据预处理\nlc = lc.remove_nans().remove_outliers(sigma=5)\nlc = lc.flatten(window_length=401)\n\n# 周期图分析\nperiodogram = lc.to_periodogram(method=\"bls\", period=np.arange(0.5, 50, 0.01))\nbest_period = periodogram.period_at_max_power\n\n# 绘制结果\nplt.figure(figsize=(12, 8))\n\n# 原始光变曲线\nplt.subplot(2, 1, 1)\nplt.plot(lc.time, lc.flux, 'b.', alpha=0.5)\nplt.xlabel('时间 (BTJD)')\nplt.ylabel('相对流量')\nplt.title('原始光变曲线')\n\n# 周期图\nplt.subplot(2, 1, 2)\nplt.plot(periodogram.period, periodogram.power, 'k-')\nplt.axvline(best_period, color='r', linestyle='--')\nplt.xlabel('周期 (天)')\nplt.ylabel('BLS功率')\nplt.title('周期图分析')\nplt.tight_layout()\nplt.show()\n\nprint(f\"检测到的最佳周期: {best_period:.2f} 天\")",
+      "description": "使用Lightkurve处理开普勒光变曲线数据",
+      "difficulty": "medium",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "行星检测CNN模型",
+      "language": "python",
+      "code": "import tensorflow as tf\nfrom tensorflow.keras import layers, models\nimport numpy as np\n\n# 创建CNN模型\ndef create_planet_detection_model(input_shape):\n    model = models.Sequential([\n        layers.Input(shape=input_shape),\n        layers.Reshape((input_shape[0], input_shape[1], 1)),\n        \n        # 卷积层1\n        layers.Conv2D(32, (3, 3), activation='relu', padding='same'),\n        layers.MaxPooling2D((2, 2)),\n        layers.BatchNormalization(),\n        \n        # 卷积层2\n        layers.Conv2D(64, (3, 3), activation='relu', padding='same'),\n        layers.MaxPooling2D((2, 2)),\n        layers.BatchNormalization(),\n        \n        # 卷积层3\n        layers.Conv2D(128, (3, 3), activation='relu', padding='same'),\n        layers.GlobalMaxPooling2D(),\n        \n        # 全连接层\n        layers.Dense(256, activation='relu'),\n        layers.Dropout(0.5),\n        layers.Dense(128, activation='relu'),\n        layers.Dropout(0.3),\n        \n        # 输出层\n        layers.Dense(1, activation='sigmoid')\n    ])\n    \n    return model\n\n# 模型参数\ninput_shape = (100, 100)  # 光变曲线图像尺寸\nmodel = create_planet_detection_model(input_shape)\n\n# 编译模型\nmodel.compile(\n    optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),\n    loss='binary_crossentropy',\n    metrics=['accuracy', tf.keras.metrics.AUC()]\n)\n\n# 模型摘要\nmodel.summary()\n\n# 模拟训练数据\nX_train = np.random.rand(100, 100, 100)  # 100个样本\ny_train = np.random.randint(0, 2, 100)    # 二分类标签\n\n# 训练模型\nhistory = model.fit(\n    X_train, y_train,\n    epochs=10,\n    batch_size=16,\n    validation_split=0.2,\n    verbose=1\n)\n\n# 评估模型\nloss, accuracy, auc = model.evaluate(X_train, y_train)\nprint(f\"模型性能 - 损失: {loss:.4f}, 准确率: {accuracy:.4f}, AUC: {auc:.4f}\")",
+      "description": "使用CNN模型检测光变曲线中的行星信号",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "项目完整源码",
+      "type": "code",
+      "url": "https://github.com/example/exoplanet-detection",
+      "description": "包含数据处理、模型训练和系统实现的完整源码",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "天文数据集",
+      "type": "dataset",
+      "url": "https://data.example.com/astronomy",
+      "description": "开普勒和TESS任务的光变曲线数据集",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "行星验证工具",
+      "type": "tool",
+      "url": "https://tools.example.com/planet-validator",
+      "description": "交互式行星信号验证工具",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要哪些天文学基础？",
+      "answer": "需要掌握天体物理基础、观测天文学和系外行星探测方法的基本知识。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目完成后可以从事哪些工作？",
+      "answer": "可以从事天文数据分析师、系外行星研究员、空间科学研究工程师等职位。",
+      "category": "职业发展"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "天体物理研究员",
+      "avatar": "👨‍🔭",
+      "rating": 5,
+      "comment": "项目非常前沿！通过深度学习成功检测到传统方法遗漏的行星信号，已应用于实际研究中！",
+      "date": "2024-03-05",
+      "helpful": 56
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "天文计算环境",
+    "type": "hybrid",
+    "url": "https://dev.example.com/astronomy",
+    "embedUrl": "https://ide.example.com/astro-workspace",
+    "authRequired": true,
+    "features": ["Jupyter Notebook", "Python科学栈", "GPU支持", "天文数据接口"]
+  }
+}
