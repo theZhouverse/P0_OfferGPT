@@ -1,0 +1,186 @@
+{
+  "id": "fullstack-engineer",
+  "title": "全栈电商平台开发实战",
+  "type": "project",
+  "category": "全栈开发",
+  "difficulty": "advanced",
+  "duration": "10-12周",
+  "provider": "全栈技术学院",
+  "description": "从零构建完整的电商平台，涵盖前端React、后端Node.js、数据库设计、支付集成、部署运维等全栈技术",
+  "tags": ["React", "Node.js", "TypeScript", "MongoDB", "Redis", "Docker", "AWS"],
+  "features": ["用户系统", "商品管理", "订单处理", "支付集成", "数据分析"],
+  "icon": "🛒",
+  "participants": 3567,
+  "rating": 4.9,
+  "hotness": 96,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "hybrid",
+  "learningMode": "project",
+  "certification": {
+    "available": true,
+    "provider": "全栈技术学院",
+    "type": "全栈开发工程师认证"
+  },
+  "prerequisites": ["前端基础", "后端基础", "数据库基础", "Git版本控制"],
+  "outcomes": [
+    "掌握全栈开发技能",
+    "熟练使用现代开发工具",
+    "理解系统架构设计",
+    "具备项目管理能力",
+    "获得完整商业项目经验"
+  ],
+  "majorRelevance": {
+    "计算机科学": 98,
+    "软件工程": 98,
+    "电子商务": 95,
+    "信息技术": 92
+  },
+  "projectStatus": "active",
+  "estimatedHours": 150,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 85,
+    "analytical": 90
+  },
+  "detailedDescription": "这是一个完整的全栈电商平台开发项目，使用React构建现代化前端界面，Node.js开发高性能后端API，MongoDB存储业务数据。项目包含用户注册登录、商品展示、购物车、订单管理、支付集成、管理后台等完整功能。你将学习前后端分离架构、RESTful API设计、数据库建模、第三方服务集成、性能优化、安全防护等核心技术。项目还涵盖了Docker容器化、CI/CD自动化部署、云服务配置等DevOps实践。通过这个项目，你将获得完整的全栈开发经验，掌握从需求分析到产品上线的全流程技能。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "项目规划与设计",
+      "description": "需求分析、技术选型、系统架构设计",
+      "duration": "2周",
+      "tasks": [
+        "需求分析文档",
+        "技术架构设计",
+        "数据库建模",
+        "API接口设计"
+      ],
+      "resources": [
+        "全栈架构设计指南",
+        "电商系统需求分析",
+        "数据库设计规范"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "后端API开发",
+      "description": "使用Node.js开发完整的后端服务",
+      "duration": "4周",
+      "tasks": [
+        "用户认证系统",
+        "商品管理API",
+        "订单处理逻辑",
+        "支付接口集成"
+      ],
+      "resources": [
+        "Node.js实战教程",
+        "Express框架指南",
+        "MongoDB操作手册"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "前端界面开发",
+      "description": "使用React构建用户界面和管理后台",
+      "duration": "4周",
+      "tasks": [
+        "用户界面开发",
+        "管理后台构建",
+        "状态管理配置",
+        "响应式设计"
+      ],
+      "resources": [
+        "React实战指南",
+        "Redux状态管理",
+        "Ant Design组件库"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "系统集成与部署",
+      "description": "前后端集成、测试、部署上线",
+      "duration": "2周",
+      "tasks": [
+        "前后端联调",
+        "系统测试",
+        "Docker部署",
+        "云服务配置"
+      ],
+      "resources": [
+        "系统集成测试",
+        "Docker部署指南",
+        "AWS云服务教程"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "商品管理组件",
+      "language": "tsx",
+      "code": "import React, { useState, useEffect } from 'react';\nimport { Card, Button, Modal, Form, Input, InputNumber, Upload, message } from 'antd';\nimport { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';\nimport type { Product } from '@/types';\n\ninterface ProductManagerProps {\n  onProductChange?: () => void;\n}\n\nconst ProductManager: React.FC<ProductManagerProps> = ({ onProductChange }) => {\n  const [products, setProducts] = useState<Product[]>([]);\n  const [loading, setLoading] = useState(false);\n  const [modalVisible, setModalVisible] = useState(false);\n  const [editingProduct, setEditingProduct] = useState<Product | null>(null);\n  const [form] = Form.useForm();\n\n  useEffect(() => {\n    fetchProducts();\n  }, []);\n\n  const fetchProducts = async () => {\n    setLoading(true);\n    try {\n      const response = await fetch('/api/products');\n      const data = await response.json();\n      setProducts(data);\n    } catch (error) {\n      message.error('获取商品列表失败');\n    } finally {\n      setLoading(false);\n    }\n  };\n\n  const handleSubmit = async (values: any) => {\n    try {\n      const url = editingProduct ? `/api/products/${editingProduct.id}` : '/api/products';\n      const method = editingProduct ? 'PUT' : 'POST';\n      \n      const response = await fetch(url, {\n        method,\n        headers: {\n          'Content-Type': 'application/json',\n        },\n        body: JSON.stringify(values),\n      });\n\n      if (response.ok) {\n        message.success(editingProduct ? '更新成功' : '创建成功');\n        setModalVisible(false);\n        form.resetFields();\n        setEditingProduct(null);\n        fetchProducts();\n        onProductChange?.();\n      } else {\n        throw new Error('操作失败');\n      }\n    } catch (error) {\n      message.error('操作失败，请重试');\n    }\n  };\n\n  const handleEdit = (product: Product) => {\n    setEditingProduct(product);\n    form.setFieldsValue(product);\n    setModalVisible(true);\n  };\n\n  const handleDelete = async (id: string) => {\n    try {\n      const response = await fetch(`/api/products/${id}`, {\n        method: 'DELETE',\n      });\n\n      if (response.ok) {\n        message.success('删除成功');\n        fetchProducts();\n        onProductChange?.();\n      } else {\n        throw new Error('删除失败');\n      }\n    } catch (error) {\n      message.error('删除失败，请重试');\n    }\n  };\n\n  return (\n    <div className=\"product-manager\">\n      <div className=\"mb-4\">\n        <Button \n          type=\"primary\" \n          icon={<PlusOutlined />}\n          onClick={() => setModalVisible(true)}\n        >\n          添加商品\n        </Button>\n      </div>\n\n      <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4\">\n        {products.map((product) => (\n          <Card\n            key={product.id}\n            cover={<img alt={product.name} src={product.image} />}\n            actions={[\n              <EditOutlined onClick={() => handleEdit(product)} />,\n              <DeleteOutlined onClick={() => handleDelete(product.id)} />,\n            ]}\n          >\n            <Card.Meta\n              title={product.name}\n              description={\n                <div>\n                  <p>价格: ¥{product.price}</p>\n                  <p>库存: {product.stock}</p>\n                </div>\n              }\n            />\n          </Card>\n        ))}\n      </div>\n\n      <Modal\n        title={editingProduct ? '编辑商品' : '添加商品'}\n        open={modalVisible}\n        onCancel={() => {\n          setModalVisible(false);\n          form.resetFields();\n          setEditingProduct(null);\n        }}\n        footer={null}\n      >\n        <Form form={form} onFinish={handleSubmit} layout=\"vertical\">\n          <Form.Item\n            name=\"name\"\n            label=\"商品名称\"\n            rules={[{ required: true, message: '请输入商品名称' }]}\n          >\n            <Input />\n          </Form.Item>\n          \n          <Form.Item\n            name=\"price\"\n            label=\"价格\"\n            rules={[{ required: true, message: '请输入价格' }]}\n          >\n            <InputNumber min={0} precision={2} />\n          </Form.Item>\n          \n          <Form.Item\n            name=\"stock\"\n            label=\"库存\"\n            rules={[{ required: true, message: '请输入库存数量' }]}\n          >\n            <InputNumber min={0} />\n          </Form.Item>\n          \n          <Form.Item>\n            <Button type=\"primary\" htmlType=\"submit\">\n              {editingProduct ? '更新' : '创建'}\n            </Button>\n          </Form.Item>\n        </Form>\n      </Modal>\n    </div>\n  );\n};\n\nexport default ProductManager;",
+      "description": "React商品管理组件，包含增删改查功能",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "全栈电商项目源码",
+      "type": "code",
+      "url": "https://github.com/example/fullstack-ecommerce",
+      "description": "完整的全栈电商平台源码",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "全栈开发指南",
+      "type": "document",
+      "url": "https://docs.example.com/fullstack-guide",
+      "description": "全栈开发最佳实践指南",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么基础知识？",
+      "answer": "需要掌握前端和后端基础知识，了解数据库操作和基本的系统设计概念。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目完成后能达到什么水平？",
+      "answer": "能够独立开发完整的全栈应用，具备商业项目开发经验，达到中高级全栈工程师水平。",
+      "category": "学习成果"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "全栈开发者",
+      "avatar": "👨‍💻",
+      "rating": 5,
+      "comment": "项目非常完整，从前端到后端都有详细讲解，是很好的全栈学习项目。",
+      "date": "2024-01-18",
+      "helpful": 42
+    }
+  ],
+  "environment": {
+    "id": "env-fullstack",
+    "name": "全栈开发环境",
+    "type": "hybrid",
+    "url": "https://fullstack.example.com/dev-env",
+    "embedUrl": "https://gitpod.io/fullstack-workspace",
+    "authRequired": false,
+    "features": ["完整开发环境", "数据库支持", "实时预览", "部署工具"]
+  }
+}

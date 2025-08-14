@@ -1,0 +1,204 @@
+{
+  "id": "hardware-engineer",
+  "title": "数字电路设计与FPGA开发实战",
+  "type": "project",
+  "category": "硬件工程",
+  "difficulty": "advanced",
+  "duration": "12-14周",
+  "provider": "硬件设计学院",
+  "description": "使用Verilog/VHDL进行数字电路设计，涵盖FPGA开发、PCB设计、信号完整性分析、高速电路设计等硬件工程核心技术",
+  "tags": ["FPGA", "Verilog", "VHDL", "PCB设计", "信号完整性", "Altium Designer"],
+  "features": ["数字电路设计", "FPGA编程", "PCB布局", "信号分析", "硬件调试"],
+  "icon": "🔌",
+  "participants": 987,
+  "rating": 4.9,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "hybrid",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "硬件设计学院",
+    "type": "硬件工程师认证"
+  },
+  "prerequisites": ["数字电路基础", "模拟电路基础", "信号与系统", "电磁场理论"],
+  "outcomes": [
+    "掌握FPGA开发流程",
+    "熟练使用EDA工具",
+    "具备PCB设计能力",
+    "能够进行信号完整性分析",
+    "获得硬件调试经验"
+  ],
+  "majorRelevance": {
+    "电子工程": 100,
+    "通信工程": 95,
+    "计算机工程": 90,
+    "自动化": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 168,
+  "skillLevel": {
+    "technical": 98,
+    "creative": 85,
+    "analytical": 95
+  },
+  "detailedDescription": "这是一个综合性的硬件工程项目，涵盖从数字电路设计到PCB制造的完整硬件开发流程。项目以FPGA为核心，设计实现一个高性能数字信号处理系统，包含ADC/DAC接口、高速串行通信、DDR内存控制器等复杂模块。你将学习Verilog/VHDL硬件描述语言、FPGA开发工具链、时序约束、功耗分析、PCB多层板设计、高速信号完整性分析、EMC/EMI设计等关键技术。项目还包含硬件测试验证、生产工艺考虑、成本优化等工程实践内容。通过这个项目，你将具备硬件工程师的核心能力，能够独立完成复杂硬件系统的设计和实现。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "数字电路设计基础",
+      "description": "学习数字电路设计理论和工具",
+      "duration": "2周",
+      "tasks": [
+        "数字电路原理复习",
+        "Verilog/VHDL语法",
+        "FPGA架构理解",
+        "开发工具使用"
+      ],
+      "resources": [
+        "数字电路设计",
+        "Verilog编程指南",
+        "FPGA开发入门"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "FPGA基础模块设计",
+      "description": "设计基础的FPGA功能模块",
+      "duration": "3周",
+      "tasks": [
+        "组合逻辑设计",
+        "时序逻辑设计",
+        "状态机设计",
+        "仿真验证"
+      ],
+      "resources": [
+        "FPGA设计实战",
+        "ModelSim仿真",
+        "时序分析指南"
+      ],
+      "type": "fpga"
+    },
+    {
+      "id": "step-3",
+      "title": "高级FPGA系统设计",
+      "description": "设计复杂的FPGA系统",
+      "duration": "4周",
+      "tasks": [
+        "DSP模块设计",
+        "内存控制器",
+        "高速接口设计",
+        "系统集成"
+      ],
+      "resources": [
+        "高级FPGA设计",
+        "DSP算法实现",
+        "高速接口设计"
+      ],
+      "type": "advanced"
+    },
+    {
+      "id": "step-4",
+      "title": "PCB设计与布局",
+      "description": "设计多层PCB板",
+      "duration": "3周",
+      "tasks": [
+        "原理图设计",
+        "PCB布局布线",
+        "信号完整性分析",
+        "制造文件生成"
+      ],
+      "resources": [
+        "Altium Designer教程",
+        "PCB设计规范",
+        "信号完整性分析"
+      ],
+      "type": "pcb"
+    },
+    {
+      "id": "step-5",
+      "title": "硬件测试与验证",
+      "description": "进行硬件测试和系统验证",
+      "duration": "2周",
+      "tasks": [
+        "硬件调试",
+        "性能测试",
+        "EMC测试",
+        "可靠性验证"
+      ],
+      "resources": [
+        "硬件调试技术",
+        "测试仪器使用",
+        "EMC设计指南"
+      ],
+      "type": "testing"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "数字信号处理器FPGA实现",
+      "language": "verilog",
+      "code": "// 数字信号处理器顶层模块\n// 包含ADC接口、DSP处理核心、DAC接口、DDR控制器等\n\n`timescale 1ns / 1ps\n\nmodule digital_signal_processor (\n    // 时钟和复位\n    input  wire         clk_100m,        // 100MHz主时钟\n    input  wire         clk_200m,        // 200MHz DDR时钟\n    input  wire         rst_n,           // 复位信号\n    \n    // ADC接口\n    input  wire [15:0]  adc_data,        // ADC数据\n    input  wire         adc_clk,         // ADC时钟\n    input  wire         adc_valid,       // ADC数据有效\n    \n    // DAC接口\n    output wire [15:0]  dac_data,        // DAC数据\n    output wire         dac_clk,         // DAC时钟\n    output wire         dac_valid,       // DAC数据有效\n    \n    // DDR3接口\n    output wire [14:0]  ddr3_addr,       // DDR地址\n    output wire [2:0]   ddr3_ba,         // DDR Bank地址\n    output wire         ddr3_cas_n,      // 列地址选通\n    output wire [0:0]   ddr3_ck_n,       // 差分时钟负\n    output wire [0:0]   ddr3_ck_p,       // 差分时钟正\n    output wire [0:0]   ddr3_cke,        // 时钟使能\n    output wire         ddr3_ras_n,      // 行地址选通\n    output wire         ddr3_reset_n,    // DDR复位\n    output wire         ddr3_we_n,       // 写使能\n    inout  wire [31:0]  ddr3_dq,         // 数据总线\n    inout  wire [3:0]   ddr3_dqs_n,      // 数据选通负\n    inout  wire [3:0]   ddr3_dqs_p,      // 数据选通正\n    output wire [0:0]   ddr3_cs_n,       // 片选\n    output wire [3:0]   ddr3_dm,         // 数据掩码\n    output wire [0:0]   ddr3_odt,        // 片上终端\n    \n    // 控制接口\n    input  wire [31:0]  ctrl_reg,        // 控制寄存器\n    output wire [31:0]  status_reg,      // 状态寄存器\n    \n    // 高速串行接口\n    input  wire         rx_p,            // 接收差分正\n    input  wire         rx_n,            // 接收差分负\n    output wire         tx_p,            // 发送差分正\n    output wire         tx_n,            // 发送差分负\n    \n    // LED指示\n    output wire [7:0]   led              // LED指示灯\n);\n\n// 内部信号定义\nwire        pll_locked;\nwire        clk_dsp;           // DSP处理时钟\nwire        clk_ddr;           // DDR时钟\nwire        rst_sync;          // 同步复位\n\n// ADC数据缓冲\nwire [15:0] adc_data_buf;\nwire        adc_valid_buf;\nwire        adc_fifo_full;\nwire        adc_fifo_empty;\n\n// DSP处理信号\nwire [31:0] dsp_data_in;\nwire [31:0] dsp_data_out;\nwire        dsp_valid_in;\nwire        dsp_valid_out;\nwire        dsp_ready;\n\n// DAC数据缓冲\nwire [15:0] dac_data_buf;\nwire        dac_valid_buf;\nwire        dac_fifo_full;\nwire        dac_fifo_empty;\n\n// DDR控制信号\nwire [31:0] ddr_addr;\nwire [31:0] ddr_data_in;\nwire [31:0] ddr_data_out;\nwire        ddr_write_en;\nwire        ddr_read_en;\nwire        ddr_ready;\nwire        ddr_valid;\n\n// 高速串行接口信号\nwire [31:0] serdes_tx_data;\nwire [31:0] serdes_rx_data;\nwire        serdes_tx_valid;\nwire        serdes_rx_valid;\nwire        serdes_link_up;\n\n// 控制和状态信号\nwire        enable;\nwire [3:0]  mode_select;\nwire [15:0] gain_control;\nwire [31:0] debug_data;\n\n//=============================================================================\n// 时钟和复位管理\n//=============================================================================\n\n// PLL时钟生成\nclk_wiz_0 u_clk_wiz (\n    .clk_in1    (clk_100m),\n    .clk_out1   (clk_dsp),      // 150MHz DSP时钟\n    .clk_out2   (clk_ddr),      // 300MHz DDR时钟\n    .reset      (~rst_n),\n    .locked     (pll_locked)\n);\n\n// 复位同步器\nreset_sync u_reset_sync (\n    .clk        (clk_dsp),\n    .async_rst  (~rst_n | ~pll_locked),\n    .sync_rst   (rst_sync)\n);\n\n//=============================================================================\n// ADC接口模块\n//=============================================================================\n\nadc_interface u_adc_interface (\n    .clk            (clk_dsp),\n    .rst            (rst_sync),\n    \n    // ADC硬件接口\n    .adc_data       (adc_data),\n    .adc_clk        (adc_clk),\n    .adc_valid      (adc_valid),\n    \n    // 内部数据接口\n    .data_out       (adc_data_buf),\n    .valid_out      (adc_valid_buf),\n    .fifo_full      (adc_fifo_full),\n    .fifo_empty     (adc_fifo_empty),\n    \n    // 控制信号\n    .enable         (enable),\n    .gain           (gain_control)\n);\n\n//=============================================================================\n// DSP处理核心\n//=============================================================================\n\ndsp_core u_dsp_core (\n    .clk            (clk_dsp),\n    .rst            (rst_sync),\n    \n    // 输入数据接口\n    .data_in        ({16'h0, adc_data_buf}),\n    .valid_in       (adc_valid_buf & ~adc_fifo_empty),\n    .ready_in       (dsp_ready),\n    \n    // 输出数据接口\n    .data_out       (dsp_data_out),\n    .valid_out      (dsp_valid_out),\n    .ready_out      (~dac_fifo_full),\n    \n    // 控制信号\n    .mode           (mode_select),\n    .enable         (enable),\n    \n    // DDR接口\n    .ddr_addr       (ddr_addr),\n    .ddr_data_in    (ddr_data_out),\n    .ddr_data_out   (ddr_data_in),\n    .ddr_write_en   (ddr_write_en),\n    .ddr_read_en    (ddr_read_en),\n    .ddr_ready      (ddr_ready),\n    .ddr_valid      (ddr_valid),\n    \n    // 调试接口\n    .debug_data     (debug_data)\n);\n\n//=============================================================================\n// DAC接口模块\n//=============================================================================\n\ndac_interface u_dac_interface (\n    .clk            (clk_dsp),\n    .rst            (rst_sync),\n    \n    // 内部数据接口\n    .data_in        (dsp_data_out[15:0]),\n    .valid_in       (dsp_valid_out),\n    .fifo_full      (dac_fifo_full),\n    .fifo_empty     (dac_fifo_empty),\n    \n    // DAC硬件接口\n    .dac_data       (dac_data),\n    .dac_clk        (dac_clk),\n    .dac_valid      (dac_valid),\n    \n    // 控制信号\n    .enable         (enable)\n);\n\n//=============================================================================\n// DDR3控制器\n//=============================================================================\n\nmig_7series_0 u_ddr3_ctrl (\n    // 系统时钟和复位\n    .sys_clk_i      (clk_200m),\n    .sys_rst        (rst_sync),\n    \n    // DDR3物理接口\n    .ddr3_addr      (ddr3_addr),\n    .ddr3_ba        (ddr3_ba),\n    .ddr3_cas_n     (ddr3_cas_n),\n    .ddr3_ck_n      (ddr3_ck_n),\n    .ddr3_ck_p      (ddr3_ck_p),\n    .ddr3_cke       (ddr3_cke),\n    .ddr3_ras_n     (ddr3_ras_n),\n    .ddr3_reset_n   (ddr3_reset_n),\n    .ddr3_we_n      (ddr3_we_n),\n    .ddr3_dq        (ddr3_dq),\n    .ddr3_dqs_n     (ddr3_dqs_n),\n    .ddr3_dqs_p     (ddr3_dqs_p),\n    .ddr3_cs_n      (ddr3_cs_n),\n    .ddr3_dm        (ddr3_dm),\n    .ddr3_odt       (ddr3_odt),\n    \n    // 用户接口\n    .ui_clk         (clk_ddr),\n    .ui_clk_sync_rst(rst_ddr),\n    .init_calib_complete(ddr_ready),\n    \n    // 应用接口\n    .app_addr       ({ddr_addr[28:0], 3'b0}),\n    .app_cmd        (ddr_write_en ? 3'b000 : 3'b001),\n    .app_en         (ddr_write_en | ddr_read_en),\n    .app_wdf_data   ({8{ddr_data_in}}),\n    .app_wdf_end    (ddr_write_en),\n    .app_wdf_mask   (32'h0),\n    .app_wdf_wren   (ddr_write_en),\n    .app_rd_data    (ddr_data_out_wide),\n    .app_rd_data_end(),\n    .app_rd_data_valid(ddr_valid),\n    .app_rdy        (),\n    .app_wdf_rdy    ()\n);\n\n// DDR数据宽度转换\nwire [255:0] ddr_data_out_wide;\nassign ddr_data_out = ddr_data_out_wide[31:0];\n\n//=============================================================================\n// 高速串行接口\n//=============================================================================\n\nserdes_interface u_serdes (\n    .clk            (clk_dsp),\n    .rst            (rst_sync),\n    \n    // 物理接口\n    .rx_p           (rx_p),\n    .rx_n           (rx_n),\n    .tx_p           (tx_p),\n    .tx_n           (tx_n),\n    \n    // 数据接口\n    .tx_data        (serdes_tx_data),\n    .tx_valid       (serdes_tx_valid),\n    .rx_data        (serdes_rx_data),\n    .rx_valid       (serdes_rx_valid),\n    \n    // 状态信号\n    .link_up        (serdes_link_up)\n);\n\n//=============================================================================\n// 控制和状态寄存器\n//=============================================================================\n\n// 控制信号解析\nassign enable = ctrl_reg[0];\nassign mode_select = ctrl_reg[7:4];\nassign gain_control = ctrl_reg[23:8];\n\n// 状态寄存器组合\nassign status_reg = {\n    8'h0,                    // [31:24] 保留\n    serdes_link_up,          // [23] SerDes链路状态\n    ddr_ready,               // [22] DDR就绪状态\n    pll_locked,              // [21] PLL锁定状态\n    adc_fifo_full,           // [20] ADC FIFO满\n    adc_fifo_empty,          // [19] ADC FIFO空\n    dac_fifo_full,           // [18] DAC FIFO满\n    dac_fifo_empty,          // [17] DAC FIFO空\n    dsp_ready,               // [16] DSP就绪\n    debug_data[15:0]         // [15:0] 调试数据\n};\n\n//=============================================================================\n// LED指示\n//=============================================================================\n\n// LED状态指示\nassign led[0] = pll_locked;\nassign led[1] = ddr_ready;\nassign led[2] = serdes_link_up;\nassign led[3] = enable;\nassign led[4] = adc_valid_buf;\nassign led[5] = dsp_valid_out;\nassign led[6] = dac_valid;\nassign led[7] = ~rst_sync;\n\nendmodule\n\n//=============================================================================\n// 复位同步器模块\n//=============================================================================\n\nmodule reset_sync (\n    input  wire clk,\n    input  wire async_rst,\n    output reg  sync_rst\n);\n\nreg rst_sync_r1, rst_sync_r2;\n\nalways @(posedge clk or posedge async_rst) begin\n    if (async_rst) begin\n        rst_sync_r1 <= 1'b1;\n        rst_sync_r2 <= 1'b1;\n        sync_rst    <= 1'b1;\n    end else begin\n        rst_sync_r1 <= 1'b0;\n        rst_sync_r2 <= rst_sync_r1;\n        sync_rst    <= rst_sync_r2;\n    end\nend\n\nendmodule\n\n//=============================================================================\n// ADC接口模块\n//=============================================================================\n\nmodule adc_interface (\n    input  wire         clk,\n    input  wire         rst,\n    \n    // ADC硬件接口\n    input  wire [15:0]  adc_data,\n    input  wire         adc_clk,\n    input  wire         adc_valid,\n    \n    // 内部数据接口\n    output wire [15:0]  data_out,\n    output wire         valid_out,\n    output wire         fifo_full,\n    output wire         fifo_empty,\n    \n    // 控制信号\n    input  wire         enable,\n    input  wire [15:0]  gain\n);\n\n// ADC数据同步\nreg [15:0] adc_data_sync;\nreg        adc_valid_sync;\n\nalways @(posedge clk) begin\n    if (rst) begin\n        adc_data_sync  <= 16'h0;\n        adc_valid_sync <= 1'b0;\n    end else begin\n        adc_data_sync  <= adc_data;\n        adc_valid_sync <= adc_valid & enable;\n    end\nend\n\n// 增益控制\nwire [31:0] gained_data = adc_data_sync * gain;\nwire [15:0] clipped_data = (gained_data[31]) ? 16'h8000 : \n                          (gained_data[30:15] != 16'h0) ? 16'h7FFF : \n                          gained_data[15:0];\n\n// FIFO缓冲\nadc_fifo u_adc_fifo (\n    .clk        (clk),\n    .rst        (rst),\n    .din        (clipped_data),\n    .wr_en      (adc_valid_sync),\n    .rd_en      (valid_out & ~fifo_empty),\n    .dout       (data_out),\n    .full       (fifo_full),\n    .empty      (fifo_empty),\n    .valid      (valid_out)\n);\n\nendmodule\n\n//=============================================================================\n// DSP处理核心模块\n//=============================================================================\n\nmodule dsp_core (\n    input  wire         clk,\n    input  wire         rst,\n    \n    // 输入数据接口\n    input  wire [31:0]  data_in,\n    input  wire         valid_in,\n    output wire         ready_in,\n    \n    // 输出数据接口\n    output wire [31:0]  data_out,\n    output wire         valid_out,\n    input  wire         ready_out,\n    \n    // 控制信号\n    input  wire [3:0]   mode,\n    input  wire         enable,\n    \n    // DDR接口\n    output wire [31:0]  ddr_addr,\n    input  wire [31:0]  ddr_data_in,\n    output wire [31:0]  ddr_data_out,\n    output wire         ddr_write_en,\n    output wire         ddr_read_en,\n    input  wire         ddr_ready,\n    input  wire         ddr_valid,\n    \n    // 调试接口\n    output wire [31:0]  debug_data\n);\n\n// DSP处理管道\nreg [31:0] stage1_data, stage2_data, stage3_data;\nreg        stage1_valid, stage2_valid, stage3_valid;\n\n// FIR滤波器系数\nparameter [15:0] FIR_COEFF [0:7] = '{\n    16'h0100, 16'h0200, 16'h0400, 16'h0800,\n    16'h0800, 16'h0400, 16'h0200, 16'h0100\n};\n\n// FIR滤波器实现\nreg [15:0] fir_delay [0:7];\nwire [31:0] fir_sum;\n\ngenvar i;\ngenerate\n    for (i = 0; i < 8; i = i + 1) begin : fir_mult\n        wire [31:0] mult_result = fir_delay[i] * FIR_COEFF[i];\n    end\nendgenerate\n\nassign fir_sum = fir_mult[0].mult_result + fir_mult[1].mult_result +\n                fir_mult[2].mult_result + fir_mult[3].mult_result +\n                fir_mult[4].mult_result + fir_mult[5].mult_result +\n                fir_mult[6].mult_result + fir_mult[7].mult_result;\n\n// DSP处理流水线\nalways @(posedge clk) begin\n    if (rst) begin\n        stage1_data  <= 32'h0;\n        stage2_data  <= 32'h0;\n        stage3_data  <= 32'h0;\n        stage1_valid <= 1'b0;\n        stage2_valid <= 1'b0;\n        stage3_valid <= 1'b0;\n        \n        for (int j = 0; j < 8; j++) begin\n            fir_delay[j] <= 16'h0;\n        end\n    end else if (enable) begin\n        // 第一级：数据输入和延迟线更新\n        if (valid_in && ready_in) begin\n            stage1_data <= data_in;\n            stage1_valid <= 1'b1;\n            \n            // 更新FIR延迟线\n            for (int j = 7; j > 0; j--) begin\n                fir_delay[j] <= fir_delay[j-1];\n            end\n            fir_delay[0] <= data_in[15:0];\n        end else begin\n            stage1_valid <= 1'b0;\n        end\n        \n        // 第二级：FIR滤波\n        stage2_data <= fir_sum;\n        stage2_valid <= stage1_valid;\n        \n        // 第三级：输出处理\n        case (mode)\n            4'h0: stage3_data <= stage2_data;                    // 直通\n            4'h1: stage3_data <= stage2_data >> 8;               // FIR滤波\n            4'h2: stage3_data <= stage2_data + stage1_data;      // 累加\n            4'h3: stage3_data <= stage2_data ^ stage1_data;      // 异或\n            default: stage3_data <= stage2_data;\n        endcase\n        stage3_valid <= stage2_valid;\n    end\nend\n\n// 输出信号\nassign data_out = stage3_data;\nassign valid_out = stage3_valid & enable;\nassign ready_in = enable & ready_out;\n\n// DDR接口（简化实现）\nassign ddr_addr = 32'h0;\nassign ddr_data_out = 32'h0;\nassign ddr_write_en = 1'b0;\nassign ddr_read_en = 1'b0;\n\n// 调试数据\nassign debug_data = {stage3_valid, stage2_valid, stage1_valid, 1'b0, \n                    mode, stage3_data[23:0]};\n\nendmodule\n\n//=============================================================================\n// DAC接口模块\n//=============================================================================\n\nmodule dac_interface (\n    input  wire         clk,\n    input  wire         rst,\n    \n    // 内部数据接口\n    input  wire [15:0]  data_in,\n    input  wire         valid_in,\n    output wire         fifo_full,\n    output wire         fifo_empty,\n    \n    // DAC硬件接口\n    output wire [15:0]  dac_data,\n    output wire         dac_clk,\n    output wire         dac_valid,\n    \n    // 控制信号\n    input  wire         enable\n);\n\n// DAC时钟生成\nreg [3:0] clk_div;\nalways @(posedge clk) begin\n    if (rst)\n        clk_div <= 4'h0;\n    else\n        clk_div <= clk_div + 1;\nend\n\nassign dac_clk = clk_div[3];  // 分频后的DAC时钟\n\n// FIFO缓冲\ndac_fifo u_dac_fifo (\n    .clk        (clk),\n    .rst        (rst),\n    .din        (data_in),\n    .wr_en      (valid_in & enable),\n    .rd_en      (dac_clk & ~fifo_empty & enable),\n    .dout       (dac_data),\n    .full       (fifo_full),\n    .empty      (fifo_empty),\n    .valid      (dac_valid)\n);\n\nendmodule\n\n//=============================================================================\n// 高速串行接口模块\n//=============================================================================\n\nmodule serdes_interface (\n    input  wire         clk,\n    input  wire         rst,\n    \n    // 物理接口\n    input  wire         rx_p,\n    input  wire         rx_n,\n    output wire         tx_p,\n    output wire         tx_n,\n    \n    // 数据接口\n    input  wire [31:0]  tx_data,\n    input  wire         tx_valid,\n    output wire [31:0]  rx_data,\n    output wire         rx_valid,\n    \n    // 状态信号\n    output wire         link_up\n);\n\n// 简化的SerDes实现\n// 实际项目中需要使用专用的SerDes IP核\n\nreg [31:0] tx_shift_reg;\nreg [31:0] rx_shift_reg;\nreg [5:0]  bit_counter;\nreg        tx_active;\nreg        rx_active;\n\n// 发送逻辑\nalways @(posedge clk) begin\n    if (rst) begin\n        tx_shift_reg <= 32'h0;\n        bit_counter <= 6'h0;\n        tx_active <= 1'b0;\n    end else begin\n        if (tx_valid && !tx_active) begin\n            tx_shift_reg <= tx_data;\n            bit_counter <= 6'h20;  // 32位\n            tx_active <= 1'b1;\n        end else if (tx_active) begin\n            tx_shift_reg <= {tx_shift_reg[30:0], 1'b0};\n            bit_counter <= bit_counter - 1;\n            if (bit_counter == 1)\n                tx_active <= 1'b0;\n        end\n    end\nend\n\n// 差分输出\nassign tx_p = tx_active ? tx_shift_reg[31] : 1'b0;\nassign tx_n = tx_active ? ~tx_shift_reg[31] : 1'b1;\n\n// 接收逻辑（简化）\nassign rx_data = rx_shift_reg;\nassign rx_valid = rx_active;\nassign link_up = 1'b1;  // 简化为始终链路正常\n\nendmodule",
+      "description": "基于FPGA的数字信号处理器设计，包含ADC/DAC接口、DSP处理核心、DDR控制器、高速串行接口等模块",
+      "difficulty": "advanced",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "FPGA开发板套件",
+      "type": "hardware",
+      "url": "https://fpga.example.com/devkit",
+      "description": "包含Xilinx/Altera FPGA开发板、调试器、示例代码",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "EDA工具许可",
+      "type": "software",
+      "url": "https://eda.example.com/license",
+      "description": "Vivado、Quartus、Altium Designer等专业EDA工具",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么硬件基础？",
+      "answer": "需要扎实的数字电路、模拟电路基础，了解信号与系统、电磁场理论等相关知识。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目完成后能达到什么水平？",
+      "answer": "能够独立完成复杂硬件系统的设计，具备FPGA开发、PCB设计、信号完整性分析等核心技能。",
+      "category": "学习成果"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "硬件工程师",
+      "avatar": "👨‍🔧",
+      "rating": 5,
+      "comment": "项目内容很全面，从FPGA设计到PCB制作都有涉及，特别是信号完整性分析部分很实用。",
+      "date": "2024-02-01",
+      "helpful": 41
+    }
+  ],
+  "environment": {
+    "id": "env-hardware",
+    "name": "硬件设计环境",
+    "type": "hybrid",
+    "url": "https://hardware.example.com/lab",
+    "embedUrl": "https://simulator.example.com/fpga",
+    "authRequired": true,
+    "features": ["Vivado", "Quartus", "Altium Designer", "ModelSim", "示波器", "逻辑分析仪"]
+  }
+}

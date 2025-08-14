@@ -1,0 +1,186 @@
+{
+  "id": "bigdata-engineer",
+  "title": "大数据处理与分析平台实战",
+  "type": "project",
+  "category": "大数据开发",
+  "difficulty": "advanced",
+  "duration": "10-12周",
+  "provider": "大数据技术学院",
+  "description": "基于Hadoop、Spark构建大数据处理平台，涵盖数据采集、存储、处理、分析、可视化等完整流程",
+  "tags": ["Hadoop", "Spark", "Kafka", "HBase", "Hive", "Python", "Scala"],
+  "features": ["数据采集", "分布式存储", "实时处理", "数据分析", "可视化展示"],
+  "icon": "📊",
+  "participants": 1876,
+  "rating": 4.6,
+  "hotness": 84,
+  "isNew": false,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "hybrid",
+  "learningMode": "project",
+  "certification": {
+    "available": true,
+    "provider": "大数据技术学院",
+    "type": "大数据工程师认证"
+  },
+  "prerequisites": ["编程基础", "数据库基础", "Linux基础", "统计学基础"],
+  "outcomes": [
+    "掌握大数据技术栈",
+    "熟练使用Hadoop和Spark",
+    "理解分布式系统架构",
+    "具备数据处理和分析能力",
+    "获得完整大数据项目经验"
+  ],
+  "majorRelevance": {
+    "计算机科学": 95,
+    "数据科学": 98,
+    "统计学": 90,
+    "信息技术": 92
+  },
+  "projectStatus": "active",
+  "estimatedHours": 144,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 75,
+    "analytical": 95
+  },
+  "detailedDescription": "这是一个大数据处理与分析平台实战项目，使用Hadoop生态系统构建完整的大数据解决方案。项目包含数据采集系统、分布式存储、批处理和流处理、数据仓库、机器学习、可视化展示等完整流程。你将学习HDFS分布式文件系统、MapReduce编程模型、Spark计算引擎、Kafka消息队列、HBase NoSQL数据库、Hive数据仓库等核心技术。项目还涵盖了集群部署、性能调优、监控告警、数据治理等运维实践。通过这个项目，你将获得完整的大数据开发经验，掌握从数据采集到价值挖掘的全流程技能。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "大数据基础架构",
+      "description": "学习大数据概念和Hadoop生态系统",
+      "duration": "2周",
+      "tasks": [
+        "大数据概念理解",
+        "Hadoop集群搭建",
+        "HDFS文件系统",
+        "YARN资源管理"
+      ],
+      "resources": [
+        "大数据技术原理",
+        "Hadoop权威指南",
+        "分布式系统概念"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "数据处理引擎",
+      "description": "学习Spark和MapReduce数据处理",
+      "duration": "4周",
+      "tasks": [
+        "MapReduce编程",
+        "Spark Core开发",
+        "Spark SQL使用",
+        "Spark Streaming实时处理"
+      ],
+      "resources": [
+        "Spark实战指南",
+        "MapReduce设计模式",
+        "流处理系统设计"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "数据存储与管理",
+      "description": "实现数据仓库和NoSQL存储方案",
+      "duration": "3周",
+      "tasks": [
+        "Hive数据仓库",
+        "HBase NoSQL数据库",
+        "Kafka消息队列",
+        "数据治理策略"
+      ],
+      "resources": [
+        "Hive编程指南",
+        "HBase权威指南",
+        "Kafka实战"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "数据分析与可视化",
+      "description": "实现数据分析和可视化展示",
+      "duration": "3周",
+      "tasks": [
+        "数据挖掘算法",
+        "机器学习集成",
+        "可视化仪表板",
+        "性能优化调优"
+      ],
+      "resources": [
+        "大数据分析实战",
+        "机器学习与大数据",
+        "数据可视化指南"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "Spark数据处理任务",
+      "language": "scala",
+      "code": "import org.apache.spark.sql.SparkSession\n\nobject BigDataAnalysis {\n  def main(args: Array[String]): Unit = {\n    val spark = SparkSession.builder()\n      .appName(\"BigDataAnalysis\")\n      .getOrCreate()\n    \n    val df = spark.read.csv(\"data.csv\")\n    df.show()\n    spark.stop()\n  }\n}",
+      "description": "基于Spark的大数据分析处理任务实现",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "大数据平台源码",
+      "type": "code",
+      "url": "https://github.com/example/bigdata-platform",
+      "description": "完整的大数据处理平台源码",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "Hadoop集群配置",
+      "type": "environment",
+      "url": "https://cluster.example.com/hadoop-setup",
+      "description": "Hadoop集群部署和配置指南",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么基础知识？",
+      "answer": "需要编程基础（Java/Scala/Python）、数据库基础、Linux操作系统基础。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目涉及哪些大数据技术？",
+      "answer": "主要涉及Hadoop、Spark、Kafka、HBase、Hive等核心大数据技术栈。",
+      "category": "技术栈"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "大数据工程师",
+      "avatar": "👨‍💻",
+      "rating": 5,
+      "comment": "项目很全面，涵盖了大数据开发的核心技术，实战性很强。",
+      "date": "2024-01-21",
+      "helpful": 31
+    }
+  ],
+  "environment": {
+    "id": "env-bigdata",
+    "name": "大数据开发环境",
+    "type": "hybrid",
+    "url": "https://bigdata.example.com/dev-env",
+    "embedUrl": "https://zeppelin.example.com/notebook",
+    "authRequired": false,
+    "features": ["Hadoop集群", "Spark环境", "Jupyter Notebook", "数据可视化"]
+  }
+}

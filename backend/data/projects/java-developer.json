@@ -1,0 +1,186 @@
+{
+  "id": "java-developer",
+  "title": "企业级Java微服务架构实战",
+  "type": "project",
+  "category": "Java开发",
+  "difficulty": "advanced",
+  "duration": "8-10周",
+  "provider": "Java技术学院",
+  "description": "基于Spring Boot和Spring Cloud构建企业级微服务架构，涵盖分布式系统设计、服务治理、数据一致性等核心技术",
+  "tags": ["Java", "Spring Boot", "Spring Cloud", "微服务", "Redis", "MySQL", "Docker"],
+  "features": ["微服务架构", "分布式事务", "服务注册发现", "API网关", "配置中心"],
+  "icon": "☕",
+  "participants": 3245,
+  "rating": 4.7,
+  "hotness": 88,
+  "isNew": false,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "hybrid",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "Java技术学院",
+    "type": "Java高级开发工程师认证"
+  },
+  "prerequisites": ["Java基础", "Spring框架", "数据库基础", "Linux基础"],
+  "outcomes": [
+    "掌握微服务架构设计",
+    "熟练使用Spring Cloud生态",
+    "理解分布式系统原理",
+    "具备企业级项目开发能力",
+    "获得完整微服务项目经验"
+  ],
+  "majorRelevance": {
+    "计算机科学": 95,
+    "软件工程": 98,
+    "信息技术": 92,
+    "电子商务": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 128,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 75,
+    "analytical": 90
+  },
+  "detailedDescription": "这是一个企业级Java微服务架构实战项目，使用Spring Boot和Spring Cloud构建完整的分布式系统。项目包含用户服务、订单服务、支付服务、库存服务等多个微服务模块，涵盖服务注册与发现、配置中心、API网关、熔断器、分布式事务等核心技术。你将学习微服务拆分策略、服务间通信、数据一致性保证、系统监控等关键技能。项目还包括Docker容器化部署、CI/CD流水线、性能优化等实用技术。通过这个项目，你将获得完整的企业级Java开发经验。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "微服务架构设计",
+      "description": "学习微服务架构原理，设计系统整体架构",
+      "duration": "2周",
+      "tasks": [
+        "微服务拆分策略",
+        "服务边界定义",
+        "数据库设计",
+        "API接口设计"
+      ],
+      "resources": [
+        "微服务架构指南",
+        "Spring Cloud官方文档",
+        "分布式系统设计"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "核心服务开发",
+      "description": "使用Spring Boot开发各个微服务模块",
+      "duration": "4周",
+      "tasks": [
+        "用户服务开发",
+        "订单服务开发",
+        "支付服务开发",
+        "库存服务开发"
+      ],
+      "resources": [
+        "Spring Boot实战",
+        "MyBatis Plus文档",
+        "Redis使用指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "服务治理实现",
+      "description": "集成Spring Cloud组件实现服务治理",
+      "duration": "2周",
+      "tasks": [
+        "Eureka服务注册",
+        "Gateway网关配置",
+        "Config配置中心",
+        "Hystrix熔断器"
+      ],
+      "resources": [
+        "Spring Cloud教程",
+        "服务治理最佳实践",
+        "微服务监控方案"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "部署与优化",
+      "description": "容器化部署和系统性能优化",
+      "duration": "2周",
+      "tasks": [
+        "Docker容器化",
+        "Kubernetes部署",
+        "性能监控",
+        "系统优化"
+      ],
+      "resources": [
+        "Docker实战指南",
+        "Kubernetes教程",
+        "Java性能调优"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "用户服务实现",
+      "language": "java",
+      "code": "@RestController\n@RequestMapping(\"/api/users\")\npublic class UserController {\n    \n    @Autowired\n    private UserService userService;\n    \n    @GetMapping(\"/{id}\")\n    public ResponseEntity<User> getUser(@PathVariable Long id) {\n        User user = userService.findById(id);\n        return ResponseEntity.ok(user);\n    }\n    \n    @PostMapping\n    public ResponseEntity<User> createUser(@RequestBody @Valid UserDTO userDTO) {\n        User user = userService.create(userDTO);\n        return ResponseEntity.status(HttpStatus.CREATED).body(user);\n    }\n    \n    @PutMapping(\"/{id}\")\n    public ResponseEntity<User> updateUser(@PathVariable Long id, @RequestBody @Valid UserDTO userDTO) {\n        User user = userService.update(id, userDTO);\n        return ResponseEntity.ok(user);\n    }\n    \n    @DeleteMapping(\"/{id}\")\n    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {\n        userService.delete(id);\n        return ResponseEntity.noContent().build();\n    }\n}",
+      "description": "基于Spring Boot的用户服务RESTful API实现",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "Java微服务项目源码",
+      "type": "code",
+      "url": "https://github.com/example/java-microservices",
+      "description": "完整的Java微服务架构项目源码",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "Spring Cloud实战指南",
+      "type": "document",
+      "url": "https://docs.example.com/spring-cloud-guide",
+      "description": "Spring Cloud微服务开发实战指南",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么基础知识？",
+      "answer": "需要扎实的Java基础、Spring框架经验，以及基本的数据库和Linux操作能力。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目适合什么水平的开发者？",
+      "answer": "适合有1-3年Java开发经验，希望向架构师方向发展的开发者。",
+      "category": "适用人群"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "Java架构师",
+      "avatar": "👨‍💻",
+      "rating": 5,
+      "comment": "项目设计很完整，涵盖了企业级开发的核心技术，对提升架构能力很有帮助。",
+      "date": "2024-01-15",
+      "helpful": 32
+    }
+  ],
+  "environment": {
+    "id": "env-java",
+    "name": "Java开发环境",
+    "type": "hybrid",
+    "url": "https://java.example.com/dev-env",
+    "embedUrl": "https://ide.example.com/java-workspace",
+    "authRequired": false,
+    "features": ["IntelliJ IDEA", "Maven构建", "Docker支持", "数据库连接"]
+  }
+}

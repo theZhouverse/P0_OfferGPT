@@ -1,0 +1,164 @@
+{
+  "id": "interior-designer",
+  "title": "室内设计师全栈实战项目",
+  "type": "project",
+  "category": "工业与空间设计",
+  "difficulty": "intermediate",
+  "duration": "12-14周",
+  "provider": "空间设计学院",
+  "description": "全面掌握室内设计核心技能，包含空间规划、材料选择、灯光设计、家具配置等室内设计全流程能力",
+  "tags": ["空间规划", "材料选择", "灯光设计", "家具配置", "色彩搭配", "施工图绘制"],
+  "features": ["空间布局", "风格定位", "材质搭配", "照明设计", "预算控制"],
+  "icon": "🏠",
+  "participants": 543,
+  "rating": 4.8,
+  "hotness": 89,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "design",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "空间设计学院",
+    "type": "室内设计师专业认证"
+  },
+  "prerequisites": ["空间感知能力", "美学基础", "制图能力", "材料知识"],
+  "outcomes": [
+    "掌握空间设计原理",
+    "具备方案设计能力",
+    "熟练材料搭配技巧",
+    "能够进行施工管理",
+    "具备项目管理能力"
+  ],
+  "majorRelevance": {
+    "室内设计": 100,
+    "建筑学": 90,
+    "环境艺术设计": 95,
+    "装饰艺术设计": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 168,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 90,
+    "analytical": 80
+  },
+  "detailedDescription": "这是一个全面的室内设计实战项目，以为一个完整的住宅空间进行室内设计为核心，涵盖需求分析、概念设计、方案深化、施工图绘制、材料选择、施工管理等室内设计的全流程工作。项目包含真实的设计场景，你将学习如何与客户沟通、分析空间需求、制定设计方案、控制项目预算、管理施工进度等关键技能。通过这个项目，你将具备专业室内设计师的全面能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "项目调研与需求分析",
+      "description": "深入了解客户需求和空间条件",
+      "duration": "2-3周",
+      "tasks": [
+        "客户需求调研",
+        "现场勘测",
+        "功能需求分析",
+        "预算范围确定"
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "概念设计与方案制定",
+      "description": "制定设计概念和初步方案",
+      "duration": "3-4周",
+      "tasks": [
+        "设计概念确定",
+        "空间布局规划",
+        "风格定位",
+        "色彩方案设计"
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "方案深化与材料选择",
+      "description": "深化设计方案并选择材料",
+      "duration": "3-4周",
+      "tasks": [
+        "详细设计方案",
+        "材料选择搭配",
+        "家具配置",
+        "灯光设计"
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "施工图绘制与预算",
+      "description": "绘制施工图纸并制定预算",
+      "duration": "2-3周",
+      "tasks": [
+        "平面布置图",
+        "立面设计图",
+        "节点详图",
+        "工程预算"
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "施工管理与项目交付",
+      "description": "管理施工过程并完成项目交付",
+      "duration": "2-3周",
+      "tasks": [
+        "施工进度管理",
+        "质量控制",
+        "软装搭配",
+        "项目验收"
+      ]
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "室内设计项目管理系统",
+      "language": "python",
+      "code": "# 室内设计项目管理系统\nimport json\nfrom datetime import datetime, timedelta\nfrom typing import Dict, List, Optional, Tuple\nfrom enum import Enum\nimport uuid\nimport math\n\nclass RoomType(Enum):\n    LIVING_ROOM = 'living_room'\n    BEDROOM = 'bedroom'\n    KITCHEN = 'kitchen'\n    BATHROOM = 'bathroom'\n    DINING_ROOM = 'dining_room'\n    STUDY = 'study'\n    BALCONY = 'balcony'\n\nclass DesignStyle(Enum):\n    MODERN = 'modern'\n    SCANDINAVIAN = 'scandinavian'\n    INDUSTRIAL = 'industrial'\n    TRADITIONAL = 'traditional'\n    MINIMALIST = 'minimalist'\n    BOHEMIAN = 'bohemian'\n\nclass ProjectPhase(Enum):\n    CONSULTATION = 'consultation'\n    CONCEPT = 'concept'\n    DESIGN_DEVELOPMENT = 'design_development'\n    CONSTRUCTION_DOCUMENTS = 'construction_documents'\n    CONSTRUCTION = 'construction'\n    COMPLETION = 'completion'\n\nclass MaterialCategory(Enum):\n    FLOORING = 'flooring'\n    WALL_COVERING = 'wall_covering'\n    CEILING = 'ceiling'\n    FURNITURE = 'furniture'\n    LIGHTING = 'lighting'\n    TEXTILES = 'textiles'\n    ACCESSORIES = 'accessories'\n\nclass Room:\n    \"\"\"房间类\"\"\"\n    \n    def __init__(self, room_id: str, name: str, room_type: RoomType, \n                 length: float, width: float, height: float = 2.8):\n        self.id = room_id\n        self.name = name\n        self.type = room_type\n        self.dimensions = {\n            'length': length,\n            'width': width,\n            'height': height\n        }\n        self.area = length * width\n        self.volume = length * width * height\n        self.windows = []\n        self.doors = []\n        self.electrical_points = []\n        self.plumbing_points = []\n        self.furniture_layout = []\n        self.materials = {}\n        self.lighting_plan = []\n        self.budget_allocation = 0\n\n    def add_window(self, width: float, height: float, position: str):\n        \"\"\"添加窗户\"\"\"\n        window = {\n            'id': str(uuid.uuid4()),\n            'width': width,\n            'height': height,\n            'position': position,\n            'area': width * height\n        }\n        self.windows.append(window)\n        print(f'窗户已添加到 {self.name}: {width}x{height}m')\n\n    def add_furniture(self, furniture_type: str, dimensions: Dict, position: Dict):\n        \"\"\"添加家具\"\"\"\n        furniture = {\n            'id': str(uuid.uuid4()),\n            'type': furniture_type,\n            'dimensions': dimensions,\n            'position': position,\n            'area': dimensions.get('length', 0) * dimensions.get('width', 0)\n        }\n        self.furniture_layout.append(furniture)\n        print(f'家具已添加到 {self.name}: {furniture_type}')\n\n    def calculate_natural_light_factor(self) -> float:\n        \"\"\"计算自然采光系数\"\"\"\n        total_window_area = sum(w['area'] for w in self.windows)\n        return total_window_area / self.area if self.area > 0 else 0\n\n    def calculate_furniture_density(self) -> float:\n        \"\"\"计算家具密度\"\"\"\n        total_furniture_area = sum(f['area'] for f in self.furniture_layout)\n        return total_furniture_area / self.area if self.area > 0 else 0\n\n    def set_material(self, category: MaterialCategory, material_info: Dict):\n        \"\"\"设置材料\"\"\"\n        self.materials[category.value] = material_info\n        print(f'{self.name} {category.value} 材料已设置: {material_info.get(\"name\", \"未知\")}')\n\nclass DesignProject:\n    \"\"\"室内设计项目\"\"\"\n    \n    def __init__(self, project_id: str, name: str, client_name: str, \n                 total_area: float, budget: float):\n        self.id = project_id\n        self.name = name\n        self.client_name = client_name\n        self.total_area = total_area\n        self.budget = budget\n        self.style = None\n        self.phase = ProjectPhase.CONSULTATION\n        self.created_at = datetime.now()\n        self.deadline = None\n        self.rooms = {}\n        self.requirements = {}\n        self.design_concepts = []\n        self.material_palette = {}\n        self.color_scheme = {}\n        self.lighting_design = {}\n        self.cost_breakdown = {}\n        self.timeline = {}\n        self.progress_log = []\n\n    def add_room(self, room: Room):\n        \"\"\"添加房间\"\"\"\n        self.rooms[room.id] = room\n        print(f'房间已添加到项目: {room.name} ({room.area:.1f}㎡)')\n\n    def set_design_style(self, style: DesignStyle):\n        \"\"\"设置设计风格\"\"\"\n        self.style = style\n        print(f'设计风格已设置: {style.value}')\n\n    def add_requirement(self, category: str, details: Dict):\n        \"\"\"添加需求\"\"\"\n        self.requirements[category] = details\n        print(f'需求已添加: {category}')\n\n    def create_design_concept(self, concept_name: str, description: str, \n                            key_features: List[str]):\n        \"\"\"创建设计概念\"\"\"\n        concept = {\n            'id': str(uuid.uuid4()),\n            'name': concept_name,\n            'description': description,\n            'key_features': key_features,\n            'created_at': datetime.now().isoformat(),\n            'mood_board': [],\n            'selected': False\n        }\n        self.design_concepts.append(concept)\n        print(f'设计概念已创建: {concept_name}')\n        return concept['id']\n\n    def select_concept(self, concept_id: str):\n        \"\"\"选择设计概念\"\"\"\n        for concept in self.design_concepts:\n            concept['selected'] = concept['id'] == concept_id\n        print(f'设计概念已选择: {concept_id}')\n\n    def update_phase(self, new_phase: ProjectPhase):\n        \"\"\"更新项目阶段\"\"\"\n        old_phase = self.phase\n        self.phase = new_phase\n        self.progress_log.append({\n            'phase': new_phase.value,\n            'timestamp': datetime.now().isoformat(),\n            'notes': f'从 {old_phase.value} 进入 {new_phase.value}'\n        })\n        print(f'项目阶段更新: {old_phase.value} -> {new_phase.value}')\n\n    def calculate_total_room_area(self) -> float:\n        \"\"\"计算总房间面积\"\"\"\n        return sum(room.area for room in self.rooms.values())\n\n    def generate_space_analysis(self) -> Dict:\n        \"\"\"生成空间分析报告\"\"\"\n        analysis = {\n            'total_rooms': len(self.rooms),\n            'total_area': self.calculate_total_room_area(),\n            'room_distribution': {},\n            'space_efficiency': {},\n            'lighting_analysis': {},\n            'circulation_analysis': {}\n        }\n        \n        # 房间分布分析\n        for room in self.rooms.values():\n            room_type = room.type.value\n            if room_type not in analysis['room_distribution']:\n                analysis['room_distribution'][room_type] = {\n                    'count': 0,\n                    'total_area': 0,\n                    'avg_area': 0\n                }\n            \n            analysis['room_distribution'][room_type]['count'] += 1\n            analysis['room_distribution'][room_type]['total_area'] += room.area\n        \n        # 计算平均面积\n        for room_type_data in analysis['room_distribution'].values():\n            if room_type_data['count'] > 0:\n                room_type_data['avg_area'] = room_type_data['total_area'] / room_type_data['count']\n        \n        # 空间效率分析\n        for room in self.rooms.values():\n            furniture_density = room.calculate_furniture_density()\n            light_factor = room.calculate_natural_light_factor()\n            \n            analysis['space_efficiency'][room.name] = {\n                'furniture_density': round(furniture_density, 2),\n                'natural_light_factor': round(light_factor, 2),\n                'space_utilization': 'optimal' if 0.3 <= furniture_density <= 0.6 else 'needs_adjustment'\n            }\n        \n        return analysis\n\nclass MaterialLibrary:\n    \"\"\"材料库\"\"\"\n    \n    def __init__(self):\n        self.materials = {}\n        self.suppliers = {}\n        self.price_database = {}\n\n    def add_material(self, material_id: str, name: str, category: MaterialCategory,\n                    properties: Dict, price_per_unit: float, unit: str):\n        \"\"\"添加材料\"\"\"\n        material = {\n            'id': material_id,\n            'name': name,\n            'category': category.value,\n            'properties': properties,\n            'price_per_unit': price_per_unit,\n            'unit': unit,\n            'sustainability_rating': properties.get('sustainability', 'unknown'),\n            'durability_rating': properties.get('durability', 'medium'),\n            'maintenance_level': properties.get('maintenance', 'medium'),\n            'lead_time_days': properties.get('lead_time', 14)\n        }\n        \n        self.materials[material_id] = material\n        print(f'材料已添加: {name} ({category.value})')\n\n    def search_materials(self, category: MaterialCategory = None, \n                        max_price: float = None, \n                        sustainability_min: str = None) -> List[Dict]:\n        \"\"\"搜索材料\"\"\"\n        results = []\n        \n        for material in self.materials.values():\n            # 分类筛选\n            if category and material['category'] != category.value:\n                continue\n            \n            # 价格筛选\n            if max_price and material['price_per_unit'] > max_price:\n                continue\n            \n            # 可持续性筛选\n            if sustainability_min:\n                sustainability_levels = ['low', 'medium', 'high', 'excellent']\n                material_level = material['sustainability_rating']\n                if (material_level in sustainability_levels and \n                    sustainability_levels.index(material_level) < \n                    sustainability_levels.index(sustainability_min)):\n                    continue\n            \n            results.append(material)\n        \n        return results\n\n    def calculate_material_cost(self, material_id: str, quantity: float) -> Dict:\n        \"\"\"计算材料成本\"\"\"\n        if material_id not in self.materials:\n            return {'error': '材料不存在'}\n        \n        material = self.materials[material_id]\n        unit_price = material['price_per_unit']\n        total_cost = unit_price * quantity\n        \n        # 考虑损耗率\n        waste_factor = 1.1  # 10%损耗\n        actual_quantity = quantity * waste_factor\n        actual_cost = unit_price * actual_quantity\n        \n        return {\n            'material_name': material['name'],\n            'unit_price': unit_price,\n            'quantity': quantity,\n            'actual_quantity': actual_quantity,\n            'base_cost': total_cost,\n            'actual_cost': actual_cost,\n            'waste_cost': actual_cost - total_cost,\n            'unit': material['unit']\n        }\n\nclass LightingDesigner:\n    \"\"\"照明设计器\"\"\"\n    \n    def __init__(self):\n        self.lighting_types = {\n            'ambient': {'power_density': 10, 'color_temp': 3000},\n            'task': {'power_density': 20, 'color_temp': 4000},\n            'accent': {'power_density': 5, 'color_temp': 2700},\n            'decorative': {'power_density': 3, 'color_temp': 2700}\n        }\n\n    def design_lighting_plan(self, room: Room, lighting_requirements: Dict) -> Dict:\n        \"\"\"设计照明方案\"\"\"\n        plan = {\n            'room_id': room.id,\n            'room_name': room.name,\n            'lighting_zones': [],\n            'total_power': 0,\n            'estimated_cost': 0,\n            'energy_efficiency': 'A+'\n        }\n        \n        # 基础环境照明\n        ambient_power = room.area * self.lighting_types['ambient']['power_density']\n        plan['lighting_zones'].append({\n            'type': 'ambient',\n            'fixtures': self._calculate_fixtures('ambient', room.area),\n            'power': ambient_power,\n            'control': 'dimmer'\n        })\n        \n        # 任务照明（根据房间类型）\n        if room.type in [RoomType.KITCHEN, RoomType.STUDY, RoomType.BATHROOM]:\n            task_power = room.area * self.lighting_types['task']['power_density'] * 0.3\n            plan['lighting_zones'].append({\n                'type': 'task',\n                'fixtures': self._calculate_fixtures('task', room.area * 0.3),\n                'power': task_power,\n                'control': 'switch'\n            })\n        \n        # 装饰照明\n        if room.type in [RoomType.LIVING_ROOM, RoomType.DINING_ROOM]:\n            accent_power = room.area * self.lighting_types['accent']['power_density'] * 0.2\n            plan['lighting_zones'].append({\n                'type': 'accent',\n                'fixtures': self._calculate_fixtures('accent', room.area * 0.2),\n                'power': accent_power,\n                'control': 'dimmer'\n            })\n        \n        # 计算总功率和成本\n        plan['total_power'] = sum(zone['power'] for zone in plan['lighting_zones'])\n        plan['estimated_cost'] = self._estimate_lighting_cost(plan['lighting_zones'])\n        \n        return plan\n\n    def _calculate_fixtures(self, lighting_type: str, area: float) -> List[Dict]:\n        \"\"\"计算灯具数量\"\"\"\n        fixtures = []\n        \n        if lighting_type == 'ambient':\n            # 主照明\n            fixture_count = max(1, int(area / 10))\n            fixtures.append({\n                'type': 'ceiling_light',\n                'count': fixture_count,\n                'wattage': 15,\n                'lumens': 1500\n            })\n        \n        elif lighting_type == 'task':\n            # 任务照明\n            fixtures.append({\n                'type': 'under_cabinet',\n                'count': max(1, int(area / 5)),\n                'wattage': 10,\n                'lumens': 1000\n            })\n        \n        elif lighting_type == 'accent':\n            # 装饰照明\n            fixtures.append({\n                'type': 'wall_sconce',\n                'count': max(1, int(area / 8)),\n                'wattage': 8,\n                'lumens': 600\n            })\n        \n        return fixtures\n\n    def _estimate_lighting_cost(self, lighting_zones: List[Dict]) -> float:\n        \"\"\"估算照明成本\"\"\"\n        cost_per_watt = 50  # 每瓦特成本\n        total_cost = 0\n        \n        for zone in lighting_zones:\n            zone_cost = zone['power'] * cost_per_watt\n            total_cost += zone_cost\n        \n        return total_cost\n\nclass ProjectManager:\n    \"\"\"项目管理器\"\"\"\n    \n    def __init__(self):\n        self.projects = {}\n        self.material_library = MaterialLibrary()\n        self.lighting_designer = LightingDesigner()\n        self._initialize_material_library()\n\n    def _initialize_material_library(self):\n        \"\"\"初始化材料库\"\"\"\n        materials_data = [\n            ('floor_001', '实木地板', MaterialCategory.FLOORING, \n             {'durability': 'high', 'sustainability': 'excellent', 'maintenance': 'medium'}, 300, '㎡'),\n            ('wall_001', '乳胶漆', MaterialCategory.WALL_COVERING,\n             {'durability': 'medium', 'sustainability': 'high', 'maintenance': 'low'}, 50, '㎡'),\n            ('light_001', 'LED吸顶灯', MaterialCategory.LIGHTING,\n             {'energy_efficiency': 'A++', 'lifespan': '50000h', 'maintenance': 'low'}, 200, '个'),\n            ('furniture_001', '实木餐桌', MaterialCategory.FURNITURE,\n             {'durability': 'high', 'sustainability': 'excellent', 'style': 'modern'}, 2000, '个')\n        ]\n        \n        for material_data in materials_data:\n            self.material_library.add_material(*material_data)\n\n    def create_project(self, name: str, client_name: str, total_area: float, \n                      budget: float) -> DesignProject:\n        \"\"\"创建项目\"\"\"\n        project_id = f'proj_{len(self.projects) + 1:03d}'\n        project = DesignProject(project_id, name, client_name, total_area, budget)\n        self.projects[project_id] = project\n        print(f'项目已创建: {name} (ID: {project_id})')\n        return project\n\n    def generate_project_report(self, project_id: str) -> Dict:\n        \"\"\"生成项目报告\"\"\"\n        if project_id not in self.projects:\n            return {'error': '项目不存在'}\n        \n        project = self.projects[project_id]\n        space_analysis = project.generate_space_analysis()\n        \n        # 预算分析\n        budget_utilization = 0\n        if project.budget > 0:\n            estimated_cost = sum(room.budget_allocation for room in project.rooms.values())\n            budget_utilization = (estimated_cost / project.budget) * 100\n        \n        # 进度分析\n        phase_progress = {\n            ProjectPhase.CONSULTATION: 10,\n            ProjectPhase.CONCEPT: 25,\n            ProjectPhase.DESIGN_DEVELOPMENT: 50,\n            ProjectPhase.CONSTRUCTION_DOCUMENTS: 75,\n            ProjectPhase.CONSTRUCTION: 90,\n            ProjectPhase.COMPLETION: 100\n        }\n        \n        current_progress = phase_progress.get(project.phase, 0)\n        \n        return {\n            'project_info': {\n                'id': project.id,\n                'name': project.name,\n                'client': project.client_name,\n                'total_area': project.total_area,\n                'budget': project.budget,\n                'style': project.style.value if project.style else None,\n                'current_phase': project.phase.value\n            },\n            'space_analysis': space_analysis,\n            'budget_analysis': {\n                'total_budget': project.budget,\n                'budget_utilization': round(budget_utilization, 1),\n                'remaining_budget': project.budget - sum(room.budget_allocation for room in project.rooms.values())\n            },\n            'progress_analysis': {\n                'current_phase': project.phase.value,\n                'progress_percentage': current_progress,\n                'phases_completed': len(project.progress_log)\n            },\n            'recommendations': self._generate_recommendations(project, space_analysis)\n        }\n\n    def _generate_recommendations(self, project: DesignProject, \n                                space_analysis: Dict) -> List[str]:\n        \"\"\"生成项目建议\"\"\"\n        recommendations = []\n        \n        # 空间效率建议\n        for room_name, efficiency in space_analysis['space_efficiency'].items():\n            if efficiency['space_utilization'] == 'needs_adjustment':\n                if efficiency['furniture_density'] > 0.6:\n                    recommendations.append(f'{room_name}: 家具密度过高，建议减少家具或选择多功能家具')\n                elif efficiency['furniture_density'] < 0.3:\n                    recommendations.append(f'{room_name}: 空间利用率较低，可以增加储物功能')\n        \n        # 采光建议\n        for room_name, efficiency in space_analysis['space_efficiency'].items():\n            if efficiency['natural_light_factor'] < 0.1:\n                recommendations.append(f'{room_name}: 自然采光不足，建议增加人工照明或使用浅色材料')\n        \n        # 预算建议\n        total_allocated = sum(room.budget_allocation for room in project.rooms.values())\n        if total_allocated > project.budget * 0.9:\n            recommendations.append('预算使用率较高，建议优化材料选择或调整设计方案')\n        \n        if not recommendations:\n            recommendations.append('项目设计合理，建议按计划推进')\n        \n        return recommendations\n\nif __name__ == '__main__':\n    print('=== 室内设计项目管理系统 ===\\n')\n    \n    # 创建项目管理器\n    pm = ProjectManager()\n    \n    # 创建设计项目\n    project = pm.create_project('现代简约住宅', '张先生', 120.0, 200000)\n    project.set_design_style(DesignStyle.MODERN)\n    \n    # 添加需求\n    project.add_requirement('功能需求', {\n        'bedrooms': 3,\n        'bathrooms': 2,\n        'storage': '充足储物空间',\n        'entertainment': '开放式客餐厅'\n    })\n    \n    project.add_requirement('风格偏好', {\n        'style': '现代简约',\n        'colors': ['白色', '灰色', '木色'],\n        'materials': ['天然材料', '环保材料']\n    })\n    \n    # 创建房间\n    rooms_data = [\n        ('living_room', '客厅', RoomType.LIVING_ROOM, 6.0, 4.5),\n        ('master_bedroom', '主卧', RoomType.BEDROOM, 4.0, 3.5),\n        ('kitchen', '厨房', RoomType.KITCHEN, 3.0, 2.5),\n        ('bathroom', '主卫', RoomType.BATHROOM, 2.5, 2.0)\n    ]\n    \n    created_rooms = []\n    for room_data in rooms_data:\n        room = Room(*room_data)\n        \n        # 添加窗户\n        if room.type in [RoomType.LIVING_ROOM, RoomType.BEDROOM]:\n            room.add_window(2.0, 1.5, 'south')\n        elif room.type == RoomType.KITCHEN:\n            room.add_window(1.5, 1.2, 'east')\n        \n        # 添加家具\n        if room.type == RoomType.LIVING_ROOM:\n            room.add_furniture('sofa', {'length': 2.5, 'width': 1.0}, {'x': 1.0, 'y': 1.0})\n            room.add_furniture('coffee_table', {'length': 1.2, 'width': 0.6}, {'x': 2.0, 'y': 2.0})\n            room.add_furniture('tv_cabinet', {'length': 2.0, 'width': 0.4}, {'x': 0.5, 'y': 4.0})\n        \n        elif room.type == RoomType.BEDROOM:\n            room.add_furniture('bed', {'length': 2.0, 'width': 1.5}, {'x': 1.0, 'y': 1.0})\n            room.add_furniture('wardrobe', {'length': 2.5, 'width': 0.6}, {'x': 0.5, 'y': 0.2})\n        \n        elif room.type == RoomType.KITCHEN:\n            room.add_furniture('cabinet', {'length': 2.5, 'width': 0.6}, {'x': 0.2, 'y': 0.2})\n            room.add_furniture('island', {'length': 1.5, 'width': 0.8}, {'x': 1.0, 'y': 1.2})\n        \n        # 设置材料\n        room.set_material(MaterialCategory.FLOORING, {\n            'name': '实木复合地板',\n            'color': '浅橡木色',\n            'price': 280\n        })\n        \n        room.set_material(MaterialCategory.WALL_COVERING, {\n            'name': '环保乳胶漆',\n            'color': '暖白色',\n            'price': 45\n        })\n        \n        # 设置预算分配\n        room.budget_allocation = room.area * 1500  # 每平米1500元\n        \n        project.add_room(room)\n        created_rooms.append(room)\n    \n    # 创建设计概念\n    concept1_id = project.create_design_concept(\n        '现代极简',\n        '以简洁线条和自然材料为主，营造宁静舒适的居住环境',\n        ['开放式布局', '大面积留白', '天然木材', '柔和照明']\n    )\n    \n    concept2_id = project.create_design_concept(\n        '温馨现代',\n        '在现代简约基础上增加温馨元素，适合家庭居住',\n        ['暖色调', '舒适家具', '充足储物', '功能分区']\n    )\n    \n    # 选择设计概念\n    project.select_concept(concept1_id)\n    \n    # 更新项目阶段\n    project.update_phase(ProjectPhase.CONCEPT)\n    project.update_phase(ProjectPhase.DESIGN_DEVELOPMENT)\n    \n    # 照明设计\n    print('\\n=== 照明设计 ===')\n    for room in created_rooms:\n        lighting_plan = pm.lighting_designer.design_lighting_plan(room, {})\n        print(f'\\n{room.name} 照明方案:')\n        print(f'  总功率: {lighting_plan[\"total_power\"]:.1f}W')\n        print(f'  预估成本: ¥{lighting_plan[\"estimated_cost\"]:.0f}')\n        print(f'  照明分区: {len(lighting_plan[\"lighting_zones\"])} 个')\n        \n        for zone in lighting_plan['lighting_zones']:\n            print(f'    - {zone[\"type\"]}: {zone[\"power\"]:.1f}W, 控制方式: {zone[\"control\"]}')\n    \n    # 材料搜索\n    print('\\n=== 材料选择 ===')\n    flooring_materials = pm.material_library.search_materials(\n        category=MaterialCategory.FLOORING,\n        max_price=350,\n        sustainability_min='high'\n    )\n    \n    print(f'符合条件的地板材料: {len(flooring_materials)} 种')\n    for material in flooring_materials:\n        print(f'  - {material[\"name\"]}: ¥{material[\"price_per_unit\"]}/{material[\"unit\"]}')\n    \n    # 材料成本计算\n    living_room = created_rooms[0]\n    flooring_cost = pm.material_library.calculate_material_cost('floor_001', living_room.area)\n    print(f'\\n{living_room.name} 地板成本:')\n    print(f'  材料: {flooring_cost[\"material_name\"]}')\n    print(f'  需要面积: {flooring_cost[\"quantity\"]} {flooring_cost[\"unit\"]}')\n    print(f'  实际面积(含损耗): {flooring_cost[\"actual_quantity\"]} {flooring_cost[\"unit\"]}')\n    print(f'  总成本: ¥{flooring_cost[\"actual_cost\"]:.0f}')\n    \n    # 生成项目报告\n    print('\\n=== 项目报告 ===')\n    report = pm.generate_project_report(project.id)\n    \n    print(f'项目名称: {report[\"project_info\"][\"name\"]}')\n    print(f'客户: {report[\"project_info\"][\"client\"]}')\n    print(f'总面积: {report[\"project_info\"][\"total_area\"]}㎡')\n    print(f'预算: ¥{report[\"project_info\"][\"budget\"]:,.0f}')\n    print(f'设计风格: {report[\"project_info\"][\"style\"]}')\n    print(f'当前阶段: {report[\"project_info\"][\"current_phase\"]}')\n    \n    print(f'\\n空间分析:')\n    print(f'  房间数量: {report[\"space_analysis\"][\"total_rooms\"]}')\n    print(f'  使用面积: {report[\"space_analysis\"][\"total_area\"]:.1f}㎡')\n    \n    print(f'\\n预算分析:')\n    print(f'  预算使用率: {report[\"budget_analysis\"][\"budget_utilization\"]}%')\n    print(f'  剩余预算: ¥{report[\"budget_analysis\"][\"remaining_budget\"]:.0f}')\n    \n    print(f'\\n进度分析:')\n    print(f'  完成进度: {report[\"progress_analysis\"][\"progress_percentage\"]}%')\n    print(f'  已完成阶段: {report[\"progress_analysis\"][\"phases_completed\"]} 个')\n    \n    print(f'\\n项目建议:')\n    for recommendation in report['recommendations']:\n        print(f'  - {recommendation}')\n    \n    print('\\n=== 系统初始化完成 ===')\n    \n    # 生成优化建议\n    print('\\n设计优化建议:')\n    total_furniture_area = sum(room.calculate_furniture_density() * room.area for room in created_rooms)\n    avg_furniture_density = total_furniture_area / sum(room.area for room in created_rooms)\n    \n    if avg_furniture_density > 0.6:\n        print('- 整体家具密度较高，建议选择多功能家具或减少家具数量')\n    elif avg_furniture_density < 0.3:\n        print('- 空间利用率有提升空间，可以增加储物功能或装饰元素')\n    \n    total_window_area = sum(sum(w['area'] for w in room.windows) for room in created_rooms)\n    total_room_area = sum(room.area for room in created_rooms)\n    avg_light_factor = total_window_area / total_room_area\n    \n    if avg_light_factor < 0.15:\n        print('- 整体自然采光不足，建议优化人工照明设计')\n    \n    print('- 定期更新材料库，关注新材料和环保选项')\n    print('- 建立客户反馈机制，持续优化设计方案')",
+      "description": "室内设计项目管理系统，包含空间分析、材料管理、照明设计、项目管理等功能",
+      "difficulty": "intermediate",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "type": "tool",
+      "title": "AutoCAD",
+      "url": "#",
+      "description": "建筑设计和制图软件"
+    },
+    {
+      "type": "tool",
+      "title": "SketchUp",
+      "url": "#",
+      "description": "3D建模和设计软件"
+    },
+    {
+      "type": "tool",
+      "title": "3ds Max",
+      "url": "#",
+      "description": "3D渲染和可视化软件"
+    },
+    {
+      "type": "methodology",
+      "title": "人体工程学",
+      "url": "#",
+      "description": "空间设计的人体工程学原理"
+    }
+  ],
+  "mentorship": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "王设计",
+        "title": "资深室内设计总监",
+        "company": "知名设计公司",
+        "experience": "18年室内设计经验"
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": true,
+    "studyGroups": true,
+    "peerReview": true
+  }
+}

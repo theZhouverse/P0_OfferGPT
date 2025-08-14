@@ -1,0 +1,164 @@
+{
+  "id": "interaction-designer",
+  "title": "交互设计师全栈实战项目",
+  "type": "project",
+  "category": "用户体验与设计",
+  "difficulty": "intermediate",
+  "duration": "10-12周",
+  "provider": "设计学院",
+  "description": "全面掌握交互设计核心技能，包含交互原型、动效设计、微交互、界面逻辑、用户流程等现代交互设计全流程能力",
+  "tags": ["交互原型", "动效设计", "微交互", "用户流程", "界面逻辑", "原型制作"],
+  "features": ["原型工具", "动效设计", "交互规范", "用户测试", "设计系统"],
+  "icon": "⚡",
+  "participants": 634,
+  "rating": 4.6,
+  "hotness": 82,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "design",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "设计学院",
+    "type": "交互设计师专业认证"
+  },
+  "prerequisites": ["设计基础", "逻辑思维能力", "用户体验意识", "原型工具基础"],
+  "outcomes": [
+    "掌握交互设计方法",
+    "具备原型制作能力",
+    "熟练运用动效设计",
+    "能够设计微交互",
+    "具备交互规范制定能力"
+  ],
+  "majorRelevance": {
+    "交互设计": 100,
+    "人机交互": 95,
+    "视觉传达设计": 85,
+    "计算机科学": 75
+  },
+  "projectStatus": "active",
+  "estimatedHours": 144,
+  "skillLevel": {
+    "technical": 80,
+    "creative": 90,
+    "analytical": 85
+  },
+  "detailedDescription": "这是一个全面的交互设计实战项目，以设计一套完整的产品交互体验为核心，涵盖用户流程设计、交互原型制作、动效设计、微交互设计、可用性测试等交互设计师的核心工作。项目包含真实的交互设计挑战，你将学习如何分析用户行为、设计交互流程、制作高保真原型、创建动效规范、进行交互测试等关键技能。通过这个项目，你将具备专业交互设计师的全面能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "用户流程分析与设计",
+      "description": "分析用户行为，设计优化的交互流程",
+      "duration": "2-3周",
+      "tasks": [
+        "分析现有用户流程",
+        "识别交互痛点",
+        "设计新的用户流程",
+        "制作流程图"
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "交互原型制作",
+      "description": "创建低保真到高保真的交互原型",
+      "duration": "3-4周",
+      "tasks": [
+        "制作线框图",
+        "创建低保真原型",
+        "设计高保真原型",
+        "添加交互逻辑"
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "动效与微交互设计",
+      "description": "设计动效和微交互提升用户体验",
+      "duration": "2-3周",
+      "tasks": [
+        "设计页面转场动效",
+        "创建微交互效果",
+        "制定动效规范",
+        "优化交互反馈"
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "交互测试与优化",
+      "description": "进行交互测试，优化用户体验",
+      "duration": "2-3周",
+      "tasks": [
+        "设计测试方案",
+        "执行交互测试",
+        "分析用户反馈",
+        "迭代优化设计"
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "交互规范与交付",
+      "description": "制定交互规范，完成设计交付",
+      "duration": "1-2周",
+      "tasks": [
+        "制定交互规范",
+        "创建组件库",
+        "输出设计文档",
+        "协助开发实现"
+      ]
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "交互动效管理系统",
+      "language": "javascript",
+      "code": "// 交互动效管理系统\nclass AnimationManager {\n  constructor() {\n    this.animations = new Map();\n    this.easingFunctions = {\n      easeInOut: 'cubic-bezier(0.4, 0, 0.2, 1)',\n      easeOut: 'cubic-bezier(0, 0, 0.2, 1)',\n      easeIn: 'cubic-bezier(0.4, 0, 1, 1)',\n      bounce: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)'\n    };\n  }\n\n  // 注册动画\n  registerAnimation(name, config) {\n    this.animations.set(name, {\n      ...config,\n      createdAt: new Date()\n    });\n    console.log(`动画已注册: ${name}`);\n  }\n\n  // 创建页面转场动画\n  createPageTransition(fromPage, toPage, direction = 'forward') {\n    const transitions = {\n      forward: {\n        from: { transform: 'translateX(0)', opacity: 1 },\n        to: { transform: 'translateX(-100%)', opacity: 0 }\n      },\n      backward: {\n        from: { transform: 'translateX(0)', opacity: 1 },\n        to: { transform: 'translateX(100%)', opacity: 0 }\n      },\n      fadeIn: {\n        from: { opacity: 0 },\n        to: { opacity: 1 }\n      }\n    };\n\n    return {\n      name: `page-transition-${direction}`,\n      duration: 300,\n      easing: this.easingFunctions.easeInOut,\n      keyframes: transitions[direction]\n    };\n  }\n\n  // 创建微交互动画\n  createMicroInteraction(type, element) {\n    const microInteractions = {\n      buttonHover: {\n        duration: 200,\n        easing: this.easingFunctions.easeOut,\n        keyframes: {\n          from: { transform: 'scale(1)', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' },\n          to: { transform: 'scale(1.05)', boxShadow: '0 4px 8px rgba(0,0,0,0.2)' }\n        }\n      },\n      cardFlip: {\n        duration: 600,\n        easing: this.easingFunctions.easeInOut,\n        keyframes: {\n          '0%': { transform: 'rotateY(0deg)' },\n          '50%': { transform: 'rotateY(90deg)' },\n          '100%': { transform: 'rotateY(180deg)' }\n        }\n      },\n      slideUp: {\n        duration: 400,\n        easing: this.easingFunctions.bounce,\n        keyframes: {\n          from: { transform: 'translateY(100%)', opacity: 0 },\n          to: { transform: 'translateY(0)', opacity: 1 }\n        }\n      },\n      pulse: {\n        duration: 1000,\n        easing: this.easingFunctions.easeInOut,\n        iterationCount: 'infinite',\n        keyframes: {\n          '0%': { transform: 'scale(1)' },\n          '50%': { transform: 'scale(1.1)' },\n          '100%': { transform: 'scale(1)' }\n        }\n      }\n    };\n\n    return microInteractions[type] || null;\n  }\n\n  // 应用动画\n  applyAnimation(element, animationName, options = {}) {\n    const animation = this.animations.get(animationName);\n    if (!animation) {\n      console.warn(`动画 ${animationName} 未找到`);\n      return;\n    }\n\n    const finalOptions = {\n      duration: animation.duration || 300,\n      easing: animation.easing || this.easingFunctions.easeInOut,\n      fill: 'forwards',\n      ...options\n    };\n\n    if (typeof element === 'string') {\n      element = document.querySelector(element);\n    }\n\n    if (element) {\n      const animationInstance = element.animate(animation.keyframes, finalOptions);\n      console.log(`动画 ${animationName} 已应用到元素`);\n      return animationInstance;\n    }\n  }\n\n  // 创建动画序列\n  createSequence(animations) {\n    return {\n      name: 'animation-sequence',\n      animations: animations,\n      play: async function() {\n        for (const anim of this.animations) {\n          await new Promise(resolve => {\n            const instance = anim.play();\n            instance.onfinish = resolve;\n          });\n        }\n      }\n    };\n  }\n\n  // 获取动画统计\n  getAnimationStats() {\n    return {\n      totalAnimations: this.animations.size,\n      animationTypes: Array.from(this.animations.keys()),\n      easingFunctions: Object.keys(this.easingFunctions)\n    };\n  }\n}\n\n// 使用示例\nconst animManager = new AnimationManager();\n\n// 注册常用动画\nanimManager.registerAnimation('fadeIn', {\n  duration: 300,\n  easing: animManager.easingFunctions.easeOut,\n  keyframes: {\n    from: { opacity: 0 },\n    to: { opacity: 1 }\n  }\n});\n\nanimManager.registerAnimation('slideInLeft', {\n  duration: 400,\n  easing: animManager.easingFunctions.easeOut,\n  keyframes: {\n    from: { transform: 'translateX(-100%)', opacity: 0 },\n    to: { transform: 'translateX(0)', opacity: 1 }\n  }\n});\n\n// 创建微交互\nconst buttonHover = animManager.createMicroInteraction('buttonHover');\nconst cardFlip = animManager.createMicroInteraction('cardFlip');\n\nconsole.log('按钮悬停动画:', buttonHover);\nconsole.log('卡片翻转动画:', cardFlip);\n\n// 创建页面转场\nconst pageTransition = animManager.createPageTransition('home', 'profile', 'forward');\nconsole.log('页面转场动画:', pageTransition);\n\n// 获取统计信息\nconst stats = animManager.getAnimationStats();\nconsole.log('动画统计:', stats);\n\nconsole.log('交互动效管理系统初始化完成');",
+      "description": "交互动效管理系统，包含动画注册、微交互、页面转场、动画序列等功能",
+      "difficulty": "intermediate",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "type": "tool",
+      "title": "Principle",
+      "url": "#",
+      "description": "专业的交互动效设计工具"
+    },
+    {
+      "type": "tool",
+      "title": "Framer",
+      "url": "#",
+      "description": "高级交互原型设计工具"
+    },
+    {
+      "type": "tool",
+      "title": "ProtoPie",
+      "url": "#",
+      "description": "传感器交互原型工具"
+    },
+    {
+      "type": "resource",
+      "title": "Material Motion",
+      "url": "#",
+      "description": "Google的动效设计指南"
+    }
+  ],
+  "mentorship": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "陈交互",
+        "title": "资深交互设计总监",
+        "company": "知名互联网公司",
+        "experience": "9年交互设计经验"
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": true,
+    "studyGroups": true,
+    "peerReview": true
+  }
+}

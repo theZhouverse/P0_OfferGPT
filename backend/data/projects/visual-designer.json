@@ -1,0 +1,164 @@
+{
+  "id": "visual-designer",
+  "title": "视觉设计师全栈实战项目",
+  "type": "project",
+  "category": "用户体验与设计",
+  "difficulty": "intermediate",
+  "duration": "10-12周",
+  "provider": "设计学院",
+  "description": "全面掌握视觉设计核心技能，包含品牌设计、视觉识别、平面设计、数字媒体设计、创意表达等现代视觉设计全流程能力",
+  "tags": ["品牌设计", "视觉识别", "平面设计", "数字媒体", "创意表达", "视觉传达"],
+  "features": ["品牌体系", "视觉规范", "创意设计", "多媒体制作", "设计系统"],
+  "icon": "🎭",
+  "participants": 923,
+  "rating": 4.7,
+  "hotness": 86,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "creative",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "设计学院",
+    "type": "视觉设计师专业认证"
+  },
+  "prerequisites": ["美术基础", "色彩理论", "设计软件基础", "审美能力"],
+  "outcomes": [
+    "掌握视觉设计方法",
+    "具备品牌设计能力",
+    "熟练运用设计软件",
+    "能够创建视觉识别系统",
+    "具备创意表达能力"
+  ],
+  "majorRelevance": {
+    "视觉传达设计": 100,
+    "平面设计": 95,
+    "数字媒体艺术": 90,
+    "广告学": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 144,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 95,
+    "analytical": 75
+  },
+  "detailedDescription": "这是一个全面的视觉设计实战项目，以为一个品牌创建完整的视觉识别系统为核心，涵盖品牌策略、视觉概念、标志设计、色彩系统、字体系统、应用设计等视觉设计师的核心工作。项目包含真实的商业设计挑战，你将学习如何进行品牌分析、创意构思、视觉表达、系统规范、多媒体制作等关键技能。通过这个项目，你将具备专业视觉设计师的全面能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "品牌分析与策略制定",
+      "description": "深入分析品牌特性，制定视觉设计策略",
+      "duration": "2-3周",
+      "tasks": [
+        "进行品牌调研",
+        "分析目标受众",
+        "制定设计策略",
+        "确定视觉方向"
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "视觉概念与创意开发",
+      "description": "开发视觉概念，进行创意设计探索",
+      "duration": "2-3周",
+      "tasks": [
+        "创意头脑风暴",
+        "概念草图绘制",
+        "视觉风格探索",
+        "创意方案筛选"
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "标志与视觉识别设计",
+      "description": "设计品牌标志和核心视觉元素",
+      "duration": "3-4周",
+      "tasks": [
+        "标志设计",
+        "色彩系统设计",
+        "字体系统选择",
+        "辅助图形设计"
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "应用设计与系统规范",
+      "description": "设计品牌应用和制定视觉规范",
+      "duration": "2-3周",
+      "tasks": [
+        "名片设计",
+        "宣传物料设计",
+        "数字媒体设计",
+        "制定设计规范"
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "品牌手册与交付",
+      "description": "制作品牌手册，完成项目交付",
+      "duration": "1-2周",
+      "tasks": [
+        "制作品牌手册",
+        "整理设计文件",
+        "项目展示准备",
+        "客户交付"
+      ]
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "品牌色彩管理系统",
+      "language": "javascript",
+      "code": "// 品牌色彩管理系统\nclass BrandColorManager {\n  constructor(brandName) {\n    this.brandName = brandName;\n    this.colorPalettes = new Map();\n    this.colorHarmony = {\n      complementary: [],\n      analogous: [],\n      triadic: [],\n      monochromatic: []\n    };\n  }\n\n  // 添加色彩调色板\n  addColorPalette(name, colors) {\n    this.colorPalettes.set(name, {\n      colors: colors,\n      createdAt: new Date(),\n      usage: []\n    });\n    console.log(`色彩调色板已添加: ${name}`);\n  }\n\n  // 十六进制转RGB\n  hexToRgb(hex) {\n    const result = /^#?([a-f\\d]{2})([a-f\\d]{2})([a-f\\d]{2})$/i.exec(hex);\n    return result ? {\n      r: parseInt(result[1], 16),\n      g: parseInt(result[2], 16),\n      b: parseInt(result[3], 16)\n    } : null;\n  }\n\n  // RGB转HSL\n  rgbToHsl(r, g, b) {\n    r /= 255;\n    g /= 255;\n    b /= 255;\n    const max = Math.max(r, g, b);\n    const min = Math.min(r, g, b);\n    let h, s, l = (max + min) / 2;\n\n    if (max === min) {\n      h = s = 0;\n    } else {\n      const d = max - min;\n      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);\n      switch (max) {\n        case r: h = (g - b) / d + (g < b ? 6 : 0); break;\n        case g: h = (b - r) / d + 2; break;\n        case b: h = (r - g) / d + 4; break;\n      }\n      h /= 6;\n    }\n\n    return {\n      h: Math.round(h * 360),\n      s: Math.round(s * 100),\n      l: Math.round(l * 100)\n    };\n  }\n\n  // 生成色彩和谐方案\n  generateColorHarmony(baseColor) {\n    const rgb = this.hexToRgb(baseColor);\n    const hsl = this.rgbToHsl(rgb.r, rgb.g, rgb.b);\n    \n    // 互补色\n    const complementaryHue = (hsl.h + 180) % 360;\n    this.colorHarmony.complementary = [\n      baseColor,\n      this.hslToHex(complementaryHue, hsl.s, hsl.l)\n    ];\n\n    // 类似色\n    this.colorHarmony.analogous = [\n      this.hslToHex((hsl.h - 30 + 360) % 360, hsl.s, hsl.l),\n      baseColor,\n      this.hslToHex((hsl.h + 30) % 360, hsl.s, hsl.l)\n    ];\n\n    // 三角色\n    this.colorHarmony.triadic = [\n      baseColor,\n      this.hslToHex((hsl.h + 120) % 360, hsl.s, hsl.l),\n      this.hslToHex((hsl.h + 240) % 360, hsl.s, hsl.l)\n    ];\n\n    // 单色调\n    this.colorHarmony.monochromatic = [\n      this.hslToHex(hsl.h, hsl.s, Math.max(hsl.l - 20, 0)),\n      baseColor,\n      this.hslToHex(hsl.h, hsl.s, Math.min(hsl.l + 20, 100))\n    ];\n\n    return this.colorHarmony;\n  }\n\n  // HSL转十六进制\n  hslToHex(h, s, l) {\n    l /= 100;\n    const a = s * Math.min(l, 1 - l) / 100;\n    const f = n => {\n      const k = (n + h / 30) % 12;\n      const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);\n      return Math.round(255 * color).toString(16).padStart(2, '0');\n    };\n    return `#${f(0)}${f(8)}${f(4)}`;\n  }\n\n  // 检查色彩对比度\n  checkContrast(color1, color2) {\n    const rgb1 = this.hexToRgb(color1);\n    const rgb2 = this.hexToRgb(color2);\n    \n    const luminance1 = this.getLuminance(rgb1.r, rgb1.g, rgb1.b);\n    const luminance2 = this.getLuminance(rgb2.r, rgb2.g, rgb2.b);\n    \n    const contrast = (Math.max(luminance1, luminance2) + 0.05) / \n                    (Math.min(luminance1, luminance2) + 0.05);\n    \n    return {\n      ratio: Math.round(contrast * 100) / 100,\n      level: contrast >= 7 ? 'AAA' : contrast >= 4.5 ? 'AA' : 'Fail',\n      accessible: contrast >= 4.5\n    };\n  }\n\n  // 计算亮度\n  getLuminance(r, g, b) {\n    const [rs, gs, bs] = [r, g, b].map(c => {\n      c = c / 255;\n      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);\n    });\n    return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;\n  }\n\n  // 生成CSS变量\n  generateCSSVariables() {\n    let css = ':root {\\n';\n    \n    this.colorPalettes.forEach((palette, name) => {\n      palette.colors.forEach((color, index) => {\n        css += `  --${this.brandName}-${name}-${index + 1}: ${color};\\n`;\n      });\n    });\n    \n    css += '}';\n    return css;\n  }\n\n  // 导出色彩规范\n  exportColorGuide() {\n    return {\n      brand: this.brandName,\n      palettes: Object.fromEntries(this.colorPalettes),\n      harmony: this.colorHarmony,\n      guidelines: {\n        primary: '用于主要操作和品牌识别',\n        secondary: '用于次要操作和辅助信息',\n        accent: '用于强调和吸引注意',\n        neutral: '用于文本和背景'\n      }\n    };\n  }\n}\n\n// 使用示例\nconst brandColors = new BrandColorManager('myBrand');\n\n// 添加主色调色板\nbrandColors.addColorPalette('primary', ['#007AFF', '#0051D5', '#003D82']);\nbrandColors.addColorPalette('secondary', ['#5856D6', '#4339CA', '#2F1B69']);\nbrandColors.addColorPalette('neutral', ['#000000', '#666666', '#CCCCCC', '#FFFFFF']);\n\n// 生成色彩和谐方案\nconst harmony = brandColors.generateColorHarmony('#007AFF');\nconsole.log('色彩和谐方案:', harmony);\n\n// 检查对比度\nconst contrast = brandColors.checkContrast('#007AFF', '#FFFFFF');\nconsole.log('对比度检查:', contrast);\n\n// 生成CSS变量\nconst cssVars = brandColors.generateCSSVariables();\nconsole.log('CSS变量:');\nconsole.log(cssVars);\n\n// 导出色彩规范\nconst colorGuide = brandColors.exportColorGuide();\nconsole.log('色彩规范:', colorGuide);\n\nconsole.log('品牌色彩管理系统初始化完成');",
+      "description": "品牌色彩管理系统，包含色彩调色板、色彩和谐、对比度检查、CSS生成等功能",
+      "difficulty": "intermediate",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "type": "tool",
+      "title": "Adobe Creative Suite",
+      "url": "#",
+      "description": "专业的设计软件套装"
+    },
+    {
+      "type": "tool",
+      "title": "Affinity Designer",
+      "url": "#",
+      "description": "专业的矢量设计工具"
+    },
+    {
+      "type": "resource",
+      "title": "Adobe Color",
+      "url": "#",
+      "description": "在线色彩搭配工具"
+    },
+    {
+      "type": "inspiration",
+      "title": "Behance",
+      "url": "#",
+      "description": "创意作品展示平台"
+    }
+  ],
+  "mentorship": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "刘视觉",
+        "title": "资深视觉设计总监",
+        "company": "知名设计公司",
+        "experience": "12年视觉设计经验"
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": true,
+    "studyGroups": true,
+    "peerReview": true
+  }
+}

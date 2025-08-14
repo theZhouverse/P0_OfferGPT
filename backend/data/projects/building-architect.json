@@ -1,0 +1,164 @@
+{
+  "id": "building-architect",
+  "title": "建筑设计师全栈实战项目",
+  "type": "project",
+  "category": "工业与空间设计",
+  "difficulty": "advanced",
+  "duration": "16-18周",
+  "provider": "建筑设计学院",
+  "description": "全面掌握建筑设计核心技能，包含方案设计、结构设计、施工图设计、BIM建模等建筑设计全流程能力",
+  "tags": ["方案设计", "结构设计", "施工图", "BIM建模", "规划设计", "绿色建筑"],
+  "features": ["建筑方案", "结构分析", "施工管理", "BIM技术", "可持续设计"],
+  "icon": "🏢",
+  "participants": 432,
+  "rating": 4.9,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "design",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "建筑设计学院",
+    "type": "建筑设计师专业认证"
+  },
+  "prerequisites": ["建筑学基础", "制图能力", "结构知识", "规范理解"],
+  "outcomes": [
+    "掌握建筑设计原理",
+    "具备方案设计能力",
+    "熟练BIM建模技术",
+    "能够进行结构设计",
+    "具备项目管理能力"
+  ],
+  "majorRelevance": {
+    "建筑学": 100,
+    "土木工程": 85,
+    "城乡规划": 90,
+    "结构工程": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 224,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 85,
+    "analytical": 90
+  },
+  "detailedDescription": "这是一个全面的建筑设计实战项目，以设计一个完整的建筑项目为核心，涵盖前期调研、方案设计、初步设计、施工图设计、BIM建模、施工配合等建筑设计的全流程工作。项目包含真实的设计场景，你将学习如何进行场地分析、功能布局、结构选型、材料选择、节能设计、施工管理等关键技能。通过这个项目，你将具备专业建筑设计师的全面能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "项目调研与场地分析",
+      "description": "深入了解项目需求和场地条件",
+      "duration": "3-4周",
+      "tasks": [
+        "项目需求分析",
+        "场地勘测调研",
+        "规划条件研究",
+        "环境因素分析"
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "方案设计与概念确定",
+      "description": "制定建筑设计方案和概念",
+      "duration": "4-5周",
+      "tasks": [
+        "设计概念确定",
+        "功能布局设计",
+        "造型设计",
+        "方案比选"
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "初步设计与结构选型",
+      "description": "深化设计方案并确定结构体系",
+      "duration": "4-5周",
+      "tasks": [
+        "平立剖设计",
+        "结构体系选择",
+        "设备系统设计",
+        "材料选择"
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "施工图设计与BIM建模",
+      "description": "绘制施工图纸并建立BIM模型",
+      "duration": "3-4周",
+      "tasks": [
+        "建筑施工图",
+        "结构施工图",
+        "BIM模型建立",
+        "图纸审核"
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "施工配合与项目管理",
+      "description": "配合施工并进行项目管理",
+      "duration": "2-3周",
+      "tasks": [
+        "施工技术交底",
+        "现场配合",
+        "变更管理",
+        "竣工验收"
+      ]
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "建筑设计管理系统",
+      "language": "python",
+      "code": "# 建筑设计管理系统\nimport json\nimport math\nfrom datetime import datetime, timedelta\nfrom typing import Dict, List, Optional, Tuple\nfrom enum import Enum\nimport uuid\n\nclass BuildingType(Enum):\n    RESIDENTIAL = 'residential'\n    COMMERCIAL = 'commercial'\n    OFFICE = 'office'\n    INDUSTRIAL = 'industrial'\n    EDUCATIONAL = 'educational'\n    HEALTHCARE = 'healthcare'\n    CULTURAL = 'cultural'\n\nclass StructureType(Enum):\n    FRAME = 'frame'\n    SHEAR_WALL = 'shear_wall'\n    FRAME_SHEAR_WALL = 'frame_shear_wall'\n    STEEL_FRAME = 'steel_frame'\n    MASONRY = 'masonry'\n    COMPOSITE = 'composite'\n\nclass DesignPhase(Enum):\n    FEASIBILITY = 'feasibility'\n    SCHEMATIC = 'schematic'\n    DESIGN_DEVELOPMENT = 'design_development'\n    CONSTRUCTION_DOCUMENTS = 'construction_documents'\n    CONSTRUCTION_ADMINISTRATION = 'construction_administration'\n\nclass Site:\n    \"\"\"建筑场地类\"\"\"\n    \n    def __init__(self, site_id: str, area: float, location: str):\n        self.id = site_id\n        self.area = area  # 场地面积(㎡)\n        self.location = location\n        self.boundaries = []  # 场地边界\n        self.topography = {}  # 地形数据\n        self.soil_conditions = {}  # 土壤条件\n        self.climate_data = {}  # 气候数据\n        self.utilities = {}  # 市政设施\n        self.zoning_requirements = {}  # 规划要求\n        self.environmental_factors = {}  # 环境因素\n\n    def add_boundary_point(self, x: float, y: float, elevation: float = 0):\n        \"\"\"添加场地边界点\"\"\"\n        point = {'x': x, 'y': y, 'elevation': elevation}\n        self.boundaries.append(point)\n\n    def calculate_buildable_area(self) -> float:\n        \"\"\"计算可建设面积\"\"\"\n        building_coverage = self.zoning_requirements.get('building_coverage', 0.4)\n        return self.area * building_coverage\n\n    def calculate_max_floor_area(self) -> float:\n        \"\"\"计算最大建筑面积\"\"\"\n        far = self.zoning_requirements.get('floor_area_ratio', 2.0)\n        return self.area * far\n\n    def set_zoning_requirements(self, requirements: Dict):\n        \"\"\"设置规划要求\"\"\"\n        self.zoning_requirements.update(requirements)\n        print(f'场地规划要求已更新: {requirements}')\n\nclass Building:\n    \"\"\"建筑类\"\"\"\n    \n    def __init__(self, building_id: str, name: str, building_type: BuildingType):\n        self.id = building_id\n        self.name = name\n        self.type = building_type\n        self.floors = {}\n        self.structure_type = None\n        self.total_area = 0\n        self.height = 0\n        self.occupancy = 0\n        self.fire_rating = None\n        self.accessibility_features = []\n        self.sustainability_features = []\n        self.mechanical_systems = {}\n        self.electrical_systems = {}\n        self.plumbing_systems = {}\n\n    def add_floor(self, floor_number: int, area: float, height: float, \n                  function: str = 'general'):\n        \"\"\"添加楼层\"\"\"\n        floor = {\n            'number': floor_number,\n            'area': area,\n            'height': height,\n            'function': function,\n            'rooms': [],\n            'circulation_area': area * 0.2,  # 假设交通面积占20%\n            'usable_area': area * 0.8\n        }\n        self.floors[floor_number] = floor\n        self._update_building_metrics()\n        print(f'楼层已添加: {floor_number}层, 面积: {area}㎡')\n\n    def _update_building_metrics(self):\n        \"\"\"更新建筑指标\"\"\"\n        self.total_area = sum(floor['area'] for floor in self.floors.values())\n        if self.floors:\n            max_floor = max(self.floors.keys())\n            self.height = sum(self.floors[i]['height'] for i in range(1, max_floor + 1))\n\n    def set_structure_type(self, structure_type: StructureType):\n        \"\"\"设置结构类型\"\"\"\n        self.structure_type = structure_type\n        print(f'结构类型已设置: {structure_type.value}')\n\n    def calculate_structural_requirements(self) -> Dict:\n        \"\"\"计算结构要求\"\"\"\n        requirements = {\n            'seismic_design': True,\n            'wind_load': self._calculate_wind_load(),\n            'live_load': self._get_live_load_by_type(),\n            'dead_load': self._estimate_dead_load(),\n            'foundation_type': self._recommend_foundation_type()\n        }\n        return requirements\n\n    def _calculate_wind_load(self) -> float:\n        \"\"\"计算风荷载\"\"\"\n        # 简化计算，实际需要根据规范\n        basic_wind_pressure = 0.45  # kN/m²\n        height_factor = 1.0 + (self.height - 10) * 0.02 if self.height > 10 else 1.0\n        return basic_wind_pressure * height_factor\n\n    def _get_live_load_by_type(self) -> float:\n        \"\"\"根据建筑类型获取活荷载\"\"\"\n        live_loads = {\n            BuildingType.RESIDENTIAL: 2.0,\n            BuildingType.OFFICE: 2.5,\n            BuildingType.COMMERCIAL: 3.5,\n            BuildingType.EDUCATIONAL: 2.5,\n            BuildingType.HEALTHCARE: 2.5\n        }\n        return live_loads.get(self.type, 2.0)\n\n    def _estimate_dead_load(self) -> float:\n        \"\"\"估算恒荷载\"\"\"\n        # 根据结构类型估算\n        dead_loads = {\n            StructureType.FRAME: 4.5,\n            StructureType.SHEAR_WALL: 5.0,\n            StructureType.STEEL_FRAME: 3.5,\n            StructureType.MASONRY: 6.0\n        }\n        return dead_loads.get(self.structure_type, 4.5)\n\n    def _recommend_foundation_type(self) -> str:\n        \"\"\"推荐基础类型\"\"\"\n        if self.height > 50:\n            return 'pile_foundation'\n        elif self.height > 20:\n            return 'raft_foundation'\n        else:\n            return 'strip_foundation'\n\nclass ArchitecturalProject:\n    \"\"\"建筑设计项目\"\"\"\n    \n    def __init__(self, project_id: str, name: str, client: str, site: Site):\n        self.id = project_id\n        self.name = name\n        self.client = client\n        self.site = site\n        self.buildings = {}\n        self.phase = DesignPhase.FEASIBILITY\n        self.budget = 0\n        self.schedule = {}\n        self.team_members = []\n        self.design_criteria = {}\n        self.sustainability_goals = {}\n        self.progress_log = []\n        self.created_at = datetime.now()\n\n    def add_building(self, building: Building):\n        \"\"\"添加建筑\"\"\"\n        self.buildings[building.id] = building\n        print(f'建筑已添加到项目: {building.name}')\n\n    def set_design_criteria(self, criteria: Dict):\n        \"\"\"设置设计标准\"\"\"\n        self.design_criteria.update(criteria)\n        print(f'设计标准已设置: {criteria}')\n\n    def update_phase(self, new_phase: DesignPhase):\n        \"\"\"更新设计阶段\"\"\"\n        old_phase = self.phase\n        self.phase = new_phase\n        \n        self.progress_log.append({\n            'phase': new_phase.value,\n            'timestamp': datetime.now().isoformat(),\n            'notes': f'从 {old_phase.value} 进入 {new_phase.value}'\n        })\n        \n        print(f'项目阶段更新: {old_phase.value} -> {new_phase.value}')\n\n    def calculate_project_metrics(self) -> Dict:\n        \"\"\"计算项目指标\"\"\"\n        total_building_area = sum(building.total_area for building in self.buildings.values())\n        total_building_height = max((building.height for building in self.buildings.values()), default=0)\n        \n        # 计算容积率\n        far = total_building_area / self.site.area if self.site.area > 0 else 0\n        \n        # 计算建筑密度\n        total_footprint = sum(\n            max(building.floors.values(), key=lambda f: f['area'])['area'] \n            if building.floors else 0\n            for building in self.buildings.values()\n        )\n        building_density = total_footprint / self.site.area if self.site.area > 0 else 0\n        \n        return {\n            'total_building_area': total_building_area,\n            'total_building_height': total_building_height,\n            'floor_area_ratio': round(far, 2),\n            'building_density': round(building_density, 2),\n            'site_utilization': round((total_footprint / self.site.area) * 100, 1) if self.site.area > 0 else 0\n        }\n\nif __name__ == '__main__':\n    print('=== 建筑设计管理系统 ===\\n')\n    \n    # 创建场地\n    site = Site('site_001', 5000, '北京市朝阳区')\n    site.set_zoning_requirements({\n        'building_coverage': 0.4,\n        'floor_area_ratio': 2.5,\n        'green_space_ratio': 0.35,\n        'max_height': 80\n    })\n    \n    # 创建项目\n    project = ArchitecturalProject('proj_001', '现代办公综合体', '某地产公司', site)\n    \n    # 设置设计标准\n    project.set_design_criteria({\n        'seismic_fortification': 8,  # 抗震设防烈度\n        'fire_resistance_rating': 1,  # 耐火等级\n        'accessibility_level': 'full',  # 无障碍等级\n        'energy_efficiency': 'A'  # 节能等级\n    })\n    \n    # 创建建筑\n    office_building = Building('building_001', '主办公楼', BuildingType.OFFICE)\n    office_building.set_structure_type(StructureType.FRAME_SHEAR_WALL)\n    \n    # 添加楼层\n    floors_data = [\n        (1, 800, 4.5, 'lobby'),      # 首层大堂\n        (2, 1000, 3.6, 'office'),    # 标准办公层\n        (3, 1000, 3.6, 'office'),\n        (4, 1000, 3.6, 'office'),\n        (5, 1000, 3.6, 'office'),\n        (6, 800, 3.6, 'conference'), # 会议层\n        (7, 600, 4.0, 'executive')   # 高管层\n    ]\n    \n    for floor_data in floors_data:\n        office_building.add_floor(*floor_data)\n    \n    # 设置建筑系统\n    office_building.accessibility_features = [\n        'elevator', 'ramp', 'accessible_parking', 'accessible_restroom'\n    ]\n    \n    office_building.sustainability_features = [\n        'led_lighting', 'smart_hvac', 'rainwater_harvesting', \n        'solar_panels', 'green_roof', 'energy_efficient_windows'\n    ]\n    \n    project.add_building(office_building)\n    \n    # 更新项目阶段\n    project.update_phase(DesignPhase.SCHEMATIC)\n    project.update_phase(DesignPhase.DESIGN_DEVELOPMENT)\n    \n    # 计算项目指标\n    metrics = project.calculate_project_metrics()\n    \n    print(f'项目名称: {project.name}')\n    print(f'客户: {project.client}')\n    print(f'当前阶段: {project.phase.value}')\n    \n    print(f'\\n场地信息:')\n    print(f'  场地面积: {site.area}㎡')\n    print(f'  可建面积: {site.calculate_buildable_area()}㎡')\n    print(f'  最大建筑面积: {site.calculate_max_floor_area()}㎡')\n    \n    print(f'\\n设计指标:')\n    print(f'  总建筑面积: {metrics[\"total_building_area\"]}㎡')\n    print(f'  建筑高度: {metrics[\"total_building_height\"]}m')\n    print(f'  容积率: {metrics[\"floor_area_ratio\"]}')\n    print(f'  建筑密度: {metrics[\"building_density\"]}')\n    \n    # 结构要求计算\n    structural_req = office_building.calculate_structural_requirements()\n    print(f'\\n结构设计要求:')\n    print(f'  风荷载: {structural_req[\"wind_load\"]:.2f} kN/m²')\n    print(f'  活荷载: {structural_req[\"live_load\"]:.1f} kN/m²')\n    print(f'  恒荷载: {structural_req[\"dead_load\"]:.1f} kN/m²')\n    print(f'  推荐基础类型: {structural_req[\"foundation_type\"]}')\n    \n    print('\\n=== 系统初始化完成 ===')",
+      "description": "建筑设计管理系统，包含场地分析、建筑设计、结构计算、项目管理等功能",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "type": "tool",
+      "title": "Revit",
+      "url": "#",
+      "description": "BIM建筑信息建模软件"
+    },
+    {
+      "type": "tool",
+      "title": "ArchiCAD",
+      "url": "#",
+      "description": "建筑设计和BIM软件"
+    },
+    {
+      "type": "tool",
+      "title": "Rhino + Grasshopper",
+      "url": "#",
+      "description": "参数化建筑设计软件"
+    },
+    {
+      "type": "methodology",
+      "title": "建筑设计规范",
+      "url": "#",
+      "description": "中国建筑设计相关规范标准"
+    }
+  ],
+  "mentorship": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "李建筑",
+        "title": "首席建筑师",
+        "company": "知名建筑设计院",
+        "experience": "20年建筑设计经验"
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": true,
+    "studyGroups": true,
+    "peerReview": true
+  }
+}

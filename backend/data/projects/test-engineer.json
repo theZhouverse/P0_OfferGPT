@@ -1,0 +1,204 @@
+{
+  "id": "test-engineer",
+  "title": "软件测试与质量保证实战",
+  "type": "project",
+  "category": "软件测试",
+  "difficulty": "intermediate",
+  "duration": "10-12周",
+  "provider": "软件质量学院",
+  "description": "全面掌握软件测试理论与实践，包含功能测试、性能测试、自动化测试、安全测试等多个领域，培养专业测试工程师技能",
+  "tags": ["功能测试", "自动化测试", "性能测试", "安全测试", "测试框架", "CI/CD"],
+  "features": ["测试用例设计", "自动化脚本", "性能调优", "缺陷管理", "测试报告"],
+  "icon": "🧪",
+  "participants": 1234,
+  "rating": 4.8,
+  "hotness": 85,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "cloud",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "软件质量学院",
+    "type": "软件测试工程师认证"
+  },
+  "prerequisites": ["软件工程基础", "编程语言基础", "数据库基础", "网络协议基础"],
+  "outcomes": [
+    "掌握测试理论和方法",
+    "熟练使用测试工具",
+    "具备自动化测试能力",
+    "能够进行性能测试",
+    "掌握测试管理流程"
+  ],
+  "majorRelevance": {
+    "软件工程": 100,
+    "计算机科学": 95,
+    "信息管理": 85,
+    "电子信息": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 144,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 75,
+    "analytical": 95
+  },
+  "detailedDescription": "这是一个全面的软件测试实战项目，以一个完整的电商平台为测试对象，涵盖从需求分析到上线验收的完整测试流程。项目包含功能测试、接口测试、性能测试、安全测试、兼容性测试、自动化测试等多个测试类型。你将学习测试用例设计方法、缺陷管理流程、测试工具使用、自动化脚本编写、性能调优技巧、安全漏洞检测等核心技能。项目还涵盖敏捷测试、DevOps测试、持续集成等现代测试理念和实践。通过这个项目，你将具备专业测试工程师的全面技能，能够胜任各种类型的软件测试工作。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "测试基础与需求分析",
+      "description": "学习测试理论和需求分析方法",
+      "duration": "2周",
+      "tasks": [
+        "软件测试理论学习",
+        "需求分析与评审",
+        "测试计划制定",
+        "测试环境搭建"
+      ],
+      "resources": [
+        "软件测试基础理论",
+        "需求分析方法",
+        "测试计划模板"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "功能测试实践",
+      "description": "进行系统功能测试",
+      "duration": "3周",
+      "tasks": [
+        "测试用例设计",
+        "手工测试执行",
+        "缺陷发现与跟踪",
+        "测试报告编写"
+      ],
+      "resources": [
+        "测试用例设计方法",
+        "缺陷管理工具",
+        "测试报告模板"
+      ],
+      "type": "functional"
+    },
+    {
+      "id": "step-3",
+      "title": "自动化测试开发",
+      "description": "开发自动化测试脚本",
+      "duration": "3周",
+      "tasks": [
+        "自动化框架搭建",
+        "测试脚本编写",
+        "数据驱动测试",
+        "持续集成配置"
+      ],
+      "resources": [
+        "Selenium自动化",
+        "TestNG框架",
+        "Jenkins CI/CD"
+      ],
+      "type": "automation"
+    },
+    {
+      "id": "step-4",
+      "title": "性能与安全测试",
+      "description": "进行性能和安全测试",
+      "duration": "2周",
+      "tasks": [
+        "性能测试设计",
+        "负载压力测试",
+        "安全漏洞扫描",
+        "性能调优建议"
+      ],
+      "resources": [
+        "JMeter性能测试",
+        "LoadRunner工具",
+        "安全测试方法"
+      ],
+      "type": "performance"
+    },
+    {
+      "id": "step-5",
+      "title": "测试管理与总结",
+      "description": "测试项目管理和经验总结",
+      "duration": "2周",
+      "tasks": [
+        "测试度量分析",
+        "质量评估报告",
+        "流程改进建议",
+        "项目总结汇报"
+      ],
+      "resources": [
+        "测试度量方法",
+        "质量管理体系",
+        "测试流程优化"
+      ],
+      "type": "management"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "电商平台自动化测试框架",
+      "language": "java",
+      "code": "// 基于Selenium WebDriver的电商平台自动化测试框架\n// 支持多浏览器、数据驱动、页面对象模式、并行执行等特性\n\npackage com.ecommerce.test.framework;\n\nimport org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.chrome.ChromeDriver;\nimport org.openqa.selenium.firefox.FirefoxDriver;\nimport org.openqa.selenium.edge.EdgeDriver;\nimport org.openqa.selenium.support.ui.WebDriverWait;\nimport org.testng.annotations.*;\nimport org.testng.Assert;\nimport java.time.Duration;\nimport java.util.Properties;\nimport java.io.FileInputStream;\nimport java.io.IOException;\nimport org.apache.logging.log4j.LogManager;\nimport org.apache.logging.log4j.Logger;\nimport com.aventstack.extentreports.ExtentReports;\nimport com.aventstack.extentreports.ExtentTest;\nimport com.aventstack.extentreports.reporter.ExtentSparkReporter;\nimport com.aventstack.extentreports.Status;\n\n/**\n * 自动化测试基础类\n * 提供WebDriver管理、配置读取、报告生成等基础功能\n */\npublic class BaseTest {\n    \n    protected static WebDriver driver;\n    protected static WebDriverWait wait;\n    protected static Properties config;\n    protected static Logger logger = LogManager.getLogger(BaseTest.class);\n    protected static ExtentReports extent;\n    protected static ExtentTest test;\n    \n    // 测试配置\n    private static final String CONFIG_FILE = \"src/test/resources/config.properties\";\n    private static final int IMPLICIT_WAIT = 10;\n    private static final int EXPLICIT_WAIT = 20;\n    \n    @BeforeSuite\n    public void setupSuite() {\n        logger.info(\"开始执行测试套件\");\n        \n        // 初始化测试报告\n        ExtentSparkReporter sparkReporter = new ExtentSparkReporter(\"test-output/ExtentReport.html\");\n        extent = new ExtentReports();\n        extent.attachReporter(sparkReporter);\n        extent.setSystemInfo(\"测试人员\", \"自动化测试团队\");\n        extent.setSystemInfo(\"项目名称\", \"电商平台测试\");\n        extent.setSystemInfo(\"环境\", \"测试环境\");\n        \n        // 加载配置文件\n        loadConfiguration();\n    }\n    \n    @BeforeClass\n    public void setupClass() {\n        logger.info(\"开始执行测试类: \" + this.getClass().getSimpleName());\n    }\n    \n    @BeforeMethod\n    public void setupMethod() {\n        logger.info(\"开始执行测试方法\");\n        \n        // 初始化WebDriver\n        initializeDriver();\n        \n        // 设置隐式等待\n        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(IMPLICIT_WAIT));\n        \n        // 初始化显式等待\n        wait = new WebDriverWait(driver, Duration.ofSeconds(EXPLICIT_WAIT));\n        \n        // 最大化浏览器窗口\n        driver.manage().window().maximize();\n        \n        // 导航到测试URL\n        String baseUrl = config.getProperty(\"base.url\");\n        driver.get(baseUrl);\n        logger.info(\"导航到URL: \" + baseUrl);\n    }\n    \n    @AfterMethod\n    public void teardownMethod() {\n        if (driver != null) {\n            driver.quit();\n            logger.info(\"关闭浏览器\");\n        }\n    }\n    \n    @AfterClass\n    public void teardownClass() {\n        logger.info(\"完成测试类: \" + this.getClass().getSimpleName());\n    }\n    \n    @AfterSuite\n    public void teardownSuite() {\n        if (extent != null) {\n            extent.flush();\n        }\n        logger.info(\"完成测试套件\");\n    }\n    \n    /**\n     * 加载配置文件\n     */\n    private void loadConfiguration() {\n        try {\n            config = new Properties();\n            FileInputStream fis = new FileInputStream(CONFIG_FILE);\n            config.load(fis);\n            fis.close();\n            logger.info(\"配置文件加载成功\");\n        } catch (IOException e) {\n            logger.error(\"配置文件加载失败: \" + e.getMessage());\n            throw new RuntimeException(\"无法加载配置文件\", e);\n        }\n    }\n    \n    /**\n     * 初始化WebDriver\n     */\n    private void initializeDriver() {\n        String browser = config.getProperty(\"browser\", \"chrome\").toLowerCase();\n        \n        switch (browser) {\n            case \"chrome\":\n                System.setProperty(\"webdriver.chrome.driver\", config.getProperty(\"chrome.driver.path\"));\n                driver = new ChromeDriver();\n                logger.info(\"启动Chrome浏览器\");\n                break;\n                \n            case \"firefox\":\n                System.setProperty(\"webdriver.gecko.driver\", config.getProperty(\"firefox.driver.path\"));\n                driver = new FirefoxDriver();\n                logger.info(\"启动Firefox浏览器\");\n                break;\n                \n            case \"edge\":\n                System.setProperty(\"webdriver.edge.driver\", config.getProperty(\"edge.driver.path\"));\n                driver = new EdgeDriver();\n                logger.info(\"启动Edge浏览器\");\n                break;\n                \n            default:\n                throw new IllegalArgumentException(\"不支持的浏览器类型: \" + browser);\n        }\n    }\n    \n    /**\n     * 创建测试报告\n     */\n    protected void createTest(String testName, String description) {\n        test = extent.createTest(testName, description);\n    }\n    \n    /**\n     * 记录测试步骤\n     */\n    protected void logStep(String stepDescription) {\n        test.log(Status.INFO, stepDescription);\n        logger.info(stepDescription);\n    }\n    \n    /**\n     * 记录测试通过\n     */\n    protected void logPass(String message) {\n        test.log(Status.PASS, message);\n        logger.info(\"PASS: \" + message);\n    }\n    \n    /**\n     * 记录测试失败\n     */\n    protected void logFail(String message) {\n        test.log(Status.FAIL, message);\n        logger.error(\"FAIL: \" + message);\n    }\n}\n\n/**\n * 页面对象基类\n * 提供页面元素操作的通用方法\n */\npackage com.ecommerce.test.pages;\n\nimport org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.WebElement;\nimport org.openqa.selenium.support.ui.WebDriverWait;\nimport org.openqa.selenium.support.ui.ExpectedConditions;\nimport org.openqa.selenium.support.PageFactory;\nimport org.openqa.selenium.By;\nimport org.openqa.selenium.JavascriptExecutor;\nimport org.openqa.selenium.interactions.Actions;\nimport org.openqa.selenium.support.ui.Select;\nimport java.time.Duration;\n\npublic abstract class BasePage {\n    \n    protected WebDriver driver;\n    protected WebDriverWait wait;\n    protected Actions actions;\n    protected JavascriptExecutor jsExecutor;\n    \n    public BasePage(WebDriver driver) {\n        this.driver = driver;\n        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));\n        this.actions = new Actions(driver);\n        this.jsExecutor = (JavascriptExecutor) driver;\n        PageFactory.initElements(driver, this);\n    }\n    \n    /**\n     * 等待元素可见\n     */\n    protected WebElement waitForElementVisible(By locator) {\n        return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));\n    }\n    \n    /**\n     * 等待元素可点击\n     */\n    protected WebElement waitForElementClickable(By locator) {\n        return wait.until(ExpectedConditions.elementToBeClickable(locator));\n    }\n    \n    /**\n     * 安全点击元素\n     */\n    protected void safeClick(By locator) {\n        WebElement element = waitForElementClickable(locator);\n        element.click();\n    }\n    \n    /**\n     * 安全输入文本\n     */\n    protected void safeType(By locator, String text) {\n        WebElement element = waitForElementVisible(locator);\n        element.clear();\n        element.sendKeys(text);\n    }\n    \n    /**\n     * 获取元素文本\n     */\n    protected String getElementText(By locator) {\n        WebElement element = waitForElementVisible(locator);\n        return element.getText();\n    }\n    \n    /**\n     * 检查元素是否存在\n     */\n    protected boolean isElementPresent(By locator) {\n        try {\n            driver.findElement(locator);\n            return true;\n        } catch (Exception e) {\n            return false;\n        }\n    }\n    \n    /**\n     * 滚动到元素\n     */\n    protected void scrollToElement(By locator) {\n        WebElement element = driver.findElement(locator);\n        jsExecutor.executeScript(\"arguments[0].scrollIntoView(true);\", element);\n    }\n    \n    /**\n     * 下拉框选择\n     */\n    protected void selectDropdownByText(By locator, String text) {\n        WebElement dropdown = waitForElementVisible(locator);\n        Select select = new Select(dropdown);\n        select.selectByVisibleText(text);\n    }\n    \n    /**\n     * 鼠标悬停\n     */\n    protected void hoverOverElement(By locator) {\n        WebElement element = waitForElementVisible(locator);\n        actions.moveToElement(element).perform();\n    }\n}\n\n/**\n * 登录页面对象\n */\npackage com.ecommerce.test.pages;\n\nimport org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.WebElement;\nimport org.openqa.selenium.support.FindBy;\nimport org.openqa.selenium.By;\n\npublic class LoginPage extends BasePage {\n    \n    // 页面元素定位\n    @FindBy(id = \"username\")\n    private WebElement usernameField;\n    \n    @FindBy(id = \"password\")\n    private WebElement passwordField;\n    \n    @FindBy(id = \"loginBtn\")\n    private WebElement loginButton;\n    \n    @FindBy(className = \"error-message\")\n    private WebElement errorMessage;\n    \n    @FindBy(linkText = \"忘记密码?\")\n    private WebElement forgotPasswordLink;\n    \n    @FindBy(id = \"rememberMe\")\n    private WebElement rememberMeCheckbox;\n    \n    // 页面元素定位器\n    private static final By USERNAME_FIELD = By.id(\"username\");\n    private static final By PASSWORD_FIELD = By.id(\"password\");\n    private static final By LOGIN_BUTTON = By.id(\"loginBtn\");\n    private static final By ERROR_MESSAGE = By.className(\"error-message\");\n    private static final By SUCCESS_MESSAGE = By.className(\"success-message\");\n    \n    public LoginPage(WebDriver driver) {\n        super(driver);\n    }\n    \n    /**\n     * 输入用户名\n     */\n    public LoginPage enterUsername(String username) {\n        safeType(USERNAME_FIELD, username);\n        return this;\n    }\n    \n    /**\n     * 输入密码\n     */\n    public LoginPage enterPassword(String password) {\n        safeType(PASSWORD_FIELD, password);\n        return this;\n    }\n    \n    /**\n     * 点击登录按钮\n     */\n    public void clickLoginButton() {\n        safeClick(LOGIN_BUTTON);\n    }\n    \n    /**\n     * 执行登录操作\n     */\n    public HomePage login(String username, String password) {\n        enterUsername(username);\n        enterPassword(password);\n        clickLoginButton();\n        return new HomePage(driver);\n    }\n    \n    /**\n     * 获取错误消息\n     */\n    public String getErrorMessage() {\n        if (isElementPresent(ERROR_MESSAGE)) {\n            return getElementText(ERROR_MESSAGE);\n        }\n        return \"\";\n    }\n    \n    /**\n     * 检查是否登录成功\n     */\n    public boolean isLoginSuccessful() {\n        return isElementPresent(SUCCESS_MESSAGE);\n    }\n    \n    /**\n     * 点击忘记密码链接\n     */\n    public void clickForgotPassword() {\n        forgotPasswordLink.click();\n    }\n    \n    /**\n     * 选择记住我\n     */\n    public LoginPage selectRememberMe() {\n        if (!rememberMeCheckbox.isSelected()) {\n            rememberMeCheckbox.click();\n        }\n        return this;\n    }\n}\n\n/**\n * 首页页面对象\n */\npackage com.ecommerce.test.pages;\n\nimport org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.WebElement;\nimport org.openqa.selenium.support.FindBy;\nimport org.openqa.selenium.By;\nimport java.util.List;\n\npublic class HomePage extends BasePage {\n    \n    @FindBy(className = \"user-profile\")\n    private WebElement userProfile;\n    \n    @FindBy(id = \"searchBox\")\n    private WebElement searchBox;\n    \n    @FindBy(id = \"searchBtn\")\n    private WebElement searchButton;\n    \n    @FindBy(className = \"product-item\")\n    private List<WebElement> productItems;\n    \n    @FindBy(id = \"cartIcon\")\n    private WebElement cartIcon;\n    \n    @FindBy(className = \"category-menu\")\n    private WebElement categoryMenu;\n    \n    // 页面元素定位器\n    private static final By SEARCH_BOX = By.id(\"searchBox\");\n    private static final By SEARCH_BUTTON = By.id(\"searchBtn\");\n    private static final By PRODUCT_ITEMS = By.className(\"product-item\");\n    private static final By CART_ICON = By.id(\"cartIcon\");\n    private static final By USER_MENU = By.className(\"user-menu\");\n    \n    public HomePage(WebDriver driver) {\n        super(driver);\n    }\n    \n    /**\n     * 检查是否在首页\n     */\n    public boolean isOnHomePage() {\n        return isElementPresent(USER_MENU) && isElementPresent(SEARCH_BOX);\n    }\n    \n    /**\n     * 搜索商品\n     */\n    public SearchResultsPage searchProduct(String productName) {\n        safeType(SEARCH_BOX, productName);\n        safeClick(SEARCH_BUTTON);\n        return new SearchResultsPage(driver);\n    }\n    \n    /**\n     * 获取商品数量\n     */\n    public int getProductCount() {\n        return driver.findElements(PRODUCT_ITEMS).size();\n    }\n    \n    /**\n     * 点击购物车图标\n     */\n    public CartPage clickCartIcon() {\n        safeClick(CART_ICON);\n        return new CartPage(driver);\n    }\n    \n    /**\n     * 选择商品分类\n     */\n    public void selectCategory(String categoryName) {\n        hoverOverElement(By.className(\"category-menu\"));\n        safeClick(By.linkText(categoryName));\n    }\n    \n    /**\n     * 获取用户名\n     */\n    public String getLoggedInUsername() {\n        if (isElementPresent(By.className(\"username\"))) {\n            return getElementText(By.className(\"username\"));\n        }\n        return \"\";\n    }\n}\n\n/**\n * 登录功能测试类\n */\npackage com.ecommerce.test.tests;\n\nimport com.ecommerce.test.framework.BaseTest;\nimport com.ecommerce.test.pages.LoginPage;\nimport com.ecommerce.test.pages.HomePage;\nimport org.testng.annotations.Test;\nimport org.testng.annotations.DataProvider;\nimport org.testng.Assert;\n\npublic class LoginTest extends BaseTest {\n    \n    @Test(priority = 1, description = \"验证有效用户登录\")\n    public void testValidLogin() {\n        createTest(\"有效用户登录测试\", \"验证使用有效凭据登录系统\");\n        \n        logStep(\"步骤1: 打开登录页面\");\n        LoginPage loginPage = new LoginPage(driver);\n        \n        logStep(\"步骤2: 输入有效的用户名和密码\");\n        String username = config.getProperty(\"valid.username\");\n        String password = config.getProperty(\"valid.password\");\n        \n        HomePage homePage = loginPage.login(username, password);\n        \n        logStep(\"步骤3: 验证登录成功\");\n        Assert.assertTrue(homePage.isOnHomePage(), \"登录失败，未跳转到首页\");\n        \n        String loggedInUser = homePage.getLoggedInUsername();\n        Assert.assertEquals(loggedInUser, username, \"登录用户名不匹配\");\n        \n        logPass(\"有效用户登录测试通过\");\n    }\n    \n    @Test(priority = 2, description = \"验证无效用户登录\", dataProvider = \"invalidLoginData\")\n    public void testInvalidLogin(String username, String password, String expectedError) {\n        createTest(\"无效用户登录测试\", \"验证使用无效凭据登录系统\");\n        \n        logStep(\"步骤1: 打开登录页面\");\n        LoginPage loginPage = new LoginPage(driver);\n        \n        logStep(\"步骤2: 输入无效的用户名和密码: \" + username + \"/\" + password);\n        loginPage.enterUsername(username);\n        loginPage.enterPassword(password);\n        loginPage.clickLoginButton();\n        \n        logStep(\"步骤3: 验证错误消息显示\");\n        String actualError = loginPage.getErrorMessage();\n        Assert.assertTrue(actualError.contains(expectedError), \n            \"期望错误消息: \" + expectedError + \", 实际错误消息: \" + actualError);\n        \n        logPass(\"无效用户登录测试通过\");\n    }\n    \n    @Test(priority = 3, description = \"验证空字段登录\")\n    public void testEmptyFieldsLogin() {\n        createTest(\"空字段登录测试\", \"验证空用户名或密码的登录行为\");\n        \n        logStep(\"步骤1: 打开登录页面\");\n        LoginPage loginPage = new LoginPage(driver);\n        \n        logStep(\"步骤2: 不输入任何信息直接点击登录\");\n        loginPage.clickLoginButton();\n        \n        logStep(\"步骤3: 验证错误消息\");\n        String errorMessage = loginPage.getErrorMessage();\n        Assert.assertFalse(errorMessage.isEmpty(), \"应该显示错误消息\");\n        \n        logPass(\"空字段登录测试通过\");\n    }\n    \n    @Test(priority = 4, description = \"验证记住我功能\")\n    public void testRememberMeFunction() {\n        createTest(\"记住我功能测试\", \"验证记住我复选框功能\");\n        \n        logStep(\"步骤1: 打开登录页面\");\n        LoginPage loginPage = new LoginPage(driver);\n        \n        logStep(\"步骤2: 选择记住我并登录\");\n        String username = config.getProperty(\"valid.username\");\n        String password = config.getProperty(\"valid.password\");\n        \n        loginPage.selectRememberMe()\n                .enterUsername(username)\n                .enterPassword(password);\n        loginPage.clickLoginButton();\n        \n        logStep(\"步骤3: 验证登录成功\");\n        HomePage homePage = new HomePage(driver);\n        Assert.assertTrue(homePage.isOnHomePage(), \"登录失败\");\n        \n        logPass(\"记住我功能测试通过\");\n    }\n    \n    /**\n     * 无效登录数据提供者\n     */\n    @DataProvider(name = \"invalidLoginData\")\n    public Object[][] getInvalidLoginData() {\n        return new Object[][] {\n            {\"invalid_user\", \"invalid_pass\", \"用户名或密码错误\"},\n            {\"admin\", \"wrong_password\", \"密码错误\"},\n            {\"nonexistent_user\", \"password123\", \"用户不存在\"},\n            {\"\", \"password123\", \"用户名不能为空\"},\n            {\"admin\", \"\", \"密码不能为空\"}\n        };\n    }\n}\n\n/**\n * 搜索功能测试类\n */\npackage com.ecommerce.test.tests;\n\nimport com.ecommerce.test.framework.BaseTest;\nimport com.ecommerce.test.pages.LoginPage;\nimport com.ecommerce.test.pages.HomePage;\nimport com.ecommerce.test.pages.SearchResultsPage;\nimport org.testng.annotations.Test;\nimport org.testng.annotations.BeforeMethod;\nimport org.testng.Assert;\n\npublic class SearchTest extends BaseTest {\n    \n    private HomePage homePage;\n    \n    @BeforeMethod\n    public void loginBeforeTest() {\n        // 每个测试前先登录\n        LoginPage loginPage = new LoginPage(driver);\n        String username = config.getProperty(\"valid.username\");\n        String password = config.getProperty(\"valid.password\");\n        homePage = loginPage.login(username, password);\n    }\n    \n    @Test(priority = 1, description = \"验证商品搜索功能\")\n    public void testProductSearch() {\n        createTest(\"商品搜索测试\", \"验证商品搜索功能正常工作\");\n        \n        logStep(\"步骤1: 在搜索框中输入商品名称\");\n        String searchTerm = \"iPhone\";\n        SearchResultsPage resultsPage = homePage.searchProduct(searchTerm);\n        \n        logStep(\"步骤2: 验证搜索结果\");\n        Assert.assertTrue(resultsPage.hasSearchResults(), \"搜索结果为空\");\n        \n        int resultCount = resultsPage.getResultCount();\n        Assert.assertTrue(resultCount > 0, \"搜索结果数量应大于0\");\n        \n        logStep(\"步骤3: 验证搜索结果相关性\");\n        Assert.assertTrue(resultsPage.areResultsRelevant(searchTerm), \n            \"搜索结果与搜索词不相关\");\n        \n        logPass(\"商品搜索测试通过，找到 \" + resultCount + \" 个相关结果\");\n    }\n    \n    @Test(priority = 2, description = \"验证空搜索处理\")\n    public void testEmptySearch() {\n        createTest(\"空搜索测试\", \"验证空搜索词的处理\");\n        \n        logStep(\"步骤1: 不输入搜索词直接搜索\");\n        SearchResultsPage resultsPage = homePage.searchProduct(\"\");\n        \n        logStep(\"步骤2: 验证系统处理\");\n        String message = resultsPage.getNoResultsMessage();\n        Assert.assertFalse(message.isEmpty(), \"应该显示提示消息\");\n        \n        logPass(\"空搜索测试通过\");\n    }\n    \n    @Test(priority = 3, description = \"验证无结果搜索\")\n    public void testNoResultsSearch() {\n        createTest(\"无结果搜索测试\", \"验证搜索不存在商品的处理\");\n        \n        logStep(\"步骤1: 搜索不存在的商品\");\n        String searchTerm = \"不存在的商品xyz123\";\n        SearchResultsPage resultsPage = homePage.searchProduct(searchTerm);\n        \n        logStep(\"步骤2: 验证无结果提示\");\n        Assert.assertFalse(resultsPage.hasSearchResults(), \"不应该有搜索结果\");\n        \n        String noResultsMessage = resultsPage.getNoResultsMessage();\n        Assert.assertTrue(noResultsMessage.contains(\"没有找到\"), \n            \"应该显示无结果提示消息\");\n        \n        logPass(\"无结果搜索测试通过\");\n    }\n}",
+      "description": "完整的电商平台自动化测试框架，包含页面对象模式、数据驱动测试、测试报告生成等功能",
+      "difficulty": "intermediate",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "测试工具套件",
+      "type": "software",
+      "url": "https://testing.example.com/tools",
+      "description": "包含Selenium、JMeter、Postman、OWASP ZAP等测试工具",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "测试环境",
+      "type": "environment",
+      "url": "https://testenv.example.com",
+      "description": "完整的电商平台测试环境，支持多种测试场景",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么编程基础？",
+      "answer": "需要掌握Java或Python等编程语言基础，了解基本的软件开发概念和数据库操作。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "测试工程师的职业发展如何？",
+      "answer": "测试工程师可以向测试架构师、质量经理、DevOps工程师等方向发展，在软件质量保证领域有广阔前景。",
+      "category": "职业发展"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "测试工程师",
+      "avatar": "👩‍💻",
+      "rating": 5,
+      "comment": "项目内容很实用，从手工测试到自动化测试都有涉及，特别是性能测试和安全测试部分很有价值。",
+      "date": "2024-02-01",
+      "helpful": 89
+    }
+  ],
+  "environment": {
+    "id": "env-testing",
+    "name": "软件测试实验室",
+    "type": "cloud",
+    "url": "https://testing.example.com/lab",
+    "embedUrl": "https://simulator.example.com/testing",
+    "authRequired": true,
+    "features": ["Selenium Grid", "JMeter集群", "测试数据管理", "缺陷跟踪系统", "CI/CD集成", "测试报告"]
+  }
+}

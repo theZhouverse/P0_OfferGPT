@@ -1,0 +1,186 @@
+{
+  "id": "frontend-engineer",
+  "title": "现代前端工程化实战项目",
+  "type": "project",
+  "category": "前端开发",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "前端技术学院",
+  "description": "基于Vue3和React18构建现代化前端应用，涵盖组件化开发、状态管理、工程化配置、性能优化等前端核心技术",
+  "tags": ["Vue3", "React18", "TypeScript", "Webpack", "Vite", "Tailwind CSS"],
+  "features": ["组件化开发", "状态管理", "路由配置", "工程化构建", "性能优化"],
+  "icon": "🎨",
+  "participants": 4156,
+  "rating": 4.8,
+  "hotness": 95,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "前端技术学院",
+    "type": "高级前端工程师认证"
+  },
+  "prerequisites": ["HTML/CSS基础", "JavaScript ES6+", "Node.js基础", "Git版本控制"],
+  "outcomes": [
+    "掌握Vue3和React18开发",
+    "熟练使用TypeScript",
+    "理解前端工程化配置",
+    "具备性能优化能力",
+    "获得完整前端项目经验"
+  ],
+  "majorRelevance": {
+    "计算机科学": 90,
+    "软件工程": 95,
+    "数字媒体": 88,
+    "交互设计": 92
+  },
+  "projectStatus": "active",
+  "estimatedHours": 96,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 95,
+    "analytical": 80
+  },
+  "detailedDescription": "这是一个现代前端工程化实战项目，使用Vue3和React18构建高质量的前端应用。项目包含组件库开发、状态管理方案、路由配置、构建优化等完整的前端开发流程。你将学习TypeScript类型系统、Composition API、React Hooks、Webpack配置、Vite构建工具等核心技术。项目还涵盖了代码规范、单元测试、CI/CD部署、性能监控等工程化实践。通过这个项目，你将获得完整的现代前端开发经验，掌握从项目搭建到生产部署的全流程技能。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "项目架构设计",
+      "description": "学习现代前端架构，设计项目结构和技术选型",
+      "duration": "1周",
+      "tasks": [
+        "技术栈选择",
+        "项目结构设计",
+        "开发环境配置",
+        "代码规范制定"
+      ],
+      "resources": [
+        "前端架构设计指南",
+        "Vue3官方文档",
+        "React18新特性"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "核心功能开发",
+      "description": "使用Vue3和React18开发核心业务功能",
+      "duration": "4周",
+      "tasks": [
+        "组件库开发",
+        "页面路由配置",
+        "状态管理实现",
+        "API接口集成"
+      ],
+      "resources": [
+        "Vue3实战教程",
+        "React Hooks指南",
+        "TypeScript实践"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "工程化配置",
+      "description": "配置构建工具和开发工具链",
+      "duration": "2周",
+      "tasks": [
+        "Webpack配置优化",
+        "Vite构建配置",
+        "ESLint代码检查",
+        "单元测试编写"
+      ],
+      "resources": [
+        "Webpack实战指南",
+        "Vite配置文档",
+        "前端测试最佳实践"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "性能优化与部署",
+      "description": "前端性能优化和生产环境部署",
+      "duration": "1周",
+      "tasks": [
+        "代码分割优化",
+        "资源压缩配置",
+        "CDN部署配置",
+        "性能监控集成"
+      ],
+      "resources": [
+        "前端性能优化指南",
+        "Web性能监控",
+        "部署最佳实践"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "Vue3组件开发",
+      "language": "vue",
+      "code": "<template>\n  <div class=\"user-card\">\n    <img :src=\"user.avatar\" :alt=\"user.name\" />\n    <h3>{{ user.name }}</h3>\n    <p>{{ user.email }}</p>\n    <button @click=\"handleEdit\">编辑</button>\n  </div>\n</template>\n\n<script setup lang=\"ts\">\nimport { ref, computed } from 'vue'\nimport type { User } from '@/types'\n\ninterface Props {\n  user: User\n}\n\ninterface Emits {\n  edit: [user: User]\n}\n\nconst props = defineProps<Props>()\nconst emit = defineEmits<Emits>()\n\nconst handleEdit = () => {\n  emit('edit', props.user)\n}\n</script>\n\n<style scoped>\n.user-card {\n  @apply p-4 border rounded-lg shadow-md;\n}\n</style>",
+      "description": "基于Vue3 Composition API的用户卡片组件",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "前端项目模板",
+      "type": "code",
+      "url": "https://github.com/example/frontend-template",
+      "description": "现代前端项目脚手架模板",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "前端工程化指南",
+      "type": "document",
+      "url": "https://docs.example.com/frontend-engineering",
+      "description": "前端工程化最佳实践指南",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么基础知识？",
+      "answer": "需要扎实的HTML、CSS、JavaScript基础，了解ES6+语法和基本的前端开发概念。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "Vue和React都要学吗？",
+      "answer": "项目会同时涉及Vue3和React18，但可以根据个人需求重点学习其中一个框架。",
+      "category": "学习内容"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "前端开发者",
+      "avatar": "👩‍💻",
+      "rating": 5,
+      "comment": "项目内容很全面，从基础到进阶都有涉及，特别是工程化部分讲得很详细。",
+      "date": "2024-01-16",
+      "helpful": 28
+    }
+  ],
+  "environment": {
+    "id": "env-frontend",
+    "name": "前端开发环境",
+    "type": "browser",
+    "url": "https://frontend.example.com/dev-env",
+    "embedUrl": "https://codesandbox.io/frontend-workspace",
+    "authRequired": false,
+    "features": ["VS Code在线版", "实时预览", "热重载", "调试工具"]
+  }
+}

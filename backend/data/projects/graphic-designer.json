@@ -1,0 +1,164 @@
+{
+  "id": "graphic-designer",
+  "title": "平面设计师全栈实战项目",
+  "type": "project",
+  "category": "工业与空间设计",
+  "difficulty": "intermediate",
+  "duration": "10-12周",
+  "provider": "设计学院",
+  "description": "全面掌握平面设计核心技能，包含品牌设计、海报设计、包装设计、印刷设计等平面设计全流程能力",
+  "tags": ["品牌设计", "海报设计", "包装设计", "印刷设计", "版式设计", "字体设计"],
+  "features": ["视觉传达", "品牌识别", "创意表达", "印刷工艺", "数字媒体"],
+  "icon": "🎨",
+  "participants": 678,
+  "rating": 4.7,
+  "hotness": 85,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "design",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "设计学院",
+    "type": "平面设计师专业认证"
+  },
+  "prerequisites": ["美术基础", "色彩理论", "构图原理", "软件操作能力"],
+  "outcomes": [
+    "掌握平面设计原理",
+    "具备品牌设计能力",
+    "熟练版式设计技巧",
+    "能够进行印刷设计",
+    "具备创意思维能力"
+  ],
+  "majorRelevance": {
+    "视觉传达设计": 100,
+    "艺术设计": 95,
+    "广告学": 90,
+    "数字媒体艺术": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 144,
+  "skillLevel": {
+    "technical": 80,
+    "creative": 95,
+    "analytical": 75
+  },
+  "detailedDescription": "这是一个全面的平面设计实战项目，以为一个完整的品牌项目制作视觉识别系统为核心，涵盖品牌标志设计、视觉识别系统、宣传物料设计、包装设计、数字媒体设计等平面设计的全流程工作。项目包含真实的商业设计场景，你将学习如何进行设计调研、概念开发、视觉表达、工艺实现等关键技能。通过这个项目，你将具备专业平面设计师的全面能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "设计调研与策略制定",
+      "description": "深入了解项目背景，制定设计策略",
+      "duration": "2-3周",
+      "tasks": [
+        "市场调研分析",
+        "竞品设计分析",
+        "目标受众研究",
+        "设计策略制定"
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "品牌标志与识别系统",
+      "description": "设计品牌标志和视觉识别系统",
+      "duration": "3-4周",
+      "tasks": [
+        "标志概念设计",
+        "标志精细化",
+        "色彩系统设计",
+        "字体系统设计"
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "宣传物料设计",
+      "description": "设计各类宣传和营销物料",
+      "duration": "2-3周",
+      "tasks": [
+        "海报设计",
+        "宣传册设计",
+        "名片设计",
+        "展示物料"
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "包装与印刷设计",
+      "description": "设计产品包装和印刷品",
+      "duration": "2-3周",
+      "tasks": [
+        "包装结构设计",
+        "包装视觉设计",
+        "印刷工艺选择",
+        "制作文件准备"
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "数字媒体应用",
+      "description": "设计数字媒体和在线应用",
+      "duration": "1-2周",
+      "tasks": [
+        "网站视觉设计",
+        "社交媒体设计",
+        "数字广告设计",
+        "品牌应用指南"
+      ]
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "设计项目管理系统",
+      "language": "python",
+      "code": "# 设计项目管理系统\nimport os\nimport json\nfrom datetime import datetime, timedelta\nfrom typing import Dict, List, Optional\nfrom enum import Enum\nimport uuid\n\nclass ProjectType(Enum):\n    BRAND_IDENTITY = 'brand_identity'\n    POSTER = 'poster'\n    PACKAGING = 'packaging'\n    BROCHURE = 'brochure'\n    DIGITAL = 'digital'\n    PRINT = 'print'\n\nclass ProjectStatus(Enum):\n    BRIEFING = 'briefing'\n    RESEARCH = 'research'\n    CONCEPT = 'concept'\n    DESIGN = 'design'\n    REVISION = 'revision'\n    FINAL = 'final'\n    DELIVERED = 'delivered'\n\nclass DesignElement(Enum):\n    LOGO = 'logo'\n    COLOR = 'color'\n    TYPOGRAPHY = 'typography'\n    LAYOUT = 'layout'\n    IMAGERY = 'imagery'\n    TEXTURE = 'texture'\n\nclass DesignProject:\n    \"\"\"设计项目\"\"\"\n    \n    def __init__(self, project_id: str, name: str, client: str, \n                 project_type: ProjectType, deadline: str):\n        self.id = project_id\n        self.name = name\n        self.client = client\n        self.type = project_type\n        self.deadline = datetime.strptime(deadline, '%Y-%m-%d')\n        self.status = ProjectStatus.BRIEFING\n        self.created_at = datetime.now()\n        self.updated_at = datetime.now()\n        self.brief = {}\n        self.research_data = {}\n        self.concepts = []\n        self.design_files = []\n        self.revisions = []\n        self.deliverables = []\n        self.budget = 0\n        self.time_spent = 0\n        self.team_members = []\n\n    def update_brief(self, brief_data: Dict):\n        \"\"\"更新项目简报\"\"\"\n        self.brief.update(brief_data)\n        self.updated_at = datetime.now()\n        print(f'项目简报已更新: {self.name}')\n\n    def add_research_data(self, category: str, data: Dict):\n        \"\"\"添加调研数据\"\"\"\n        if category not in self.research_data:\n            self.research_data[category] = []\n        self.research_data[category].append({\n            'data': data,\n            'timestamp': datetime.now().isoformat()\n        })\n        print(f'调研数据已添加: {category}')\n\n    def add_concept(self, concept_name: str, description: str, files: List[str]):\n        \"\"\"添加设计概念\"\"\"\n        concept = {\n            'id': str(uuid.uuid4()),\n            'name': concept_name,\n            'description': description,\n            'files': files,\n            'created_at': datetime.now().isoformat(),\n            'feedback': [],\n            'selected': False\n        }\n        self.concepts.append(concept)\n        print(f'设计概念已添加: {concept_name}')\n        return concept['id']\n\n    def add_feedback(self, concept_id: str, feedback: str, reviewer: str):\n        \"\"\"添加反馈\"\"\"\n        for concept in self.concepts:\n            if concept['id'] == concept_id:\n                concept['feedback'].append({\n                    'feedback': feedback,\n                    'reviewer': reviewer,\n                    'timestamp': datetime.now().isoformat()\n                })\n                print(f'反馈已添加到概念: {concept[\"name\"]}')\n                return\n        print('概念不存在')\n\n    def select_concept(self, concept_id: str):\n        \"\"\"选择设计概念\"\"\"\n        for concept in self.concepts:\n            concept['selected'] = concept['id'] == concept_id\n        print(f'概念已选择: {concept_id}')\n\n    def update_status(self, new_status: ProjectStatus):\n        \"\"\"更新项目状态\"\"\"\n        old_status = self.status\n        self.status = new_status\n        self.updated_at = datetime.now()\n        print(f'项目状态更新: {old_status.value} -> {new_status.value}')\n\n    def add_design_file(self, file_path: str, file_type: str, version: str = '1.0'):\n        \"\"\"添加设计文件\"\"\"\n        design_file = {\n            'id': str(uuid.uuid4()),\n            'path': file_path,\n            'type': file_type,\n            'version': version,\n            'created_at': datetime.now().isoformat(),\n            'size': 0,  # 文件大小\n            'format': file_path.split('.')[-1] if '.' in file_path else 'unknown'\n        }\n        self.design_files.append(design_file)\n        print(f'设计文件已添加: {os.path.basename(file_path)}')\n\n    def calculate_progress(self) -> float:\n        \"\"\"计算项目进度\"\"\"\n        status_weights = {\n            ProjectStatus.BRIEFING: 0.1,\n            ProjectStatus.RESEARCH: 0.2,\n            ProjectStatus.CONCEPT: 0.4,\n            ProjectStatus.DESIGN: 0.7,\n            ProjectStatus.REVISION: 0.9,\n            ProjectStatus.FINAL: 0.95,\n            ProjectStatus.DELIVERED: 1.0\n        }\n        return status_weights.get(self.status, 0.0)\n\nclass DesignStudio:\n    \"\"\"设计工作室\"\"\"\n    \n    def __init__(self, studio_name: str):\n        self.name = studio_name\n        self.projects = {}\n        self.clients = {}\n        self.designers = {}\n        self.templates = {}\n        self.brand_guidelines = {}\n\n    def create_project(self, name: str, client: str, project_type: ProjectType, \n                      deadline: str, budget: float = 0) -> DesignProject:\n        \"\"\"创建新项目\"\"\"\n        project_id = f'proj_{len(self.projects) + 1:03d}'\n        project = DesignProject(project_id, name, client, project_type, deadline)\n        project.budget = budget\n        \n        self.projects[project_id] = project\n        \n        # 更新客户信息\n        if client not in self.clients:\n            self.clients[client] = {\n                'projects': [],\n                'total_budget': 0,\n                'created_at': datetime.now().isoformat()\n            }\n        \n        self.clients[client]['projects'].append(project_id)\n        self.clients[client]['total_budget'] += budget\n        \n        print(f'项目已创建: {name} (ID: {project_id})')\n        return project\n\n    def get_project_statistics(self) -> Dict:\n        \"\"\"获取项目统计\"\"\"\n        total_projects = len(self.projects)\n        \n        # 按状态统计\n        status_stats = {}\n        for project in self.projects.values():\n            status = project.status.value\n            status_stats[status] = status_stats.get(status, 0) + 1\n        \n        # 按类型统计\n        type_stats = {}\n        for project in self.projects.values():\n            proj_type = project.type.value\n            type_stats[proj_type] = type_stats.get(proj_type, 0) + 1\n        \n        # 计算总预算和收入\n        total_budget = sum(p.budget for p in self.projects.values())\n        completed_budget = sum(p.budget for p in self.projects.values() \n                             if p.status == ProjectStatus.DELIVERED)\n        \n        # 计算平均项目时长\n        completed_projects = [p for p in self.projects.values() \n                            if p.status == ProjectStatus.DELIVERED]\n        avg_duration = 0\n        if completed_projects:\n            total_duration = sum((p.updated_at - p.created_at).days \n                               for p in completed_projects)\n            avg_duration = total_duration / len(completed_projects)\n        \n        return {\n            'total_projects': total_projects,\n            'status_distribution': status_stats,\n            'type_distribution': type_stats,\n            'total_budget': total_budget,\n            'completed_revenue': completed_budget,\n            'avg_project_duration': round(avg_duration, 1),\n            'completion_rate': round(len(completed_projects) / total_projects * 100, 1) if total_projects > 0 else 0\n        }\n\n    def create_brand_guideline(self, brand_name: str, guidelines: Dict):\n        \"\"\"创建品牌指南\"\"\"\n        self.brand_guidelines[brand_name] = {\n            'guidelines': guidelines,\n            'created_at': datetime.now().isoformat(),\n            'logo_variations': [],\n            'color_palette': guidelines.get('colors', []),\n            'typography': guidelines.get('fonts', {}),\n            'usage_rules': guidelines.get('usage', {}),\n            'applications': []\n        }\n        print(f'品牌指南已创建: {brand_name}')\n\n    def analyze_design_trends(self) -> Dict:\n        \"\"\"分析设计趋势\"\"\"\n        # 分析最近项目的设计元素使用情况\n        recent_projects = [p for p in self.projects.values() \n                          if (datetime.now() - p.created_at).days <= 90]\n        \n        element_usage = {}\n        color_trends = {}\n        type_trends = {}\n        \n        for project in recent_projects:\n            # 模拟设计元素分析\n            if project.type == ProjectType.BRAND_IDENTITY:\n                elements = ['minimalist', 'geometric', 'organic']\n            elif project.type == ProjectType.POSTER:\n                elements = ['bold_typography', 'vibrant_colors', 'abstract']\n            else:\n                elements = ['clean', 'modern', 'functional']\n            \n            for element in elements:\n                element_usage[element] = element_usage.get(element, 0) + 1\n            \n            # 项目类型趋势\n            proj_type = project.type.value\n            type_trends[proj_type] = type_trends.get(proj_type, 0) + 1\n        \n        return {\n            'analysis_period': '最近90天',\n            'projects_analyzed': len(recent_projects),\n            'popular_elements': sorted(element_usage.items(), key=lambda x: x[1], reverse=True)[:5],\n            'project_type_trends': type_trends,\n            'recommendations': self._generate_trend_recommendations(element_usage, type_trends)\n        }\n\n    def _generate_trend_recommendations(self, elements: Dict, types: Dict) -> List[str]:\n        \"\"\"生成趋势建议\"\"\"\n        recommendations = []\n        \n        # 基于元素使用情况\n        if elements.get('minimalist', 0) > 3:\n            recommendations.append('极简主义设计持续流行，建议关注留白和简洁线条')\n        \n        if elements.get('vibrant_colors', 0) > 2:\n            recommendations.append('鲜艳色彩受欢迎，可以尝试大胆的色彩搭配')\n        \n        # 基于项目类型\n        if types.get('brand_identity', 0) > types.get('poster', 0):\n            recommendations.append('品牌设计需求增长，建议加强品牌策略能力')\n        \n        if not recommendations:\n            recommendations.append('保持设计创新，关注行业最新趋势')\n        \n        return recommendations\n\n    def generate_project_timeline(self, project_id: str) -> Dict:\n        \"\"\"生成项目时间线\"\"\"\n        if project_id not in self.projects:\n            return {'error': '项目不存在'}\n        \n        project = self.projects[project_id]\n        timeline = []\n        \n        # 计算各阶段预计时间\n        total_days = (project.deadline - project.created_at).days\n        stage_durations = {\n            ProjectStatus.BRIEFING: 0.1,\n            ProjectStatus.RESEARCH: 0.15,\n            ProjectStatus.CONCEPT: 0.25,\n            ProjectStatus.DESIGN: 0.3,\n            ProjectStatus.REVISION: 0.15,\n            ProjectStatus.FINAL: 0.05\n        }\n        \n        current_date = project.created_at\n        for status, ratio in stage_durations.items():\n            stage_days = int(total_days * ratio)\n            end_date = current_date + timedelta(days=stage_days)\n            \n            timeline.append({\n                'stage': status.value,\n                'start_date': current_date.strftime('%Y-%m-%d'),\n                'end_date': end_date.strftime('%Y-%m-%d'),\n                'duration_days': stage_days,\n                'completed': project.status.value == status.value or \n                           list(ProjectStatus).index(project.status) > list(ProjectStatus).index(status)\n            })\n            \n            current_date = end_date\n        \n        return {\n            'project_id': project_id,\n            'project_name': project.name,\n            'timeline': timeline,\n            'current_stage': project.status.value,\n            'progress_percentage': project.calculate_progress() * 100\n        }\n\nclass DesignAssetManager:\n    \"\"\"设计资源管理器\"\"\"\n    \n    def __init__(self):\n        self.assets = {}\n        self.categories = {}\n        self.usage_stats = {}\n\n    def add_asset(self, asset_id: str, name: str, category: str, \n                 file_path: str, tags: List[str] = None):\n        \"\"\"添加设计资源\"\"\"\n        asset = {\n            'id': asset_id,\n            'name': name,\n            'category': category,\n            'file_path': file_path,\n            'tags': tags or [],\n            'created_at': datetime.now().isoformat(),\n            'usage_count': 0,\n            'file_size': 0,\n            'format': file_path.split('.')[-1] if '.' in file_path else 'unknown',\n            'license': 'internal',\n            'creator': 'studio'\n        }\n        \n        self.assets[asset_id] = asset\n        \n        # 更新分类\n        if category not in self.categories:\n            self.categories[category] = []\n        self.categories[category].append(asset_id)\n        \n        print(f'设计资源已添加: {name}')\n\n    def search_assets(self, query: str = '', category: str = '', \n                     tags: List[str] = None) -> List[Dict]:\n        \"\"\"搜索设计资源\"\"\"\n        results = []\n        \n        for asset in self.assets.values():\n            # 名称匹配\n            if query and query.lower() not in asset['name'].lower():\n                continue\n            \n            # 分类匹配\n            if category and asset['category'] != category:\n                continue\n            \n            # 标签匹配\n            if tags and not any(tag in asset['tags'] for tag in tags):\n                continue\n            \n            results.append(asset)\n        \n        return results\n\n    def get_popular_assets(self, limit: int = 10) -> List[Dict]:\n        \"\"\"获取热门资源\"\"\"\n        sorted_assets = sorted(self.assets.values(), \n                              key=lambda x: x['usage_count'], reverse=True)\n        return sorted_assets[:limit]\n\n    def generate_asset_report(self) -> Dict:\n        \"\"\"生成资源报告\"\"\"\n        total_assets = len(self.assets)\n        \n        # 按分类统计\n        category_stats = {}\n        for category, asset_ids in self.categories.items():\n            category_stats[category] = len(asset_ids)\n        \n        # 按格式统计\n        format_stats = {}\n        for asset in self.assets.values():\n            fmt = asset['format']\n            format_stats[fmt] = format_stats.get(fmt, 0) + 1\n        \n        # 使用统计\n        total_usage = sum(asset['usage_count'] for asset in self.assets.values())\n        avg_usage = total_usage / total_assets if total_assets > 0 else 0\n        \n        return {\n            'total_assets': total_assets,\n            'category_distribution': category_stats,\n            'format_distribution': format_stats,\n            'total_usage': total_usage,\n            'average_usage': round(avg_usage, 2),\n            'most_used_category': max(category_stats.items(), key=lambda x: x[1])[0] if category_stats else None\n        }\n\nif __name__ == '__main__':\n    print('=== 设计项目管理系统 ===\\n')\n    \n    # 创建设计工作室\n    studio = DesignStudio('创意设计工作室')\n    \n    # 创建项目\n    projects_data = [\n        ('品牌重塑项目', '科技公司A', ProjectType.BRAND_IDENTITY, '2024-03-15', 50000),\n        ('产品宣传海报', '零售商B', ProjectType.POSTER, '2024-02-28', 8000),\n        ('产品包装设计', '食品公司C', ProjectType.PACKAGING, '2024-04-10', 25000),\n        ('企业宣传册', '咨询公司D', ProjectType.BROCHURE, '2024-03-20', 15000)\n    ]\n    \n    created_projects = []\n    for proj_data in projects_data:\n        project = studio.create_project(*proj_data)\n        created_projects.append(project)\n    \n    # 更新项目状态和内容\n    project1 = created_projects[0]\n    project1.update_brief({\n        'target_audience': '25-40岁科技从业者',\n        'brand_values': ['创新', '专业', '可靠'],\n        'style_preference': '现代简约',\n        'color_preference': '蓝色系'\n    })\n    \n    project1.add_research_data('竞品分析', {\n        'competitor_1': '苹果 - 极简设计',\n        'competitor_2': '谷歌 - 多彩活泼',\n        'market_gap': '专业而不失亲和力'\n    })\n    \n    # 添加设计概念\n    concept1_id = project1.add_concept(\n        '概念A - 几何简约',\n        '使用几何图形和简洁线条，体现科技感',\n        ['concept_a_logo.ai', 'concept_a_colors.png']\n    )\n    \n    concept2_id = project1.add_concept(\n        '概念B - 动态流线',\n        '使用流动线条，体现创新和活力',\n        ['concept_b_logo.ai', 'concept_b_colors.png']\n    )\n    \n    # 添加反馈\n    project1.add_feedback(concept1_id, '设计简洁大方，符合品牌调性', '客户')\n    project1.add_feedback(concept2_id, '过于复杂，不够专业', '客户')\n    \n    # 选择概念\n    project1.select_concept(concept1_id)\n    project1.update_status(ProjectStatus.DESIGN)\n    \n    # 添加设计文件\n    project1.add_design_file('/designs/logo_final.ai', 'logo', '2.0')\n    project1.add_design_file('/designs/business_card.ai', 'stationery', '1.0')\n    \n    # 更新其他项目状态\n    created_projects[1].update_status(ProjectStatus.CONCEPT)\n    created_projects[2].update_status(ProjectStatus.RESEARCH)\n    created_projects[3].update_status(ProjectStatus.DELIVERED)\n    \n    # 创建品牌指南\n    brand_guidelines = {\n        'colors': ['#1E3A8A', '#3B82F6', '#93C5FD'],\n        'fonts': {\n            'primary': 'Helvetica Neue',\n            'secondary': 'Arial'\n        },\n        'usage': {\n            'logo_min_size': '20px',\n            'clear_space': '2x logo height',\n            'backgrounds': ['white', 'light gray']\n        }\n    }\n    studio.create_brand_guideline('科技公司A', brand_guidelines)\n    \n    # 项目统计\n    stats = studio.get_project_statistics()\n    print('=== 工作室统计 ===')\n    print(f'总项目数: {stats[\"total_projects\"]}')\n    print(f'总预算: ¥{stats[\"total_budget\"]:,.0f}')\n    print(f'已完成收入: ¥{stats[\"completed_revenue\"]:,.0f}')\n    print(f'完成率: {stats[\"completion_rate\"]}%')\n    print(f'平均项目周期: {stats[\"avg_project_duration\"]} 天')\n    \n    print('\\n按状态分布:')\n    for status, count in stats['status_distribution'].items():\n        print(f'  {status}: {count} 个项目')\n    \n    # 设计趋势分析\n    trends = studio.analyze_design_trends()\n    print('\\n=== 设计趋势分析 ===')\n    print(f'分析周期: {trends[\"analysis_period\"]}')\n    print(f'分析项目数: {trends[\"projects_analyzed\"]}')\n    print('\\n流行元素:')\n    for element, count in trends['popular_elements']:\n        print(f'  {element}: {count} 次使用')\n    \n    print('\\n趋势建议:')\n    for recommendation in trends['recommendations']:\n        print(f'  - {recommendation}')\n    \n    # 项目时间线\n    timeline = studio.generate_project_timeline(project1.id)\n    print(f'\\n=== {timeline[\"project_name\"]} 时间线 ===')\n    print(f'当前阶段: {timeline[\"current_stage\"]}')\n    print(f'完成进度: {timeline[\"progress_percentage\"]}%')\n    \n    print('\\n阶段计划:')\n    for stage in timeline['timeline']:\n        status = '✓' if stage['completed'] else '○'\n        print(f'  {status} {stage[\"stage\"]}: {stage[\"start_date\"]} - {stage[\"end_date\"]} ({stage[\"duration_days\"]}天)')\n    \n    # 设计资源管理\n    print('\\n=== 设计资源管理 ===')\n    asset_manager = DesignAssetManager()\n    \n    # 添加设计资源\n    assets_data = [\n        ('logo_001', '公司标志模板', 'logos', '/assets/logo_template.ai', ['corporate', 'minimal']),\n        ('icon_001', '图标集合', 'icons', '/assets/icon_set.svg', ['ui', 'outline']),\n        ('font_001', '品牌字体', 'fonts', '/assets/brand_font.otf', ['sans-serif', 'modern']),\n        ('texture_001', '纸质纹理', 'textures', '/assets/paper_texture.jpg', ['natural', 'subtle'])\n    ]\n    \n    for asset_data in assets_data:\n        asset_manager.add_asset(*asset_data)\n    \n    # 模拟使用统计\n    for asset_id in asset_manager.assets:\n        asset_manager.assets[asset_id]['usage_count'] = hash(asset_id) % 20\n    \n    # 资源报告\n    asset_report = asset_manager.generate_asset_report()\n    print(f'总资源数: {asset_report[\"total_assets\"]}')\n    print(f'总使用次数: {asset_report[\"total_usage\"]}')\n    print(f'平均使用次数: {asset_report[\"average_usage\"]}')\n    print(f'最受欢迎分类: {asset_report[\"most_used_category\"]}')\n    \n    # 搜索资源\n    logo_assets = asset_manager.search_assets(category='logos')\n    print(f'\\n标志类资源: {len(logo_assets)} 个')\n    \n    minimal_assets = asset_manager.search_assets(tags=['minimal'])\n    print(f'极简风格资源: {len(minimal_assets)} 个')\n    \n    print('\\n=== 系统初始化完成 ===')\n    \n    # 生成工作建议\n    print('\\n工作建议:')\n    if stats['completion_rate'] < 50:\n        print('- 项目完成率较低，建议优化工作流程和时间管理')\n    \n    if stats['avg_project_duration'] > 30:\n        print('- 项目周期较长，考虑分阶段交付或增加人手')\n    \n    print('- 定期更新设计资源库，保持创意素材的新鲜度')\n    print('- 关注设计趋势变化，及时调整设计风格和策略')",
+      "description": "设计项目管理系统，包含项目管理、品牌指南、趋势分析、资源管理等功能",
+      "difficulty": "intermediate",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "type": "tool",
+      "title": "Adobe Illustrator",
+      "url": "#",
+      "description": "矢量图形设计软件"
+    },
+    {
+      "type": "tool",
+      "title": "Adobe Photoshop",
+      "url": "#",
+      "description": "图像处理和设计软件"
+    },
+    {
+      "type": "tool",
+      "title": "Adobe InDesign",
+      "url": "#",
+      "description": "版式设计和排版软件"
+    },
+    {
+      "type": "methodology",
+      "title": "设计思维",
+      "url": "#",
+      "description": "以用户为中心的设计方法论"
+    }
+  ],
+  "mentorship": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "林设计",
+        "title": "资深平面设计总监",
+        "company": "知名设计公司",
+        "experience": "15年平面设计经验"
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": true,
+    "studyGroups": true,
+    "peerReview": true
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "id": "data-analyst",
+  "title": "商业数据分析与可视化项目",
+  "type": "project",
+  "category": "数据分析",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "数据分析学院",
+  "description": "使用Python、SQL、Tableau进行商业数据分析，涵盖数据清洗、统计分析、可视化、商业洞察等核心技能",
+  "tags": ["Python", "SQL", "Pandas", "Tableau", "Excel", "统计分析"],
+  "features": ["数据清洗", "统计分析", "数据可视化", "商业洞察", "报告撰写"],
+  "icon": "📈",
+  "participants": 3421,
+  "rating": 4.7,
+  "hotness": 90,
+  "isNew": false,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "hybrid",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "数据分析学院",
+    "type": "数据分析师认证"
+  },
+  "prerequisites": ["基础数学", "统计学基础", "Excel基础", "逻辑思维"],
+  "outcomes": [
+    "掌握数据分析核心技能",
+    "熟练使用分析工具",
+    "具备商业洞察能力",
+    "能够制作专业报告",
+    "获得实际项目经验"
+  ],
+  "majorRelevance": {
+    "数据科学": 95,
+    "统计学": 98,
+    "商业管理": 90,
+    "经济学": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 96,
+  "skillLevel": {
+    "technical": 80,
+    "creative": 85,
+    "analytical": 98
+  },
+  "detailedDescription": "这是一个商业数据分析与可视化项目，使用Python和SQL进行数据处理，Tableau进行可视化展示。项目包含销售数据分析、用户行为分析、市场趋势分析、财务数据分析等多个业务场景。你将学习数据清洗技巧、描述性统计、假设检验、回归分析、时间序列分析等统计方法。项目还涵盖了数据可视化设计、仪表板构建、商业报告撰写、数据驱动决策等实用技能。通过这个项目，你将获得完整的数据分析经验，具备从数据收集到商业洞察的全流程能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "数据分析基础",
+      "description": "学习数据分析概念和工具使用",
+      "duration": "1周",
+      "tasks": [
+        "数据分析流程",
+        "Python环境搭建",
+        "SQL基础语法",
+        "统计学概念复习"
+      ],
+      "resources": [
+        "数据分析入门指南",
+        "Python数据分析",
+        "SQL实战教程"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "数据处理与清洗",
+      "description": "使用Python和SQL进行数据处理",
+      "duration": "2周",
+      "tasks": [
+        "Pandas数据操作",
+        "数据清洗技巧",
+        "缺失值处理",
+        "异常值检测"
+      ],
+      "resources": [
+        "Pandas实战指南",
+        "数据清洗最佳实践",
+        "数据质量管理"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "统计分析与建模",
+      "description": "进行描述性和推断性统计分析",
+      "duration": "2周",
+      "tasks": [
+        "描述性统计分析",
+        "假设检验",
+        "相关性分析",
+        "回归分析建模"
+      ],
+      "resources": [
+        "统计分析实战",
+        "回归分析指南",
+        "假设检验方法"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "可视化与报告",
+      "description": "创建数据可视化和商业报告",
+      "duration": "3周",
+      "tasks": [
+        "Tableau可视化",
+        "仪表板设计",
+        "商业报告撰写",
+        "数据故事讲述"
+      ],
+      "resources": [
+        "Tableau实战教程",
+        "数据可视化设计",
+        "商业报告写作"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "销售数据分析",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# 销售数据分析\ndf = pd.read_csv('sales_data.csv')\n\n# 数据清洗\ndf['order_date'] = pd.to_datetime(df['order_date'])\ndf['profit'] = df['order_amount'] - df['cost']\n\n# 描述性统计\nprint('销售数据统计:')\nprint(df['order_amount'].describe())\n\n# 可视化\nplt.figure(figsize=(10, 6))\nmonthly_sales = df.groupby(df['order_date'].dt.month)['order_amount'].sum()\nplt.plot(monthly_sales.index, monthly_sales.values)\nplt.title('月度销售趋势')\nplt.show()\n\nprint('数据分析完成')",
+      "description": "完整的销售数据分析流程，包含数据清洗、统计分析、可视化和商业洞察",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "数据分析项目源码",
+      "type": "code",
+      "url": "https://github.com/example/data-analysis-project",
+      "description": "完整的数据分析项目源码和数据集",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "Tableau可视化模板",
+      "type": "tool",
+      "url": "https://tableau.example.com/templates",
+      "description": "专业的Tableau可视化模板库",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么数学基础？",
+      "answer": "需要基础的统计学知识，包括描述性统计、概率论、假设检验等概念。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目完成后能达到什么水平？",
+      "answer": "能够独立完成商业数据分析项目，具备数据驱动决策的能力。",
+      "category": "学习成果"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "数据分析师",
+      "avatar": "👩‍💻",
+      "rating": 5,
+      "comment": "项目很实用，涵盖了数据分析的核心技能，案例贴近实际工作场景。",
+      "date": "2024-01-22",
+      "helpful": 29
+    }
+  ],
+  "environment": {
+    "id": "env-data-analysis",
+    "name": "数据分析环境",
+    "type": "hybrid",
+    "url": "https://analysis.example.com/dev-env",
+    "embedUrl": "https://jupyter.example.com/data-analysis",
+    "authRequired": false,
+    "features": ["Jupyter Notebook", "Python环境", "数据集", "Tableau连接"]
+  }
+}

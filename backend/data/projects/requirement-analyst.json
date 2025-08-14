@@ -1,0 +1,164 @@
+{
+  "id": "requirement-analyst",
+  "title": "需求分析师全栈实战项目",
+  "type": "project",
+  "category": "产品管理",
+  "difficulty": "intermediate",
+  "duration": "10-12周",
+  "provider": "产品学院",
+  "description": "全面掌握需求分析核心技能，包含需求收集、需求分析、需求建模、需求管理、需求验证等业务分析全流程能力",
+  "tags": ["需求收集", "需求分析", "业务建模", "需求管理", "系统分析", "文档编写"],
+  "features": ["需求挖掘", "业务流程", "原型设计", "需求追踪", "验收测试"],
+  "icon": "📋",
+  "participants": 567,
+  "rating": 4.6,
+  "hotness": 81,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "analysis",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "产品学院",
+    "type": "需求分析师专业认证"
+  },
+  "prerequisites": ["逻辑思维能力", "沟通协调能力", "业务理解能力", "文档编写能力"],
+  "outcomes": [
+    "掌握需求分析方法",
+    "具备业务建模能力",
+    "熟练运用分析工具",
+    "能够进行需求管理",
+    "具备系统思维能力"
+  ],
+  "majorRelevance": {
+    "信息管理": 100,
+    "工商管理": 90,
+    "计算机科学": 85,
+    "系统工程": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 144,
+  "skillLevel": {
+    "technical": 75,
+    "creative": 70,
+    "analytical": 95
+  },
+  "detailedDescription": "这是一个全面的需求分析实战项目，以为一个企业信息系统进行完整的需求分析为核心，涵盖业务调研、需求收集、需求分析、业务建模、原型设计、需求文档编写等需求分析师的核心工作。项目包含真实的业务场景，你将学习如何与利益相关者沟通、挖掘隐性需求、建立业务模型、管理需求变更、验证需求实现等关键技能。通过这个项目，你将具备专业需求分析师的全面能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "业务调研与利益相关者分析",
+      "description": "深入了解业务背景，识别关键利益相关者",
+      "duration": "2-3周",
+      "tasks": [
+        "业务背景调研",
+        "利益相关者识别",
+        "现状分析",
+        "问题识别"
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "需求收集与挖掘",
+      "description": "运用多种方法收集和挖掘用户需求",
+      "duration": "2-3周",
+      "tasks": [
+        "需求访谈",
+        "问卷调查",
+        "观察法",
+        "文档分析"
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "需求分析与建模",
+      "description": "分析需求并建立业务模型",
+      "duration": "3-4周",
+      "tasks": [
+        "需求分类整理",
+        "业务流程建模",
+        "数据模型设计",
+        "用例图绘制"
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "原型设计与需求验证",
+      "description": "创建原型并验证需求的正确性",
+      "duration": "2-3周",
+      "tasks": [
+        "原型设计",
+        "需求评审",
+        "用户验证",
+        "需求确认"
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "需求文档与管理",
+      "description": "编写需求文档并建立管理机制",
+      "duration": "1-2周",
+      "tasks": [
+        "需求规格说明书",
+        "需求追踪矩阵",
+        "变更管理流程",
+        "验收标准制定"
+      ]
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "需求管理系统",
+      "language": "python",
+      "code": "# 需求管理系统\nfrom datetime import datetime\nfrom typing import List, Dict, Optional\nfrom enum import Enum\nimport uuid\n\nclass RequirementType(Enum):\n    FUNCTIONAL = 'functional'\n    NON_FUNCTIONAL = 'non_functional'\n    BUSINESS = 'business'\n    TECHNICAL = 'technical'\n\nclass Priority(Enum):\n    LOW = 1\n    MEDIUM = 2\n    HIGH = 3\n    CRITICAL = 4\n\nclass Status(Enum):\n    DRAFT = 'draft'\n    REVIEW = 'review'\n    APPROVED = 'approved'\n    IMPLEMENTED = 'implemented'\n    TESTED = 'tested'\n    REJECTED = 'rejected'\n\nclass Stakeholder:\n    def __init__(self, name: str, role: str, department: str, influence: int):\n        self.id = str(uuid.uuid4())\n        self.name = name\n        self.role = role\n        self.department = department\n        self.influence = influence  # 1-10\n        self.requirements = []\n\nclass Requirement:\n    def __init__(self, title: str, description: str, req_type: RequirementType, \n                 priority: Priority, stakeholder: Stakeholder):\n        self.id = str(uuid.uuid4())\n        self.title = title\n        self.description = description\n        self.type = req_type\n        self.priority = priority\n        self.status = Status.DRAFT\n        self.stakeholder = stakeholder\n        self.created_at = datetime.now()\n        self.updated_at = datetime.now()\n        self.acceptance_criteria = []\n        self.dependencies = []\n        self.effort_estimate = 0\n        self.business_value = 0\n\n    def add_acceptance_criteria(self, criteria: str):\n        \"\"\"添加验收标准\"\"\"\n        self.acceptance_criteria.append({\n            'criteria': criteria,\n            'added_at': datetime.now()\n        })\n        print(f'验收标准已添加: {criteria}')\n\n    def update_status(self, new_status: Status, comment: str = ''):\n        \"\"\"更新需求状态\"\"\"\n        old_status = self.status\n        self.status = new_status\n        self.updated_at = datetime.now()\n        print(f'需求状态更新: {old_status.value} -> {new_status.value}')\n\nclass RequirementManager:\n    def __init__(self, project_name: str):\n        self.project_name = project_name\n        self.requirements = {}\n        self.stakeholders = {}\n        self.change_requests = []\n        self.traceability_matrix = {}\n\n    def add_stakeholder(self, stakeholder: Stakeholder):\n        \"\"\"添加利益相关者\"\"\"\n        self.stakeholders[stakeholder.id] = stakeholder\n        print(f'利益相关者已添加: {stakeholder.name} - {stakeholder.role}')\n\n    def create_requirement(self, title: str, description: str, req_type: RequirementType,\n                          priority: Priority, stakeholder_id: str) -> Requirement:\n        \"\"\"创建需求\"\"\"\n        stakeholder = self.stakeholders.get(stakeholder_id)\n        if not stakeholder:\n            raise ValueError('利益相关者不存在')\n        \n        requirement = Requirement(title, description, req_type, priority, stakeholder)\n        self.requirements[requirement.id] = requirement\n        stakeholder.requirements.append(requirement.id)\n        print(f'需求已创建: {title}')\n        return requirement\n\n    def prioritize_requirements(self) -> List[Requirement]:\n        \"\"\"需求优先级排序\"\"\"\n        reqs = list(self.requirements.values())\n        # 按优先级和业务价值排序\n        sorted_reqs = sorted(reqs, key=lambda x: (x.priority.value, x.business_value), reverse=True)\n        return sorted_reqs\n\n    def analyze_stakeholder_influence(self) -> Dict:\n        \"\"\"分析利益相关者影响力\"\"\"\n        influence_analysis = {}\n        for stakeholder in self.stakeholders.values():\n            req_count = len(stakeholder.requirements)\n            influence_score = stakeholder.influence * req_count\n            influence_analysis[stakeholder.name] = {\n                'role': stakeholder.role,\n                'influence': stakeholder.influence,\n                'requirement_count': req_count,\n                'influence_score': influence_score\n            }\n        return influence_analysis\n\n    def create_traceability_matrix(self):\n        \"\"\"创建需求追踪矩阵\"\"\"\n        matrix = {}\n        for req_id, requirement in self.requirements.items():\n            matrix[req_id] = {\n                'title': requirement.title,\n                'type': requirement.type.value,\n                'status': requirement.status.value,\n                'stakeholder': requirement.stakeholder.name,\n                'dependencies': requirement.dependencies,\n                'test_cases': [],  # 关联的测试用例\n                'design_docs': []  # 关联的设计文档\n            }\n        self.traceability_matrix = matrix\n        return matrix\n\n    def generate_requirements_report(self) -> Dict:\n        \"\"\"生成需求报告\"\"\"\n        total_reqs = len(self.requirements)\n        status_count = {}\n        type_count = {}\n        priority_count = {}\n        \n        for req in self.requirements.values():\n            # 统计状态\n            status = req.status.value\n            status_count[status] = status_count.get(status, 0) + 1\n            \n            # 统计类型\n            req_type = req.type.value\n            type_count[req_type] = type_count.get(req_type, 0) + 1\n            \n            # 统计优先级\n            priority = req.priority.name\n            priority_count[priority] = priority_count.get(priority, 0) + 1\n\n        return {\n            'project': self.project_name,\n            'total_requirements': total_reqs,\n            'status_distribution': status_count,\n            'type_distribution': type_count,\n            'priority_distribution': priority_count,\n            'stakeholder_count': len(self.stakeholders),\n            'completion_rate': round((status_count.get('implemented', 0) / total_reqs * 100), 2) if total_reqs > 0 else 0\n        }\n\n    def estimate_project_effort(self) -> Dict:\n        \"\"\"估算项目工作量\"\"\"\n        total_effort = sum(req.effort_estimate for req in self.requirements.values())\n        total_value = sum(req.business_value for req in self.requirements.values())\n        \n        effort_by_type = {}\n        for req in self.requirements.values():\n            req_type = req.type.value\n            effort_by_type[req_type] = effort_by_type.get(req_type, 0) + req.effort_estimate\n\n        return {\n            'total_effort_hours': total_effort,\n            'total_business_value': total_value,\n            'value_effort_ratio': round(total_value / total_effort, 2) if total_effort > 0 else 0,\n            'effort_by_type': effort_by_type\n        }\n\nif __name__ == '__main__':\n    # 创建需求管理器\n    req_manager = RequirementManager('客户关系管理系统')\n    \n    # 添加利益相关者\n    stakeholders = [\n        Stakeholder('张经理', '产品经理', '产品部', 9),\n        Stakeholder('李开发', '技术负责人', '技术部', 8),\n        Stakeholder('王用户', '业务用户', '销售部', 7),\n        Stakeholder('赵测试', '测试经理', '质量部', 6)\n    ]\n    \n    for stakeholder in stakeholders:\n        req_manager.add_stakeholder(stakeholder)\n    \n    # 创建需求\n    requirements_data = [\n        ('用户登录功能', '用户可以通过用户名密码登录系统', RequirementType.FUNCTIONAL, Priority.HIGH),\n        ('系统响应时间', '页面响应时间不超过3秒', RequirementType.NON_FUNCTIONAL, Priority.MEDIUM),\n        ('客户信息管理', '可以添加、编辑、删除客户信息', RequirementType.FUNCTIONAL, Priority.HIGH),\n        ('数据安全性', '确保客户数据安全和隐私保护', RequirementType.NON_FUNCTIONAL, Priority.CRITICAL)\n    ]\n    \n    created_reqs = []\n    for i, (title, desc, req_type, priority) in enumerate(requirements_data):\n        stakeholder_id = list(req_manager.stakeholders.keys())[i % len(stakeholders)]\n        req = req_manager.create_requirement(title, desc, req_type, priority, stakeholder_id)\n        req.effort_estimate = (i + 1) * 20  # 模拟工作量估算\n        req.business_value = (4 - i) * 25   # 模拟业务价值\n        created_reqs.append(req)\n    \n    # 添加验收标准\n    created_reqs[0].add_acceptance_criteria('用户输入正确用户名密码后能成功登录')\n    created_reqs[0].add_acceptance_criteria('用户输入错误信息时显示错误提示')\n    \n    # 更新需求状态\n    created_reqs[0].update_status(Status.APPROVED)\n    created_reqs[1].update_status(Status.REVIEW)\n    \n    # 需求优先级排序\n    prioritized = req_manager.prioritize_requirements()\n    print('需求优先级排序:')\n    for req in prioritized:\n        print(f'{req.title} - {req.priority.name} - 业务价值: {req.business_value}')\n    \n    # 利益相关者影响力分析\n    influence_analysis = req_manager.analyze_stakeholder_influence()\n    print('\\n利益相关者影响力分析:')\n    for name, data in influence_analysis.items():\n        print(f'{name}: 影响力评分 {data[\"influence_score\"]}')\n    \n    # 创建追踪矩阵\n    matrix = req_manager.create_traceability_matrix()\n    print('\\n需求追踪矩阵已创建')\n    \n    # 生成需求报告\n    report = req_manager.generate_requirements_report()\n    print('\\n需求报告:')\n    for key, value in report.items():\n        print(f'{key}: {value}')\n    \n    # 工作量估算\n    effort_analysis = req_manager.estimate_project_effort()\n    print('\\n项目工作量估算:')\n    for key, value in effort_analysis.items():\n        print(f'{key}: {value}')\n    \n    print('\\n需求管理系统初始化完成')",
+      "description": "需求管理系统，包含需求创建、状态管理、优先级排序、追踪矩阵、工作量估算等功能",
+      "difficulty": "intermediate",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "type": "tool",
+      "title": "JIRA",
+      "url": "#",
+      "description": "项目管理和需求追踪工具"
+    },
+    {
+      "type": "tool",
+      "title": "Confluence",
+      "url": "#",
+      "description": "文档协作平台"
+    },
+    {
+      "type": "methodology",
+      "title": "BABOK Guide",
+      "url": "#",
+      "description": "业务分析知识体系指南"
+    },
+    {
+      "type": "tool",
+      "title": "Visio",
+      "url": "#",
+      "description": "流程图和模型绘制工具"
+    }
+  ],
+  "mentorship": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "周分析",
+        "title": "资深业务分析师",
+        "company": "知名咨询公司",
+        "experience": "10年需求分析经验"
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": true,
+    "studyGroups": true,
+    "peerReview": true
+  }
+}

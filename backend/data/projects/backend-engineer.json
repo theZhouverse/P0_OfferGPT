@@ -1,0 +1,186 @@
+{
+  "id": "backend-engineer",
+  "title": "高并发后端系统架构实战",
+  "type": "project",
+  "category": "后端开发",
+  "difficulty": "advanced",
+  "duration": "8-10周",
+  "provider": "后端技术学院",
+  "description": "基于Node.js和Python构建高并发后端系统，涵盖API设计、数据库优化、缓存策略、消息队列等核心技术",
+  "tags": ["Node.js", "Python", "Express", "FastAPI", "Redis", "PostgreSQL", "RabbitMQ"],
+  "features": ["RESTful API", "数据库优化", "缓存策略", "消息队列", "负载均衡"],
+  "icon": "⚙️",
+  "participants": 2876,
+  "rating": 4.6,
+  "hotness": 87,
+  "isNew": false,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "hybrid",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "后端技术学院",
+    "type": "高级后端工程师认证"
+  },
+  "prerequisites": ["编程基础", "数据库基础", "HTTP协议", "Linux基础"],
+  "outcomes": [
+    "掌握高并发系统设计",
+    "熟练使用多种后端技术栈",
+    "理解分布式系统架构",
+    "具备性能优化能力",
+    "获得完整后端项目经验"
+  ],
+  "majorRelevance": {
+    "计算机科学": 98,
+    "软件工程": 95,
+    "信息技术": 92,
+    "数据科学": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 120,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 70,
+    "analytical": 92
+  },
+  "detailedDescription": "这是一个高并发后端系统架构实战项目，使用Node.js和Python构建可扩展的后端服务。项目包含API网关、用户认证、数据存储、缓存层、消息队列等完整的后端架构。你将学习RESTful API设计、数据库索引优化、Redis缓存策略、RabbitMQ消息处理、Nginx负载均衡等核心技术。项目还涵盖了监控告警、日志分析、安全防护、容器化部署等运维实践。通过这个项目，你将获得完整的后端开发经验，掌握从系统设计到生产运维的全栈技能。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "系统架构设计",
+      "description": "学习后端系统架构，设计高并发解决方案",
+      "duration": "2周",
+      "tasks": [
+        "系统架构设计",
+        "技术选型分析",
+        "数据库设计",
+        "API接口设计"
+      ],
+      "resources": [
+        "后端架构设计指南",
+        "高并发系统设计",
+        "数据库设计原理"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "核心服务开发",
+      "description": "使用Node.js和Python开发核心业务服务",
+      "duration": "4周",
+      "tasks": [
+        "用户认证服务",
+        "业务API开发",
+        "数据访问层",
+        "中间件开发"
+      ],
+      "resources": [
+        "Node.js实战指南",
+        "Python FastAPI教程",
+        "数据库ORM使用"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "性能优化实现",
+      "description": "实现缓存、消息队列等性能优化方案",
+      "duration": "2周",
+      "tasks": [
+        "Redis缓存集成",
+        "消息队列配置",
+        "数据库优化",
+        "负载均衡配置"
+      ],
+      "resources": [
+        "Redis实战教程",
+        "RabbitMQ使用指南",
+        "数据库性能优化"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "部署与监控",
+      "description": "系统部署和监控告警配置",
+      "duration": "2周",
+      "tasks": [
+        "Docker容器化",
+        "CI/CD流水线",
+        "监控告警配置",
+        "日志分析系统"
+      ],
+      "resources": [
+        "Docker部署指南",
+        "系统监控最佳实践",
+        "日志分析工具"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "Express API服务",
+      "language": "javascript",
+      "code": "const express = require('express');\nconst rateLimit = require('express-rate-limit');\nconst helmet = require('helmet');\nconst cors = require('cors');\n\nconst app = express();\n\n// 安全中间件\napp.use(helmet());\napp.use(cors());\n\n// 限流中间件\nconst limiter = rateLimit({\n  windowMs: 15 * 60 * 1000, // 15分钟\n  max: 100, // 限制每个IP 15分钟内最多100个请求\n  message: '请求过于频繁，请稍后再试'\n});\napp.use('/api/', limiter);\n\n// 解析JSON\napp.use(express.json({ limit: '10mb' }));\n\n// 用户路由\napp.get('/api/users/:id', async (req, res) => {\n  try {\n    const { id } = req.params;\n    \n    // 先从缓存获取\n    const cached = await redis.get(`user:${id}`);\n    if (cached) {\n      return res.json(JSON.parse(cached));\n    }\n    \n    // 从数据库获取\n    const user = await User.findById(id);\n    if (!user) {\n      return res.status(404).json({ error: '用户不存在' });\n    }\n    \n    // 缓存结果\n    await redis.setex(`user:${id}`, 300, JSON.stringify(user));\n    \n    res.json(user);\n  } catch (error) {\n    console.error('获取用户失败:', error);\n    res.status(500).json({ error: '服务器内部错误' });\n  }\n});\n\n// 错误处理中间件\napp.use((error, req, res, next) => {\n  console.error(error.stack);\n  res.status(500).json({ error: '服务器内部错误' });\n});\n\nconst PORT = process.env.PORT || 3000;\napp.listen(PORT, () => {\n  console.log(`服务器运行在端口 ${PORT}`);\n});",
+      "description": "基于Express的高性能API服务实现",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "后端系统源码",
+      "type": "code",
+      "url": "https://github.com/example/backend-system",
+      "description": "完整的高并发后端系统源码",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "后端架构指南",
+      "type": "document",
+      "url": "https://docs.example.com/backend-architecture",
+      "description": "后端系统架构设计指南",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么基础知识？",
+      "answer": "需要掌握至少一门编程语言，了解数据库和HTTP协议基础知识。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目涉及哪些技术栈？",
+      "answer": "主要使用Node.js和Python，涉及Express、FastAPI、Redis、PostgreSQL等技术。",
+      "category": "技术栈"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "后端架构师",
+      "avatar": "👨‍💻",
+      "rating": 5,
+      "comment": "项目很实用，涵盖了后端开发的核心技术，对提升系统设计能力很有帮助。",
+      "date": "2024-01-17",
+      "helpful": 35
+    }
+  ],
+  "environment": {
+    "id": "env-backend",
+    "name": "后端开发环境",
+    "type": "hybrid",
+    "url": "https://backend.example.com/dev-env",
+    "embedUrl": "https://ide.example.com/backend-workspace",
+    "authRequired": false,
+    "features": ["VS Code服务器版", "数据库连接", "Redis客户端", "API测试工具"]
+  }
+}

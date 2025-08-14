@@ -1,0 +1,164 @@
+{
+  "id": "industrial-designer",
+  "title": "工业设计师全栈实战项目",
+  "type": "project",
+  "category": "工业与空间设计",
+  "difficulty": "advanced",
+  "duration": "14-16周",
+  "provider": "设计学院",
+  "description": "全面掌握工业设计核心技能，包含产品设计、造型设计、材料工艺、人机工程、设计研发等现代工业设计全流程能力",
+  "tags": ["产品设计", "造型设计", "材料工艺", "人机工程", "设计研发", "制造工艺"],
+  "features": ["3D建模", "渲染表现", "工艺分析", "原型制作", "设计验证"],
+  "icon": "🔧",
+  "participants": 445,
+  "rating": 4.8,
+  "hotness": 79,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "engineering",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "设计学院",
+    "type": "工业设计师专业认证"
+  },
+  "prerequisites": ["美术基础", "机械制图", "材料科学基础", "3D软件基础"],
+  "outcomes": [
+    "掌握工业设计方法",
+    "具备产品开发能力",
+    "熟练运用设计软件",
+    "能够进行工艺分析",
+    "具备创新设计思维"
+  ],
+  "majorRelevance": {
+    "工业设计": 100,
+    "机械工程": 90,
+    "材料科学": 85,
+    "艺术设计": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 192,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 85,
+    "analytical": 88
+  },
+  "detailedDescription": "这是一个全面的工业设计实战项目，以设计一款创新消费电子产品为核心，涵盖市场调研、用户研究、概念设计、造型设计、结构设计、材料选择、工艺分析、原型制作等工业设计师的核心工作。项目包含真实的产品开发挑战，你将学习如何进行设计调研、创意构思、3D建模、渲染表现、工程分析、制造工艺等关键技能。通过这个项目，你将具备专业工业设计师的全面能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "市场调研与用户研究",
+      "description": "深入了解市场需求和用户行为",
+      "duration": "2-3周",
+      "tasks": [
+        "市场趋势分析",
+        "竞品调研分析",
+        "用户需求调研",
+        "设计机会识别"
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "概念设计与创意开发",
+      "description": "开发产品概念和设计方案",
+      "duration": "3-4周",
+      "tasks": [
+        "创意头脑风暴",
+        "概念草图绘制",
+        "方案筛选评估",
+        "设计概念确定"
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "造型设计与3D建模",
+      "description": "进行产品造型设计和3D建模",
+      "duration": "4-5周",
+      "tasks": [
+        "造型设计深化",
+        "3D建模制作",
+        "细节设计优化",
+        "渲染效果制作"
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "结构设计与工艺分析",
+      "description": "进行结构设计和制造工艺分析",
+      "duration": "3-4周",
+      "tasks": [
+        "内部结构设计",
+        "材料选择分析",
+        "制造工艺规划",
+        "成本控制分析"
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "原型制作与测试验证",
+      "description": "制作原型并进行测试验证",
+      "duration": "2-3周",
+      "tasks": [
+        "原型制作",
+        "功能测试",
+        "用户测试",
+        "设计优化"
+      ]
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "产品设计管理系统",
+      "language": "python",
+      "code": "# 产品设计管理系统\nfrom datetime import datetime\nfrom typing import List, Dict, Optional\nfrom enum import Enum\nimport json\n\nclass DesignPhase(Enum):\n    RESEARCH = 'research'\n    CONCEPT = 'concept'\n    DESIGN = 'design'\n    PROTOTYPE = 'prototype'\n    TESTING = 'testing'\n    PRODUCTION = 'production'\n\nclass Material:\n    def __init__(self, name: str, properties: Dict, cost_per_unit: float):\n        self.name = name\n        self.properties = properties\n        self.cost_per_unit = cost_per_unit\n        self.sustainability_score = properties.get('sustainability', 0)\n\nclass Component:\n    def __init__(self, name: str, material: Material, dimensions: Dict):\n        self.name = name\n        self.material = material\n        self.dimensions = dimensions\n        self.manufacturing_process = None\n        self.cost = 0.0\n\nclass ProductDesign:\n    def __init__(self, name: str, designer: str):\n        self.name = name\n        self.designer = designer\n        self.phase = DesignPhase.RESEARCH\n        self.components = []\n        self.materials = []\n        self.requirements = {}\n        self.created_at = datetime.now()\n        self.iterations = []\n        self.test_results = []\n\n    def add_requirement(self, category: str, description: str, priority: int):\n        \"\"\"添加设计需求\"\"\"\n        if category not in self.requirements:\n            self.requirements[category] = []\n        \n        self.requirements[category].append({\n            'description': description,\n            'priority': priority,\n            'status': 'pending',\n            'added_at': datetime.now()\n        })\n        print(f'需求已添加: {category} - {description}')\n\n    def add_component(self, component: Component):\n        \"\"\"添加产品组件\"\"\"\n        self.components.append(component)\n        if component.material not in self.materials:\n            self.materials.append(component.material)\n        print(f'组件已添加: {component.name}')\n\n    def calculate_total_cost(self) -> float:\n        \"\"\"计算总成本\"\"\"\n        total_cost = 0.0\n        for component in self.components:\n            # 简化的成本计算\n            volume = (component.dimensions.get('length', 1) * \n                     component.dimensions.get('width', 1) * \n                     component.dimensions.get('height', 1))\n            component.cost = volume * component.material.cost_per_unit\n            total_cost += component.cost\n        return round(total_cost, 2)\n\n    def analyze_sustainability(self) -> Dict:\n        \"\"\"可持续性分析\"\"\"\n        if not self.materials:\n            return {'score': 0, 'recommendations': []}\n        \n        avg_sustainability = sum(m.sustainability_score for m in self.materials) / len(self.materials)\n        \n        recommendations = []\n        if avg_sustainability < 5:\n            recommendations.append('考虑使用更环保的材料')\n        if len(self.components) > 10:\n            recommendations.append('简化产品结构以减少材料使用')\n        \n        return {\n            'score': round(avg_sustainability, 2),\n            'level': 'High' if avg_sustainability >= 7 else 'Medium' if avg_sustainability >= 4 else 'Low',\n            'recommendations': recommendations\n        }\n\n    def advance_phase(self):\n        \"\"\"推进设计阶段\"\"\"\n        phases = list(DesignPhase)\n        current_index = phases.index(self.phase)\n        if current_index < len(phases) - 1:\n            self.phase = phases[current_index + 1]\n            print(f'设计阶段推进至: {self.phase.value}')\n        else:\n            print('已达到最终阶段')\n\n    def add_test_result(self, test_type: str, result: Dict):\n        \"\"\"添加测试结果\"\"\"\n        self.test_results.append({\n            'type': test_type,\n            'result': result,\n            'timestamp': datetime.now(),\n            'phase': self.phase.value\n        })\n        print(f'测试结果已记录: {test_type}')\n\n    def generate_design_report(self) -> Dict:\n        \"\"\"生成设计报告\"\"\"\n        return {\n            'product_name': self.name,\n            'designer': self.designer,\n            'current_phase': self.phase.value,\n            'total_components': len(self.components),\n            'total_cost': self.calculate_total_cost(),\n            'sustainability': self.analyze_sustainability(),\n            'requirements_count': sum(len(reqs) for reqs in self.requirements.values()),\n            'test_results_count': len(self.test_results),\n            'created_at': self.created_at.isoformat()\n        }\n\nclass DesignManager:\n    def __init__(self):\n        self.projects = {}\n        self.material_library = {}\n\n    def create_project(self, name: str, designer: str) -> ProductDesign:\n        \"\"\"创建新项目\"\"\"\n        project = ProductDesign(name, designer)\n        self.projects[name] = project\n        print(f'项目已创建: {name}')\n        return project\n\n    def add_material_to_library(self, material: Material):\n        \"\"\"添加材料到库\"\"\"\n        self.material_library[material.name] = material\n        print(f'材料已添加到库: {material.name}')\n\n    def get_project_summary(self) -> Dict:\n        \"\"\"获取项目概览\"\"\"\n        return {\n            'total_projects': len(self.projects),\n            'projects_by_phase': {\n                phase.value: len([p for p in self.projects.values() if p.phase == phase])\n                for phase in DesignPhase\n            },\n            'material_library_size': len(self.material_library)\n        }\n\nif __name__ == '__main__':\n    # 创建设计管理器\n    manager = DesignManager()\n    \n    # 添加材料到库\n    materials = [\n        Material('ABS塑料', {'strength': 8, 'flexibility': 6, 'sustainability': 4}, 2.5),\n        Material('铝合金', {'strength': 9, 'flexibility': 3, 'sustainability': 7}, 8.0),\n        Material('竹纤维', {'strength': 6, 'flexibility': 7, 'sustainability': 9}, 3.2)\n    ]\n    \n    for material in materials:\n        manager.add_material_to_library(material)\n    \n    # 创建产品设计项目\n    product = manager.create_project('智能音箱', '张设计师')\n    \n    # 添加设计需求\n    product.add_requirement('功能', '支持语音识别', 9)\n    product.add_requirement('外观', '简约现代风格', 8)\n    product.add_requirement('材料', '环保可回收', 7)\n    \n    # 添加组件\n    components = [\n        Component('外壳', materials[0], {'length': 10, 'width': 10, 'height': 15}),\n        Component('底座', materials[1], {'length': 12, 'width': 12, 'height': 2}),\n        Component('网罩', materials[2], {'length': 8, 'width': 8, 'height': 10})\n    ]\n    \n    for component in components:\n        product.add_component(component)\n    \n    # 计算成本\n    total_cost = product.calculate_total_cost()\n    print(f'产品总成本: ${total_cost}')\n    \n    # 可持续性分析\n    sustainability = product.analyze_sustainability()\n    print(f'可持续性评分: {sustainability}')\n    \n    # 推进设计阶段\n    product.advance_phase()  # 进入概念阶段\n    product.advance_phase()  # 进入设计阶段\n    \n    # 添加测试结果\n    product.add_test_result('声学测试', {'frequency_response': 'good', 'distortion': 'low'})\n    \n    # 生成设计报告\n    report = product.generate_design_report()\n    print('设计报告:', json.dumps(report, indent=2, ensure_ascii=False))\n    \n    # 获取项目概览\n    summary = manager.get_project_summary()\n    print('项目概览:', summary)\n    \n    print('产品设计管理系统初始化完成')",
+      "description": "产品设计管理系统，包含需求管理、组件管理、成本计算、可持续性分析等功能",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "type": "tool",
+      "title": "SolidWorks",
+      "url": "#",
+      "description": "专业的3D CAD设计软件"
+    },
+    {
+      "type": "tool",
+      "title": "Rhino 3D",
+      "url": "#",
+      "description": "工业设计建模软件"
+    },
+    {
+      "type": "tool",
+      "title": "KeyShot",
+      "url": "#",
+      "description": "专业渲染软件"
+    },
+    {
+      "type": "resource",
+      "title": "Material ConneXion",
+      "url": "#",
+      "description": "材料数据库"
+    }
+  ],
+  "mentorship": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "李工业",
+        "title": "资深工业设计总监",
+        "company": "知名制造企业",
+        "experience": "15年工业设计经验"
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": true,
+    "studyGroups": true,
+    "peerReview": true
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "id": "embedded-engineer",
+  "title": "嵌入式系统开发与IoT项目实战",
+  "type": "project",
+  "category": "嵌入式开发",
+  "difficulty": "advanced",
+  "duration": "10-12周",
+  "provider": "嵌入式技术学院",
+  "description": "使用ARM、STM32、Arduino等平台进行嵌入式系统开发，涵盖硬件设计、固件编程、实时操作系统、IoT通信等核心技术",
+  "tags": ["ARM", "STM32", "Arduino", "FreeRTOS", "C/C++", "IoT"],
+  "features": ["硬件设计", "固件开发", "实时系统", "传感器集成", "无线通信"],
+  "icon": "🔧",
+  "participants": 1234,
+  "rating": 4.8,
+  "hotness": 85,
+  "isNew": false,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "hybrid",
+  "learningMode": "hands-on",
+  "certification": {
+    "available": true,
+    "provider": "嵌入式技术学院",
+    "type": "嵌入式工程师认证"
+  },
+  "prerequisites": ["C/C++编程", "数字电路基础", "微处理器原理", "Linux基础"],
+  "outcomes": [
+    "掌握嵌入式系统设计",
+    "熟练使用开发工具链",
+    "具备硬件调试能力",
+    "能够开发IoT应用",
+    "获得实际项目经验"
+  ],
+  "majorRelevance": {
+    "电子工程": 98,
+    "计算机工程": 95,
+    "自动化": 90,
+    "通信工程": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 150,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 80,
+    "analytical": 90
+  },
+  "detailedDescription": "这是一个综合性的嵌入式系统开发项目，涵盖从硬件设计到软件实现的完整开发流程。项目使用STM32微控制器作为主控芯片，集成多种传感器和执行器，实现智能环境监控系统。你将学习ARM Cortex-M架构、外设驱动开发、实时操作系统(FreeRTOS)、低功耗设计、无线通信协议(WiFi/蓝牙/LoRa)、PCB设计等核心技术。项目还包含嵌入式Linux系统移植、设备驱动开发、交叉编译工具链使用等高级内容。通过这个项目，你将具备嵌入式工程师的核心能力，能够独立完成复杂的嵌入式系统开发。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "嵌入式基础与环境搭建",
+      "description": "学习嵌入式系统基础和搭建开发环境",
+      "duration": "2周",
+      "tasks": [
+        "ARM架构原理",
+        "STM32开发环境",
+        "调试工具使用",
+        "交叉编译工具链"
+      ],
+      "resources": [
+        "ARM Cortex-M编程",
+        "STM32开发指南",
+        "嵌入式调试技术"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "硬件设计与PCB制作",
+      "description": "设计硬件电路和制作PCB",
+      "duration": "2周",
+      "tasks": [
+        "原理图设计",
+        "PCB布局布线",
+        "元器件选型",
+        "硬件调试"
+      ],
+      "resources": [
+        "Altium Designer教程",
+        "PCB设计规范",
+        "硬件调试指南"
+      ],
+      "type": "hardware"
+    },
+    {
+      "id": "step-3",
+      "title": "底层驱动开发",
+      "description": "开发外设驱动程序",
+      "duration": "3周",
+      "tasks": [
+        "GPIO控制",
+        "串口通信",
+        "SPI/I2C协议",
+        "ADC/DAC使用"
+      ],
+      "resources": [
+        "STM32外设编程",
+        "嵌入式C编程",
+        "通信协议实战"
+      ],
+      "type": "firmware"
+    },
+    {
+      "id": "step-4",
+      "title": "实时操作系统",
+      "description": "集成和使用FreeRTOS",
+      "duration": "2周",
+      "tasks": [
+        "FreeRTOS移植",
+        "任务管理",
+        "同步机制",
+        "内存管理"
+      ],
+      "resources": [
+        "FreeRTOS实战",
+        "实时系统设计",
+        "RTOS调试技巧"
+      ],
+      "type": "rtos"
+    },
+    {
+      "id": "step-5",
+      "title": "IoT通信与云连接",
+      "description": "实现无线通信和云端连接",
+      "duration": "3周",
+      "tasks": [
+        "WiFi模块集成",
+        "MQTT协议",
+        "云平台对接",
+        "OTA升级"
+      ],
+      "resources": [
+        "IoT通信协议",
+        "云平台开发",
+        "无线通信实战"
+      ],
+      "type": "iot"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "智能环境监控系统",
+      "language": "c",
+      "code": "/* 智能环境监控系统主程序 */\n#include \"stm32f4xx_hal.h\"\n#include \"FreeRTOS.h\"\n#include \"task.h\"\n#include \"queue.h\"\n#include \"semphr.h\"\n#include \"timers.h\"\n#include <stdio.h>\n#include <string.h>\n#include <math.h>\n\n/* 硬件抽象层定义 */\n#define LED_PIN GPIO_PIN_13\n#define LED_PORT GPIOC\n#define SENSOR_POWER_PIN GPIO_PIN_0\n#define SENSOR_POWER_PORT GPIOA\n\n/* 传感器数据结构 */\ntypedef struct {\n    float temperature;    // 温度 (°C)\n    float humidity;      // 湿度 (%)\n    float pressure;      // 气压 (hPa)\n    uint16_t light;      // 光照强度 (lux)\n    uint16_t air_quality; // 空气质量指数\n    uint32_t timestamp;   // 时间戳\n} SensorData_t;\n\n/* 系统配置结构 */\ntypedef struct {\n    uint16_t sample_interval;  // 采样间隔 (ms)\n    uint16_t upload_interval;  // 上传间隔 (s)\n    float temp_threshold_high; // 温度上限\n    float temp_threshold_low;  // 温度下限\n    float humi_threshold_high; // 湿度上限\n    float humi_threshold_low;  // 湿度下限\n    uint8_t alarm_enabled;     // 报警使能\n} SystemConfig_t;\n\n/* 全局变量 */\nstatic QueueHandle_t sensor_data_queue;\nstatic QueueHandle_t wifi_tx_queue;\nstatic SemaphoreHandle_t i2c_mutex;\nstatic TimerHandle_t sensor_timer;\nstatic TimerHandle_t upload_timer;\nstatic SystemConfig_t system_config;\nstatic SensorData_t latest_sensor_data;\n\n/* 外设句柄 */\nstatic I2C_HandleTypeDef hi2c1;\nstatic UART_HandleTypeDef huart2;\nstatic ADC_HandleTypeDef hadc1;\nstatic TIM_HandleTypeDef htim2;\n\n/* 函数声明 */\nvoid SystemClock_Config(void);\nvoid MX_GPIO_Init(void);\nvoid MX_I2C1_Init(void);\nvoid MX_USART2_UART_Init(void);\nvoid MX_ADC1_Init(void);\nvoid MX_TIM2_Init(void);\n\n/* 任务函数声明 */\nvoid SensorTask(void *pvParameters);\nvoid DataProcessTask(void *pvParameters);\nvoid WiFiTask(void *pvParameters);\nvoid DisplayTask(void *pvParameters);\nvoid WatchdogTask(void *pvParameters);\n\n/* 定时器回调函数 */\nvoid SensorTimerCallback(TimerHandle_t xTimer);\nvoid UploadTimerCallback(TimerHandle_t xTimer);\n\n/* 传感器驱动函数 */\nstatic HAL_StatusTypeDef DHT22_Read(float *temperature, float *humidity);\nstatic HAL_StatusTypeDef BMP280_Read(float *pressure);\nstatic uint16_t LightSensor_Read(void);\nstatic uint16_t AirQuality_Read(void);\n\n/* WiFi通信函数 */\nstatic HAL_StatusTypeDef WiFi_Init(void);\nstatic HAL_StatusTypeDef WiFi_SendData(const char *data);\nstatic HAL_StatusTypeDef WiFi_Connect(const char *ssid, const char *password);\n\n/* 工具函数 */\nstatic void LED_Toggle(void);\nstatic void System_Reset(void);\nstatic uint32_t GetTimestamp(void);\nstatic void SaveConfig(void);\nstatic void LoadConfig(void);\n\n/**\n * @brief 主函数\n */\nint main(void)\n{\n    /* HAL库初始化 */\n    HAL_Init();\n    \n    /* 系统时钟配置 */\n    SystemClock_Config();\n    \n    /* GPIO初始化 */\n    MX_GPIO_Init();\n    \n    /* 外设初始化 */\n    MX_I2C1_Init();\n    MX_USART2_UART_Init();\n    MX_ADC1_Init();\n    MX_TIM2_Init();\n    \n    /* 加载系统配置 */\n    LoadConfig();\n    \n    /* 创建队列 */\n    sensor_data_queue = xQueueCreate(10, sizeof(SensorData_t));\n    wifi_tx_queue = xQueueCreate(5, sizeof(char) * 256);\n    \n    /* 创建互斥量 */\n    i2c_mutex = xSemaphoreCreateMutex();\n    \n    /* 创建定时器 */\n    sensor_timer = xTimerCreate(\n        \"SensorTimer\",\n        pdMS_TO_TICKS(system_config.sample_interval),\n        pdTRUE,\n        (void *)0,\n        SensorTimerCallback\n    );\n    \n    upload_timer = xTimerCreate(\n        \"UploadTimer\",\n        pdMS_TO_TICKS(system_config.upload_interval * 1000),\n        pdTRUE,\n        (void *)1,\n        UploadTimerCallback\n    );\n    \n    /* 创建任务 */\n    xTaskCreate(SensorTask, \"SensorTask\", 256, NULL, 3, NULL);\n    xTaskCreate(DataProcessTask, \"DataProcessTask\", 512, NULL, 2, NULL);\n    xTaskCreate(WiFiTask, \"WiFiTask\", 512, NULL, 2, NULL);\n    xTaskCreate(DisplayTask, \"DisplayTask\", 256, NULL, 1, NULL);\n    xTaskCreate(WatchdogTask, \"WatchdogTask\", 128, NULL, 4, NULL);\n    \n    /* WiFi初始化 */\n    WiFi_Init();\n    WiFi_Connect(\"YourWiFi\", \"YourPassword\");\n    \n    /* 启动定时器 */\n    xTimerStart(sensor_timer, 0);\n    xTimerStart(upload_timer, 0);\n    \n    /* 启动调度器 */\n    vTaskStartScheduler();\n    \n    /* 不应该到达这里 */\n    while (1) {\n        System_Reset();\n    }\n}\n\n/**\n * @brief 传感器数据采集任务\n */\nvoid SensorTask(void *pvParameters)\n{\n    SensorData_t sensor_data;\n    TickType_t last_wake_time;\n    \n    /* 初始化上次唤醒时间 */\n    last_wake_time = xTaskGetTickCount();\n    \n    while (1) {\n        /* 等待定时器信号 */\n        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);\n        \n        /* 获取I2C互斥量 */\n        if (xSemaphoreTake(i2c_mutex, pdMS_TO_TICKS(100)) == pdTRUE) {\n            /* 读取温湿度传感器 */\n            if (DHT22_Read(&sensor_data.temperature, &sensor_data.humidity) != HAL_OK) {\n                sensor_data.temperature = -999.0f;\n                sensor_data.humidity = -999.0f;\n            }\n            \n            /* 读取气压传感器 */\n            if (BMP280_Read(&sensor_data.pressure) != HAL_OK) {\n                sensor_data.pressure = -999.0f;\n            }\n            \n            /* 释放I2C互斥量 */\n            xSemaphoreGive(i2c_mutex);\n        }\n        \n        /* 读取光照传感器 */\n        sensor_data.light = LightSensor_Read();\n        \n        /* 读取空气质量传感器 */\n        sensor_data.air_quality = AirQuality_Read();\n        \n        /* 添加时间戳 */\n        sensor_data.timestamp = GetTimestamp();\n        \n        /* 发送数据到处理队列 */\n        if (xQueueSend(sensor_data_queue, &sensor_data, pdMS_TO_TICKS(10)) != pdTRUE) {\n            /* 队列满，丢弃最旧的数据 */\n            SensorData_t dummy;\n            xQueueReceive(sensor_data_queue, &dummy, 0);\n            xQueueSend(sensor_data_queue, &sensor_data, 0);\n        }\n        \n        /* 更新最新数据 */\n        latest_sensor_data = sensor_data;\n        \n        /* LED指示 */\n        LED_Toggle();\n    }\n}\n\n/**\n * @brief 数据处理任务\n */\nvoid DataProcessTask(void *pvParameters)\n{\n    SensorData_t sensor_data;\n    char json_buffer[256];\n    \n    while (1) {\n        /* 等待传感器数据 */\n        if (xQueueReceive(sensor_data_queue, &sensor_data, portMAX_DELAY) == pdTRUE) {\n            /* 数据有效性检查 */\n            if (sensor_data.temperature > -50.0f && sensor_data.temperature < 100.0f &&\n                sensor_data.humidity >= 0.0f && sensor_data.humidity <= 100.0f) {\n                \n                /* 报警检查 */\n                if (system_config.alarm_enabled) {\n                    if (sensor_data.temperature > system_config.temp_threshold_high ||\n                        sensor_data.temperature < system_config.temp_threshold_low ||\n                        sensor_data.humidity > system_config.humi_threshold_high ||\n                        sensor_data.humidity < system_config.humi_threshold_low) {\n                        \n                        /* 触发报警 */\n                        HAL_GPIO_WritePin(LED_PORT, LED_PIN, GPIO_PIN_SET);\n                        \n                        /* 发送报警消息 */\n                        snprintf(json_buffer, sizeof(json_buffer),\n                            \"{\\\"type\\\":\\\"alarm\\\",\\\"temp\\\":%.2f,\\\"humi\\\":%.2f,\\\"time\\\":%lu}\",\n                            sensor_data.temperature, sensor_data.humidity, sensor_data.timestamp);\n                        \n                        xQueueSend(wifi_tx_queue, json_buffer, pdMS_TO_TICKS(100));\n                    }\n                }\n                \n                /* 格式化数据为JSON */\n                snprintf(json_buffer, sizeof(json_buffer),\n                    \"{\\\"temp\\\":%.2f,\\\"humi\\\":%.2f,\\\"pres\\\":%.2f,\\\"light\\\":%u,\\\"air\\\":%u,\\\"time\\\":%lu}\",\n                    sensor_data.temperature, sensor_data.humidity, sensor_data.pressure,\n                    sensor_data.light, sensor_data.air_quality, sensor_data.timestamp);\n                \n                /* 发送到WiFi队列 */\n                xQueueSend(wifi_tx_queue, json_buffer, pdMS_TO_TICKS(100));\n            }\n        }\n    }\n}\n\n/**\n * @brief WiFi通信任务\n */\nvoid WiFiTask(void *pvParameters)\n{\n    char tx_buffer[256];\n    \n    while (1) {\n        /* 等待发送数据 */\n        if (xQueueReceive(wifi_tx_queue, tx_buffer, portMAX_DELAY) == pdTRUE) {\n            /* 发送数据到云端 */\n            if (WiFi_SendData(tx_buffer) != HAL_OK) {\n                /* 发送失败，重试 */\n                vTaskDelay(pdMS_TO_TICKS(1000));\n                WiFi_SendData(tx_buffer);\n            }\n        }\n    }\n}\n\n/**\n * @brief 显示任务\n */\nvoid DisplayTask(void *pvParameters)\n{\n    char display_buffer[64];\n    \n    while (1) {\n        /* 格式化显示数据 */\n        snprintf(display_buffer, sizeof(display_buffer),\n            \"T:%.1f H:%.1f P:%.0f\",\n            latest_sensor_data.temperature,\n            latest_sensor_data.humidity,\n            latest_sensor_data.pressure);\n        \n        /* 发送到串口显示 */\n        HAL_UART_Transmit(&huart2, (uint8_t*)display_buffer, strlen(display_buffer), 100);\n        HAL_UART_Transmit(&huart2, (uint8_t*)\"\\r\\n\", 2, 100);\n        \n        /* 延时1秒 */\n        vTaskDelay(pdMS_TO_TICKS(1000));\n    }\n}\n\n/**\n * @brief 看门狗任务\n */\nvoid WatchdogTask(void *pvParameters)\n{\n    while (1) {\n        /* 喂狗 */\n        HAL_IWDG_Refresh(&hiwdg);\n        \n        /* 系统健康检查 */\n        if (uxTaskGetNumberOfTasks() < 5) {\n            /* 任务数量异常，重启系统 */\n            System_Reset();\n        }\n        \n        /* 延时500ms */\n        vTaskDelay(pdMS_TO_TICKS(500));\n    }\n}\n\n/**\n * @brief 传感器定时器回调\n */\nvoid SensorTimerCallback(TimerHandle_t xTimer)\n{\n    BaseType_t xHigherPriorityTaskWoken = pdFALSE;\n    \n    /* 通知传感器任务 */\n    vTaskNotifyGiveFromISR(SensorTask, &xHigherPriorityTaskWoken);\n    \n    /* 如果需要，进行上下文切换 */\n    portYIELD_FROM_ISR(xHigherPriorityTaskWoken);\n}\n\n/**\n * @brief 上传定时器回调\n */\nvoid UploadTimerCallback(TimerHandle_t xTimer)\n{\n    /* 这里可以添加定期上传逻辑 */\n}\n\n/**\n * @brief DHT22温湿度传感器读取\n */\nstatic HAL_StatusTypeDef DHT22_Read(float *temperature, float *humidity)\n{\n    /* DHT22驱动实现 */\n    /* 这里简化为模拟数据 */\n    *temperature = 25.5f + (rand() % 100) / 10.0f;\n    *humidity = 60.0f + (rand() % 200) / 10.0f;\n    \n    return HAL_OK;\n}\n\n/**\n * @brief BMP280气压传感器读取\n */\nstatic HAL_StatusTypeDef BMP280_Read(float *pressure)\n{\n    /* BMP280驱动实现 */\n    /* 这里简化为模拟数据 */\n    *pressure = 1013.25f + (rand() % 100) / 10.0f;\n    \n    return HAL_OK;\n}\n\n/**\n * @brief 光照传感器读取\n */\nstatic uint16_t LightSensor_Read(void)\n{\n    uint32_t adc_value;\n    \n    /* 启动ADC转换 */\n    HAL_ADC_Start(&hadc1);\n    \n    /* 等待转换完成 */\n    if (HAL_ADC_PollForConversion(&hadc1, 100) == HAL_OK) {\n        adc_value = HAL_ADC_GetValue(&hadc1);\n        /* 转换为光照强度 */\n        return (uint16_t)(adc_value * 1000 / 4095);\n    }\n    \n    return 0;\n}\n\n/**\n * @brief 空气质量传感器读取\n */\nstatic uint16_t AirQuality_Read(void)\n{\n    /* 模拟空气质量数据 */\n    return 50 + (rand() % 100);\n}\n\n/**\n * @brief WiFi初始化\n */\nstatic HAL_StatusTypeDef WiFi_Init(void)\n{\n    /* WiFi模块初始化代码 */\n    return HAL_OK;\n}\n\n/**\n * @brief WiFi发送数据\n */\nstatic HAL_StatusTypeDef WiFi_SendData(const char *data)\n{\n    /* WiFi数据发送代码 */\n    return HAL_OK;\n}\n\n/**\n * @brief WiFi连接\n */\nstatic HAL_StatusTypeDef WiFi_Connect(const char *ssid, const char *password)\n{\n    /* WiFi连接代码 */\n    return HAL_OK;\n}\n\n/**\n * @brief LED切换\n */\nstatic void LED_Toggle(void)\n{\n    HAL_GPIO_TogglePin(LED_PORT, LED_PIN);\n}\n\n/**\n * @brief 系统重启\n */\nstatic void System_Reset(void)\n{\n    HAL_NVIC_SystemReset();\n}\n\n/**\n * @brief 获取时间戳\n */\nstatic uint32_t GetTimestamp(void)\n{\n    return HAL_GetTick();\n}\n\n/**\n * @brief 保存配置\n */\nstatic void SaveConfig(void)\n{\n    /* 保存配置到Flash */\n}\n\n/**\n * @brief 加载配置\n */\nstatic void LoadConfig(void)\n{\n    /* 从Flash加载配置 */\n    system_config.sample_interval = 1000;\n    system_config.upload_interval = 60;\n    system_config.temp_threshold_high = 35.0f;\n    system_config.temp_threshold_low = 10.0f;\n    system_config.humi_threshold_high = 80.0f;\n    system_config.humi_threshold_low = 30.0f;\n    system_config.alarm_enabled = 1;\n}\n\n/* 系统配置函数实现 */\nvoid SystemClock_Config(void) { /* 时钟配置 */ }\nvoid MX_GPIO_Init(void) { /* GPIO初始化 */ }\nvoid MX_I2C1_Init(void) { /* I2C初始化 */ }\nvoid MX_USART2_UART_Init(void) { /* UART初始化 */ }\nvoid MX_ADC1_Init(void) { /* ADC初始化 */ }\nvoid MX_TIM2_Init(void) { /* 定时器初始化 */ }",
+      "description": "基于STM32和FreeRTOS的智能环境监控系统，包含多传感器数据采集、实时处理、WiFi通信等功能",
+      "difficulty": "advanced",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "嵌入式开发板套件",
+      "type": "hardware",
+      "url": "https://embedded.example.com/devkit",
+      "description": "包含STM32开发板、传感器模块、调试器等硬件套件",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "PCB设计文件",
+      "type": "design",
+      "url": "https://github.com/example/embedded-pcb",
+      "description": "完整的PCB设计文件和制造文档",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么硬件基础？",
+      "answer": "需要了解数字电路、微处理器原理，具备基本的电子电路知识和C语言编程能力。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目完成后能达到什么水平？",
+      "answer": "能够独立完成嵌入式系统的硬件设计和软件开发，具备IoT产品开发能力。",
+      "category": "学习成果"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "嵌入式工程师",
+      "avatar": "👨‍🔧",
+      "rating": 5,
+      "comment": "项目很实用，从硬件到软件都有详细的讲解，特别是FreeRTOS的应用很有价值。",
+      "date": "2024-01-30",
+      "helpful": 35
+    }
+  ],
+  "environment": {
+    "id": "env-embedded",
+    "name": "嵌入式开发环境",
+    "type": "hybrid",
+    "url": "https://embedded.example.com/ide",
+    "embedUrl": "https://simulator.example.com/stm32",
+    "authRequired": true,
+    "features": ["STM32CubeIDE", "硬件仿真器", "逻辑分析仪", "示波器", "PCB设计工具"]
+  }
+}
