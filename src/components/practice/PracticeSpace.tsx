@@ -377,7 +377,7 @@ const PracticeSpace: React.FC = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center text-sm text-gray-500">
               <span className="mr-1">👥</span>
-              {project.participants.toLocaleString()} 人参与
+              {(project.participants || 0).toLocaleString()} 人参与
               {project.certification?.available && (
                 <span className="ml-2 text-xs bg-yellow-100 text-yellow-600 px-2 py-1 rounded">🏆 认证</span>
               )}

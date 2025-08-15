@@ -361,7 +361,7 @@ const PracticeDetail: React.FC = () => {
                   <div className="flex items-center space-x-4 mt-3 text-sm text-gray-500">
                     <span>提供方: {project.provider}</span>
                     <span>•</span>
-                    <span>{project.participants} 人参与</span>
+                    <span>{(project.participants || 0).toLocaleString()} 人参与</span>
                     <span>•</span>
                     <span>⭐ {project.rating}</span>
                   </div>
