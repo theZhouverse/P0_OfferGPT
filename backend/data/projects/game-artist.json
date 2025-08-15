@@ -1,0 +1,164 @@
+{
+  "id": "game-artist",
+  "title": "游戏美术设计师全栈实战项目",
+  "type": "project",
+  "category": "用户体验与设计",
+  "difficulty": "intermediate",
+  "duration": "12-14周",
+  "provider": "游戏设计学院",
+  "description": "全面掌握游戏美术设计核心技能，包含角色设计、场景设计、UI设计、特效设计等游戏美术全流程能力",
+  "tags": ["角色设计", "场景设计", "游戏UI", "特效设计", "3D建模", "贴图绘制"],
+  "features": ["美术风格", "角色建模", "场景构建", "动画制作", "渲染优化"],
+  "icon": "🎮",
+  "participants": 456,
+  "rating": 4.8,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "design",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "游戏设计学院",
+    "type": "游戏美术设计师专业认证"
+  },
+  "prerequisites": ["美术基础", "色彩理论", "构图能力", "软件操作能力"],
+  "outcomes": [
+    "掌握游戏美术风格",
+    "具备角色设计能力",
+    "熟练场景构建技巧",
+    "能够制作游戏特效",
+    "具备3D建模技能"
+  ],
+  "majorRelevance": {
+    "数字媒体艺术": 100,
+    "动画设计": 95,
+    "视觉传达设计": 90,
+    "计算机图形学": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 168,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 95,
+    "analytical": 70
+  },
+  "detailedDescription": "这是一个全面的游戏美术设计实战项目，以为一个完整的游戏项目制作美术资源为核心，涵盖概念设计、角色建模、场景构建、UI界面、特效制作等游戏美术的全流程工作。项目包含真实的游戏开发场景，你将学习如何确定美术风格、设计游戏角色、构建游戏世界、制作用户界面、创建视觉特效等关键技能。通过这个项目，你将具备专业游戏美术设计师的全面能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "游戏美术风格设计",
+      "description": "确定游戏整体美术风格和视觉方向",
+      "duration": "2-3周",
+      "tasks": [
+        "风格研究分析",
+        "概念设计稿",
+        "色彩方案制定",
+        "美术规范文档"
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "角色设计与建模",
+      "description": "设计游戏角色并制作3D模型",
+      "duration": "3-4周",
+      "tasks": [
+        "角色概念设计",
+        "3D建模制作",
+        "贴图绘制",
+        "骨骼绑定"
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "场景环境设计",
+      "description": "构建游戏世界和环境场景",
+      "duration": "3-4周",
+      "tasks": [
+        "场景概念设计",
+        "环境建模",
+        "材质制作",
+        "光照设置"
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "游戏UI界面设计",
+      "description": "设计游戏用户界面和交互元素",
+      "duration": "2-3周",
+      "tasks": [
+        "界面布局设计",
+        "图标制作",
+        "交互动效",
+        "适配优化"
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "特效与动画制作",
+      "description": "制作游戏特效和动画效果",
+      "duration": "2-3周",
+      "tasks": [
+        "粒子特效",
+        "角色动画",
+        "场景动效",
+        "渲染优化"
+      ]
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "游戏美术资源管理系统",
+      "language": "python",
+      "code": "# 游戏美术资源管理系统\nimport os\nimport json\nfrom datetime import datetime\nfrom typing import Dict, List, Optional\nfrom enum import Enum\nimport hashlib\n\nclass AssetType(Enum):\n    CHARACTER = 'character'\n    ENVIRONMENT = 'environment'\n    PROP = 'prop'\n    UI = 'ui'\n    EFFECT = 'effect'\n    TEXTURE = 'texture'\n    ANIMATION = 'animation'\n\nclass AssetStatus(Enum):\n    CONCEPT = 'concept'\n    IN_PROGRESS = 'in_progress'\n    REVIEW = 'review'\n    APPROVED = 'approved'\n    FINAL = 'final'\n    ARCHIVED = 'archived'\n\nclass QualityLevel(Enum):\n    LOW = 'low'\n    MEDIUM = 'medium'\n    HIGH = 'high'\n    ULTRA = 'ultra'\n\nclass GameAsset:\n    \"\"\"游戏美术资源\"\"\"\n    \n    def __init__(self, asset_id: str, name: str, asset_type: AssetType, \n                 file_path: str, artist: str):\n        self.id = asset_id\n        self.name = name\n        self.type = asset_type\n        self.file_path = file_path\n        self.artist = artist\n        self.status = AssetStatus.CONCEPT\n        self.created_at = datetime.now()\n        self.updated_at = datetime.now()\n        self.version = 1\n        self.tags = []\n        self.dependencies = []\n        self.metadata = {}\n        self.quality_settings = {}\n        self.file_size = 0\n        self.poly_count = 0\n        self.texture_resolution = ''\n        self.comments = []\n\n    def add_tag(self, tag: str):\n        \"\"\"添加标签\"\"\"\n        if tag not in self.tags:\n            self.tags.append(tag)\n            self.updated_at = datetime.now()\n            print(f'标签已添加: {tag}')\n\n    def update_status(self, new_status: AssetStatus, comment: str = ''):\n        \"\"\"更新资源状态\"\"\"\n        old_status = self.status\n        self.status = new_status\n        self.updated_at = datetime.now()\n        \n        if comment:\n            self.add_comment(comment)\n        \n        print(f'资源状态更新: {old_status.value} -> {new_status.value}')\n\n    def add_comment(self, comment: str, reviewer: str = 'System'):\n        \"\"\"添加评论\"\"\"\n        self.comments.append({\n            'comment': comment,\n            'reviewer': reviewer,\n            'timestamp': datetime.now().isoformat()\n        })\n\n    def set_quality_settings(self, level: QualityLevel, settings: Dict):\n        \"\"\"设置质量等级\"\"\"\n        self.quality_settings[level.value] = settings\n        print(f'质量设置已更新: {level.value}')\n\n    def calculate_file_hash(self) -> str:\n        \"\"\"计算文件哈希值\"\"\"\n        if os.path.exists(self.file_path):\n            with open(self.file_path, 'rb') as f:\n                return hashlib.md5(f.read()).hexdigest()\n        return ''\n\nclass AssetLibrary:\n    \"\"\"美术资源库\"\"\"\n    \n    def __init__(self, project_name: str):\n        self.project_name = project_name\n        self.assets = {}\n        self.categories = {}\n        self.artists = {}\n        self.style_guide = {}\n        self.asset_pipeline = {}\n\n    def add_asset(self, asset: GameAsset):\n        \"\"\"添加资源\"\"\"\n        self.assets[asset.id] = asset\n        \n        # 更新分类统计\n        asset_type = asset.type.value\n        if asset_type not in self.categories:\n            self.categories[asset_type] = []\n        self.categories[asset_type].append(asset.id)\n        \n        # 更新艺术家统计\n        if asset.artist not in self.artists:\n            self.artists[asset.artist] = []\n        self.artists[asset.artist].append(asset.id)\n        \n        print(f'资源已添加: {asset.name}')\n\n    def search_assets(self, query: str = '', asset_type: AssetType = None, \n                     status: AssetStatus = None, artist: str = '') -> List[GameAsset]:\n        \"\"\"搜索资源\"\"\"\n        results = []\n        \n        for asset in self.assets.values():\n            # 名称匹配\n            if query and query.lower() not in asset.name.lower():\n                continue\n            \n            # 类型匹配\n            if asset_type and asset.type != asset_type:\n                continue\n            \n            # 状态匹配\n            if status and asset.status != status:\n                continue\n            \n            # 艺术家匹配\n            if artist and artist.lower() not in asset.artist.lower():\n                continue\n            \n            results.append(asset)\n        \n        return results\n\n    def get_asset_statistics(self) -> Dict:\n        \"\"\"获取资源统计\"\"\"\n        total_assets = len(self.assets)\n        \n        # 按类型统计\n        type_stats = {}\n        for asset_type, asset_ids in self.categories.items():\n            type_stats[asset_type] = len(asset_ids)\n        \n        # 按状态统计\n        status_stats = {}\n        for asset in self.assets.values():\n            status = asset.status.value\n            status_stats[status] = status_stats.get(status, 0) + 1\n        \n        # 按艺术家统计\n        artist_stats = {}\n        for artist, asset_ids in self.artists.items():\n            artist_stats[artist] = len(asset_ids)\n        \n        # 计算完成率\n        completed = status_stats.get('final', 0)\n        completion_rate = (completed / total_assets * 100) if total_assets > 0 else 0\n        \n        return {\n            'total_assets': total_assets,\n            'type_distribution': type_stats,\n            'status_distribution': status_stats,\n            'artist_distribution': artist_stats,\n            'completion_rate': round(completion_rate, 2)\n        }\n\n    def create_style_guide(self, style_name: str, guidelines: Dict):\n        \"\"\"创建美术风格指南\"\"\"\n        self.style_guide[style_name] = {\n            'guidelines': guidelines,\n            'created_at': datetime.now().isoformat(),\n            'examples': [],\n            'color_palette': [],\n            'typography': {},\n            'lighting_setup': {}\n        }\n        print(f'风格指南已创建: {style_name}')\n\n    def validate_asset_compliance(self, asset_id: str, style_name: str) -> Dict:\n        \"\"\"验证资源是否符合风格指南\"\"\"\n        if asset_id not in self.assets:\n            return {'error': '资源不存在'}\n        \n        if style_name not in self.style_guide:\n            return {'error': '风格指南不存在'}\n        \n        asset = self.assets[asset_id]\n        guidelines = self.style_guide[style_name]['guidelines']\n        \n        compliance_score = 0\n        issues = []\n        \n        # 检查多边形数量\n        if 'max_poly_count' in guidelines:\n            max_poly = guidelines['max_poly_count']\n            if asset.poly_count > max_poly:\n                issues.append(f'多边形数量超标: {asset.poly_count} > {max_poly}')\n            else:\n                compliance_score += 25\n        \n        # 检查贴图分辨率\n        if 'texture_resolution' in guidelines:\n            expected_res = guidelines['texture_resolution']\n            if asset.texture_resolution != expected_res:\n                issues.append(f'贴图分辨率不符: {asset.texture_resolution} != {expected_res}')\n            else:\n                compliance_score += 25\n        \n        # 检查文件大小\n        if 'max_file_size' in guidelines:\n            max_size = guidelines['max_file_size']\n            if asset.file_size > max_size:\n                issues.append(f'文件大小超标: {asset.file_size} > {max_size}')\n            else:\n                compliance_score += 25\n        \n        # 检查命名规范\n        if 'naming_convention' in guidelines:\n            convention = guidelines['naming_convention']\n            if not asset.name.startswith(convention.get('prefix', '')):\n                issues.append(f'命名不符合规范: 缺少前缀 {convention.get(\"prefix\", \"\")}')\n            else:\n                compliance_score += 25\n        \n        return {\n            'asset_id': asset_id,\n            'compliance_score': compliance_score,\n            'issues': issues,\n            'is_compliant': len(issues) == 0\n        }\n\nclass AssetPipeline:\n    \"\"\"美术资源流水线\"\"\"\n    \n    def __init__(self, library: AssetLibrary):\n        self.library = library\n        self.pipeline_stages = [\n            'concept',\n            'modeling',\n            'texturing',\n            'rigging',\n            'animation',\n            'optimization',\n            'integration'\n        ]\n        self.stage_requirements = {}\n        self.automation_rules = {}\n\n    def define_stage_requirements(self, stage: str, requirements: Dict):\n        \"\"\"定义阶段要求\"\"\"\n        self.stage_requirements[stage] = requirements\n        print(f'阶段要求已定义: {stage}')\n\n    def process_asset(self, asset_id: str, target_stage: str) -> Dict:\n        \"\"\"处理资源到指定阶段\"\"\"\n        if asset_id not in self.library.assets:\n            return {'error': '资源不存在'}\n        \n        asset = self.library.assets[asset_id]\n        current_stage_index = self._get_stage_index(asset.status.value)\n        target_stage_index = self._get_stage_index(target_stage)\n        \n        if target_stage_index <= current_stage_index:\n            return {'message': '资源已处于目标阶段或更高阶段'}\n        \n        processing_log = []\n        \n        for i in range(current_stage_index + 1, target_stage_index + 1):\n            stage = self.pipeline_stages[i]\n            result = self._process_stage(asset, stage)\n            processing_log.append(result)\n            \n            if not result['success']:\n                break\n        \n        return {\n            'asset_id': asset_id,\n            'target_stage': target_stage,\n            'processing_log': processing_log,\n            'final_status': asset.status.value\n        }\n\n    def _get_stage_index(self, stage: str) -> int:\n        \"\"\"获取阶段索引\"\"\"\n        stage_mapping = {\n            'concept': 0,\n            'in_progress': 1,\n            'review': 5,\n            'approved': 6,\n            'final': 6\n        }\n        return stage_mapping.get(stage, 0)\n\n    def _process_stage(self, asset: GameAsset, stage: str) -> Dict:\n        \"\"\"处理单个阶段\"\"\"\n        requirements = self.stage_requirements.get(stage, {})\n        \n        # 模拟处理过程\n        if stage == 'modeling':\n            asset.poly_count = requirements.get('target_poly_count', 5000)\n            asset.add_comment(f'建模完成，多边形数量: {asset.poly_count}')\n        \n        elif stage == 'texturing':\n            asset.texture_resolution = requirements.get('texture_resolution', '1024x1024')\n            asset.add_comment(f'贴图完成，分辨率: {asset.texture_resolution}')\n        \n        elif stage == 'optimization':\n            # 模拟优化过程\n            original_poly = asset.poly_count\n            asset.poly_count = int(asset.poly_count * 0.8)  # 减少20%多边形\n            asset.add_comment(f'优化完成，多边形从 {original_poly} 减少到 {asset.poly_count}')\n        \n        asset.version += 1\n        asset.updated_at = datetime.now()\n        \n        return {\n            'stage': stage,\n            'success': True,\n            'message': f'{stage} 阶段处理完成',\n            'timestamp': datetime.now().isoformat()\n        }\n\n    def generate_pipeline_report(self) -> Dict:\n        \"\"\"生成流水线报告\"\"\"\n        stage_stats = {}\n        \n        for stage in self.pipeline_stages:\n            stage_stats[stage] = {\n                'assets_count': 0,\n                'avg_processing_time': 0,\n                'success_rate': 100\n            }\n        \n        # 统计各阶段资源数量\n        for asset in self.library.assets.values():\n            stage_index = self._get_stage_index(asset.status.value)\n            if stage_index < len(self.pipeline_stages):\n                stage = self.pipeline_stages[stage_index]\n                stage_stats[stage]['assets_count'] += 1\n        \n        return {\n            'total_assets': len(self.library.assets),\n            'pipeline_stages': self.pipeline_stages,\n            'stage_statistics': stage_stats,\n            'bottlenecks': self._identify_bottlenecks(stage_stats)\n        }\n\n    def _identify_bottlenecks(self, stage_stats: Dict) -> List[str]:\n        \"\"\"识别流水线瓶颈\"\"\"\n        bottlenecks = []\n        max_count = max(stats['assets_count'] for stats in stage_stats.values())\n        \n        for stage, stats in stage_stats.items():\n            if stats['assets_count'] > max_count * 0.3:  # 超过30%的资源堆积\n                bottlenecks.append(stage)\n        \n        return bottlenecks\n\nif __name__ == '__main__':\n    print('=== 游戏美术资源管理系统 ===\\n')\n    \n    # 创建资源库\n    library = AssetLibrary('魔法冒险游戏')\n    \n    # 创建美术资源\n    assets_data = [\n        ('char_001', '主角战士', AssetType.CHARACTER, '/assets/characters/warrior.fbx', '张美术'),\n        ('env_001', '森林场景', AssetType.ENVIRONMENT, '/assets/environments/forest.fbx', '李场景'),\n        ('prop_001', '魔法剑', AssetType.PROP, '/assets/props/magic_sword.fbx', '王道具'),\n        ('ui_001', '主界面', AssetType.UI, '/assets/ui/main_menu.psd', '赵界面'),\n        ('fx_001', '火球特效', AssetType.EFFECT, '/assets/effects/fireball.vfx', '钱特效')\n    ]\n    \n    created_assets = []\n    for asset_data in assets_data:\n        asset = GameAsset(*asset_data)\n        asset.file_size = hash(asset.id) % 10000 + 1000  # 模拟文件大小\n        asset.poly_count = hash(asset.id) % 5000 + 1000   # 模拟多边形数量\n        asset.texture_resolution = '1024x1024'\n        \n        # 添加标签\n        if asset.type == AssetType.CHARACTER:\n            asset.add_tag('humanoid')\n            asset.add_tag('rigged')\n        elif asset.type == AssetType.ENVIRONMENT:\n            asset.add_tag('outdoor')\n            asset.add_tag('nature')\n        \n        library.add_asset(asset)\n        created_assets.append(asset)\n    \n    # 更新资源状态\n    created_assets[0].update_status(AssetStatus.IN_PROGRESS, '开始建模')\n    created_assets[1].update_status(AssetStatus.REVIEW, '等待审核')\n    created_assets[2].update_status(AssetStatus.APPROVED, '审核通过')\n    \n    # 创建风格指南\n    style_guidelines = {\n        'max_poly_count': 3000,\n        'texture_resolution': '1024x1024',\n        'max_file_size': 5000,\n        'naming_convention': {\n            'prefix': 'char_',\n            'format': 'type_number'\n        }\n    }\n    library.create_style_guide('卡通风格', style_guidelines)\n    \n    # 验证资源合规性\n    for asset in created_assets[:3]:\n        compliance = library.validate_asset_compliance(asset.id, '卡通风格')\n        print(f'\\n{asset.name} 合规性检查:')\n        print(f'合规分数: {compliance[\"compliance_score\"]}/100')\n        if compliance['issues']:\n            print('问题:', ', '.join(compliance['issues']))\n        else:\n            print('完全合规')\n    \n    # 资源统计\n    stats = library.get_asset_statistics()\n    print('\\n=== 资源库统计 ===')\n    print(f'总资源数: {stats[\"total_assets\"]}')\n    print(f'完成率: {stats[\"completion_rate\"]}%')\n    print('\\n按类型分布:')\n    for asset_type, count in stats['type_distribution'].items():\n        print(f'  {asset_type}: {count}')\n    \n    # 创建资源流水线\n    pipeline = AssetPipeline(library)\n    \n    # 定义阶段要求\n    pipeline.define_stage_requirements('modeling', {\n        'target_poly_count': 2500,\n        'quality_level': 'high'\n    })\n    \n    pipeline.define_stage_requirements('texturing', {\n        'texture_resolution': '1024x1024',\n        'texture_format': 'PNG'\n    })\n    \n    # 处理资源\n    print('\\n=== 资源流水线处理 ===')\n    for asset in created_assets[:2]:\n        result = pipeline.process_asset(asset.id, 'optimization')\n        print(f'\\n{asset.name} 处理结果:')\n        for log_entry in result.get('processing_log', []):\n            print(f'  {log_entry[\"stage\"]}: {log_entry[\"message\"]}')\n    \n    # 生成流水线报告\n    pipeline_report = pipeline.generate_pipeline_report()\n    print('\\n=== 流水线报告 ===')\n    print(f'总资源数: {pipeline_report[\"total_assets\"]}')\n    if pipeline_report['bottlenecks']:\n        print(f'瓶颈阶段: {\", \".join(pipeline_report[\"bottlenecks\"])}')\n    else:\n        print('无明显瓶颈')\n    \n    # 搜索功能演示\n    print('\\n=== 资源搜索 ===')\n    character_assets = library.search_assets(asset_type=AssetType.CHARACTER)\n    print(f'角色资源: {len(character_assets)} 个')\n    \n    in_progress_assets = library.search_assets(status=AssetStatus.IN_PROGRESS)\n    print(f'进行中资源: {len(in_progress_assets)} 个')\n    \n    print('\\n=== 系统初始化完成 ===')\n    \n    # 生成优化建议\n    print('\\n优化建议:')\n    if stats['completion_rate'] < 50:\n        print('- 完成率较低，建议加快资源制作进度')\n    \n    if pipeline_report['bottlenecks']:\n        print(f'- 发现瓶颈阶段: {\", \".join(pipeline_report[\"bottlenecks\"])}, 建议增加人力或优化流程')\n    \n    print('- 定期检查资源合规性，确保符合项目标准')\n    print('- 建立版本控制系统，跟踪资源变更历史')",
+      "description": "游戏美术资源管理系统，包含资源库管理、风格指南、流水线处理等功能",
+      "difficulty": "intermediate",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "type": "tool",
+      "title": "Maya",
+      "url": "#",
+      "description": "3D建模和动画软件"
+    },
+    {
+      "type": "tool",
+      "title": "Substance Painter",
+      "url": "#",
+      "description": "3D贴图绘制工具"
+    },
+    {
+      "type": "tool",
+      "title": "Unity",
+      "url": "#",
+      "description": "游戏引擎和开发平台"
+    },
+    {
+      "type": "methodology",
+      "title": "PBR工作流",
+      "url": "#",
+      "description": "基于物理的渲染工作流程"
+    }
+  ],
+  "mentorship": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "陈美术",
+        "title": "资深游戏美术总监",
+        "company": "知名游戏公司",
+        "experience": "12年游戏美术经验"
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": true,
+    "studyGroups": true,
+    "peerReview": true
+  }
+}

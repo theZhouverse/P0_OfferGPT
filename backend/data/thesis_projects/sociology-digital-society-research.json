@@ -1,0 +1,145 @@
+{
+  "id": "sociology-digital-society-research",
+  "title": "数字化时代社会结构变迁与社会治理创新研究",
+  "type": "thesis",
+  "category": "社会学",
+  "difficulty": "advanced",
+  "duration": "18-22周",
+  "provider": "社会学院",
+  "description": "深入研究数字化技术对社会结构、社会关系和社会治理模式的深刻影响，探讨数字社会的特征、挑战与发展趋势，为构建数字时代的社会治理体系提供理论支撑",
+  "tags": ["数字社会", "社会结构", "社会治理", "数字鸿沟", "社会变迁", "网络社会"],
+  "features": ["社会调研", "结构分析", "治理模式研究", "趋势预测", "政策建议"],
+  "icon": "🌐",
+  "participants": 445,
+  "rating": 4.5,
+  "hotness": 66,
+  "isNew": true,
+  "isHot": false,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 0,
+  "currentPrice": 0,
+  "environmentType": "academic",
+  "learningMode": "research",
+  "certification": {
+    "available": true,
+    "provider": "社会学院",
+    "type": "社会学研究认证"
+  },
+  "prerequisites": ["社会学概论", "社会研究方法", "社会统计学", "社会理论"],
+  "outcomes": [
+    "掌握数字社会学理论",
+    "理解数字化对社会结构的影响",
+    "具备社会治理分析能力",
+    "获得社会学研究方法训练"
+  ],
+  "majorRelevance": {
+    "社会学": 98,
+    "社会工作": 85,
+    "公共管理": 80,
+    "政治学": 75,
+    "传播学": 70
+  },
+  "projectStatus": "active",
+  "estimatedHours": 230,
+  "skillLevel": {
+    "technical": 25,
+    "creative": 85,
+    "analytical": 95
+  },
+  "detailedDescription": "本研究聚焦数字化时代社会变迁的深层机制，通过理论分析、实证调研和比较研究，深入探讨数字技术如何重塑社会结构、改变社会关系模式、影响社会流动机制。研究将重点关注数字鸿沟、网络社会分层、数字劳动、虚拟社区等新兴社会现象，分析数字化对传统社会治理模式的冲击与重构，提出适应数字时代的社会治理创新路径，为推进社会治理现代化提供理论指导和实践参考。",
+  "researchSteps": [
+    {
+      "step": 1,
+      "title": "理论框架构建",
+      "description": "梳理数字社会学相关理论，构建研究的理论分析框架",
+      "duration": "4周",
+      "deliverables": ["理论综述", "分析框架"]
+    },
+    {
+      "step": 2,
+      "title": "社会结构变迁分析",
+      "description": "分析数字化对社会阶层、社会流动、社会分化的影响",
+      "duration": "4周",
+      "deliverables": ["结构变迁报告", "影响机制分析"]
+    },
+    {
+      "step": 3,
+      "title": "实证调研",
+      "description": "开展大规模社会调查，收集数字化时代社会变迁的实证数据",
+      "duration": "5周",
+      "deliverables": ["调研报告", "数据分析结果"]
+    },
+    {
+      "step": 4,
+      "title": "治理模式研究",
+      "description": "研究数字化对社会治理模式的影响和创新路径",
+      "duration": "4周",
+      "deliverables": ["治理模式分析", "创新路径设计"]
+    },
+    {
+      "step": 5,
+      "title": "国际比较研究",
+      "description": "比较分析不同国家数字社会发展的经验和模式",
+      "duration": "3周",
+      "deliverables": ["国际比较报告", "经验借鉴"]
+    },
+    {
+      "step": 6,
+      "title": "论文撰写与政策建议",
+      "description": "撰写学术论文并提出社会治理政策建议",
+      "duration": "4周",
+      "deliverables": ["学术论文", "政策建议报告"]
+    }
+  ],
+  "researchMethods": [
+    "文献研究法",
+    "问卷调查法",
+    "深度访谈法",
+    "参与观察法",
+    "统计分析法",
+    "比较研究法"
+  ],
+  "expectedOutcomes": [
+    "发表社会学类核心期刊论文2-3篇",
+    "构建数字社会治理理论模型",
+    "形成社会政策建议",
+    "推动数字社会学理论发展"
+  ],
+  "academicValue": {
+    "theoretical": "丰富数字社会学理论体系",
+    "practical": "指导数字时代社会治理实践",
+    "policy": "为社会政策制定提供科学依据"
+  },
+  "keyQuestions": [
+    "数字化如何重塑当代社会结构？",
+    "数字鸿沟对社会公平产生什么影响？",
+    "如何构建适应数字时代的社会治理体系？",
+    "数字社会发展的未来趋势是什么？"
+  ],
+  "researchDimensions": [
+    "社会结构维度：阶层分化、流动机制、权力关系",
+    "社会关系维度：人际交往、社会网络、虚拟社区",
+    "社会治理维度：治理主体、治理方式、治理效果",
+    "社会发展维度：机遇挑战、发展趋势、政策导向"
+  ],
+  "socialPhenomena": [
+    "数字鸿沟与社会不平等",
+    "网络社会分层与流动",
+    "数字劳动与就业变迁",
+    "虚拟社区与社会认同",
+    "算法治理与社会控制"
+  ],
+  "practicalSignificance": [
+    "为数字中国建设提供社会学视角",
+    "为缩小数字鸿沟提供政策建议",
+    "为社会治理创新提供理论支撑",
+    "为构建和谐数字社会贡献智慧"
+  ],
+  "references": [
+    "社会学研究期刊文献",
+    "社会科学期刊论文",
+    "国际数字社会研究报告",
+    "数字社会学经典著作"
+  ]
+}

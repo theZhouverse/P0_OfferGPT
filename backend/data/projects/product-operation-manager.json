@@ -1,0 +1,164 @@
+{
+  "id": "product-operation-manager",
+  "title": "产品运营经理全栈实战项目",
+  "type": "project",
+  "category": "产品管理",
+  "difficulty": "intermediate",
+  "duration": "10-12周",
+  "provider": "运营学院",
+  "description": "全面掌握产品运营核心技能，包含用户运营、内容运营、活动运营、数据运营等产品运营全流程能力",
+  "tags": ["用户运营", "内容运营", "活动运营", "数据分析", "增长策略", "社群运营"],
+  "features": ["运营策略", "用户增长", "数据驱动", "活动策划", "内容创作"],
+  "icon": "📈",
+  "participants": 789,
+  "rating": 4.7,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "operation",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "运营学院",
+    "type": "产品运营经理专业认证"
+  },
+  "prerequisites": ["市场敏感度", "数据分析能力", "创意策划能力", "沟通协调能力"],
+  "outcomes": [
+    "掌握运营策略制定",
+    "具备用户增长能力",
+    "熟练运用数据分析",
+    "能够策划运营活动",
+    "具备内容运营能力"
+  ],
+  "majorRelevance": {
+    "市场营销": 100,
+    "工商管理": 90,
+    "新闻传播": 85,
+    "电子商务": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 144,
+  "skillLevel": {
+    "technical": 70,
+    "creative": 90,
+    "analytical": 85
+  },
+  "detailedDescription": "这是一个全面的产品运营实战项目，以为一个移动应用产品制定完整的运营策略为核心，涵盖用户获取、用户激活、用户留存、用户推荐等AARRR模型的全流程运营。项目包含真实的运营场景，你将学习如何制定运营策略、设计用户增长体系、策划运营活动、分析运营数据、优化运营效果等关键技能。通过这个项目，你将具备专业产品运营经理的全面能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "产品分析与运营策略制定",
+      "description": "深入分析产品特性，制定运营策略",
+      "duration": "2-3周",
+      "tasks": [
+        "产品定位分析",
+        "目标用户画像",
+        "竞品运营分析",
+        "运营策略制定"
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "用户获取与激活运营",
+      "description": "设计用户获取渠道和激活策略",
+      "duration": "2-3周",
+      "tasks": [
+        "渠道策略规划",
+        "获客活动设计",
+        "新手引导优化",
+        "激活漏斗分析"
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "用户留存与活跃运营",
+      "description": "提升用户留存率和活跃度",
+      "duration": "3-4周",
+      "tasks": [
+        "留存策略设计",
+        "内容运营规划",
+        "社群运营建设",
+        "用户分层运营"
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "活动运营与增长实验",
+      "description": "策划运营活动并进行增长实验",
+      "duration": "2-3周",
+      "tasks": [
+        "活动策划执行",
+        "增长实验设计",
+        "A/B测试实施",
+        "效果评估优化"
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "数据分析与运营优化",
+      "description": "建立数据体系并持续优化运营",
+      "duration": "1-2周",
+      "tasks": [
+        "数据指标体系",
+        "运营数据分析",
+        "运营效果评估",
+        "优化方案制定"
+      ]
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "产品运营数据分析系统",
+      "language": "python",
+      "code": "# 产品运营数据分析系统\nimport pandas as pd\nimport numpy as np\nfrom datetime import datetime, timedelta\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom typing import Dict, List, Tuple\nimport warnings\nwarnings.filterwarnings('ignore')\n\nclass UserBehaviorAnalyzer:\n    \"\"\"用户行为分析器\"\"\"\n    \n    def __init__(self):\n        self.user_data = pd.DataFrame()\n        self.event_data = pd.DataFrame()\n        \n    def load_sample_data(self):\n        \"\"\"加载示例数据\"\"\"\n        # 生成示例用户数据\n        np.random.seed(42)\n        n_users = 10000\n        \n        self.user_data = pd.DataFrame({\n            'user_id': range(1, n_users + 1),\n            'register_date': pd.date_range('2024-01-01', periods=n_users, freq='H'),\n            'channel': np.random.choice(['organic', 'paid_search', 'social', 'email'], n_users),\n            'device': np.random.choice(['ios', 'android', 'web'], n_users),\n            'age_group': np.random.choice(['18-25', '26-35', '36-45', '46+'], n_users)\n        })\n        \n        # 生成示例事件数据\n        n_events = 50000\n        self.event_data = pd.DataFrame({\n            'user_id': np.random.choice(range(1, n_users + 1), n_events),\n            'event_name': np.random.choice(['login', 'view_product', 'add_cart', 'purchase', 'share'], n_events),\n            'event_time': pd.date_range('2024-01-01', periods=n_events, freq='10min'),\n            'event_value': np.random.exponential(10, n_events)\n        })\n        \n        print('示例数据加载完成')\n        print(f'用户数据: {len(self.user_data)} 条')\n        print(f'事件数据: {len(self.event_data)} 条')\n    \n    def calculate_retention(self, periods: List[int] = [1, 3, 7, 14, 30]) -> pd.DataFrame:\n        \"\"\"计算用户留存率\"\"\"\n        retention_data = []\n        \n        for period in periods:\n            # 计算注册后第N天的留存\n            cohort_data = []\n            \n            for date in pd.date_range('2024-01-01', '2024-01-31'):\n                # 当天注册的用户\n                cohort_users = self.user_data[\n                    self.user_data['register_date'].dt.date == date.date()\n                ]['user_id'].tolist()\n                \n                if not cohort_users:\n                    continue\n                \n                # 计算留存用户\n                retention_date = date + timedelta(days=period)\n                retained_users = self.event_data[\n                    (self.event_data['user_id'].isin(cohort_users)) &\n                    (self.event_data['event_time'].dt.date == retention_date.date())\n                ]['user_id'].nunique()\n                \n                retention_rate = retained_users / len(cohort_users) if cohort_users else 0\n                \n                cohort_data.append({\n                    'cohort_date': date.date(),\n                    'period': period,\n                    'total_users': len(cohort_users),\n                    'retained_users': retained_users,\n                    'retention_rate': retention_rate\n                })\n            \n            retention_data.extend(cohort_data)\n        \n        return pd.DataFrame(retention_data)\n    \n    def analyze_funnel(self, funnel_steps: List[str]) -> Dict:\n        \"\"\"漏斗分析\"\"\"\n        funnel_data = {}\n        total_users = self.user_data['user_id'].nunique()\n        \n        for i, step in enumerate(funnel_steps):\n            step_users = self.event_data[\n                self.event_data['event_name'] == step\n            ]['user_id'].nunique()\n            \n            conversion_rate = step_users / total_users if total_users > 0 else 0\n            \n            if i > 0:\n                prev_step_users = funnel_data[funnel_steps[i-1]]['users']\n                step_conversion = step_users / prev_step_users if prev_step_users > 0 else 0\n            else:\n                step_conversion = conversion_rate\n            \n            funnel_data[step] = {\n                'users': step_users,\n                'conversion_rate': conversion_rate,\n                'step_conversion': step_conversion\n            }\n        \n        return funnel_data\n    \n    def analyze_user_segments(self) -> Dict:\n        \"\"\"用户分群分析\"\"\"\n        # 按渠道分析\n        channel_analysis = self.user_data.groupby('channel').agg({\n            'user_id': 'count',\n            'register_date': 'min'\n        }).rename(columns={'user_id': 'user_count'})\n        \n        # 按设备分析\n        device_analysis = self.user_data.groupby('device').agg({\n            'user_id': 'count'\n        }).rename(columns={'user_id': 'user_count'})\n        \n        # 用户活跃度分析\n        user_activity = self.event_data.groupby('user_id').agg({\n            'event_name': 'count',\n            'event_time': ['min', 'max']\n        })\n        user_activity.columns = ['event_count', 'first_event', 'last_event']\n        \n        # 用户分层\n        def categorize_user(event_count):\n            if event_count >= 50:\n                return 'high_active'\n            elif event_count >= 20:\n                return 'medium_active'\n            elif event_count >= 5:\n                return 'low_active'\n            else:\n                return 'inactive'\n        \n        user_activity['user_segment'] = user_activity['event_count'].apply(categorize_user)\n        segment_distribution = user_activity['user_segment'].value_counts()\n        \n        return {\n            'channel_analysis': channel_analysis.to_dict(),\n            'device_analysis': device_analysis.to_dict(),\n            'segment_distribution': segment_distribution.to_dict()\n        }\n\nclass CampaignManager:\n    \"\"\"活动管理器\"\"\"\n    \n    def __init__(self):\n        self.campaigns = {}\n        self.campaign_results = {}\n    \n    def create_campaign(self, campaign_id: str, name: str, start_date: str, \n                      end_date: str, target_audience: str, goal: str, budget: float):\n        \"\"\"创建运营活动\"\"\"\n        campaign = {\n            'id': campaign_id,\n            'name': name,\n            'start_date': datetime.strptime(start_date, '%Y-%m-%d'),\n            'end_date': datetime.strptime(end_date, '%Y-%m-%d'),\n            'target_audience': target_audience,\n            'goal': goal,\n            'budget': budget,\n            'status': 'planned',\n            'metrics': {\n                'impressions': 0,\n                'clicks': 0,\n                'conversions': 0,\n                'cost': 0\n            }\n        }\n        \n        self.campaigns[campaign_id] = campaign\n        print(f'活动创建成功: {name}')\n        return campaign\n    \n    def simulate_campaign_performance(self, campaign_id: str):\n        \"\"\"模拟活动效果\"\"\"\n        if campaign_id not in self.campaigns:\n            raise ValueError('活动不存在')\n        \n        campaign = self.campaigns[campaign_id]\n        \n        # 模拟活动数据\n        np.random.seed(42)\n        impressions = np.random.randint(10000, 100000)\n        clicks = int(impressions * np.random.uniform(0.01, 0.05))\n        conversions = int(clicks * np.random.uniform(0.02, 0.1))\n        cost = campaign['budget'] * np.random.uniform(0.8, 1.0)\n        \n        campaign['metrics'] = {\n            'impressions': impressions,\n            'clicks': clicks,\n            'conversions': conversions,\n            'cost': cost\n        }\n        \n        campaign['status'] = 'completed'\n        \n        # 计算关键指标\n        ctr = clicks / impressions if impressions > 0 else 0\n        cvr = conversions / clicks if clicks > 0 else 0\n        cpc = cost / clicks if clicks > 0 else 0\n        cpa = cost / conversions if conversions > 0 else 0\n        roi = (conversions * 100 - cost) / cost if cost > 0 else 0  # 假设每转化价值100元\n        \n        results = {\n            'campaign_id': campaign_id,\n            'ctr': ctr,\n            'cvr': cvr,\n            'cpc': cpc,\n            'cpa': cpa,\n            'roi': roi,\n            'performance_score': (ctr * 100 + cvr * 100 + max(0, roi)) / 3\n        }\n        \n        self.campaign_results[campaign_id] = results\n        return results\n    \n    def analyze_campaign_performance(self) -> Dict:\n        \"\"\"分析活动效果\"\"\"\n        if not self.campaign_results:\n            return {'message': '暂无活动数据'}\n        \n        total_cost = sum(c['metrics']['cost'] for c in self.campaigns.values())\n        total_conversions = sum(c['metrics']['conversions'] for c in self.campaigns.values())\n        total_clicks = sum(c['metrics']['clicks'] for c in self.campaigns.values())\n        \n        avg_cpa = total_cost / total_conversions if total_conversions > 0 else 0\n        avg_cpc = total_cost / total_clicks if total_clicks > 0 else 0\n        \n        best_campaign = max(self.campaign_results.items(), \n                           key=lambda x: x[1]['performance_score'])\n        \n        return {\n            'total_campaigns': len(self.campaigns),\n            'total_cost': total_cost,\n            'total_conversions': total_conversions,\n            'avg_cpa': avg_cpa,\n            'avg_cpc': avg_cpc,\n            'best_campaign': best_campaign[0],\n            'best_performance_score': best_campaign[1]['performance_score']\n        }\n\nclass ContentOperationManager:\n    \"\"\"内容运营管理器\"\"\"\n    \n    def __init__(self):\n        self.content_library = {}\n        self.content_performance = {}\n    \n    def create_content(self, content_id: str, title: str, content_type: str, \n                      category: str, publish_date: str, author: str):\n        \"\"\"创建内容\"\"\"\n        content = {\n            'id': content_id,\n            'title': title,\n            'type': content_type,  # article, video, infographic, etc.\n            'category': category,\n            'publish_date': datetime.strptime(publish_date, '%Y-%m-%d'),\n            'author': author,\n            'status': 'published',\n            'metrics': {\n                'views': 0,\n                'likes': 0,\n                'shares': 0,\n                'comments': 0,\n                'engagement_rate': 0\n            }\n        }\n        \n        self.content_library[content_id] = content\n        print(f'内容创建成功: {title}')\n        return content\n    \n    def simulate_content_performance(self, content_id: str):\n        \"\"\"模拟内容表现\"\"\"\n        if content_id not in self.content_library:\n            raise ValueError('内容不存在')\n        \n        content = self.content_library[content_id]\n        \n        # 模拟内容数据\n        np.random.seed(hash(content_id) % 1000)\n        views = np.random.randint(100, 10000)\n        likes = int(views * np.random.uniform(0.01, 0.1))\n        shares = int(views * np.random.uniform(0.005, 0.03))\n        comments = int(views * np.random.uniform(0.002, 0.02))\n        \n        engagement_rate = (likes + shares + comments) / views if views > 0 else 0\n        \n        content['metrics'] = {\n            'views': views,\n            'likes': likes,\n            'shares': shares,\n            'comments': comments,\n            'engagement_rate': engagement_rate\n        }\n        \n        return content['metrics']\n    \n    def analyze_content_performance(self) -> Dict:\n        \"\"\"分析内容表现\"\"\"\n        if not self.content_library:\n            return {'message': '暂无内容数据'}\n        \n        # 按类型分析\n        type_performance = {}\n        category_performance = {}\n        \n        for content in self.content_library.values():\n            content_type = content['type']\n            category = content['category']\n            metrics = content['metrics']\n            \n            if content_type not in type_performance:\n                type_performance[content_type] = {'count': 0, 'total_views': 0, 'total_engagement': 0}\n            \n            if category not in category_performance:\n                category_performance[category] = {'count': 0, 'total_views': 0, 'total_engagement': 0}\n            \n            type_performance[content_type]['count'] += 1\n            type_performance[content_type]['total_views'] += metrics['views']\n            type_performance[content_type]['total_engagement'] += metrics['likes'] + metrics['shares']\n            \n            category_performance[category]['count'] += 1\n            category_performance[category]['total_views'] += metrics['views']\n            category_performance[category]['total_engagement'] += metrics['likes'] + metrics['shares']\n        \n        # 计算平均值\n        for perf in type_performance.values():\n            perf['avg_views'] = perf['total_views'] / perf['count']\n            perf['avg_engagement'] = perf['total_engagement'] / perf['count']\n        \n        for perf in category_performance.values():\n            perf['avg_views'] = perf['total_views'] / perf['count']\n            perf['avg_engagement'] = perf['total_engagement'] / perf['count']\n        \n        # 找出最佳内容\n        best_content = max(self.content_library.items(), \n                          key=lambda x: x[1]['metrics']['engagement_rate'])\n        \n        return {\n            'total_content': len(self.content_library),\n            'type_performance': type_performance,\n            'category_performance': category_performance,\n            'best_content': {\n                'id': best_content[0],\n                'title': best_content[1]['title'],\n                'engagement_rate': best_content[1]['metrics']['engagement_rate']\n            }\n        }\n\nif __name__ == '__main__':\n    print('=== 产品运营数据分析系统 ===\\n')\n    \n    # 1. 用户行为分析\n    print('1. 用户行为分析')\n    analyzer = UserBehaviorAnalyzer()\n    analyzer.load_sample_data()\n    \n    # 留存分析\n    retention_data = analyzer.calculate_retention([1, 7, 30])\n    avg_retention = retention_data.groupby('period')['retention_rate'].mean()\n    print('\\n平均留存率:')\n    for period, rate in avg_retention.items():\n        print(f'第{period}天: {rate:.2%}')\n    \n    # 漏斗分析\n    funnel_steps = ['login', 'view_product', 'add_cart', 'purchase']\n    funnel_data = analyzer.analyze_funnel(funnel_steps)\n    print('\\n转化漏斗:')\n    for step, data in funnel_data.items():\n        print(f'{step}: {data[\"users\"]} 用户, 转化率 {data[\"conversion_rate\"]:.2%}')\n    \n    # 用户分群\n    segments = analyzer.analyze_user_segments()\n    print('\\n用户分群分布:')\n    for segment, count in segments['segment_distribution'].items():\n        print(f'{segment}: {count} 用户')\n    \n    # 2. 活动管理\n    print('\\n2. 活动管理')\n    campaign_mgr = CampaignManager()\n    \n    # 创建活动\n    campaigns = [\n        ('camp_001', '新用户注册活动', '2024-01-01', '2024-01-07', '新用户', '注册转化', 10000),\n        ('camp_002', '春节促销活动', '2024-02-01', '2024-02-14', '老用户', '购买转化', 20000),\n        ('camp_003', '产品推广活动', '2024-03-01', '2024-03-15', '潜在用户', '品牌曝光', 15000)\n    ]\n    \n    for camp_data in campaigns:\n        campaign_mgr.create_campaign(*camp_data)\n        campaign_mgr.simulate_campaign_performance(camp_data[0])\n    \n    # 分析活动效果\n    campaign_analysis = campaign_mgr.analyze_campaign_performance()\n    print('\\n活动效果分析:')\n    for key, value in campaign_analysis.items():\n        if key != 'best_campaign':\n            print(f'{key}: {value}')\n        else:\n            print(f'最佳活动: {value}')\n    \n    # 3. 内容运营\n    print('\\n3. 内容运营')\n    content_mgr = ContentOperationManager()\n    \n    # 创建内容\n    contents = [\n        ('content_001', '产品使用指南', 'article', '教程', '2024-01-15', '小王'),\n        ('content_002', '功能介绍视频', 'video', '产品介绍', '2024-01-20', '小李'),\n        ('content_003', '用户案例分享', 'article', '案例', '2024-01-25', '小张'),\n        ('content_004', '行业趋势报告', 'infographic', '行业分析', '2024-02-01', '小赵')\n    ]\n    \n    for content_data in contents:\n        content_mgr.create_content(*content_data)\n        content_mgr.simulate_content_performance(content_data[0])\n    \n    # 分析内容效果\n    content_analysis = content_mgr.analyze_content_performance()\n    print('\\n内容效果分析:')\n    print(f'总内容数: {content_analysis[\"total_content\"]}')\n    print(f'最佳内容: {content_analysis[\"best_content\"][\"title\"]} (参与率: {content_analysis[\"best_content\"][\"engagement_rate\"]:.2%})')\n    \n    print('\\n按类型分析:')\n    for content_type, perf in content_analysis['type_performance'].items():\n        print(f'{content_type}: 平均浏览 {perf[\"avg_views\"]:.0f}, 平均互动 {perf[\"avg_engagement\"]:.0f}')\n    \n    print('\\n=== 运营分析完成 ===')\n    \n    # 生成运营建议\n    print('\\n运营建议:')\n    if avg_retention[7] < 0.3:\n        print('- 7日留存率较低，建议优化新手引导和早期用户体验')\n    \n    best_channel = max(segments['channel_analysis']['user_count'].items(), key=lambda x: x[1])\n    print(f'- 最佳获客渠道是 {best_channel[0]}，建议加大投入')\n    \n    if campaign_analysis['avg_cpa'] > 50:\n        print('- 获客成本较高，建议优化投放策略和转化路径')\n    \n    print('- 持续监控关键指标，定期优化运营策略')",
+      "description": "产品运营数据分析系统，包含用户行为分析、活动管理、内容运营等功能",
+      "difficulty": "intermediate",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "type": "tool",
+      "title": "Google Analytics",
+      "url": "#",
+      "description": "网站和应用数据分析工具"
+    },
+    {
+      "type": "tool",
+      "title": "Mixpanel",
+      "url": "#",
+      "description": "用户行为分析平台"
+    },
+    {
+      "type": "methodology",
+      "title": "AARRR模型",
+      "url": "#",
+      "description": "用户增长分析框架"
+    },
+    {
+      "type": "tool",
+      "title": "Tableau",
+      "url": "#",
+      "description": "数据可视化工具"
+    }
+  ],
+  "mentorship": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "刘运营",
+        "title": "资深产品运营经理",
+        "company": "知名互联网公司",
+        "experience": "8年产品运营经验"
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": true,
+    "studyGroups": true,
+    "peerReview": true
+  }
+}

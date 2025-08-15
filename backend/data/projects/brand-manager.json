@@ -1,0 +1,186 @@
+{
+  "id": "brand-manager",
+  "title": "品牌经理全能训练营",
+  "type": "project",
+  "category": "运营与市场",
+  "difficulty": "advanced",
+  "duration": "6-8周",
+  "provider": "品牌学院",
+  "description": "掌握品牌经理核心技能，学会品牌战略、品牌建设、品牌传播和品牌管理的完整体系",
+  "tags": ["品牌战略", "品牌建设", "品牌传播", "品牌管理", "品牌价值", "品牌体验"],
+  "features": ["品牌定位", "品牌策略", "品牌传播", "品牌监测", "危机管理"],
+  "icon": "🏆",
+  "participants": 1654,
+  "rating": 4.8,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "品牌学院",
+    "type": "品牌经理专家认证"
+  },
+  "prerequisites": ["市场营销基础", "品牌理论基础", "战略思维", "项目管理能力"],
+  "outcomes": [
+    "掌握品牌战略规划方法",
+    "具备品牌建设和管理能力",
+    "学会品牌传播和推广策略",
+    "获得品牌价值评估经验",
+    "建立品牌危机管理思维"
+  ],
+  "majorRelevance": {
+    "市场营销": 98,
+    "品牌管理": 100,
+    "工商管理": 95,
+    "广告学": 92
+  },
+  "projectStatus": "active",
+  "estimatedHours": 110,
+  "skillLevel": {
+    "technical": 80,
+    "creative": 90,
+    "analytical": 95
+  },
+  "detailedDescription": "这是一个品牌经理全能训练营，涵盖了品牌管理的完整体系。项目包含品牌战略、品牌定位、品牌建设、品牌传播、品牌监测、危机管理等核心内容。你将学习如何从0到1构建品牌体系，掌握品牌价值创造和管理技巧。项目还包含真实品牌案例分析、工具使用、团队协作等实用技能。通过这个项目，你将获得扎实的品牌管理基础，具备独立管理品牌的能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "品牌战略与定位",
+      "description": "制定品牌战略和核心定位",
+      "duration": "2周",
+      "tasks": [
+        "品牌现状分析",
+        "竞争环境研究",
+        "品牌定位策略",
+        "品牌价值主张"
+      ],
+      "resources": [
+        "品牌分析框架",
+        "定位工具包",
+        "竞品分析模板"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "品牌建设与体验",
+      "description": "构建品牌体系和用户体验",
+      "duration": "2.5周",
+      "tasks": [
+        "品牌识别系统",
+        "品牌体验设计",
+        "品牌接触点管理",
+        "品牌文化建设"
+      ],
+      "resources": [
+        "VI设计工具",
+        "体验地图模板",
+        "文化建设指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "品牌传播与推广",
+      "description": "实施品牌传播和推广策略",
+      "duration": "2.5周",
+      "tasks": [
+        "传播策略制定",
+        "内容营销规划",
+        "媒体关系管理",
+        "数字化传播"
+      ],
+      "resources": [
+        "传播策略模板",
+        "内容创作工具",
+        "媒体资源库"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "品牌监测与优化",
+      "description": "完成品牌监测和持续优化",
+      "duration": "1.5周",
+      "tasks": [
+        "品牌健康度监测",
+        "品牌价值评估",
+        "危机预警管理",
+        "优化策略制定"
+      ],
+      "resources": [
+        "监测工具平台",
+        "评估模型",
+        "危机管理手册"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "品牌健康度监测系统",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom datetime import datetime, timedelta\nimport plotly.graph_objects as go\nfrom plotly.subplots import make_subplots\nimport plotly.express as px\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\nfrom textblob import TextBlob\nimport warnings\nwarnings.filterwarnings('ignore')\n\nclass BrandHealthMonitor:\n    def __init__(self):\n        self.brand_data = None\n        self.competitor_data = None\n        self.sentiment_data = None\n        self.awareness_data = None\n        self.perception_data = None\n        \n    def load_brand_data(self, brand_name=\"我们的品牌\"):\n        \"\"\"\n        加载品牌数据\n        如果没有提供数据源，则生成模拟数据\n        \"\"\"\n        # 生成模拟品牌健康度数据\n        np.random.seed(42)\n        \n        # 品牌认知度数据 (过去12个月)\n        months = pd.date_range(start='2023-01-01', periods=12, freq='M')\n        awareness_data = []\n        \n        for i, month in enumerate(months):\n            # 模拟认知度变化趋势\n            base_awareness = 0.3 + (i * 0.02) + np.random.normal(0, 0.02)\n            aided_awareness = base_awareness + np.random.uniform(0.1, 0.2)\n            top_of_mind = base_awareness * np.random.uniform(0.3, 0.5)\n            \n            awareness_data.append({\n                'month': month,\n                'unaided_awareness': max(0, min(1, base_awareness)),\n                'aided_awareness': max(0, min(1, aided_awareness)),\n                'top_of_mind': max(0, min(1, top_of_mind)),\n                'brand_recall': max(0, min(1, base_awareness * np.random.uniform(0.6, 0.8)))\n            })\n        \n        self.awareness_data = pd.DataFrame(awareness_data)\n        \n        # 品牌感知数据\n        perception_attributes = [\n            '质量', '创新', '可信度', '价值', '服务', '时尚', '环保', '便利性'\n        ]\n        \n        perception_data = []\n        for month in months:\n            month_perception = {}\n            month_perception['month'] = month\n            \n            for attr in perception_attributes:\n                # 不同属性有不同的基础分数\n                if attr in ['质量', '可信度']:\n                    base_score = np.random.uniform(3.8, 4.5)\n                elif attr in ['创新', '时尚']:\n                    base_score = np.random.uniform(3.5, 4.2)\n                elif attr in ['价值', '便利性']:\n                    base_score = np.random.uniform(3.6, 4.3)\n                else:\n                    base_score = np.random.uniform(3.4, 4.1)\n                \n                month_perception[attr] = base_score\n            \n            perception_data.append(month_perception)\n        \n        self.perception_data = pd.DataFrame(perception_data)\n        \n        # 品牌情感数据\n        sentiment_data = []\n        for month in months:\n            # 模拟社交媒体提及和情感\n            total_mentions = np.random.randint(1000, 5000)\n            positive_ratio = np.random.uniform(0.6, 0.8)\n            negative_ratio = np.random.uniform(0.05, 0.15)\n            neutral_ratio = 1 - positive_ratio - negative_ratio\n            \n            sentiment_data.append({\n                'month': month,\n                'total_mentions': total_mentions,\n                'positive_mentions': int(total_mentions * positive_ratio),\n                'negative_mentions': int(total_mentions * negative_ratio),\n                'neutral_mentions': int(total_mentions * neutral_ratio),\n                'sentiment_score': positive_ratio - negative_ratio,\n                'engagement_rate': np.random.uniform(0.03, 0.08),\n                'share_of_voice': np.random.uniform(0.15, 0.35)\n            })\n        \n        self.sentiment_data = pd.DataFrame(sentiment_data)\n        \n        # 竞争对手数据\n        competitors = ['竞品A', '竞品B', '竞品C', brand_name]\n        competitor_data = []\n        \n        for competitor in competitors:\n            if competitor == brand_name:\n                market_share = np.random.uniform(0.15, 0.25)\n                brand_strength = np.random.uniform(3.8, 4.2)\n                customer_loyalty = np.random.uniform(0.65, 0.75)\n                nps_score = np.random.uniform(30, 50)\n            elif competitor == '竞品A':\n                market_share = np.random.uniform(0.25, 0.35)\n                brand_strength = np.random.uniform(4.0, 4.5)\n                customer_loyalty = np.random.uniform(0.70, 0.80)\n                nps_score = np.random.uniform(40, 60)\n            elif competitor == '竞品B':\n                market_share = np.random.uniform(0.20, 0.30)\n                brand_strength = np.random.uniform(3.7, 4.3)\n                customer_loyalty = np.random.uniform(0.60, 0.70)\n                nps_score = np.random.uniform(25, 45)\n            else:  # 竞品C\n                market_share = np.random.uniform(0.10, 0.20)\n                brand_strength = np.random.uniform(3.5, 4.0)\n                customer_loyalty = np.random.uniform(0.55, 0.65)\n                nps_score = np.random.uniform(20, 40)\n            \n            competitor_data.append({\n                'brand': competitor,\n                'market_share': market_share,\n                'brand_strength': brand_strength,\n                'customer_loyalty': customer_loyalty,\n                'nps_score': nps_score,\n                'ad_spend': np.random.uniform(1000000, 5000000),\n                'digital_presence': np.random.uniform(3.0, 5.0),\n                'innovation_index': np.random.uniform(3.0, 5.0)\n            })\n        \n        self.competitor_data = pd.DataFrame(competitor_data)\n        \n        return {\n            'awareness_data': self.awareness_data,\n            'perception_data': self.perception_data,\n            'sentiment_data': self.sentiment_data,\n            'competitor_data': self.competitor_data\n        }\n    \n    def calculate_brand_health_score(self):\n        \"\"\"\n        计算品牌健康度综合评分\n        \"\"\"\n        if any(data is None for data in [self.awareness_data, self.perception_data, self.sentiment_data]):\n            raise ValueError(\"请先加载品牌数据\")\n        \n        # 获取最新月份数据\n        latest_awareness = self.awareness_data.iloc[-1]\n        latest_perception = self.perception_data.iloc[-1]\n        latest_sentiment = self.sentiment_data.iloc[-1]\n        \n        # 计算各维度得分 (0-100分)\n        awareness_score = (\n            latest_awareness['unaided_awareness'] * 0.4 +\n            latest_awareness['aided_awareness'] * 0.3 +\n            latest_awareness['top_of_mind'] * 0.3\n        ) * 100\n        \n        perception_attributes = ['质量', '创新', '可信度', '价值', '服务', '时尚', '环保', '便利性']\n        perception_score = latest_perception[perception_attributes].mean() / 5 * 100\n        \n        sentiment_score = (latest_sentiment['sentiment_score'] + 1) / 2 * 100  # 标准化到0-100\n        \n        # 计算综合健康度评分\n        health_score = (\n            awareness_score * 0.35 +\n            perception_score * 0.40 +\n            sentiment_score * 0.25\n        )\n        \n        # 评级分类\n        if health_score >= 80:\n            health_grade = 'A'\n            health_status = '优秀'\n        elif health_score >= 70:\n            health_grade = 'B'\n            health_status = '良好'\n        elif health_score >= 60:\n            health_grade = 'C'\n            health_status = '一般'\n        else:\n            health_grade = 'D'\n            health_status = '需要改进'\n        \n        return {\n            'overall_score': health_score,\n            'grade': health_grade,\n            'status': health_status,\n            'dimension_scores': {\n                'awareness': awareness_score,\n                'perception': perception_score,\n                'sentiment': sentiment_score\n            },\n            'detailed_metrics': {\n                'unaided_awareness': latest_awareness['unaided_awareness'],\n                'aided_awareness': latest_awareness['aided_awareness'],\n                'top_of_mind': latest_awareness['top_of_mind'],\n                'avg_perception': latest_perception[perception_attributes].mean(),\n                'sentiment_score': latest_sentiment['sentiment_score'],\n                'total_mentions': latest_sentiment['total_mentions'],\n                'share_of_voice': latest_sentiment['share_of_voice']\n            }\n        }\n    \n    def analyze_brand_trends(self):\n        \"\"\"\n        分析品牌趋势\n        \"\"\"\n        trends = {}\n        \n        # 认知度趋势\n        awareness_trend = {}\n        for metric in ['unaided_awareness', 'aided_awareness', 'top_of_mind']:\n            recent_avg = self.awareness_data[metric].tail(3).mean()\n            earlier_avg = self.awareness_data[metric].head(3).mean()\n            change = (recent_avg - earlier_avg) / earlier_avg\n            \n            awareness_trend[metric] = {\n                'change_rate': change,\n                'direction': 'improving' if change > 0.05 else 'declining' if change < -0.05 else 'stable',\n                'recent_value': recent_avg,\n                'earlier_value': earlier_avg\n            }\n        \n        trends['awareness'] = awareness_trend\n        \n        # 感知度趋势\n        perception_attributes = ['质量', '创新', '可信度', '价值', '服务', '时尚', '环保', '便利性']\n        perception_trend = {}\n        \n        for attr in perception_attributes:\n            recent_avg = self.perception_data[attr].tail(3).mean()\n            earlier_avg = self.perception_data[attr].head(3).mean()\n            change = (recent_avg - earlier_avg) / earlier_avg\n            \n            perception_trend[attr] = {\n                'change_rate': change,\n                'direction': 'improving' if change > 0.02 else 'declining' if change < -0.02 else 'stable',\n                'recent_value': recent_avg,\n                'earlier_value': earlier_avg\n            }\n        \n        trends['perception'] = perception_trend\n        \n        # 情感趋势\n        sentiment_trend = {}\n        for metric in ['sentiment_score', 'total_mentions', 'share_of_voice']:\n            recent_avg = self.sentiment_data[metric].tail(3).mean()\n            earlier_avg = self.sentiment_data[metric].head(3).mean()\n            change = (recent_avg - earlier_avg) / abs(earlier_avg) if earlier_avg != 0 else 0\n            \n            sentiment_trend[metric] = {\n                'change_rate': change,\n                'direction': 'improving' if change > 0.05 else 'declining' if change < -0.05 else 'stable',\n                'recent_value': recent_avg,\n                'earlier_value': earlier_avg\n            }\n        \n        trends['sentiment'] = sentiment_trend\n        \n        return trends\n    \n    def benchmark_against_competitors(self, our_brand=\"我们的品牌\"):\n        \"\"\"\n        与竞争对手对比分析\n        \"\"\"\n        if self.competitor_data is None:\n            raise ValueError(\"请先加载竞争对手数据\")\n        \n        our_data = self.competitor_data[self.competitor_data['brand'] == our_brand].iloc[0]\n        competitors = self.competitor_data[self.competitor_data['brand'] != our_brand]\n        \n        benchmark = {}\n        \n        # 市场地位分析\n        market_rank = (self.competitor_data['market_share'] > our_data['market_share']).sum() + 1\n        benchmark['market_position'] = {\n            'rank': market_rank,\n            'total_competitors': len(self.competitor_data),\n            'market_share': our_data['market_share'],\n            'leader_share': self.competitor_data['market_share'].max(),\n            'gap_to_leader': self.competitor_data['market_share'].max() - our_data['market_share']\n        }\n        \n        # 品牌力对比\n        brand_strength_rank = (self.competitor_data['brand_strength'] > our_data['brand_strength']).sum() + 1\n        benchmark['brand_strength'] = {\n            'rank': brand_strength_rank,\n            'score': our_data['brand_strength'],\n            'industry_avg': competitors['brand_strength'].mean(),\n            'best_in_class': self.competitor_data['brand_strength'].max(),\n            'gap_to_best': self.competitor_data['brand_strength'].max() - our_data['brand_strength']\n        }\n        \n        # 客户忠诚度对比\n        loyalty_rank = (self.competitor_data['customer_loyalty'] > our_data['customer_loyalty']).sum() + 1\n        benchmark['customer_loyalty'] = {\n            'rank': loyalty_rank,\n            'score': our_data['customer_loyalty'],\n            'industry_avg': competitors['customer_loyalty'].mean(),\n            'best_in_class': self.competitor_data['customer_loyalty'].max(),\n            'gap_to_best': self.competitor_data['customer_loyalty'].max() - our_data['customer_loyalty']\n        }\n        \n        # NPS对比\n        nps_rank = (self.competitor_data['nps_score'] > our_data['nps_score']).sum() + 1\n        benchmark['nps'] = {\n            'rank': nps_rank,\n            'score': our_data['nps_score'],\n            'industry_avg': competitors['nps_score'].mean(),\n            'best_in_class': self.competitor_data['nps_score'].max(),\n            'gap_to_best': self.competitor_data['nps_score'].max() - our_data['nps_score']\n        }\n        \n        return benchmark\n    \n    def identify_brand_opportunities(self):\n        \"\"\"\n        识别品牌机会点\n        \"\"\"\n        health_score = self.calculate_brand_health_score()\n        trends = self.analyze_brand_trends()\n        benchmark = self.benchmark_against_competitors()\n        \n        opportunities = []\n        threats = []\n        \n        # 基于健康度评分识别机会\n        if health_score['dimension_scores']['awareness'] < 60:\n            opportunities.append('认知度有较大提升空间，建议加强品牌曝光')\n        if health_score['dimension_scores']['perception'] < 70:\n            opportunities.append('品牌感知有待改善，建议优化产品体验')\n        if health_score['dimension_scores']['sentiment'] < 65:\n            opportunities.append('品牌情感有提升潜力，建议加强用户互动')\n        \n        # 基于趋势分析识别机会和威胁\n        declining_awareness = [k for k, v in trends['awareness'].items() if v['direction'] == 'declining']\n        if declining_awareness:\n            threats.append(f'认知度指标下降: {\", \".join(declining_awareness)}')\n        \n        declining_perception = [k for k, v in trends['perception'].items() if v['direction'] == 'declining']\n        if declining_perception:\n            threats.append(f'感知度指标下降: {\", \".join(declining_perception)}')\n        \n        improving_perception = [k for k, v in trends['perception'].items() if v['direction'] == 'improving']\n        if improving_perception:\n            opportunities.append(f'感知度指标改善: {\", \".join(improving_perception)}')\n        \n        # 基于竞争对比识别机会\n        if benchmark['market_position']['rank'] > 2:\n            opportunities.append('市场排名有提升空间，建议制定追赶策略')\n        if benchmark['brand_strength']['gap_to_best'] > 0.5:\n            opportunities.append('品牌力与领先者差距较大，有改进空间')\n        if benchmark['customer_loyalty']['score'] < benchmark['customer_loyalty']['industry_avg']:\n            opportunities.append('客户忠诚度低于行业平均，需要加强客户关系')\n        \n        return {\n            'opportunities': opportunities,\n            'threats': threats,\n            'priority_actions': self._prioritize_actions(opportunities, threats)\n        }\n    \n    def _prioritize_actions(self, opportunities, threats):\n        \"\"\"\n        优先级排序\n        \"\"\"\n        priority_actions = []\n        \n        # 威胁优先处理\n        if threats:\n            priority_actions.append({\n                'priority': 'High',\n                'type': 'Threat Response',\n                'actions': threats[:2]  # 最多处理2个主要威胁\n            })\n        \n        # 高价值机会\n        high_value_opportunities = [op for op in opportunities if '认知度' in op or '市场排名' in op]\n        if high_value_opportunities:\n            priority_actions.append({\n                'priority': 'High',\n                'type': 'Growth Opportunity',\n                'actions': high_value_opportunities\n            })\n        \n        # 中等价值机会\n        medium_value_opportunities = [op for op in opportunities if op not in high_value_opportunities]\n        if medium_value_opportunities:\n            priority_actions.append({\n                'priority': 'Medium',\n                'type': 'Improvement Opportunity',\n                'actions': medium_value_opportunities\n            })\n        \n        return priority_actions\n    \n    def generate_brand_health_report(self):\n        \"\"\"\n        生成品牌健康度报告\n        \"\"\"\n        health_score = self.calculate_brand_health_score()\n        trends = self.analyze_brand_trends()\n        benchmark = self.benchmark_against_competitors()\n        opportunities = self.identify_brand_opportunities()\n        \n        report = {\n            'executive_summary': {\n                'overall_score': health_score['overall_score'],\n                'grade': health_score['grade'],\n                'status': health_score['status'],\n                'key_insights': self._generate_key_insights(health_score, trends, benchmark)\n            },\n            'detailed_analysis': {\n                'brand_awareness': {\n                    'score': health_score['dimension_scores']['awareness'],\n                    'metrics': {\n                        'unaided_awareness': health_score['detailed_metrics']['unaided_awareness'],\n                        'aided_awareness': health_score['detailed_metrics']['aided_awareness'],\n                        'top_of_mind': health_score['detailed_metrics']['top_of_mind']\n                    },\n                    'trends': trends['awareness']\n                },\n                'brand_perception': {\n                    'score': health_score['dimension_scores']['perception'],\n                    'avg_rating': health_score['detailed_metrics']['avg_perception'],\n                    'trends': trends['perception']\n                },\n                'brand_sentiment': {\n                    'score': health_score['dimension_scores']['sentiment'],\n                    'sentiment_score': health_score['detailed_metrics']['sentiment_score'],\n                    'total_mentions': health_score['detailed_metrics']['total_mentions'],\n                    'share_of_voice': health_score['detailed_metrics']['share_of_voice'],\n                    'trends': trends['sentiment']\n                }\n            },\n            'competitive_analysis': benchmark,\n            'strategic_recommendations': {\n                'opportunities': opportunities['opportunities'],\n                'threats': opportunities['threats'],\n                'priority_actions': opportunities['priority_actions']\n            }\n        }\n        \n        return report\n    \n    def _generate_key_insights(self, health_score, trends, benchmark):\n        \"\"\"\n        生成关键洞察\n        \"\"\"\n        insights = []\n        \n        # 健康度洞察\n        if health_score['overall_score'] >= 80:\n            insights.append('品牌健康度优秀，保持领先优势')\n        elif health_score['overall_score'] >= 70:\n            insights.append('品牌健康度良好，有进一步提升空间')\n        else:\n            insights.append('品牌健康度需要改进，建议制定提升计划')\n        \n        # 竞争地位洞察\n        if benchmark['market_position']['rank'] == 1:\n            insights.append('市场领导地位稳固')\n        elif benchmark['market_position']['rank'] <= 3:\n            insights.append('处于市场前列，有机会挑战领导者')\n        else:\n            insights.append('市场地位有待提升，需要差异化策略')\n        \n        # 趋势洞察\n        improving_metrics = 0\n        declining_metrics = 0\n        \n        for category in trends.values():\n            for metric_trend in category.values():\n                if metric_trend['direction'] == 'improving':\n                    improving_metrics += 1\n                elif metric_trend['direction'] == 'declining':\n                    declining_metrics += 1\n        \n        if improving_metrics > declining_metrics:\n            insights.append('整体趋势向好，品牌发展势头良好')\n        elif declining_metrics > improving_metrics:\n            insights.append('部分指标下滑，需要关注并采取行动')\n        else:\n            insights.append('品牌表现相对稳定')\n        \n        return insights\n    \n    def visualize_brand_dashboard(self):\n        \"\"\"\n        可视化品牌健康度仪表板\n        \"\"\"\n        health_score = self.calculate_brand_health_score()\n        \n        # 创建子图\n        fig = make_subplots(\n            rows=2, cols=2,\n            subplot_titles=('品牌健康度评分', '认知度趋势', '感知度雷达图', '竞争对比'),\n            specs=[[{\"type\": \"indicator\"}, {\"type\": \"scatter\"}],\n                   [{\"type\": \"scatterpolar\"}, {\"type\": \"bar\"}]]\n        )\n        \n        # 1. 品牌健康度评分仪表盘\n        fig.add_trace(\n            go.Indicator(\n                mode=\"gauge+number+delta\",\n                value=health_score['overall_score'],\n                domain={'x': [0, 1], 'y': [0, 1]},\n                title={'text': \"品牌健康度\"},\n                delta={'reference': 70},\n                gauge={\n                    'axis': {'range': [None, 100]},\n                    'bar': {'color': \"darkblue\"},\n                    'steps': [\n                        {'range': [0, 60], 'color': \"lightgray\"},\n                        {'range': [60, 80], 'color': \"gray\"}\n                    ],\n                    'threshold': {\n                        'line': {'color': \"red\", 'width': 4},\n                        'thickness': 0.75,\n                        'value': 90\n                    }\n                }\n            ),\n            row=1, col=1\n        )\n        \n        # 2. 认知度趋势\n        fig.add_trace(\n            go.Scatter(\n                x=self.awareness_data['month'],\n                y=self.awareness_data['unaided_awareness'],\n                name=\"自然认知度\",\n                line=dict(color='blue')\n            ),\n            row=1, col=2\n        )\n        fig.add_trace(\n            go.Scatter(\n                x=self.awareness_data['month'],\n                y=self.awareness_data['aided_awareness'],\n                name=\"提示认知度\",\n                line=dict(color='green')\n            ),\n            row=1, col=2\n        )\n        \n        # 3. 感知度雷达图\n        perception_attributes = ['质量', '创新', '可信度', '价值', '服务', '时尚', '环保', '便利性']\n        latest_perception = self.perception_data.iloc[-1]\n        \n        fig.add_trace(\n            go.Scatterpolar(\n                r=[latest_perception[attr] for attr in perception_attributes],\n                theta=perception_attributes,\n                fill='toself',\n                name='品牌感知'\n            ),\n            row=2, col=1\n        )\n        \n        # 4. 竞争对比\n        fig.add_trace(\n            go.Bar(\n                x=self.competitor_data['brand'],\n                y=self.competitor_data['brand_strength'],\n                name=\"品牌力对比\"\n            ),\n            row=2, col=2\n        )\n        \n        # 更新布局\n        fig.update_layout(\n            title_text=\"品牌健康度监测仪表板\",\n            showlegend=True,\n            height=800\n        )\n        \n        fig.show()\n        \n        return fig\n\n# 使用示例\nif __name__ == '__main__':\n    # 初始化品牌健康度监测器\n    monitor = BrandHealthMonitor()\n    \n    # 加载品牌数据\n    data = monitor.load_brand_data(\"我们的品牌\")\n    print('品牌数据加载完成')\n    print(f'认知度数据: {len(data[\"awareness_data\"])} 个月')\n    print(f'感知度数据: {len(data[\"perception_data\"])} 个月')\n    print(f'情感数据: {len(data[\"sentiment_data\"])} 个月')\n    print(f'竞争对手数据: {len(data[\"competitor_data\"])} 个品牌')\n    \n    # 计算品牌健康度评分\n    health_score = monitor.calculate_brand_health_score()\n    print('\\n=== 品牌健康度评分 ===')\n    print(f'综合评分: {health_score[\"overall_score\"]:.1f}分')\n    print(f'健康等级: {health_score[\"grade\"]} ({health_score[\"status\"]})') \n    print('\\n各维度得分:')\n    for dimension, score in health_score['dimension_scores'].items():\n        print(f'  {dimension}: {score:.1f}分')\n    \n    # 分析品牌趋势\n    trends = monitor.analyze_brand_trends()\n    print('\\n=== 品牌趋势分析 ===')\n    print('认知度趋势:')\n    for metric, trend in trends['awareness'].items():\n        print(f'  {metric}: {trend[\"direction\"]} ({trend[\"change_rate\"]:.1%})')\n    \n    print('\\n感知度趋势 (主要指标):')\n    key_perception_metrics = ['质量', '创新', '可信度', '价值']\n    for metric in key_perception_metrics:\n        if metric in trends['perception']:\n            trend = trends['perception'][metric]\n            print(f'  {metric}: {trend[\"direction\"]} ({trend[\"change_rate\"]:.1%})')\n    \n    # 竞争对比分析\n    benchmark = monitor.benchmark_against_competitors()\n    print('\\n=== 竞争对比分析 ===')\n    print(f'市场排名: 第{benchmark[\"market_position\"][\"rank\"]}位')\n    print(f'市场份额: {benchmark[\"market_position\"][\"market_share\"]:.1%}')\n    print(f'品牌力排名: 第{benchmark[\"brand_strength\"][\"rank\"]}位')\n    print(f'品牌力评分: {benchmark[\"brand_strength\"][\"score\"]:.2f}')\n    print(f'客户忠诚度排名: 第{benchmark[\"customer_loyalty\"][\"rank\"]}位')\n    print(f'NPS排名: 第{benchmark[\"nps\"][\"rank\"]}位')\n    \n    # 识别品牌机会\n    opportunities = monitor.identify_brand_opportunities()\n    print('\\n=== 品牌机会识别 ===')\n    if opportunities['opportunities']:\n        print('发展机会:')\n        for opportunity in opportunities['opportunities']:\n            print(f'  • {opportunity}')\n    \n    if opportunities['threats']:\n        print('\\n潜在威胁:')\n        for threat in opportunities['threats']:\n            print(f'  • {threat}')\n    \n    print('\\n优先行动建议:')\n    for action_group in opportunities['priority_actions']:\n        print(f'{action_group[\"priority\"]}优先级 - {action_group[\"type\"]}:')\n        for action in action_group['actions']:\n            print(f'  • {action}')\n    \n    # 生成完整报告\n    report = monitor.generate_brand_health_report()\n    print('\\n=== 品牌健康度报告摘要 ===')\n    print(f'整体评分: {report[\"executive_summary\"][\"overall_score\"]:.1f}分 ({report[\"executive_summary\"][\"grade\"]}级)')\n    print('\\n关键洞察:')\n    for insight in report['executive_summary']['key_insights']:\n        print(f'• {insight}')\n    \n    # 可视化仪表板\n    monitor.visualize_brand_dashboard()",
+      "description": "品牌健康度监测系统，包含品牌认知、感知、情感分析，竞争对比和机会识别等功能",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "品牌管理工具包",
+      "type": "tool",
+      "url": "https://tools.example.com/brand-management",
+      "description": "包含品牌分析工具、监测平台、策略模板等",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "品牌案例库",
+      "type": "case_study",
+      "url": "https://cases.example.com/brand-management",
+      "description": "全球知名品牌管理成功案例分析",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "如何制定有效的品牌战略？",
+      "answer": "需要深入分析市场环境、竞争格局、目标受众，明确品牌定位和价值主张，制定差异化策略。",
+      "category": "品牌战略"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何监测品牌健康度？",
+      "answer": "通过品牌认知度、感知度、忠诚度、市场份额等多维度指标，建立监测体系和评估模型。",
+      "category": "品牌监测"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "品牌总监",
+      "avatar": "🏆",
+      "rating": 5,
+      "comment": "课程内容非常专业，从战略到执行都有深入讲解，对品牌管理工作很有帮助。",
+      "date": "2024-01-24",
+      "helpful": 89
+    }
+  ],
+  "environment": {
+    "id": "env-brand-manager",
+    "name": "品牌管理工作台",
+    "type": "browser",
+    "url": "https://brand.example.com/workspace",
+    "embedUrl": "https://analytics.example.com/brand-dashboard",
+    "authRequired": false,
+    "features": ["品牌分析工具", "监测平台", "策略模板库", "竞争情报系统"]
+  }
+}

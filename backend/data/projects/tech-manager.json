@@ -1,0 +1,204 @@
+{
+  "id": "tech-manager",
+  "title": "技术团队管理与项目实战",
+  "type": "project",
+  "category": "技术管理",
+  "difficulty": "advanced",
+  "duration": "14-16周",
+  "provider": "技术管理学院",
+  "description": "全面掌握技术团队管理技能，包含项目管理、团队建设、技术决策、敏捷开发、DevOps实践等核心管理能力",
+  "tags": ["项目管理", "团队管理", "敏捷开发", "DevOps", "技术决策", "人员管理"],
+  "features": ["项目规划", "团队协作", "技术选型", "风险管控", "绩效管理"],
+  "icon": "👨‍💼",
+  "participants": 678,
+  "rating": 4.9,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "hybrid",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "技术管理学院",
+    "type": "技术管理专家认证"
+  },
+  "prerequisites": ["软件开发经验", "项目参与经验", "技术基础知识", "沟通协调能力"],
+  "outcomes": [
+    "掌握技术团队管理方法",
+    "具备项目规划和执行能力",
+    "熟练运用敏捷开发方法",
+    "能够进行技术决策和选型",
+    "具备团队建设和人才培养能力"
+  ],
+  "majorRelevance": {
+    "软件工程": 100,
+    "计算机科学": 95,
+    "信息管理": 90,
+    "工商管理": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 192,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 90,
+    "analytical": 95
+  },
+  "detailedDescription": "这是一个综合性的技术管理实战项目，以管理一个完整的软件开发团队为核心，涵盖从项目启动到产品交付的全流程管理。项目包含团队组建、需求分析、技术选型、架构设计、开发管理、质量控制、风险管控、团队协作等多个管理维度。你将学习敏捷开发方法、DevOps实践、团队建设技巧、沟通协调艺术、绩效管理方法、技术决策框架等核心管理技能。项目还涵盖预算管理、资源调配、跨部门协作、客户沟通等实际工作场景。通过这个项目，你将具备技术经理的全面能力，能够胜任各种规模团队的技术管理工作。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "团队组建与项目启动",
+      "description": "组建技术团队并启动项目",
+      "duration": "3周",
+      "tasks": [
+        "团队成员招聘和选拔",
+        "项目需求分析和评估",
+        "项目计划制定",
+        "团队文化建设"
+      ],
+      "resources": [
+        "团队管理理论",
+        "项目管理方法",
+        "需求分析技术"
+      ],
+      "type": "planning"
+    },
+    {
+      "id": "step-2",
+      "title": "技术架构与开发管理",
+      "description": "进行技术选型和开发过程管理",
+      "duration": "4周",
+      "tasks": [
+        "技术选型和架构设计",
+        "开发流程建立",
+        "代码质量管控",
+        "技术风险评估"
+      ],
+      "resources": [
+        "技术架构设计",
+        "代码审查规范",
+        "风险管理方法"
+      ],
+      "type": "technical"
+    },
+    {
+      "id": "step-3",
+      "title": "敏捷开发与团队协作",
+      "description": "实施敏捷开发和团队协作",
+      "duration": "4周",
+      "tasks": [
+        "Scrum流程实施",
+        "Sprint规划和执行",
+        "团队协作优化",
+        "持续改进实践"
+      ],
+      "resources": [
+        "敏捷开发指南",
+        "Scrum实践",
+        "团队协作工具"
+      ],
+      "type": "agile"
+    },
+    {
+      "id": "step-4",
+      "title": "DevOps与质量管理",
+      "description": "建立DevOps流程和质量管理体系",
+      "duration": "3周",
+      "tasks": [
+        "CI/CD流水线建设",
+        "自动化测试体系",
+        "监控和运维体系",
+        "质量度量和改进"
+      ],
+      "resources": [
+        "DevOps实践指南",
+        "自动化工具",
+        "质量管理体系"
+      ],
+      "type": "devops"
+    },
+    {
+      "id": "step-5",
+      "title": "团队发展与绩效管理",
+      "description": "进行团队发展和绩效管理",
+      "duration": "2周",
+      "tasks": [
+        "个人发展规划",
+        "绩效评估体系",
+        "激励机制设计",
+        "团队文化建设"
+      ],
+      "resources": [
+        "人力资源管理",
+        "绩效管理方法",
+        "团队激励理论"
+      ],
+      "type": "management"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "技术团队管理系统",
+      "language": "python",
+      "code": "# 技术团队管理系统\nfrom datetime import datetime\nfrom typing import List, Dict\nfrom dataclasses import dataclass\n\n@dataclass\nclass Employee:\n    id: str\n    name: str\n    role: str\n    skills: List[str]\n    performance_score: float = 0.0\n\nclass TeamManager:\n    def __init__(self):\n        self.employees = {}\n        self.projects = {}\n    \n    def add_employee(self, employee):\n        self.employees[employee.id] = employee\n        print(f'添加员工: {employee.name}')\n    \n    def get_team_stats(self):\n        total_employees = len(self.employees)\n        avg_performance = sum(emp.performance_score for emp in self.employees.values()) / total_employees if total_employees > 0 else 0\n        return {\n            'total_employees': total_employees,\n            'avg_performance': round(avg_performance, 2)\n        }\n\nif __name__ == '__main__':\n    manager = TeamManager()\n    \n    # 添加员工\n    employees = [\n        Employee('001', '张三', '开发工程师', ['Python', 'Django'], 8.5),\n        Employee('002', '李四', '测试工程师', ['自动化测试', 'Python'], 8.0),\n        Employee('003', '王五', '架构师', ['系统设计', '微服务'], 9.0)\n    ]\n    \n    for emp in employees:\n        manager.add_employee(emp)\n    \n    # 获取团队统计\n    stats = manager.get_team_stats()\n    print(f'团队统计: {stats}')\n    \n    print('团队管理系统初始化完成')",
+      "description": "完整的技术团队管理系统，包含员工管理、项目管理、绩效评估、资源分配等功能",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "项目管理工具套件",
+      "type": "software",
+      "url": "https://pm.example.com/tools",
+      "description": "包含Jira、Confluence、Slack、GitHub等项目管理和协作工具",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "管理培训课程",
+      "type": "course",
+      "url": "https://training.example.com/management",
+      "description": "技术管理、团队建设、沟通技巧等专业培训课程",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么技术背景？",
+      "answer": "需要具备一定的软件开发经验，了解软件工程流程，具备基本的项目参与经验和沟通协调能力。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "技术经理的职业发展路径是什么？",
+      "answer": "可以向技术总监、CTO、产品总监等高级管理岗位发展，也可以转向创业或技术咨询等方向。",
+      "category": "职业发展"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "技术经理",
+      "avatar": "👨‍💼",
+      "rating": 5,
+      "comment": "项目内容很全面，从团队管理到技术决策都有涉及，特别是敏捷开发和DevOps实践部分很实用。",
+      "date": "2024-02-01",
+      "helpful": 76
+    }
+  ],
+  "environment": {
+    "id": "env-tech-management",
+    "name": "技术管理实验室",
+    "type": "hybrid",
+    "url": "https://techmanagement.example.com/lab",
+    "embedUrl": "https://simulator.example.com/management",
+    "authRequired": true,
+    "features": ["项目管理工具", "团队协作平台", "绩效管理系统", "敏捷开发工具", "DevOps平台", "数据分析"]
+  }
+}

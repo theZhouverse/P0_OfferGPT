@@ -1,0 +1,204 @@
+{
+  "id": "architect",
+  "title": "企业级系统架构设计实战",
+  "type": "project",
+  "category": "系统架构",
+  "difficulty": "expert",
+  "duration": "16-20周",
+  "provider": "架构学院",
+  "description": "深入学习企业级系统架构设计，包含微服务架构、分布式系统、高可用设计、性能优化等核心架构技能",
+  "tags": ["系统架构", "微服务", "分布式系统", "高可用", "性能优化", "架构设计"],
+  "features": ["架构设计", "技术选型", "系统建模", "性能调优", "架构治理"],
+  "icon": "🏗️",
+  "participants": 456,
+  "rating": 4.9,
+  "hotness": 95,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "cloud",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "架构学院",
+    "type": "企业级架构师认证"
+  },
+  "prerequisites": ["丰富的开发经验", "系统设计基础", "分布式系统理解", "技术领导经验"],
+  "outcomes": [
+    "掌握企业级架构设计方法",
+    "具备微服务架构设计能力",
+    "熟练进行技术选型和决策",
+    "能够设计高可用分布式系统",
+    "具备架构治理和演进能力"
+  ],
+  "majorRelevance": {
+    "软件工程": 100,
+    "计算机科学": 98,
+    "信息系统": 95,
+    "数据科学": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 240,
+  "skillLevel": {
+    "technical": 98,
+    "creative": 95,
+    "analytical": 98
+  },
+  "detailedDescription": "这是一个高级的企业级系统架构设计实战项目，以设计和实现一个完整的大型分布式电商系统为核心。项目涵盖需求分析、架构设计、技术选型、系统建模、性能优化、安全设计、监控体系、容灾备份等全方位的架构技能。你将学习微服务架构模式、分布式事务处理、缓存策略、消息队列、负载均衡、数据库分片、搜索引擎集成等关键技术。项目还包含架构文档编写、技术评审、架构治理、团队技术指导等实际工作场景。通过这个项目，你将具备企业级架构师的全面能力，能够设计和实现大规模分布式系统。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "需求分析与架构规划",
+      "description": "分析业务需求并制定架构规划",
+      "duration": "4周",
+      "tasks": [
+        "业务需求深度分析",
+        "非功能性需求识别",
+        "架构目标和约束定义",
+        "技术栈选型和评估"
+      ],
+      "resources": [
+        "需求工程方法",
+        "架构设计原则",
+        "技术选型框架"
+      ],
+      "type": "analysis"
+    },
+    {
+      "id": "step-2",
+      "title": "微服务架构设计",
+      "description": "设计微服务架构和服务拆分",
+      "duration": "5周",
+      "tasks": [
+        "领域驱动设计(DDD)",
+        "服务边界划分",
+        "API设计和契约定义",
+        "数据一致性策略"
+      ],
+      "resources": [
+        "微服务设计模式",
+        "DDD实践指南",
+        "API设计规范"
+      ],
+      "type": "design"
+    },
+    {
+      "id": "step-3",
+      "title": "分布式系统实现",
+      "description": "实现分布式系统核心组件",
+      "duration": "6周",
+      "tasks": [
+        "服务注册与发现",
+        "配置管理中心",
+        "分布式事务处理",
+        "消息队列集成"
+      ],
+      "resources": [
+        "Spring Cloud生态",
+        "分布式事务方案",
+        "消息中间件"
+      ],
+      "type": "implementation"
+    },
+    {
+      "id": "step-4",
+      "title": "性能优化与高可用",
+      "description": "进行性能优化和高可用设计",
+      "duration": "3周",
+      "tasks": [
+        "缓存策略设计",
+        "数据库优化",
+        "负载均衡配置",
+        "容错和降级机制"
+      ],
+      "resources": [
+        "性能调优指南",
+        "高可用架构模式",
+        "监控和告警"
+      ],
+      "type": "optimization"
+    },
+    {
+      "id": "step-5",
+      "title": "架构治理与演进",
+      "description": "建立架构治理体系",
+      "duration": "2周",
+      "tasks": [
+        "架构文档体系",
+        "技术债务管理",
+        "架构演进策略",
+        "团队技术指导"
+      ],
+      "resources": [
+        "架构治理框架",
+        "技术债务评估",
+        "架构演进方法"
+      ],
+      "type": "governance"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "微服务架构设计框架",
+      "language": "java",
+      "code": "// 微服务架构设计框架\n// 包含服务注册发现、配置管理、负载均衡、熔断降级等核心组件\n\npackage com.architecture.framework;\n\nimport org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.cloud.netflix.eureka.EnableEurekaClient;\nimport org.springframework.cloud.openfeign.EnableFeignClients;\nimport org.springframework.cloud.circuit.breaker.resilience4j.Resilience4JCircuitBreakerFactory;\nimport org.springframework.context.annotation.Bean;\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.web.bind.annotation.*;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.beans.factory.annotation.Value;\nimport org.springframework.data.jpa.repository.JpaRepository;\nimport org.springframework.stereotype.Service;\nimport org.springframework.stereotype.Repository;\nimport org.springframework.transaction.annotation.Transactional;\nimport org.springframework.cache.annotation.Cacheable;\nimport org.springframework.cache.annotation.CacheEvict;\nimport org.springframework.data.redis.core.RedisTemplate;\nimport org.springframework.kafka.annotation.KafkaListener;\nimport org.springframework.kafka.core.KafkaTemplate;\n\nimport javax.persistence.*;\nimport javax.validation.constraints.NotNull;\nimport java.time.LocalDateTime;\nimport java.util.*;\nimport java.util.concurrent.CompletableFuture;\nimport java.util.concurrent.TimeUnit;\n\nimport io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;\nimport io.github.resilience4j.retry.annotation.Retry;\nimport io.github.resilience4j.ratelimiter.annotation.RateLimiter;\nimport io.micrometer.core.annotation.Timed;\nimport lombok.Data;\nimport lombok.extern.slf4j.Slf4j;\n\n/**\n * 微服务架构核心框架\n * 提供服务治理、配置管理、监控告警等基础能力\n */\n@SpringBootApplication\n@EnableEurekaClient\n@EnableFeignClients\n@Slf4j\npublic class MicroserviceArchitectureApplication {\n    \n    public static void main(String[] args) {\n        SpringApplication.run(MicroserviceArchitectureApplication.class, args);\n        log.info(\"微服务架构框架启动成功\");\n    }\n}\n\n/**\n * 架构配置类\n * 配置服务治理相关组件\n */\n@Configuration\n@Slf4j\npublic class ArchitectureConfiguration {\n    \n    @Bean\n    public Resilience4JCircuitBreakerFactory circuitBreakerFactory() {\n        Resilience4JCircuitBreakerFactory factory = new Resilience4JCircuitBreakerFactory();\n        log.info(\"熔断器工厂初始化完成\");\n        return factory;\n    }\n    \n    @Bean\n    public RedisTemplate<String, Object> redisTemplate() {\n        RedisTemplate<String, Object> template = new RedisTemplate<>();\n        // Redis配置\n        log.info(\"Redis模板配置完成\");\n        return template;\n    }\n}\n\n/**\n * 领域实体 - 订单\n */\n@Entity\n@Table(name = \"orders\")\n@Data\npublic class Order {\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n    \n    @NotNull\n    @Column(name = \"user_id\")\n    private Long userId;\n    \n    @NotNull\n    @Column(name = \"total_amount\")\n    private Double totalAmount;\n    \n    @Enumerated(EnumType.STRING)\n    @Column(name = \"status\")\n    private OrderStatus status;\n    \n    @Column(name = \"created_at\")\n    private LocalDateTime createdAt;\n    \n    @Column(name = \"updated_at\")\n    private LocalDateTime updatedAt;\n    \n    @OneToMany(mappedBy = \"order\", cascade = CascadeType.ALL, fetch = FetchType.LAZY)\n    private List<OrderItem> items = new ArrayList<>();\n    \n    public enum OrderStatus {\n        PENDING, CONFIRMED, SHIPPED, DELIVERED, CANCELLED\n    }\n    \n    @PrePersist\n    protected void onCreate() {\n        createdAt = LocalDateTime.now();\n        updatedAt = LocalDateTime.now();\n    }\n    \n    @PreUpdate\n    protected void onUpdate() {\n        updatedAt = LocalDateTime.now();\n    }\n}\n\n/**\n * 订单项实体\n */\n@Entity\n@Table(name = \"order_items\")\n@Data\npublic class OrderItem {\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n    \n    @ManyToOne(fetch = FetchType.LAZY)\n    @JoinColumn(name = \"order_id\")\n    private Order order;\n    \n    @Column(name = \"product_id\")\n    private Long productId;\n    \n    @Column(name = \"quantity\")\n    private Integer quantity;\n    \n    @Column(name = \"price\")\n    private Double price;\n}\n\n/**\n * 订单仓储接口\n */\n@Repository\npublic interface OrderRepository extends JpaRepository<Order, Long> {\n    \n    List<Order> findByUserIdAndStatus(Long userId, Order.OrderStatus status);\n    \n    List<Order> findByCreatedAtBetween(LocalDateTime start, LocalDateTime end);\n    \n    @Query(\"SELECT o FROM Order o WHERE o.totalAmount > :amount\")\n    List<Order> findHighValueOrders(@Param(\"amount\") Double amount);\n}\n\n/**\n * 订单领域服务\n */\n@Service\n@Transactional\n@Slf4j\npublic class OrderDomainService {\n    \n    @Autowired\n    private OrderRepository orderRepository;\n    \n    @Autowired\n    private RedisTemplate<String, Object> redisTemplate;\n    \n    @Autowired\n    private KafkaTemplate<String, Object> kafkaTemplate;\n    \n    /**\n     * 创建订单\n     */\n    @Timed(name = \"order.create\", description = \"订单创建耗时\")\n    public Order createOrder(Long userId, List<OrderItem> items) {\n        log.info(\"开始创建订单，用户ID: {}\", userId);\n        \n        Order order = new Order();\n        order.setUserId(userId);\n        order.setStatus(Order.OrderStatus.PENDING);\n        order.setItems(items);\n        \n        // 计算总金额\n        double totalAmount = items.stream()\n            .mapToDouble(item -> item.getPrice() * item.getQuantity())\n            .sum();\n        order.setTotalAmount(totalAmount);\n        \n        // 保存订单\n        Order savedOrder = orderRepository.save(order);\n        \n        // 发布订单创建事件\n        publishOrderCreatedEvent(savedOrder);\n        \n        // 缓存订单信息\n        cacheOrder(savedOrder);\n        \n        log.info(\"订单创建成功，订单ID: {}\", savedOrder.getId());\n        return savedOrder;\n    }\n    \n    /**\n     * 获取订单详情（带缓存）\n     */\n    @Cacheable(value = \"orders\", key = \"#orderId\")\n    @CircuitBreaker(name = \"order-service\", fallbackMethod = \"getOrderFallback\")\n    @Retry(name = \"order-service\")\n    @RateLimiter(name = \"order-service\")\n    public Order getOrderById(Long orderId) {\n        log.info(\"获取订单详情，订单ID: {}\", orderId);\n        \n        return orderRepository.findById(orderId)\n            .orElseThrow(() -> new OrderNotFoundException(\"订单不存在: \" + orderId));\n    }\n    \n    /**\n     * 熔断降级方法\n     */\n    public Order getOrderFallback(Long orderId, Exception ex) {\n        log.warn(\"订单服务降级，订单ID: {}, 异常: {}\", orderId, ex.getMessage());\n        \n        // 从缓存获取\n        Order cachedOrder = (Order) redisTemplate.opsForValue()\n            .get(\"order:\" + orderId);\n        \n        if (cachedOrder != null) {\n            return cachedOrder;\n        }\n        \n        // 返回默认订单\n        Order fallbackOrder = new Order();\n        fallbackOrder.setId(orderId);\n        fallbackOrder.setStatus(Order.OrderStatus.PENDING);\n        return fallbackOrder;\n    }\n    \n    /**\n     * 更新订单状态\n     */\n    @CacheEvict(value = \"orders\", key = \"#orderId\")\n    public void updateOrderStatus(Long orderId, Order.OrderStatus status) {\n        log.info(\"更新订单状态，订单ID: {}, 状态: {}\", orderId, status);\n        \n        Order order = getOrderById(orderId);\n        order.setStatus(status);\n        orderRepository.save(order);\n        \n        // 发布状态变更事件\n        publishOrderStatusChangedEvent(order);\n        \n        // 更新缓存\n        cacheOrder(order);\n    }\n    \n    /**\n     * 批量处理订单\n     */\n    public CompletableFuture<List<Order>> batchProcessOrders(List<Long> orderIds) {\n        log.info(\"批量处理订单，数量: {}\", orderIds.size());\n        \n        return CompletableFuture.supplyAsync(() -> {\n            List<Order> processedOrders = new ArrayList<>();\n            \n            for (Long orderId : orderIds) {\n                try {\n                    Order order = getOrderById(orderId);\n                    // 处理订单逻辑\n                    processedOrders.add(order);\n                } catch (Exception e) {\n                    log.error(\"处理订单失败，订单ID: {}\", orderId, e);\n                }\n            }\n            \n            return processedOrders;\n        });\n    }\n    \n    /**\n     * 缓存订单\n     */\n    private void cacheOrder(Order order) {\n        String key = \"order:\" + order.getId();\n        redisTemplate.opsForValue().set(key, order, 1, TimeUnit.HOURS);\n        log.debug(\"订单已缓存，key: {}\", key);\n    }\n    \n    /**\n     * 发布订单创建事件\n     */\n    private void publishOrderCreatedEvent(Order order) {\n        Map<String, Object> event = new HashMap<>();\n        event.put(\"eventType\", \"ORDER_CREATED\");\n        event.put(\"orderId\", order.getId());\n        event.put(\"userId\", order.getUserId());\n        event.put(\"totalAmount\", order.getTotalAmount());\n        event.put(\"timestamp\", LocalDateTime.now());\n        \n        kafkaTemplate.send(\"order-events\", event);\n        log.info(\"订单创建事件已发布，订单ID: {}\", order.getId());\n    }\n    \n    /**\n     * 发布订单状态变更事件\n     */\n    private void publishOrderStatusChangedEvent(Order order) {\n        Map<String, Object> event = new HashMap<>();\n        event.put(\"eventType\", \"ORDER_STATUS_CHANGED\");\n        event.put(\"orderId\", order.getId());\n        event.put(\"status\", order.getStatus());\n        event.put(\"timestamp\", LocalDateTime.now());\n        \n        kafkaTemplate.send(\"order-events\", event);\n        log.info(\"订单状态变更事件已发布，订单ID: {}, 状态: {}\", order.getId(), order.getStatus());\n    }\n}\n\n/**\n * 订单应用服务\n */\n@Service\n@Slf4j\npublic class OrderApplicationService {\n    \n    @Autowired\n    private OrderDomainService orderDomainService;\n    \n    @Autowired\n    private UserServiceClient userServiceClient;\n    \n    @Autowired\n    private ProductServiceClient productServiceClient;\n    \n    @Autowired\n    private PaymentServiceClient paymentServiceClient;\n    \n    /**\n     * 创建订单（编排多个服务）\n     */\n    @Transactional\n    public Order createOrderWithValidation(CreateOrderRequest request) {\n        log.info(\"开始创建订单，用户ID: {}\", request.getUserId());\n        \n        // 1. 验证用户\n        UserInfo userInfo = userServiceClient.getUserById(request.getUserId());\n        if (userInfo == null) {\n            throw new BusinessException(\"用户不存在\");\n        }\n        \n        // 2. 验证商品和库存\n        List<OrderItem> validatedItems = new ArrayList<>();\n        for (CreateOrderRequest.OrderItemRequest itemRequest : request.getItems()) {\n            ProductInfo product = productServiceClient.getProductById(itemRequest.getProductId());\n            if (product == null) {\n                throw new BusinessException(\"商品不存在: \" + itemRequest.getProductId());\n            }\n            \n            if (product.getStock() < itemRequest.getQuantity()) {\n                throw new BusinessException(\"库存不足: \" + product.getName());\n            }\n            \n            OrderItem item = new OrderItem();\n            item.setProductId(itemRequest.getProductId());\n            item.setQuantity(itemRequest.getQuantity());\n            item.setPrice(product.getPrice());\n            validatedItems.add(item);\n        }\n        \n        // 3. 创建订单\n        Order order = orderDomainService.createOrder(request.getUserId(), validatedItems);\n        \n        // 4. 扣减库存\n        for (OrderItem item : validatedItems) {\n            productServiceClient.reduceStock(item.getProductId(), item.getQuantity());\n        }\n        \n        log.info(\"订单创建完成，订单ID: {}\", order.getId());\n        return order;\n    }\n    \n    /**\n     * 支付订单\n     */\n    @Transactional\n    public void payOrder(Long orderId, PaymentRequest paymentRequest) {\n        log.info(\"开始支付订单，订单ID: {}\", orderId);\n        \n        Order order = orderDomainService.getOrderById(orderId);\n        \n        if (order.getStatus() != Order.OrderStatus.PENDING) {\n            throw new BusinessException(\"订单状态不允许支付\");\n        }\n        \n        // 调用支付服务\n        PaymentResult paymentResult = paymentServiceClient.processPayment(\n            orderId, order.getTotalAmount(), paymentRequest\n        );\n        \n        if (paymentResult.isSuccess()) {\n            orderDomainService.updateOrderStatus(orderId, Order.OrderStatus.CONFIRMED);\n            log.info(\"订单支付成功，订单ID: {}\", orderId);\n        } else {\n            log.error(\"订单支付失败，订单ID: {}, 原因: {}\", orderId, paymentResult.getErrorMessage());\n            throw new BusinessException(\"支付失败: \" + paymentResult.getErrorMessage());\n        }\n    }\n}\n\n/**\n * 订单REST控制器\n */\n@RestController\n@RequestMapping(\"/api/orders\")\n@Slf4j\npublic class OrderController {\n    \n    @Autowired\n    private OrderApplicationService orderApplicationService;\n    \n    @Autowired\n    private OrderDomainService orderDomainService;\n    \n    /**\n     * 创建订单\n     */\n    @PostMapping\n    @Timed(name = \"api.order.create\", description = \"创建订单API耗时\")\n    public ResponseEntity<ApiResponse<Order>> createOrder(@RequestBody CreateOrderRequest request) {\n        try {\n            Order order = orderApplicationService.createOrderWithValidation(request);\n            return ResponseEntity.ok(ApiResponse.success(order));\n        } catch (BusinessException e) {\n            log.error(\"创建订单失败\", e);\n            return ResponseEntity.badRequest()\n                .body(ApiResponse.error(e.getMessage()));\n        }\n    }\n    \n    /**\n     * 获取订单详情\n     */\n    @GetMapping(\"/{orderId}\")\n    public ResponseEntity<ApiResponse<Order>> getOrder(@PathVariable Long orderId) {\n        try {\n            Order order = orderDomainService.getOrderById(orderId);\n            return ResponseEntity.ok(ApiResponse.success(order));\n        } catch (OrderNotFoundException e) {\n            return ResponseEntity.notFound().build();\n        }\n    }\n    \n    /**\n     * 支付订单\n     */\n    @PostMapping(\"/{orderId}/pay\")\n    public ResponseEntity<ApiResponse<String>> payOrder(\n            @PathVariable Long orderId,\n            @RequestBody PaymentRequest paymentRequest) {\n        try {\n            orderApplicationService.payOrder(orderId, paymentRequest);\n            return ResponseEntity.ok(ApiResponse.success(\"支付成功\"));\n        } catch (BusinessException e) {\n            log.error(\"支付订单失败\", e);\n            return ResponseEntity.badRequest()\n                .body(ApiResponse.error(e.getMessage()));\n        }\n    }\n    \n    /**\n     * 获取用户订单列表\n     */\n    @GetMapping(\"/user/{userId}\")\n    public ResponseEntity<ApiResponse<List<Order>>> getUserOrders(@PathVariable Long userId) {\n        // 实现用户订单查询逻辑\n        return ResponseEntity.ok(ApiResponse.success(new ArrayList<>()));\n    }\n}\n\n/**\n * 事件监听器\n */\n@Component\n@Slf4j\npublic class OrderEventListener {\n    \n    /**\n     * 监听订单事件\n     */\n    @KafkaListener(topics = \"order-events\")\n    public void handleOrderEvent(Map<String, Object> event) {\n        String eventType = (String) event.get(\"eventType\");\n        log.info(\"收到订单事件: {}\", eventType);\n        \n        switch (eventType) {\n            case \"ORDER_CREATED\":\n                handleOrderCreated(event);\n                break;\n            case \"ORDER_STATUS_CHANGED\":\n                handleOrderStatusChanged(event);\n                break;\n            default:\n                log.warn(\"未知的订单事件类型: {}\", eventType);\n        }\n    }\n    \n    private void handleOrderCreated(Map<String, Object> event) {\n        Long orderId = (Long) event.get(\"orderId\");\n        log.info(\"处理订单创建事件，订单ID: {}\", orderId);\n        \n        // 发送订单确认邮件\n        // 更新用户积分\n        // 触发推荐算法\n    }\n    \n    private void handleOrderStatusChanged(Map<String, Object> event) {\n        Long orderId = (Long) event.get(\"orderId\");\n        String status = (String) event.get(\"status\");\n        log.info(\"处理订单状态变更事件，订单ID: {}, 状态: {}\", orderId, status);\n        \n        // 发送状态变更通知\n        // 更新数据仓库\n        // 触发后续流程\n    }\n}\n\n/**\n * 异常定义\n */\nclass OrderNotFoundException extends RuntimeException {\n    public OrderNotFoundException(String message) {\n        super(message);\n    }\n}\n\nclass BusinessException extends RuntimeException {\n    public BusinessException(String message) {\n        super(message);\n    }\n}\n\n/**\n * API响应封装\n */\n@Data\nclass ApiResponse<T> {\n    private boolean success;\n    private String message;\n    private T data;\n    \n    public static <T> ApiResponse<T> success(T data) {\n        ApiResponse<T> response = new ApiResponse<>();\n        response.setSuccess(true);\n        response.setData(data);\n        return response;\n    }\n    \n    public static <T> ApiResponse<T> error(String message) {\n        ApiResponse<T> response = new ApiResponse<>();\n        response.setSuccess(false);\n        response.setMessage(message);\n        return response;\n    }\n}\n\n/**\n * 请求对象\n */\n@Data\nclass CreateOrderRequest {\n    private Long userId;\n    private List<OrderItemRequest> items;\n    \n    @Data\n    static class OrderItemRequest {\n        private Long productId;\n        private Integer quantity;\n    }\n}\n\n@Data\nclass PaymentRequest {\n    private String paymentMethod;\n    private String cardNumber;\n    private String expiryDate;\n    private String cvv;\n}\n\n/**\n * 外部服务客户端接口\n */\ninterface UserServiceClient {\n    UserInfo getUserById(Long userId);\n}\n\ninterface ProductServiceClient {\n    ProductInfo getProductById(Long productId);\n    void reduceStock(Long productId, Integer quantity);\n}\n\ninterface PaymentServiceClient {\n    PaymentResult processPayment(Long orderId, Double amount, PaymentRequest request);\n}\n\n/**\n * 数据传输对象\n */\n@Data\nclass UserInfo {\n    private Long id;\n    private String name;\n    private String email;\n}\n\n@Data\nclass ProductInfo {\n    private Long id;\n    private String name;\n    private Double price;\n    private Integer stock;\n}\n\n@Data\nclass PaymentResult {\n    private boolean success;\n    private String transactionId;\n    private String errorMessage;\n}",
+      "description": "完整的微服务架构设计框架，包含领域驱动设计、服务治理、分布式事务、缓存策略等",
+      "difficulty": "expert",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "架构设计工具套件",
+      "type": "software",
+      "url": "https://architecture.example.com/tools",
+      "description": "包含架构建模工具、性能测试工具、监控平台等",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "企业架构案例库",
+      "type": "documentation",
+      "url": "https://cases.example.com/architecture",
+      "description": "大型企业架构设计案例和最佳实践",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么技术背景？",
+      "answer": "需要具备丰富的软件开发经验，深入理解分布式系统，有技术团队领导经验，熟悉主流技术栈。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "架构师的职业发展路径是什么？",
+      "answer": "可以向首席架构师、技术VP、CTO等方向发展，也可以转向技术咨询、创业等领域。",
+      "category": "职业发展"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "资深架构师",
+      "avatar": "🏗️",
+      "rating": 5,
+      "comment": "项目内容非常深入，从理论到实践都很全面，特别是微服务架构和分布式系统设计部分很有价值。",
+      "date": "2024-02-01",
+      "helpful": 89
+    }
+  ],
+  "environment": {
+    "id": "env-architecture",
+    "name": "架构设计实验室",
+    "type": "cloud",
+    "url": "https://architecture.example.com/lab",
+    "embedUrl": "https://simulator.example.com/architecture",
+    "authRequired": true,
+    "features": ["架构建模", "性能测试", "监控告警", "容器编排", "服务网格", "分布式追踪"]
+  }
+}

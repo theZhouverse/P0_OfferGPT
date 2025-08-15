@@ -1,0 +1,93 @@
+{
+  "id": "strategic-partnership",
+  "title": "战略合作伙伴关系管理",
+  "category": "运营与市场",
+  "subcategory": "合作伙伴管理",
+  "difficulty": "高级",
+  "description": "构建全面的战略合作伙伴关系管理系统，包括合作伙伴评估、谈判管理、绩效监控和关系优化等功能。",
+  "objectives": [
+    "建立合作伙伴评估体系",
+    "设计谈判策略和流程",
+    "实现合作绩效监控",
+    "优化合作伙伴组合",
+    "预测合作成功概率"
+  ],
+  "skills": [
+    "战略规划",
+    "商务谈判",
+    "数据分析",
+    "关系管理",
+    "风险评估"
+  ],
+  "tools": [
+    "Python",
+    "Pandas",
+    "Scikit-learn",
+    "Matplotlib",
+    "Excel"
+  ],
+  "duration": "4-6周",
+  "language": "中文",
+  "type": "实践项目",
+  "steps": [
+    {
+      "step": 1,
+      "title": "合作伙伴评估框架设计",
+      "description": "建立多维度的合作伙伴评估体系，包括财务健康度、战略匹配度、市场地位等指标。",
+      "tasks": [
+        "定义评估维度和权重",
+        "设计评分标准",
+        "建立评估模型",
+        "创建评估工具"
+      ]
+    },
+    {
+      "step": 2,
+      "title": "谈判策略制定",
+      "description": "制定系统化的谈判策略，包括谈判准备、策略选择、风险控制等。",
+      "tasks": [
+        "分析谈判环境",
+        "制定谈判目标",
+        "设计谈判策略",
+        "准备谈判材料"
+      ]
+    },
+    {
+      "step": 3,
+      "title": "合作绩效监控系统",
+      "description": "建立实时的合作绩效监控体系，跟踪关键指标和合作效果。",
+      "tasks": [
+        "定义绩效指标",
+        "建立监控仪表板",
+        "设置预警机制",
+        "生成绩效报告"
+      ]
+    },
+    {
+      "step": 4,
+      "title": "合作关系优化",
+      "description": "基于数据分析优化合作伙伴组合，提升整体合作效果。",
+      "tasks": [
+        "分析合作组合",
+        "识别优化机会",
+        "制定改进计划",
+        "实施优化措施"
+      ]
+    }
+  ],
+  "deliverables": [
+    "合作伙伴评估报告",
+    "谈判策略文档",
+    "绩效监控仪表板",
+    "合作优化建议书",
+    "管理系统原型"
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "战略合作管理系统",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nfrom datetime import datetime\n\nclass StrategicPartnershipManager:\n    def __init__(self):\n        self.partnerships = []\n        self.performance_data = pd.DataFrame()\n        \n    def evaluate_partner(self, partner_data):\n        '''评估合作伙伴'''\n        score = 0\n        weights = {\n            'financial_health': 0.3,\n            'strategic_fit': 0.25,\n            'market_position': 0.2,\n            'cultural_alignment': 0.15,\n            'innovation_capability': 0.1\n        }\n        \n        for criterion, weight in weights.items():\n            score += partner_data.get(criterion, 0) * weight\n            \n        return score\n    \n    def generate_report(self):\n        '''生成合作伙伴报告'''\n        report = {\n            'total_partners': len(self.partnerships),\n            'avg_performance': np.mean([p['score'] for p in self.partnerships]),\n            'generated_at': datetime.now()\n        }\n        return report\n\n# 使用示例\nspm = StrategicPartnershipManager()\npartner = {\n    'name': 'TechCorp',\n    'financial_health': 8.5,\n    'strategic_fit': 9.0,\n    'market_position': 7.8,\n    'cultural_alignment': 8.2,\n    'innovation_capability': 8.8\n}\n\nscore = spm.evaluate_partner(partner)\nprint(f'合作伙伴评分: {score:.2f}')"
+    }
+  ]
+}

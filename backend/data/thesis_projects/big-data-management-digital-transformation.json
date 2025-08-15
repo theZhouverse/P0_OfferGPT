@@ -1,0 +1,211 @@
+{
+  "id": "big-data-management-digital-transformation",
+  "title": "数字化转型背景下的企业大数据管理平台设计与实现",
+  "type": "project",
+  "category": "大数据管理与应用",
+  "difficulty": "advanced",
+  "duration": "18-22周",
+  "provider": "管理学院",
+  "description": "基于数字化转型需求，设计企业级大数据管理平台，研究数字化转型对管理类人才的核心能力要求，提升数据驱动决策能力",
+  "tags": ["数字化转型", "大数据管理", "商业智能", "数据治理", "管理决策", "数据可视化"],
+  "features": ["数据集成", "数据治理", "实时分析", "决策支持", "可视化报表"],
+  "icon": "📊",
+  "participants": 1834,
+  "rating": 4.6,
+  "hotness": 85,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 999,
+  "currentPrice": 799,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "管理学院",
+    "type": "数字化管理专家认证"
+  },
+  "prerequisites": ["管理学基础", "统计学", "数据库原理", "Python/SQL", "商业分析"],
+  "outcomes": [
+    "掌握数字化转型管理理论",
+    "具备大数据平台架构设计能力",
+    "理解数据驱动决策流程",
+    "获得企业数字化项目管理经验"
+  ],
+  "majorRelevance": {
+    "大数据管理与应用": 98,
+    "信息管理与信息系统": 95,
+    "工商管理": 90,
+    "数据科学与大数据技术": 88,
+    "管理科学与工程": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 340,
+  "skillLevel": {
+    "technical": 88,
+    "creative": 85,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目深入研究数字化转型对管理类人才能力要求的重塑，通过构建企业级大数据管理平台，探索管理者在数字化时代需要具备的核心能力：数据思维、技术理解、创新管理、变革领导等。项目涵盖数据治理体系建设、业务流程数字化改造、智能决策支持系统开发等关键环节，为培养适应数字经济发展的新型管理人才提供实践平台，体现了大数据管理与应用专业的时代价值和实用导向。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "数字化转型理论研究",
+      "description": "深入研究数字化转型理论，分析对管理人才能力的新要求",
+      "duration": "4周",
+      "tasks": [
+        "数字化转型理论框架",
+        "管理能力模型重构",
+        "数字化领导力分析",
+        "行业转型案例研究"
+      ],
+      "resources": [
+        "数字化转型白皮书",
+        "管理学经典理论",
+        "企业转型案例库"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "企业数据现状调研",
+      "description": "调研企业数据管理现状，识别数字化转型痛点",
+      "duration": "5周",
+      "tasks": [
+        "数据资产盘点",
+        "业务流程分析",
+        "数据质量评估",
+        "管理决策流程梳理"
+      ],
+      "resources": [
+        "企业调研工具",
+        "数据质量评估框架",
+        "业务流程建模工具"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "大数据平台架构设计",
+      "description": "设计企业级大数据管理平台的技术架构和功能模块",
+      "duration": "6周",
+      "tasks": [
+        "平台架构设计",
+        "数据治理体系",
+        "实时处理引擎",
+        "安全权限管理"
+      ],
+      "resources": [
+        "大数据技术栈",
+        "云计算平台",
+        "数据治理工具"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "智能决策支持系统",
+      "description": "开发基于大数据的智能决策支持系统和管理驾驶舱",
+      "duration": "7周",
+      "tasks": [
+        "决策模型构建",
+        "预测分析算法",
+        "可视化报表开发",
+        "管理效果评估"
+      ],
+      "resources": [
+        "商业智能工具",
+        "机器学习平台",
+        "数据可视化框架"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "企业数据治理平台",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nfrom sqlalchemy import create_engine, MetaData, Table\nfrom datetime import datetime, timedelta\nimport logging\nimport json\nfrom typing import Dict, List, Any\nfrom dataclasses import dataclass\nfrom enum import Enum\n\nclass DataQualityLevel(Enum):\n    EXCELLENT = 'excellent'\n    GOOD = 'good'\n    FAIR = 'fair'\n    POOR = 'poor'\n\n@dataclass\nclass DataAsset:\n    asset_id: str\n    name: str\n    description: str\n    data_source: str\n    owner: str\n    created_date: datetime\n    last_updated: datetime\n    quality_score: float\n    business_value: str\n    sensitivity_level: str\n\nclass DataGovernancePlatform:\n    def __init__(self, db_connection_string: str):\n        self.engine = create_engine(db_connection_string)\n        self.metadata = MetaData()\n        self.logger = self._setup_logging()\n        self.data_assets = {}\n        self.quality_rules = {}\n        \n    def _setup_logging(self):\n        \"\"\"设置日志系统\"\"\"\n        logging.basicConfig(\n            level=logging.INFO,\n            format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'\n        )\n        return logging.getLogger(__name__)\n    \n    def register_data_asset(self, asset: DataAsset):\n        \"\"\"注册数据资产\"\"\"\n        self.data_assets[asset.asset_id] = asset\n        self.logger.info(f\"数据资产已注册: {asset.name}\")\n        \n        # 记录到数据目录\n        self._update_data_catalog(asset)\n    \n    def _update_data_catalog(self, asset: DataAsset):\n        \"\"\"更新数据目录\"\"\"\n        catalog_entry = {\n            'asset_id': asset.asset_id,\n            'name': asset.name,\n            'description': asset.description,\n            'data_source': asset.data_source,\n            'owner': asset.owner,\n            'created_date': asset.created_date.isoformat(),\n            'last_updated': asset.last_updated.isoformat(),\n            'quality_score': asset.quality_score,\n            'business_value': asset.business_value,\n            'sensitivity_level': asset.sensitivity_level\n        }\n        \n        # 这里可以连接到实际的数据目录系统\n        self.logger.info(f\"数据目录已更新: {asset.asset_id}\")\n    \n    def assess_data_quality(self, asset_id: str, data: pd.DataFrame) -> Dict[str, Any]:\n        \"\"\"评估数据质量\"\"\"\n        quality_metrics = {}\n        \n        # 完整性检查\n        completeness = 1 - (data.isnull().sum().sum() / (len(data) * len(data.columns)))\n        quality_metrics['completeness'] = completeness\n        \n        # 唯一性检查（假设有主键列）\n        if 'id' in data.columns:\n            uniqueness = len(data['id'].unique()) / len(data)\n            quality_metrics['uniqueness'] = uniqueness\n        else:\n            quality_metrics['uniqueness'] = 1.0\n        \n        # 一致性检查\n        consistency_score = self._check_data_consistency(data)\n        quality_metrics['consistency'] = consistency_score\n        \n        # 及时性检查\n        timeliness_score = self._check_data_timeliness(data)\n        quality_metrics['timeliness'] = timeliness_score\n        \n        # 准确性检查\n        accuracy_score = self._check_data_accuracy(data)\n        quality_metrics['accuracy'] = accuracy_score\n        \n        # 计算综合质量分数\n        overall_score = np.mean(list(quality_metrics.values()))\n        quality_metrics['overall_score'] = overall_score\n        \n        # 确定质量等级\n        quality_level = self._determine_quality_level(overall_score)\n        quality_metrics['quality_level'] = quality_level.value\n        \n        # 更新资产质量分数\n        if asset_id in self.data_assets:\n            self.data_assets[asset_id].quality_score = overall_score\n        \n        self.logger.info(f\"数据质量评估完成: {asset_id}, 综合分数: {overall_score:.2f}\")\n        return quality_metrics\n    \n    def _check_data_consistency(self, data: pd.DataFrame) -> float:\n        \"\"\"检查数据一致性\"\"\"\n        consistency_issues = 0\n        total_checks = 0\n        \n        # 检查数据类型一致性\n        for column in data.columns:\n            if data[column].dtype == 'object':\n                # 检查字符串格式一致性\n                if column.lower() in ['email', '邮箱']:\n                    email_pattern = r'^[\\w\\.-]+@[\\w\\.-]+\\.[a-zA-Z]{2,}$'\n                    invalid_emails = data[~data[column].str.match(email_pattern, na=False)]\n                    consistency_issues += len(invalid_emails)\n                    total_checks += len(data[column].dropna())\n                \n                elif column.lower() in ['phone', '电话', '手机']:\n                    phone_pattern = r'^1[3-9]\\d{9}$'\n                    invalid_phones = data[~data[column].str.match(phone_pattern, na=False)]\n                    consistency_issues += len(invalid_phones)\n                    total_checks += len(data[column].dropna())\n        \n        return 1 - (consistency_issues / total_checks) if total_checks > 0 else 1.0\n    \n    def _check_data_timeliness(self, data: pd.DataFrame) -> float:\n        \"\"\"检查数据及时性\"\"\"\n        # 查找日期时间列\n        datetime_columns = data.select_dtypes(include=['datetime64']).columns\n        \n        if len(datetime_columns) == 0:\n            return 1.0  # 没有时间列，默认为及时\n        \n        current_time = datetime.now()\n        timeliness_scores = []\n        \n        for col in datetime_columns:\n            latest_date = data[col].max()\n            if pd.notna(latest_date):\n                days_old = (current_time - latest_date).days\n                # 假设数据超过30天就认为不够及时\n                timeliness_score = max(0, 1 - days_old / 30)\n                timeliness_scores.append(timeliness_score)\n        \n        return np.mean(timeliness_scores) if timeliness_scores else 1.0\n    \n    def _check_data_accuracy(self, data: pd.DataFrame) -> float:\n        \"\"\"检查数据准确性\"\"\"\n        accuracy_issues = 0\n        total_checks = 0\n        \n        # 检查数值范围\n        for column in data.select_dtypes(include=[np.number]).columns:\n            if column.lower() in ['age', '年龄']:\n                invalid_age = data[(data[column] < 0) | (data[column] > 150)]\n                accuracy_issues += len(invalid_age)\n                total_checks += len(data[column].dropna())\n            \n            elif column.lower() in ['salary', '工资', '薪资']:\n                invalid_salary = data[data[column] < 0]\n                accuracy_issues += len(invalid_salary)\n                total_checks += len(data[column].dropna())\n        \n        return 1 - (accuracy_issues / total_checks) if total_checks > 0 else 1.0\n    \n    def _determine_quality_level(self, score: float) -> DataQualityLevel:\n        \"\"\"确定数据质量等级\"\"\"\n        if score >= 0.9:\n            return DataQualityLevel.EXCELLENT\n        elif score >= 0.8:\n            return DataQualityLevel.GOOD\n        elif score >= 0.6:\n            return DataQualityLevel.FAIR\n        else:\n            return DataQualityLevel.POOR\n    \n    def generate_data_lineage(self, asset_id: str) -> Dict[str, Any]:\n        \"\"\"生成数据血缘关系\"\"\"\n        if asset_id not in self.data_assets:\n            raise ValueError(f\"数据资产不存在: {asset_id}\")\n        \n        asset = self.data_assets[asset_id]\n        \n        # 简化的血缘关系示例\n        lineage = {\n            'asset_id': asset_id,\n            'upstream_sources': [\n                {\n                    'source_id': 'source_001',\n                    'source_name': '业务系统A',\n                    'relationship_type': 'direct_copy'\n                },\n                {\n                    'source_id': 'source_002',\n                    'source_name': '外部API',\n                    'relationship_type': 'api_integration'\n                }\n            ],\n            'downstream_consumers': [\n                {\n                    'consumer_id': 'report_001',\n                    'consumer_name': '月度销售报表',\n                    'usage_type': 'reporting'\n                },\n                {\n                    'consumer_id': 'model_001',\n                    'consumer_name': '客户流失预测模型',\n                    'usage_type': 'machine_learning'\n                }\n            ],\n            'transformation_steps': [\n                '数据清洗',\n                '格式标准化',\n                '业务规则应用',\n                '质量检查'\n            ]\n        }\n        \n        return lineage\n    \n    def create_governance_report(self) -> Dict[str, Any]:\n        \"\"\"生成数据治理报告\"\"\"\n        total_assets = len(self.data_assets)\n        \n        if total_assets == 0:\n            return {'message': '暂无数据资产'}\n        \n        # 统计质量分布\n        quality_scores = [asset.quality_score for asset in self.data_assets.values()]\n        avg_quality = np.mean(quality_scores)\n        \n        quality_distribution = {\n            'excellent': sum(1 for score in quality_scores if score >= 0.9),\n            'good': sum(1 for score in quality_scores if 0.8 <= score < 0.9),\n            'fair': sum(1 for score in quality_scores if 0.6 <= score < 0.8),\n            'poor': sum(1 for score in quality_scores if score < 0.6)\n        }\n        \n        # 统计业务价值分布\n        business_values = [asset.business_value for asset in self.data_assets.values()]\n        value_distribution = pd.Series(business_values).value_counts().to_dict()\n        \n        report = {\n            'report_date': datetime.now().isoformat(),\n            'total_assets': total_assets,\n            'average_quality_score': round(avg_quality, 2),\n            'quality_distribution': quality_distribution,\n            'business_value_distribution': value_distribution,\n            'recommendations': self._generate_recommendations(quality_distribution, avg_quality)\n        }\n        \n        return report\n    \n    def _generate_recommendations(self, quality_dist: Dict, avg_quality: float) -> List[str]:\n        \"\"\"生成改进建议\"\"\"\n        recommendations = []\n        \n        if quality_dist['poor'] > 0:\n            recommendations.append(f\"发现{quality_dist['poor']}个低质量数据资产，建议优先进行数据清理\")\n        \n        if avg_quality < 0.8:\n            recommendations.append(\"整体数据质量有待提升，建议加强数据质量监控\")\n        \n        if quality_dist['excellent'] / sum(quality_dist.values()) < 0.3:\n            recommendations.append(\"高质量数据资产比例较低，建议完善数据治理流程\")\n        \n        return recommendations\n\n# 使用示例\nif __name__ == \"__main__\":\n    # 初始化数据治理平台\n    platform = DataGovernancePlatform('sqlite:///data_governance.db')\n    \n    # 注册数据资产\n    asset = DataAsset(\n        asset_id='customer_data_001',\n        name='客户基础信息',\n        description='包含客户基本信息的核心数据表',\n        data_source='CRM系统',\n        owner='市场部',\n        created_date=datetime.now() - timedelta(days=30),\n        last_updated=datetime.now() - timedelta(days=1),\n        quality_score=0.0,\n        business_value='高',\n        sensitivity_level='敏感'\n    )\n    \n    platform.register_data_asset(asset)\n    \n    # 模拟数据质量评估\n    sample_data = pd.DataFrame({\n        'id': range(1, 1001),\n        'name': [f'客户{i}' for i in range(1, 1001)],\n        'email': [f'user{i}@example.com' for i in range(1, 1001)],\n        'age': np.random.randint(18, 80, 1000),\n        'created_date': pd.date_range('2023-01-01', periods=1000, freq='D')\n    })\n    \n    # 评估数据质量\n    quality_result = platform.assess_data_quality('customer_data_001', sample_data)\n    print(\"数据质量评估结果:\")\n    print(json.dumps(quality_result, indent=2, ensure_ascii=False))\n    \n    # 生成治理报告\n    governance_report = platform.create_governance_report()\n    print(\"\\n数据治理报告:\")\n    print(json.dumps(governance_report, indent=2, ensure_ascii=False))",
+      "description": "企业级数据治理平台，包含数据资产管理、质量评估、血缘分析等核心功能",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "数字化转型案例库",
+      "type": "case_study",
+      "url": "https://cases.digital-transformation.edu",
+      "description": "包含各行业数字化转型成功案例和失败教训",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "大数据技术栈",
+      "type": "platform",
+      "url": "https://bigdata.platform.edu",
+      "description": "完整的大数据处理和分析技术平台",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "管理能力评估工具",
+      "type": "tool",
+      "url": "https://assessment.management.edu",
+      "description": "数字化时代管理能力评估和提升工具",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "数字化转型对管理人才有哪些新要求？",
+      "answer": "需要具备数据思维、技术理解能力、创新管理能力、变革领导力和跨界协作能力等核心素质。",
+      "category": "能力要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何建立有效的数据治理体系？",
+      "answer": "需要建立数据标准、质量管控、安全管理、血缘追踪等完整的治理框架和流程。",
+      "category": "技术实施"
+    },
+    {
+      "id": "faq-3",
+      "question": "大数据平台如何支撑管理决策？",
+      "answer": "通过实时数据分析、预测建模、可视化展示等方式，为管理者提供科学的决策依据。",
+      "category": "应用价值"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "MBA学生",
+      "avatar": "👨‍💼",
+      "rating": 5,
+      "comment": "项目很好地结合了管理理论和技术实践，对理解数字化转型很有帮助！",
+      "date": "2024-01-25",
+      "helpful": 52
+    },
+    {
+      "id": "review-2",
+      "userName": "企业数据分析师",
+      "avatar": "👩‍💻",
+      "rating": 4,
+      "comment": "数据治理平台设计很实用，代码质量也很高，学到了很多实战经验。",
+      "date": "2024-01-23",
+      "helpful": 41
+    }
+  ],
+  "environment": {
+    "id": "env-big-data-management",
+    "name": "大数据管理实验室",
+    "type": "cloud",
+    "url": "https://lab.bigdata.edu/management",
+    "embedUrl": "https://ide.bigdata.edu/governance-platform",
+    "authRequired": true,
+    "features": ["大数据集群", "商业智能工具", "数据治理平台", "可视化分析"]
+  }
+}

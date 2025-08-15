@@ -1,0 +1,186 @@
+{
+  "id": "market-specialist",
+  "title": "市场专员技能提升训练营",
+  "type": "project",
+  "category": "运营与市场",
+  "difficulty": "beginner",
+  "duration": "4-6周",
+  "provider": "市场学院",
+  "description": "掌握市场专员核心技能，学会市场调研、竞品分析、营销策划和执行的完整体系",
+  "tags": ["市场调研", "竞品分析", "营销策划", "数据分析", "项目执行", "客户洞察"],
+  "features": ["市场调研", "竞品分析", "营销策划", "数据分析", "项目管理"],
+  "icon": "📊",
+  "participants": 1876,
+  "rating": 4.5,
+  "hotness": 85,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "市场学院",
+    "type": "市场专员认证"
+  },
+  "prerequisites": ["市场营销基础", "数据分析基础", "商业思维", "沟通表达能力"],
+  "outcomes": [
+    "掌握市场调研方法和工具",
+    "具备竞品分析和市场洞察能力",
+    "学会营销策划和方案制定",
+    "获得项目执行和管理经验",
+    "建立数据驱动的市场思维"
+  ],
+  "majorRelevance": {
+    "市场营销": 98,
+    "工商管理": 92,
+    "国际贸易": 88,
+    "经济学": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 85,
+  "skillLevel": {
+    "technical": 70,
+    "creative": 80,
+    "analytical": 90
+  },
+  "detailedDescription": "这是一个市场专员技能提升训练营，涵盖了市场专员工作的核心技能。项目包含市场调研、竞品分析、营销策划、数据分析、项目执行等关键内容。你将学习如何进行有效的市场调研，掌握竞品分析方法，制定营销策划方案。项目还包含真实市场案例分析、工具使用、团队协作等实用技能。通过这个项目，你将获得扎实的市场专员基础，具备独立完成市场工作的能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "市场调研与分析",
+      "description": "掌握市场调研方法和数据分析技能",
+      "duration": "1.5周",
+      "tasks": [
+        "市场调研方法学习",
+        "问卷设计与实施",
+        "数据收集与整理",
+        "市场分析报告撰写"
+      ],
+      "resources": [
+        "调研工具平台",
+        "问卷设计模板",
+        "数据分析软件"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "竞品分析与洞察",
+      "description": "学会竞品分析方法和市场洞察",
+      "duration": "1.5周",
+      "tasks": [
+        "竞品识别与分类",
+        "竞品策略分析",
+        "SWOT分析实践",
+        "市场机会识别"
+      ],
+      "resources": [
+        "竞品分析框架",
+        "行业数据库",
+        "分析工具软件"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "营销策划与方案",
+      "description": "制定营销策划和推广方案",
+      "duration": "2周",
+      "tasks": [
+        "营销目标设定",
+        "策略方案制定",
+        "推广计划设计",
+        "预算分配规划"
+      ],
+      "resources": [
+        "策划模板库",
+        "案例参考资料",
+        "预算管理工具"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "项目执行与优化",
+      "description": "完成项目执行和效果优化",
+      "duration": "1.5周",
+      "tasks": [
+        "项目执行管理",
+        "效果监测分析",
+        "优化方案制定",
+        "总结报告撰写"
+      ],
+      "resources": [
+        "项目管理工具",
+        "监测分析平台",
+        "报告模板"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "市场调研数据分析系统",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom scipy import stats\nimport plotly.graph_objects as go\nfrom plotly.subplots import make_subplots\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\nfrom wordcloud import WordCloud\nimport jieba\nimport warnings\nwarnings.filterwarnings('ignore')\n\nclass MarketResearchAnalyzer:\n    def __init__(self):\n        self.survey_data = None\n        self.competitor_data = None\n        self.market_data = None\n        \n    def load_survey_data(self, source=None):\n        \"\"\"\n        加载市场调研数据\n        如果没有提供数据源，则生成模拟数据\n        \"\"\"\n        if source:\n            # 实际项目中这里会从数据库或文件加载\n            pass\n        else:\n            # 生成模拟调研数据\n            np.random.seed(42)\n            \n            # 受访者基本信息\n            ages = np.random.choice(['18-25', '26-35', '36-45', '46-55', '55+'], \n                                  size=1000, p=[0.2, 0.3, 0.25, 0.15, 0.1])\n            genders = np.random.choice(['男', '女'], size=1000, p=[0.45, 0.55])\n            cities = np.random.choice(['一线城市', '二线城市', '三线城市', '其他'], \n                                    size=1000, p=[0.25, 0.35, 0.25, 0.15])\n            incomes = np.random.choice(['3k以下', '3k-5k', '5k-8k', '8k-12k', '12k-20k', '20k以上'], \n                                     size=1000, p=[0.1, 0.15, 0.25, 0.25, 0.15, 0.1])\n            \n            # 产品使用情况\n            product_awareness = np.random.choice(['非常了解', '比较了解', '一般了解', '不太了解', '完全不了解'], \n                                               size=1000, p=[0.15, 0.25, 0.35, 0.2, 0.05])\n            usage_frequency = np.random.choice(['每天', '每周几次', '每月几次', '很少使用', '从不使用'], \n                                             size=1000, p=[0.2, 0.3, 0.25, 0.15, 0.1])\n            satisfaction = np.random.randint(1, 6, size=1000)  # 1-5分满意度\n            \n            # 购买意愿和价格敏感度\n            purchase_intention = np.random.choice(['非常愿意', '比较愿意', '一般', '不太愿意', '完全不愿意'], \n                                                size=1000, p=[0.15, 0.25, 0.35, 0.2, 0.05])\n            price_sensitivity = np.random.choice(['非常敏感', '比较敏感', '一般', '不太敏感', '完全不敏感'], \n                                               size=1000, p=[0.2, 0.3, 0.3, 0.15, 0.05])\n            \n            # 品牌偏好\n            brand_preference = np.random.choice(['品牌A', '品牌B', '品牌C', '品牌D', '其他'], \n                                              size=1000, p=[0.3, 0.25, 0.2, 0.15, 0.1])\n            \n            # 渠道偏好\n            channel_preference = np.random.choice(['线上购买', '线下购买', '都可以'], \n                                                 size=1000, p=[0.45, 0.25, 0.3])\n            \n            # 影响因素重要性评分（1-5分）\n            price_importance = np.random.randint(3, 6, size=1000)\n            quality_importance = np.random.randint(4, 6, size=1000)\n            brand_importance = np.random.randint(2, 5, size=1000)\n            service_importance = np.random.randint(3, 6, size=1000)\n            \n            self.survey_data = pd.DataFrame({\n                'respondent_id': range(1, 1001),\n                'age': ages,\n                'gender': genders,\n                'city_tier': cities,\n                'income': incomes,\n                'product_awareness': product_awareness,\n                'usage_frequency': usage_frequency,\n                'satisfaction': satisfaction,\n                'purchase_intention': purchase_intention,\n                'price_sensitivity': price_sensitivity,\n                'brand_preference': brand_preference,\n                'channel_preference': channel_preference,\n                'price_importance': price_importance,\n                'quality_importance': quality_importance,\n                'brand_importance': brand_importance,\n                'service_importance': service_importance\n            })\n            \n            return self.survey_data\n    \n    def load_competitor_data(self):\n        \"\"\"\n        加载竞品数据\n        \"\"\"\n        # 生成模拟竞品数据\n        competitors = ['品牌A', '品牌B', '品牌C', '品牌D', '我们的品牌']\n        \n        competitor_data = []\n        for brand in competitors:\n            # 根据品牌设置不同的基础数据\n            if brand == '品牌A':\n                market_share = 0.35\n                price_range = '高端'\n                quality_score = 4.5\n                service_score = 4.2\n                innovation_score = 4.3\n            elif brand == '品牌B':\n                market_share = 0.25\n                price_range = '中高端'\n                quality_score = 4.2\n                service_score = 4.0\n                innovation_score = 4.0\n            elif brand == '品牌C':\n                market_share = 0.20\n                price_range = '中端'\n                quality_score = 3.8\n                service_score = 3.8\n                innovation_score = 3.5\n            elif brand == '品牌D':\n                market_share = 0.12\n                price_range = '中低端'\n                quality_score = 3.5\n                service_score = 3.5\n                innovation_score = 3.2\n            else:  # 我们的品牌\n                market_share = 0.08\n                price_range = '中端'\n                quality_score = 3.9\n                service_score = 4.1\n                innovation_score = 3.8\n            \n            competitor_data.append({\n                'brand': brand,\n                'market_share': market_share,\n                'price_range': price_range,\n                'quality_score': quality_score,\n                'service_score': service_score,\n                'innovation_score': innovation_score,\n                'online_presence': np.random.uniform(3.0, 5.0),\n                'customer_loyalty': np.random.uniform(3.0, 5.0),\n                'product_variety': np.random.randint(10, 100),\n                'years_in_market': np.random.randint(3, 20)\n            })\n        \n        self.competitor_data = pd.DataFrame(competitor_data)\n        return self.competitor_data\n    \n    def analyze_demographics(self):\n        \"\"\"\n        人口统计学分析\n        \"\"\"\n        if self.survey_data is None:\n            raise ValueError(\"请先加载调研数据\")\n        \n        # 基本统计\n        demographics = {}\n        \n        # 年龄分布\n        demographics['age_distribution'] = self.survey_data['age'].value_counts(normalize=True)\n        \n        # 性别分布\n        demographics['gender_distribution'] = self.survey_data['gender'].value_counts(normalize=True)\n        \n        # 城市分布\n        demographics['city_distribution'] = self.survey_data['city_tier'].value_counts(normalize=True)\n        \n        # 收入分布\n        demographics['income_distribution'] = self.survey_data['income'].value_counts(normalize=True)\n        \n        # 交叉分析\n        demographics['age_income_crosstab'] = pd.crosstab(\n            self.survey_data['age'], self.survey_data['income'], normalize='index'\n        )\n        \n        demographics['gender_city_crosstab'] = pd.crosstab(\n            self.survey_data['gender'], self.survey_data['city_tier'], normalize='index'\n        )\n        \n        return demographics\n    \n    def analyze_product_usage(self):\n        \"\"\"\n        产品使用情况分析\n        \"\"\"\n        usage_analysis = {}\n        \n        # 产品认知度分析\n        usage_analysis['awareness_distribution'] = self.survey_data['product_awareness'].value_counts(normalize=True)\n        \n        # 使用频率分析\n        usage_analysis['frequency_distribution'] = self.survey_data['usage_frequency'].value_counts(normalize=True)\n        \n        # 满意度分析\n        usage_analysis['satisfaction_stats'] = {\n            'mean': self.survey_data['satisfaction'].mean(),\n            'median': self.survey_data['satisfaction'].median(),\n            'std': self.survey_data['satisfaction'].std(),\n            'distribution': self.survey_data['satisfaction'].value_counts(normalize=True).sort_index()\n        }\n        \n        # 认知度与使用频率关系\n        usage_analysis['awareness_frequency_crosstab'] = pd.crosstab(\n            self.survey_data['product_awareness'], \n            self.survey_data['usage_frequency'], \n            normalize='index'\n        )\n        \n        # 使用频率与满意度关系\n        usage_analysis['frequency_satisfaction'] = self.survey_data.groupby('usage_frequency')['satisfaction'].agg(['mean', 'count'])\n        \n        return usage_analysis\n    \n    def analyze_purchase_behavior(self):\n        \"\"\"\n        购买行为分析\n        \"\"\"\n        purchase_analysis = {}\n        \n        # 购买意愿分析\n        purchase_analysis['intention_distribution'] = self.survey_data['purchase_intention'].value_counts(normalize=True)\n        \n        # 价格敏感度分析\n        purchase_analysis['price_sensitivity_distribution'] = self.survey_data['price_sensitivity'].value_counts(normalize=True)\n        \n        # 品牌偏好分析\n        purchase_analysis['brand_preference_distribution'] = self.survey_data['brand_preference'].value_counts(normalize=True)\n        \n        # 渠道偏好分析\n        purchase_analysis['channel_preference_distribution'] = self.survey_data['channel_preference'].value_counts(normalize=True)\n        \n        # 影响因素重要性分析\n        importance_factors = ['price_importance', 'quality_importance', 'brand_importance', 'service_importance']\n        purchase_analysis['importance_ranking'] = self.survey_data[importance_factors].mean().sort_values(ascending=False)\n        \n        # 购买意愿与人口统计学关系\n        purchase_analysis['intention_by_age'] = pd.crosstab(\n            self.survey_data['age'], \n            self.survey_data['purchase_intention'], \n            normalize='index'\n        )\n        \n        purchase_analysis['intention_by_income'] = pd.crosstab(\n            self.survey_data['income'], \n            self.survey_data['purchase_intention'], \n            normalize='index'\n        )\n        \n        return purchase_analysis\n    \n    def perform_customer_segmentation(self):\n        \"\"\"\n        客户细分分析\n        \"\"\"\n        # 准备聚类数据\n        # 将分类变量转换为数值\n        segmentation_data = self.survey_data.copy()\n        \n        # 编码分类变量\n        categorical_mappings = {\n            'product_awareness': {'完全不了解': 1, '不太了解': 2, '一般了解': 3, '比较了解': 4, '非常了解': 5},\n            'usage_frequency': {'从不使用': 1, '很少使用': 2, '每月几次': 3, '每周几次': 4, '每天': 5},\n            'purchase_intention': {'完全不愿意': 1, '不太愿意': 2, '一般': 3, '比较愿意': 4, '非常愿意': 5},\n            'price_sensitivity': {'完全不敏感': 1, '不太敏感': 2, '一般': 3, '比较敏感': 4, '非常敏感': 5}\n        }\n        \n        for col, mapping in categorical_mappings.items():\n            segmentation_data[col + '_encoded'] = segmentation_data[col].map(mapping)\n        \n        # 选择聚类特征\n        cluster_features = [\n            'satisfaction', 'product_awareness_encoded', 'usage_frequency_encoded',\n            'purchase_intention_encoded', 'price_sensitivity_encoded',\n            'price_importance', 'quality_importance', 'brand_importance', 'service_importance'\n        ]\n        \n        cluster_data = segmentation_data[cluster_features].fillna(segmentation_data[cluster_features].mean())\n        \n        # 标准化\n        scaler = StandardScaler()\n        cluster_data_scaled = scaler.fit_transform(cluster_data)\n        \n        # K-means聚类\n        kmeans = KMeans(n_clusters=4, random_state=42)\n        segmentation_data['segment'] = kmeans.fit_predict(cluster_data_scaled)\n        \n        # 分析各细分群体特征\n        segment_profiles = {}\n        for segment in range(4):\n            segment_data = segmentation_data[segmentation_data['segment'] == segment]\n            \n            profile = {\n                'size': len(segment_data),\n                'percentage': len(segment_data) / len(segmentation_data),\n                'demographics': {\n                    'age': segment_data['age'].mode().iloc[0] if not segment_data['age'].mode().empty else 'N/A',\n                    'gender': segment_data['gender'].mode().iloc[0] if not segment_data['gender'].mode().empty else 'N/A',\n                    'income': segment_data['income'].mode().iloc[0] if not segment_data['income'].mode().empty else 'N/A'\n                },\n                'behavior': {\n                    'avg_satisfaction': segment_data['satisfaction'].mean(),\n                    'main_awareness': segment_data['product_awareness'].mode().iloc[0] if not segment_data['product_awareness'].mode().empty else 'N/A',\n                    'main_frequency': segment_data['usage_frequency'].mode().iloc[0] if not segment_data['usage_frequency'].mode().empty else 'N/A',\n                    'main_intention': segment_data['purchase_intention'].mode().iloc[0] if not segment_data['purchase_intention'].mode().empty else 'N/A'\n                },\n                'preferences': {\n                    'brand_preference': segment_data['brand_preference'].mode().iloc[0] if not segment_data['brand_preference'].mode().empty else 'N/A',\n                    'channel_preference': segment_data['channel_preference'].mode().iloc[0] if not segment_data['channel_preference'].mode().empty else 'N/A'\n                }\n            }\n            \n            segment_profiles[f'Segment_{segment}'] = profile\n        \n        return {\n            'segmentation_data': segmentation_data,\n            'segment_profiles': segment_profiles,\n            'cluster_centers': kmeans.cluster_centers_\n        }\n    \n    def analyze_competitors(self):\n        \"\"\"\n        竞品分析\n        \"\"\"\n        if self.competitor_data is None:\n            self.load_competitor_data()\n        \n        competitor_analysis = {}\n        \n        # 市场份额分析\n        competitor_analysis['market_share_ranking'] = self.competitor_data.sort_values('market_share', ascending=False)\n        \n        # 综合评分分析\n        score_columns = ['quality_score', 'service_score', 'innovation_score', 'online_presence', 'customer_loyalty']\n        self.competitor_data['overall_score'] = self.competitor_data[score_columns].mean(axis=1)\n        competitor_analysis['overall_ranking'] = self.competitor_data.sort_values('overall_score', ascending=False)\n        \n        # SWOT分析（以我们的品牌为例）\n        our_brand_data = self.competitor_data[self.competitor_data['brand'] == '我们的品牌'].iloc[0]\n        competitors_data = self.competitor_data[self.competitor_data['brand'] != '我们的品牌']\n        \n        swot_analysis = {\n            'strengths': [],\n            'weaknesses': [],\n            'opportunities': [],\n            'threats': []\n        }\n        \n        # 优势分析\n        for col in score_columns:\n            if our_brand_data[col] > competitors_data[col].mean():\n                swot_analysis['strengths'].append(f\"{col}: {our_brand_data[col]:.2f} (高于平均值 {competitors_data[col].mean():.2f})\")\n        \n        # 劣势分析\n        for col in score_columns:\n            if our_brand_data[col] < competitors_data[col].mean():\n                swot_analysis['weaknesses'].append(f\"{col}: {our_brand_data[col]:.2f} (低于平均值 {competitors_data[col].mean():.2f})\")\n        \n        # 机会分析\n        if our_brand_data['market_share'] < 0.15:\n            swot_analysis['opportunities'].append(\"市场份额较低，有增长空间\")\n        if our_brand_data['years_in_market'] < competitors_data['years_in_market'].mean():\n            swot_analysis['opportunities'].append(\"相对较新的品牌，可以采用创新策略\")\n        \n        # 威胁分析\n        top_competitor = competitors_data.loc[competitors_data['market_share'].idxmax()]\n        if top_competitor['market_share'] > 0.3:\n            swot_analysis['threats'].append(f\"市场领导者 {top_competitor['brand']} 占有率过高\")\n        \n        competitor_analysis['swot_analysis'] = swot_analysis\n        \n        return competitor_analysis\n    \n    def generate_market_insights(self):\n        \"\"\"\n        生成市场洞察\n        \"\"\"\n        demographics = self.analyze_demographics()\n        usage = self.analyze_product_usage()\n        purchase = self.analyze_purchase_behavior()\n        segmentation = self.perform_customer_segmentation()\n        competitors = self.analyze_competitors()\n        \n        insights = []\n        \n        # 人口统计洞察\n        main_age_group = demographics['age_distribution'].idxmax()\n        insights.append(f\"主要目标群体为{main_age_group}年龄段，占比{demographics['age_distribution'].max():.1%}\")\n        \n        # 产品使用洞察\n        high_satisfaction_ratio = (self.survey_data['satisfaction'] >= 4).mean()\n        insights.append(f\"产品满意度较高，{high_satisfaction_ratio:.1%}的用户给出4分以上评价\")\n        \n        # 购买行为洞察\n        top_importance_factor = purchase['importance_ranking'].index[0]\n        insights.append(f\"{top_importance_factor.replace('_importance', '')}是用户最重视的因素\")\n        \n        # 竞争洞察\n        our_rank = competitors['overall_ranking'][competitors['overall_ranking']['brand'] == '我们的品牌'].index[0] + 1\n        insights.append(f\"在综合评分中排名第{our_rank}位，有提升空间\")\n        \n        # 细分市场洞察\n        largest_segment = max(segmentation['segment_profiles'].items(), key=lambda x: x[1]['size'])\n        insights.append(f\"最大的客户群体是{largest_segment[0]}，占比{largest_segment[1]['percentage']:.1%}\")\n        \n        return {\n            'key_insights': insights,\n            'market_size_estimate': len(self.survey_data) * 1000,  # 假设样本代表性\n            'target_segments': segmentation['segment_profiles'],\n            'competitive_position': competitors['overall_ranking'],\n            'growth_opportunities': competitors['swot_analysis']['opportunities']\n        }\n    \n    def create_market_dashboard(self):\n        \"\"\"\n        创建市场分析仪表板\n        \"\"\"\n        demographics = self.analyze_demographics()\n        purchase = self.analyze_purchase_behavior()\n        competitors = self.analyze_competitors()\n        \n        # 创建子图\n        fig = make_subplots(\n            rows=2, cols=2,\n            subplot_titles=('年龄分布', '购买意愿', '品牌偏好', '竞品市场份额'),\n            specs=[[{\"type\": \"bar\"}, {\"type\": \"pie\"}],\n                   [{\"type\": \"bar\"}, {\"type\": \"pie\"}]]\n        )\n        \n        # 1. 年龄分布\n        age_dist = demographics['age_distribution']\n        fig.add_trace(\n            go.Bar(x=age_dist.index, y=age_dist.values, name=\"年龄分布\"),\n            row=1, col=1\n        )\n        \n        # 2. 购买意愿\n        intention_dist = purchase['intention_distribution']\n        fig.add_trace(\n            go.Pie(labels=intention_dist.index, values=intention_dist.values, name=\"购买意愿\"),\n            row=1, col=2\n        )\n        \n        # 3. 品牌偏好\n        brand_dist = purchase['brand_preference_distribution']\n        fig.add_trace(\n            go.Bar(x=brand_dist.index, y=brand_dist.values, name=\"品牌偏好\"),\n            row=2, col=1\n        )\n        \n        # 4. 竞品市场份额\n        market_share = competitors['market_share_ranking']\n        fig.add_trace(\n            go.Pie(labels=market_share['brand'], values=market_share['market_share'], name=\"市场份额\"),\n            row=2, col=2\n        )\n        \n        # 更新布局\n        fig.update_layout(\n            title_text=\"市场调研分析仪表板\",\n            showlegend=True,\n            height=800\n        )\n        \n        fig.show()\n        \n        return fig\n\n# 使用示例\nif __name__ == '__main__':\n    # 初始化分析器\n    analyzer = MarketResearchAnalyzer()\n    \n    # 加载调研数据\n    survey_data = analyzer.load_survey_data()\n    print(f'调研样本数: {len(survey_data)}')\n    \n    # 加载竞品数据\n    competitor_data = analyzer.load_competitor_data()\n    print(f'竞品数量: {len(competitor_data)}')\n    \n    # 人口统计学分析\n    demographics = analyzer.analyze_demographics()\n    print('\\n=== 人口统计学分析 ===')\n    print('年龄分布:')\n    for age, ratio in demographics['age_distribution'].items():\n        print(f'  {age}: {ratio:.1%}')\n    \n    # 产品使用分析\n    usage = analyzer.analyze_product_usage()\n    print('\\n=== 产品使用分析 ===')\n    print(f'平均满意度: {usage[\"satisfaction_stats\"][\"mean\"]:.2f}分')\n    print('认知度分布:')\n    for awareness, ratio in usage['awareness_distribution'].items():\n        print(f'  {awareness}: {ratio:.1%}')\n    \n    # 购买行为分析\n    purchase = analyzer.analyze_purchase_behavior()\n    print('\\n=== 购买行为分析 ===')\n    print('影响因素重要性排名:')\n    for factor, score in purchase['importance_ranking'].items():\n        factor_name = factor.replace('_importance', '')\n        print(f'  {factor_name}: {score:.2f}分')\n    \n    # 客户细分分析\n    segmentation = analyzer.perform_customer_segmentation()\n    print('\\n=== 客户细分分析 ===')\n    for segment_name, profile in segmentation['segment_profiles'].items():\n        print(f'{segment_name}: {profile[\"size\"]}人 ({profile[\"percentage\"]:.1%})')\n        print(f'  主要特征: {profile[\"demographics\"][\"age\"]} {profile[\"demographics\"][\"gender\"]}')\n        print(f'  购买意愿: {profile[\"behavior\"][\"main_intention\"]}')\n    \n    # 竞品分析\n    competitors = analyzer.analyze_competitors()\n    print('\\n=== 竞品分析 ===')\n    print('市场份额排名:')\n    for _, row in competitors['market_share_ranking'].iterrows():\n        print(f'  {row[\"brand\"]}: {row[\"market_share\"]:.1%}')\n    \n    print('\\nSWOT分析:')\n    swot = competitors['swot_analysis']\n    if swot['strengths']:\n        print('优势:')\n        for strength in swot['strengths']:\n            print(f'  • {strength}')\n    if swot['opportunities']:\n        print('机会:')\n        for opportunity in swot['opportunities']:\n            print(f'  • {opportunity}')\n    \n    # 生成市场洞察\n    insights = analyzer.generate_market_insights()\n    print('\\n=== 关键洞察 ===')\n    for insight in insights['key_insights']:\n        print(f'• {insight}')\n    \n    # 创建仪表板\n    analyzer.create_market_dashboard()",
+      "description": "市场调研数据分析系统，包含人口统计、产品使用、购买行为、客户细分、竞品分析等功能",
+      "difficulty": "intermediate",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "市场调研工具包",
+      "type": "tool",
+      "url": "https://tools.example.com/market-research",
+      "description": "包含问卷设计工具、数据分析软件、竞品监测平台等",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "市场分析案例库",
+      "type": "case_study",
+      "url": "https://cases.example.com/market-analysis",
+      "description": "各行业市场调研和分析的成功案例",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "如何设计有效的市场调研问卷？",
+      "answer": "需要明确调研目标，设计结构化问题，避免引导性问题，控制问卷长度，并进行预测试。",
+      "category": "市场调研"
+    },
+    {
+      "id": "faq-2",
+      "question": "竞品分析应该关注哪些维度？",
+      "answer": "主要包括产品功能、价格策略、营销手段、市场份额、用户评价、技术实力等维度。",
+      "category": "竞品分析"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "市场分析师",
+      "avatar": "📈",
+      "rating": 5,
+      "comment": "课程内容很实用，从理论到实践都有涉及，特别是数据分析部分很有帮助。",
+      "date": "2024-01-24",
+      "helpful": 43
+    }
+  ],
+  "environment": {
+    "id": "env-market-specialist",
+    "name": "市场分析工作台",
+    "type": "browser",
+    "url": "https://market.example.com/workspace",
+    "embedUrl": "https://analytics.example.com/market-dashboard",
+    "authRequired": false,
+    "features": ["调研问卷设计", "数据分析工具", "竞品监测系统", "报告生成器"]
+  }
+}

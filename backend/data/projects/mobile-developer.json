@@ -1,0 +1,186 @@
+{
+  "id": "mobile-developer",
+  "title": "跨平台移动应用开发实战",
+  "type": "project",
+  "category": "移动开发",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "移动开发学院",
+  "description": "使用React Native和Flutter构建跨平台移动应用，涵盖原生功能集成、性能优化、应用发布等核心技术",
+  "tags": ["React Native", "Flutter", "Dart", "JavaScript", "iOS", "Android"],
+  "features": ["跨平台开发", "原生功能", "状态管理", "性能优化", "应用发布"],
+  "icon": "📱",
+  "participants": 2934,
+  "rating": 4.7,
+  "hotness": 89,
+  "isNew": false,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "local",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "移动开发学院",
+    "type": "移动应用开发工程师认证"
+  },
+  "prerequisites": ["JavaScript基础", "移动开发概念", "基本编程思维"],
+  "outcomes": [
+    "掌握跨平台移动开发",
+    "熟练使用React Native和Flutter",
+    "理解移动应用架构",
+    "具备应用发布能力",
+    "获得完整移动项目经验"
+  ],
+  "majorRelevance": {
+    "计算机科学": 90,
+    "软件工程": 95,
+    "移动计算": 98,
+    "交互设计": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 96,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 90,
+    "analytical": 80
+  },
+  "detailedDescription": "这是一个跨平台移动应用开发实战项目，使用React Native和Flutter构建高质量的移动应用。项目包含用户界面设计、导航配置、状态管理、网络请求、本地存储、推送通知等完整功能。你将学习移动端UI组件、手势处理、动画效果、相机调用、地理定位、文件操作等原生功能集成。项目还涵盖了性能优化、内存管理、热更新、应用打包、应用商店发布等实用技术。通过这个项目，你将获得完整的移动开发经验，掌握从设计到发布的全流程技能。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "移动开发基础",
+      "description": "学习移动开发概念和跨平台框架",
+      "duration": "1周",
+      "tasks": [
+        "移动开发概念",
+        "React Native环境搭建",
+        "Flutter环境配置",
+        "开发工具使用"
+      ],
+      "resources": [
+        "移动开发指南",
+        "React Native官方文档",
+        "Flutter开发教程"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "核心功能开发",
+      "description": "开发移动应用的核心业务功能",
+      "duration": "4周",
+      "tasks": [
+        "用户界面开发",
+        "导航系统配置",
+        "状态管理实现",
+        "网络请求处理"
+      ],
+      "resources": [
+        "React Native实战",
+        "Flutter组件库",
+        "移动端状态管理"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "原生功能集成",
+      "description": "集成相机、定位等原生设备功能",
+      "duration": "2周",
+      "tasks": [
+        "相机功能集成",
+        "地理定位服务",
+        "推送通知配置",
+        "本地存储实现"
+      ],
+      "resources": [
+        "原生功能集成指南",
+        "设备API使用教程",
+        "移动端存储方案"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "优化与发布",
+      "description": "应用性能优化和应用商店发布",
+      "duration": "1周",
+      "tasks": [
+        "性能优化配置",
+        "应用打包构建",
+        "应用商店发布",
+        "版本更新管理"
+      ],
+      "resources": [
+        "移动应用优化指南",
+        "应用发布流程",
+        "版本管理最佳实践"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "React Native登录组件",
+      "language": "javascript",
+      "code": "import React, { useState } from 'react';\nimport {\n  View,\n  Text,\n  TextInput,\n  TouchableOpacity,\n  StyleSheet,\n  Alert,\n  ActivityIndicator,\n} from 'react-native';\nimport AsyncStorage from '@react-native-async-storage/async-storage';\n\nconst LoginScreen = ({ navigation }) => {\n  const [email, setEmail] = useState('');\n  const [password, setPassword] = useState('');\n  const [loading, setLoading] = useState(false);\n\n  const handleLogin = async () => {\n    if (!email || !password) {\n      Alert.alert('错误', '请填写邮箱和密码');\n      return;\n    }\n\n    setLoading(true);\n    try {\n      const response = await fetch('https://api.example.com/login', {\n        method: 'POST',\n        headers: {\n          'Content-Type': 'application/json',\n        },\n        body: JSON.stringify({\n          email,\n          password,\n        }),\n      });\n\n      const data = await response.json();\n\n      if (response.ok) {\n        // 保存用户token\n        await AsyncStorage.setItem('userToken', data.token);\n        await AsyncStorage.setItem('userData', JSON.stringify(data.user));\n        \n        Alert.alert('成功', '登录成功', [\n          {\n            text: '确定',\n            onPress: () => navigation.replace('Home'),\n          },\n        ]);\n      } else {\n        Alert.alert('错误', data.message || '登录失败');\n      }\n    } catch (error) {\n      console.error('登录错误:', error);\n      Alert.alert('错误', '网络连接失败，请重试');\n    } finally {\n      setLoading(false);\n    }\n  };\n\n  return (\n    <View style={styles.container}>\n      <Text style={styles.title}>欢迎登录</Text>\n      \n      <TextInput\n        style={styles.input}\n        placeholder=\"邮箱地址\"\n        value={email}\n        onChangeText={setEmail}\n        keyboardType=\"email-address\"\n        autoCapitalize=\"none\"\n      />\n      \n      <TextInput\n        style={styles.input}\n        placeholder=\"密码\"\n        value={password}\n        onChangeText={setPassword}\n        secureTextEntry\n      />\n      \n      <TouchableOpacity\n        style={[styles.button, loading && styles.buttonDisabled]}\n        onPress={handleLogin}\n        disabled={loading}\n      >\n        {loading ? (\n          <ActivityIndicator color=\"white\" />\n        ) : (\n          <Text style={styles.buttonText}>登录</Text>\n        )}\n      </TouchableOpacity>\n      \n      <TouchableOpacity\n        style={styles.linkButton}\n        onPress={() => navigation.navigate('Register')}\n      >\n        <Text style={styles.linkText}>还没有账号？立即注册</Text>\n      </TouchableOpacity>\n    </View>\n  );\n};\n\nconst styles = StyleSheet.create({\n  container: {\n    flex: 1,\n    justifyContent: 'center',\n    paddingHorizontal: 20,\n    backgroundColor: '#f5f5f5',\n  },\n  title: {\n    fontSize: 28,\n    fontWeight: 'bold',\n    textAlign: 'center',\n    marginBottom: 40,\n    color: '#333',\n  },\n  input: {\n    backgroundColor: 'white',\n    paddingHorizontal: 15,\n    paddingVertical: 12,\n    borderRadius: 8,\n    marginBottom: 15,\n    fontSize: 16,\n    borderWidth: 1,\n    borderColor: '#ddd',\n  },\n  button: {\n    backgroundColor: '#007AFF',\n    paddingVertical: 15,\n    borderRadius: 8,\n    alignItems: 'center',\n    marginTop: 10,\n  },\n  buttonDisabled: {\n    backgroundColor: '#ccc',\n  },\n  buttonText: {\n    color: 'white',\n    fontSize: 16,\n    fontWeight: 'bold',\n  },\n  linkButton: {\n    marginTop: 20,\n    alignItems: 'center',\n  },\n  linkText: {\n    color: '#007AFF',\n    fontSize: 14,\n  },\n});\n\nexport default LoginScreen;",
+      "description": "React Native登录界面组件实现",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "移动应用项目源码",
+      "type": "code",
+      "url": "https://github.com/example/mobile-app",
+      "description": "完整的跨平台移动应用源码",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "移动开发指南",
+      "type": "document",
+      "url": "https://docs.example.com/mobile-development",
+      "description": "移动应用开发最佳实践指南",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么基础知识？",
+      "answer": "需要JavaScript基础，了解基本的编程概念，有前端开发经验更佳。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "React Native和Flutter都要学吗？",
+      "answer": "项目会介绍两个框架，但可以根据个人需求重点学习其中一个。",
+      "category": "学习内容"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "移动开发者",
+      "avatar": "👩‍💻",
+      "rating": 5,
+      "comment": "项目很实用，涵盖了移动开发的核心技术，从基础到进阶都有详细讲解。",
+      "date": "2024-01-19",
+      "helpful": 26
+    }
+  ],
+  "environment": {
+    "id": "env-mobile",
+    "name": "移动开发环境",
+    "type": "local",
+    "url": "https://mobile.example.com/dev-env",
+    "embedUrl": "https://snack.expo.dev/mobile-workspace",
+    "authRequired": false,
+    "features": ["Expo开发环境", "设备模拟器", "实时预览", "调试工具"]
+  }
+}

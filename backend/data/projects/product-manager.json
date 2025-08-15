@@ -1,0 +1,158 @@
+{
+  "id": "product-manager",
+  "title": "产品经理全栈实战项目",
+  "type": "project",
+  "category": "产品管理",
+  "difficulty": "intermediate",
+  "duration": "12-14周",
+  "provider": "产品学院",
+  "description": "全面掌握产品经理核心技能，包含需求分析、产品规划、用户研究、数据分析、项目管理等产品全生命周期管理能力",
+  "tags": ["产品规划", "需求分析", "用户研究", "数据分析", "项目管理", "产品设计"],
+  "features": ["市场调研", "用户画像", "产品原型", "数据驱动", "敏捷开发"],
+  "icon": "📱",
+  "participants": 1245,
+  "rating": 4.8,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "hybrid",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "产品学院",
+    "type": "产品经理专业认证"
+  },
+  "prerequisites": ["逻辑思维能力", "沟通协调能力", "基础数据分析", "用户体验意识"],
+  "outcomes": [
+    "掌握产品全生命周期管理",
+    "具备用户需求分析能力",
+    "熟练运用产品设计工具",
+    "能够进行数据驱动决策",
+    "具备跨部门协作能力"
+  ],
+  "majorRelevance": {
+    "工商管理": 100,
+    "市场营销": 95,
+    "计算机科学": 80,
+    "心理学": 75
+  },
+  "projectStatus": "active",
+  "estimatedHours": 168,
+  "skillLevel": {
+    "technical": 70,
+    "creative": 85,
+    "analytical": 90
+  },
+  "detailedDescription": "这是一个全面的产品经理实战项目，以从0到1打造一款移动应用产品为核心，涵盖市场调研、竞品分析、用户研究、需求分析、产品规划、原型设计、项目管理、数据分析等产品经理的核心工作。项目包含真实的商业场景，你将学习如何识别市场机会、定义产品愿景、制定产品策略、设计用户体验、管理产品迭代、分析产品数据等关键技能。通过这个项目，你将具备互联网产品经理的全面能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "市场调研与竞品分析",
+      "description": "进行目标市场调研，分析竞争对手产品特点和市场定位",
+      "duration": "1-2周",
+      "tasks": [
+        "制定市场调研计划",
+        "收集行业数据和趋势",
+        "分析主要竞品功能",
+        "识别市场机会点"
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "用户研究与需求分析",
+      "description": "深入了解目标用户，挖掘真实需求和痛点",
+      "duration": "2-3周",
+      "tasks": [
+        "设计用户调研方案",
+        "进行用户访谈",
+        "构建用户画像",
+        "梳理需求优先级"
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "产品规划与设计",
+      "description": "制定产品策略，设计产品功能和用户体验",
+      "duration": "3-4周",
+      "tasks": [
+        "制定产品路线图",
+        "设计产品架构",
+        "绘制产品原型",
+        "编写需求文档"
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "项目管理与执行",
+      "description": "协调开发团队，推进产品开发和上线",
+      "duration": "4-5周",
+      "tasks": [
+        "制定开发计划",
+        "协调团队资源",
+        "跟踪项目进度",
+        "管理产品迭代"
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "数据分析与优化",
+      "description": "分析产品数据，持续优化产品体验",
+      "duration": "2-3周",
+      "tasks": [
+        "建立数据指标体系",
+        "分析用户行为数据",
+        "优化产品功能",
+        "制定增长策略"
+      ]
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "产品需求管理系统",
+      "language": "python",
+      "code": "# 产品需求管理系统\nfrom datetime import datetime\nfrom typing import List, Dict\nfrom enum import Enum\n\nclass Priority(Enum):\n    LOW = 1\n    MEDIUM = 2\n    HIGH = 3\n    URGENT = 4\n\nclass Status(Enum):\n    BACKLOG = 'backlog'\n    IN_PROGRESS = 'in_progress'\n    TESTING = 'testing'\n    DONE = 'done'\n\nclass Requirement:\n    def __init__(self, id: str, title: str, description: str, priority: Priority):\n        self.id = id\n        self.title = title\n        self.description = description\n        self.priority = priority\n        self.status = Status.BACKLOG\n        self.created_at = datetime.now()\n        self.assignee = None\n\nclass ProductManager:\n    def __init__(self):\n        self.requirements = {}\n        self.sprints = {}\n    \n    def add_requirement(self, req: Requirement):\n        self.requirements[req.id] = req\n        print(f'需求已添加: {req.title}')\n    \n    def prioritize_requirements(self):\n        sorted_reqs = sorted(\n            self.requirements.values(),\n            key=lambda x: x.priority.value,\n            reverse=True\n        )\n        return sorted_reqs\n    \n    def get_sprint_capacity(self, sprint_id: str):\n        if sprint_id in self.sprints:\n            return len(self.sprints[sprint_id])\n        return 0\n\nif __name__ == '__main__':\n    pm = ProductManager()\n    \n    # 添加需求\n    reqs = [\n        Requirement('REQ-001', '用户登录功能', '实现用户注册和登录', Priority.HIGH),\n        Requirement('REQ-002', '商品搜索', '支持关键词搜索商品', Priority.MEDIUM),\n        Requirement('REQ-003', '支付功能', '集成第三方支付', Priority.URGENT)\n    ]\n    \n    for req in reqs:\n        pm.add_requirement(req)\n    \n    # 需求优先级排序\n    prioritized = pm.prioritize_requirements()\n    print('需求优先级排序:')\n    for req in prioritized:\n        print(f'{req.title} - {req.priority.name}')\n    \n    print('产品需求管理系统初始化完成')",
+      "description": "产品需求管理系统，包含需求添加、优先级管理、迭代规划等功能",
+      "difficulty": "intermediate",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "type": "documentation",
+      "title": "产品经理工作手册",
+      "url": "#",
+      "description": "详细的产品经理工作流程和方法论"
+    },
+    {
+      "type": "tool",
+      "title": "Axure RP",
+      "url": "#",
+      "description": "专业的产品原型设计工具"
+    },
+    {
+      "type": "template",
+      "title": "PRD模板",
+      "url": "#",
+      "description": "产品需求文档标准模板"
+    }
+  ],
+  "mentorship": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "李产品",
+        "title": "资深产品总监",
+        "company": "知名互联网公司",
+        "experience": "10年产品管理经验"
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": true,
+    "studyGroups": true,
+    "peerReview": true
+  }
+}

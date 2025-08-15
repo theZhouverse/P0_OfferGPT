@@ -1,0 +1,204 @@
+{
+  "id": "chip-design-engineer",
+  "title": "集成电路设计与验证实战",
+  "type": "project",
+  "category": "芯片设计",
+  "difficulty": "expert",
+  "duration": "16-20周",
+  "provider": "芯片设计学院",
+  "description": "从RTL设计到流片验证的完整芯片设计流程，涵盖数字IC设计、模拟IC设计、版图设计、DFT、低功耗设计等前沿技术",
+  "tags": ["IC设计", "RTL", "版图设计", "DFT", "低功耗", "EDA工具"],
+  "features": ["RTL设计", "逻辑综合", "版图设计", "时序分析", "功耗分析"],
+  "icon": "🔬",
+  "participants": 456,
+  "rating": 4.9,
+  "hotness": 95,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "cloud",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "芯片设计学院",
+    "type": "IC设计工程师认证"
+  },
+  "prerequisites": ["数字电路设计", "模拟电路设计", "半导体器件物理", "信号与系统", "VLSI设计基础"],
+  "outcomes": [
+    "掌握完整IC设计流程",
+    "熟练使用EDA工具链",
+    "具备RTL设计能力",
+    "能够进行版图设计",
+    "掌握DFT和低功耗设计"
+  ],
+  "majorRelevance": {
+    "微电子学": 100,
+    "集成电路设计": 100,
+    "电子工程": 95,
+    "计算机工程": 90
+  },
+  "projectStatus": "active",
+  "estimatedHours": 240,
+  "skillLevel": {
+    "technical": 100,
+    "creative": 90,
+    "analytical": 98
+  },
+  "detailedDescription": "这是一个涵盖集成电路设计全流程的综合性项目，从系统规格定义到最终流片验证。项目以设计一个32位RISC-V处理器为核心，包含CPU核心、缓存系统、总线接口、外设控制器等复杂模块。你将学习Verilog/SystemVerilog RTL设计、UVM验证方法学、逻辑综合、静态时序分析、功耗分析、版图设计、DRC/LVS检查、寄生参数提取、后仿真验证等关键技术。项目还涵盖DFT设计、低功耗技术、工艺角分析、良率优化等先进主题。通过这个项目，你将具备芯片设计工程师的核心竞争力，能够胜任数字IC、模拟IC、混合信号IC等各类芯片的设计工作。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "系统架构设计",
+      "description": "定义芯片系统架构和规格",
+      "duration": "3周",
+      "tasks": [
+        "需求分析和规格定义",
+        "系统架构设计",
+        "模块划分和接口定义",
+        "性能和功耗预算"
+      ],
+      "resources": [
+        "系统架构设计方法",
+        "RISC-V指令集架构",
+        "处理器设计原理"
+      ],
+      "type": "architecture"
+    },
+    {
+      "id": "step-2",
+      "title": "RTL设计实现",
+      "description": "使用Verilog/SystemVerilog进行RTL设计",
+      "duration": "5周",
+      "tasks": [
+        "CPU核心设计",
+        "缓存系统设计",
+        "总线接口设计",
+        "外设控制器设计"
+      ],
+      "resources": [
+        "SystemVerilog设计",
+        "RTL设计最佳实践",
+        "可综合设计指南"
+      ],
+      "type": "rtl"
+    },
+    {
+      "id": "step-3",
+      "title": "功能验证",
+      "description": "使用UVM方法学进行功能验证",
+      "duration": "4周",
+      "tasks": [
+        "验证环境搭建",
+        "测试用例开发",
+        "覆盖率分析",
+        "回归测试"
+      ],
+      "resources": [
+        "UVM验证方法学",
+        "SystemVerilog验证",
+        "覆盖率驱动验证"
+      ],
+      "type": "verification"
+    },
+    {
+      "id": "step-4",
+      "title": "逻辑综合与时序分析",
+      "description": "进行逻辑综合和静态时序分析",
+      "duration": "3周",
+      "tasks": [
+        "综合脚本编写",
+        "时序约束设置",
+        "静态时序分析",
+        "功耗分析"
+      ],
+      "resources": [
+        "Design Compiler使用",
+        "时序分析理论",
+        "低功耗设计技术"
+      ],
+      "type": "synthesis"
+    },
+    {
+      "id": "step-5",
+      "title": "版图设计与验证",
+      "description": "进行版图设计和物理验证",
+      "duration": "5周",
+      "tasks": [
+        "布局规划",
+        "布线实现",
+        "DRC/LVS检查",
+        "寄生参数提取"
+      ],
+      "resources": [
+        "IC Compiler使用",
+        "版图设计规则",
+        "物理验证方法"
+      ],
+      "type": "layout"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "32位RISC-V处理器核心设计",
+      "language": "systemverilog",
+      "code": "// 32位RISC-V处理器核心\n// 支持RV32I基础指令集，包含5级流水线\n// 包含指令缓存、数据缓存、分支预测等高级特性\n\n`timescale 1ns / 1ps\n\nmodule riscv_core #(\n    parameter XLEN = 32,                    // 数据宽度\n    parameter ILEN = 32,                    // 指令宽度\n    parameter ADDR_WIDTH = 32,              // 地址宽度\n    parameter ICACHE_SIZE = 8192,           // 指令缓存大小\n    parameter DCACHE_SIZE = 8192,           // 数据缓存大小\n    parameter BTB_ENTRIES = 256,            // 分支目标缓冲区条目\n    parameter PHT_ENTRIES = 1024            // 分支历史表条目\n) (\n    // 时钟和复位\n    input  logic                    clk,\n    input  logic                    rst_n,\n    \n    // 指令存储器接口\n    output logic [ADDR_WIDTH-1:0]  imem_addr,\n    output logic                    imem_req,\n    input  logic [ILEN-1:0]        imem_rdata,\n    input  logic                    imem_rvalid,\n    input  logic                    imem_ready,\n    \n    // 数据存储器接口\n    output logic [ADDR_WIDTH-1:0]  dmem_addr,\n    output logic [XLEN-1:0]        dmem_wdata,\n    output logic [3:0]             dmem_wmask,\n    output logic                    dmem_req,\n    output logic                    dmem_we,\n    input  logic [XLEN-1:0]        dmem_rdata,\n    input  logic                    dmem_rvalid,\n    input  logic                    dmem_ready,\n    \n    // 中断接口\n    input  logic                    ext_irq,\n    input  logic                    timer_irq,\n    input  logic                    soft_irq,\n    \n    // 调试接口\n    input  logic                    debug_req,\n    output logic                    debug_ack,\n    output logic [XLEN-1:0]        debug_pc,\n    output logic [31:0]            debug_instr,\n    \n    // 性能计数器\n    output logic [63:0]             cycle_count,\n    output logic [63:0]             instr_count,\n    output logic [63:0]             branch_count,\n    output logic [63:0]             cache_miss_count\n);\n\n//=============================================================================\n// 内部信号定义\n//=============================================================================\n\n// 流水线寄存器\ntypedef struct packed {\n    logic [ADDR_WIDTH-1:0]  pc;\n    logic [ILEN-1:0]        instr;\n    logic                   valid;\n    logic                   predicted_taken;\n    logic [ADDR_WIDTH-1:0]  predicted_target;\n} if_id_reg_t;\n\ntypedef struct packed {\n    logic [ADDR_WIDTH-1:0]  pc;\n    logic [ILEN-1:0]        instr;\n    logic [4:0]             rs1;\n    logic [4:0]             rs2;\n    logic [4:0]             rd;\n    logic [XLEN-1:0]        imm;\n    logic [6:0]             opcode;\n    logic [2:0]             funct3;\n    logic [6:0]             funct7;\n    logic                   valid;\n    logic                   reg_write;\n    logic                   mem_read;\n    logic                   mem_write;\n    logic                   branch;\n    logic                   jump;\n    logic [1:0]             alu_op;\n    logic                   alu_src;\n    logic [1:0]             reg_src;\n} id_ex_reg_t;\n\ntypedef struct packed {\n    logic [ADDR_WIDTH-1:0]  pc;\n    logic [ILEN-1:0]        instr;\n    logic [XLEN-1:0]        alu_result;\n    logic [XLEN-1:0]        rs2_data;\n    logic [4:0]             rd;\n    logic                   valid;\n    logic                   reg_write;\n    logic                   mem_read;\n    logic                   mem_write;\n    logic [2:0]             funct3;\n    logic                   branch_taken;\n    logic [ADDR_WIDTH-1:0]  branch_target;\n} ex_mem_reg_t;\n\ntypedef struct packed {\n    logic [ADDR_WIDTH-1:0]  pc;\n    logic [ILEN-1:0]        instr;\n    logic [XLEN-1:0]        alu_result;\n    logic [XLEN-1:0]        mem_data;\n    logic [4:0]             rd;\n    logic                   valid;\n    logic                   reg_write;\n    logic [1:0]             reg_src;\n} mem_wb_reg_t;\n\n// 流水线寄存器实例\nif_id_reg_t     if_id_reg, if_id_reg_next;\nid_ex_reg_t     id_ex_reg, id_ex_reg_next;\nex_mem_reg_t    ex_mem_reg, ex_mem_reg_next;\nmem_wb_reg_t    mem_wb_reg, mem_wb_reg_next;\n\n// 控制信号\nlogic           pipeline_stall;\nlogic           pipeline_flush;\nlogic           branch_mispredicted;\nlogic           hazard_detected;\n\n// 寄存器文件\nlogic [XLEN-1:0] reg_file [0:31];\nlogic [XLEN-1:0] rs1_data, rs2_data;\nlogic [XLEN-1:0] wb_data;\n\n// ALU信号\nlogic [XLEN-1:0] alu_a, alu_b;\nlogic [3:0]      alu_ctrl;\nlogic [XLEN-1:0] alu_result;\nlogic            alu_zero;\nlogic            alu_overflow;\n\n// 分支预测\nlogic            bp_taken;\nlogic [ADDR_WIDTH-1:0] bp_target;\nlogic            bp_update;\nlogic            bp_actual_taken;\nlogic [ADDR_WIDTH-1:0] bp_actual_target;\n\n// 缓存信号\nlogic            icache_hit;\nlogic            dcache_hit;\nlogic            icache_miss;\nlogic            dcache_miss;\n\n// 性能计数器\nlogic [63:0]     cycle_counter;\nlogic [63:0]     instr_counter;\nlogic [63:0]     branch_counter;\nlogic [63:0]     cache_miss_counter;\n\n//=============================================================================\n// 取指阶段 (IF - Instruction Fetch)\n//=============================================================================\n\nlogic [ADDR_WIDTH-1:0] pc_reg, pc_next;\nlogic [ADDR_WIDTH-1:0] pc_plus_4;\nlogic [ADDR_WIDTH-1:0] branch_pc;\n\n// PC更新逻辑\nassign pc_plus_4 = pc_reg + 4;\n\nalways_comb begin\n    if (branch_mispredicted) begin\n        pc_next = ex_mem_reg.branch_target;\n    end else if (bp_taken && if_id_reg.valid) begin\n        pc_next = bp_target;\n    end else begin\n        pc_next = pc_plus_4;\n    end\nend\n\n// PC寄存器\nalways_ff @(posedge clk or negedge rst_n) begin\n    if (!rst_n) begin\n        pc_reg <= 32'h0000_1000;  // 复位向量\n    end else if (!pipeline_stall) begin\n        pc_reg <= pc_next;\n    end\nend\n\n// 指令缓存接口\nassign imem_addr = pc_reg;\nassign imem_req = !pipeline_stall;\n\n// IF/ID流水线寄存器\nalways_comb begin\n    if_id_reg_next.pc = pc_reg;\n    if_id_reg_next.instr = imem_rdata;\n    if_id_reg_next.valid = imem_rvalid && !pipeline_flush;\n    if_id_reg_next.predicted_taken = bp_taken;\n    if_id_reg_next.predicted_target = bp_target;\nend\n\n//=============================================================================\n// 译码阶段 (ID - Instruction Decode)\n//=============================================================================\n\n// 指令字段提取\nlogic [6:0]  opcode;\nlogic [4:0]  rd, rs1, rs2;\nlogic [2:0]  funct3;\nlogic [6:0]  funct7;\nlogic [11:0] imm_i;\nlogic [11:0] imm_s;\nlogic [12:0] imm_b;\nlogic [19:0] imm_u;\nlogic [20:0] imm_j;\n\nassign opcode = if_id_reg.instr[6:0];\nassign rd     = if_id_reg.instr[11:7];\nassign rs1    = if_id_reg.instr[19:15];\nassign rs2    = if_id_reg.instr[24:20];\nassign funct3 = if_id_reg.instr[14:12];\nassign funct7 = if_id_reg.instr[31:25];\nassign imm_i  = if_id_reg.instr[31:20];\nassign imm_s  = {if_id_reg.instr[31:25], if_id_reg.instr[11:7]};\nassign imm_b  = {if_id_reg.instr[31], if_id_reg.instr[7], \n                if_id_reg.instr[30:25], if_id_reg.instr[11:8], 1'b0};\nassign imm_u  = if_id_reg.instr[31:12];\nassign imm_j  = {if_id_reg.instr[31], if_id_reg.instr[19:12], \n                if_id_reg.instr[20], if_id_reg.instr[30:21], 1'b0};\n\n// 立即数扩展\nlogic [XLEN-1:0] imm_extended;\n\nalways_comb begin\n    case (opcode)\n        7'b0010011, 7'b0000011, 7'b1100111: // I-type\n            imm_extended = {{20{imm_i[11]}}, imm_i};\n        7'b0100011: // S-type\n            imm_extended = {{20{imm_s[11]}}, imm_s};\n        7'b1100011: // B-type\n            imm_extended = {{19{imm_b[12]}}, imm_b};\n        7'b0110111, 7'b0010111: // U-type\n            imm_extended = {imm_u, 12'b0};\n        7'b1101111: // J-type\n            imm_extended = {{11{imm_j[20]}}, imm_j};\n        default:\n            imm_extended = 32'b0;\n    endcase\nend\n\n// 寄存器文件读取\nassign rs1_data = (rs1 == 5'b0) ? 32'b0 : reg_file[rs1];\nassign rs2_data = (rs2 == 5'b0) ? 32'b0 : reg_file[rs2];\n\n// 控制信号生成\nlogic reg_write, mem_read, mem_write, branch, jump;\nlogic [1:0] alu_op, reg_src;\nlogic alu_src;\n\ncontrol_unit u_control (\n    .opcode     (opcode),\n    .funct3     (funct3),\n    .funct7     (funct7),\n    .reg_write  (reg_write),\n    .mem_read   (mem_read),\n    .mem_write  (mem_write),\n    .branch     (branch),\n    .jump       (jump),\n    .alu_op     (alu_op),\n    .alu_src    (alu_src),\n    .reg_src    (reg_src)\n);\n\n// 数据冒险检测\nhazard_detection_unit u_hazard (\n    .id_ex_mem_read     (id_ex_reg.mem_read),\n    .id_ex_rd           (id_ex_reg.rd),\n    .if_id_rs1          (rs1),\n    .if_id_rs2          (rs2),\n    .hazard_detected    (hazard_detected)\n);\n\n// ID/EX流水线寄存器\nalways_comb begin\n    id_ex_reg_next.pc = if_id_reg.pc;\n    id_ex_reg_next.instr = if_id_reg.instr;\n    id_ex_reg_next.rs1 = rs1;\n    id_ex_reg_next.rs2 = rs2;\n    id_ex_reg_next.rd = rd;\n    id_ex_reg_next.imm = imm_extended;\n    id_ex_reg_next.opcode = opcode;\n    id_ex_reg_next.funct3 = funct3;\n    id_ex_reg_next.funct7 = funct7;\n    id_ex_reg_next.valid = if_id_reg.valid && !hazard_detected && !pipeline_flush;\n    id_ex_reg_next.reg_write = reg_write && !hazard_detected;\n    id_ex_reg_next.mem_read = mem_read;\n    id_ex_reg_next.mem_write = mem_write;\n    id_ex_reg_next.branch = branch;\n    id_ex_reg_next.jump = jump;\n    id_ex_reg_next.alu_op = alu_op;\n    id_ex_reg_next.alu_src = alu_src;\n    id_ex_reg_next.reg_src = reg_src;\nend\n\n//=============================================================================\n// 执行阶段 (EX - Execute)\n//=============================================================================\n\n// 数据前递\nlogic [1:0] forward_a, forward_b;\nlogic [XLEN-1:0] forward_rs1_data, forward_rs2_data;\n\nforwarding_unit u_forwarding (\n    .ex_mem_reg_write   (ex_mem_reg.reg_write),\n    .ex_mem_rd          (ex_mem_reg.rd),\n    .mem_wb_reg_write   (mem_wb_reg.reg_write),\n    .mem_wb_rd          (mem_wb_reg.rd),\n    .id_ex_rs1          (id_ex_reg.rs1),\n    .id_ex_rs2          (id_ex_reg.rs2),\n    .forward_a          (forward_a),\n    .forward_b          (forward_b)\n);\n\n// 前递数据选择\nalways_comb begin\n    case (forward_a)\n        2'b00: forward_rs1_data = rs1_data;\n        2'b01: forward_rs1_data = wb_data;\n        2'b10: forward_rs1_data = ex_mem_reg.alu_result;\n        default: forward_rs1_data = rs1_data;\n    endcase\n    \n    case (forward_b)\n        2'b00: forward_rs2_data = rs2_data;\n        2'b01: forward_rs2_data = wb_data;\n        2'b10: forward_rs2_data = ex_mem_reg.alu_result;\n        default: forward_rs2_data = rs2_data;\n    endcase\nend\n\n// ALU输入选择\nassign alu_a = forward_rs1_data;\nassign alu_b = id_ex_reg.alu_src ? id_ex_reg.imm : forward_rs2_data;\n\n// ALU控制\nalu_control u_alu_control (\n    .alu_op     (id_ex_reg.alu_op),\n    .funct3     (id_ex_reg.funct3),\n    .funct7     (id_ex_reg.funct7),\n    .alu_ctrl   (alu_ctrl)\n);\n\n// ALU实例\nalu u_alu (\n    .a          (alu_a),\n    .b          (alu_b),\n    .ctrl       (alu_ctrl),\n    .result     (alu_result),\n    .zero       (alu_zero),\n    .overflow   (alu_overflow)\n);\n\n// 分支判断\nlogic branch_taken;\nlogic [ADDR_WIDTH-1:0] branch_target;\n\nbranch_unit u_branch (\n    .pc             (id_ex_reg.pc),\n    .imm            (id_ex_reg.imm),\n    .rs1_data       (forward_rs1_data),\n    .rs2_data       (forward_rs2_data),\n    .branch         (id_ex_reg.branch),\n    .jump           (id_ex_reg.jump),\n    .funct3         (id_ex_reg.funct3),\n    .branch_taken   (branch_taken),\n    .branch_target  (branch_target)\n);\n\n// 分支预测检查\nassign branch_mispredicted = id_ex_reg.valid && \n    ((id_ex_reg.branch || id_ex_reg.jump) && \n     (branch_taken != if_id_reg.predicted_taken || \n      branch_target != if_id_reg.predicted_target));\n\n// EX/MEM流水线寄存器\nalways_comb begin\n    ex_mem_reg_next.pc = id_ex_reg.pc;\n    ex_mem_reg_next.instr = id_ex_reg.instr;\n    ex_mem_reg_next.alu_result = alu_result;\n    ex_mem_reg_next.rs2_data = forward_rs2_data;\n    ex_mem_reg_next.rd = id_ex_reg.rd;\n    ex_mem_reg_next.valid = id_ex_reg.valid;\n    ex_mem_reg_next.reg_write = id_ex_reg.reg_write;\n    ex_mem_reg_next.mem_read = id_ex_reg.mem_read;\n    ex_mem_reg_next.mem_write = id_ex_reg.mem_write;\n    ex_mem_reg_next.funct3 = id_ex_reg.funct3;\n    ex_mem_reg_next.branch_taken = branch_taken;\n    ex_mem_reg_next.branch_target = branch_target;\nend\n\n//=============================================================================\n// 访存阶段 (MEM - Memory Access)\n//=============================================================================\n\n// 数据缓存接口\nassign dmem_addr = ex_mem_reg.alu_result;\nassign dmem_req = ex_mem_reg.mem_read || ex_mem_reg.mem_write;\nassign dmem_we = ex_mem_reg.mem_write;\n\n// 写数据和写掩码生成\nlogic [XLEN-1:0] store_data;\nlogic [3:0] store_mask;\n\nstore_unit u_store (\n    .funct3     (ex_mem_reg.funct3),\n    .addr       (ex_mem_reg.alu_result[1:0]),\n    .data_in    (ex_mem_reg.rs2_data),\n    .data_out   (store_data),\n    .mask       (store_mask)\n);\n\nassign dmem_wdata = store_data;\nassign dmem_wmask = store_mask;\n\n// MEM/WB流水线寄存器\nalways_comb begin\n    mem_wb_reg_next.pc = ex_mem_reg.pc;\n    mem_wb_reg_next.instr = ex_mem_reg.instr;\n    mem_wb_reg_next.alu_result = ex_mem_reg.alu_result;\n    mem_wb_reg_next.mem_data = dmem_rdata;\n    mem_wb_reg_next.rd = ex_mem_reg.rd;\n    mem_wb_reg_next.valid = ex_mem_reg.valid;\n    mem_wb_reg_next.reg_write = ex_mem_reg.reg_write;\n    mem_wb_reg_next.reg_src = ex_mem_reg.reg_src;\nend\n\n//=============================================================================\n// 写回阶段 (WB - Write Back)\n//=============================================================================\n\n// 加载数据处理\nlogic [XLEN-1:0] load_data;\n\nload_unit u_load (\n    .funct3     (mem_wb_reg.funct3),\n    .addr       (mem_wb_reg.alu_result[1:0]),\n    .data_in    (mem_wb_reg.mem_data),\n    .data_out   (load_data)\n);\n\n// 写回数据选择\nalways_comb begin\n    case (mem_wb_reg.reg_src)\n        2'b00: wb_data = mem_wb_reg.alu_result;\n        2'b01: wb_data = load_data;\n        2'b10: wb_data = mem_wb_reg.pc + 4;\n        default: wb_data = mem_wb_reg.alu_result;\n    endcase\nend\n\n// 寄存器文件写入\nalways_ff @(posedge clk) begin\n    if (mem_wb_reg.reg_write && mem_wb_reg.rd != 5'b0) begin\n        reg_file[mem_wb_reg.rd] <= wb_data;\n    end\nend\n\n//=============================================================================\n// 流水线控制\n//=============================================================================\n\nassign pipeline_stall = hazard_detected || !imem_ready || \n                       (dmem_req && !dmem_ready);\nassign pipeline_flush = branch_mispredicted;\n\n// 流水线寄存器更新\nalways_ff @(posedge clk or negedge rst_n) begin\n    if (!rst_n) begin\n        if_id_reg <= '0;\n        id_ex_reg <= '0;\n        ex_mem_reg <= '0;\n        mem_wb_reg <= '0;\n    end else begin\n        if (!pipeline_stall) begin\n            if_id_reg <= if_id_reg_next;\n        end\n        id_ex_reg <= id_ex_reg_next;\n        ex_mem_reg <= ex_mem_reg_next;\n        mem_wb_reg <= mem_wb_reg_next;\n    end\nend\n\n//=============================================================================\n// 分支预测器\n//=============================================================================\n\nbranch_predictor #(\n    .BTB_ENTRIES    (BTB_ENTRIES),\n    .PHT_ENTRIES    (PHT_ENTRIES)\n) u_branch_predictor (\n    .clk            (clk),\n    .rst_n          (rst_n),\n    .pc             (pc_reg),\n    .predicted_taken(bp_taken),\n    .predicted_target(bp_target),\n    .update_pc      (id_ex_reg.pc),\n    .update_taken   (branch_taken),\n    .update_target  (branch_target),\n    .update_valid   (id_ex_reg.valid && (id_ex_reg.branch || id_ex_reg.jump))\n);\n\n//=============================================================================\n// 性能计数器\n//=============================================================================\n\nalways_ff @(posedge clk or negedge rst_n) begin\n    if (!rst_n) begin\n        cycle_counter <= 64'b0;\n        instr_counter <= 64'b0;\n        branch_counter <= 64'b0;\n        cache_miss_counter <= 64'b0;\n    end else begin\n        cycle_counter <= cycle_counter + 1;\n        \n        if (mem_wb_reg.valid) begin\n            instr_counter <= instr_counter + 1;\n        end\n        \n        if (id_ex_reg.valid && (id_ex_reg.branch || id_ex_reg.jump)) begin\n            branch_counter <= branch_counter + 1;\n        end\n        \n        if (icache_miss || dcache_miss) begin\n            cache_miss_counter <= cache_miss_counter + 1;\n        end\n    end\nend\n\nassign cycle_count = cycle_counter;\nassign instr_count = instr_counter;\nassign branch_count = branch_counter;\nassign cache_miss_count = cache_miss_counter;\n\n//=============================================================================\n// 调试接口\n//=============================================================================\n\nassign debug_ack = debug_req;\nassign debug_pc = pc_reg;\nassign debug_instr = if_id_reg.instr;\n\nendmodule\n\n//=============================================================================\n// 控制单元\n//=============================================================================\n\nmodule control_unit (\n    input  logic [6:0] opcode,\n    input  logic [2:0] funct3,\n    input  logic [6:0] funct7,\n    output logic       reg_write,\n    output logic       mem_read,\n    output logic       mem_write,\n    output logic       branch,\n    output logic       jump,\n    output logic [1:0] alu_op,\n    output logic       alu_src,\n    output logic [1:0] reg_src\n);\n\nalways_comb begin\n    // 默认值\n    reg_write = 1'b0;\n    mem_read = 1'b0;\n    mem_write = 1'b0;\n    branch = 1'b0;\n    jump = 1'b0;\n    alu_op = 2'b00;\n    alu_src = 1'b0;\n    reg_src = 2'b00;\n    \n    case (opcode)\n        7'b0110011: begin // R-type\n            reg_write = 1'b1;\n            alu_op = 2'b10;\n            reg_src = 2'b00;\n        end\n        7'b0010011: begin // I-type (immediate)\n            reg_write = 1'b1;\n            alu_src = 1'b1;\n            alu_op = 2'b10;\n            reg_src = 2'b00;\n        end\n        7'b0000011: begin // Load\n            reg_write = 1'b1;\n            mem_read = 1'b1;\n            alu_src = 1'b1;\n            alu_op = 2'b00;\n            reg_src = 2'b01;\n        end\n        7'b0100011: begin // Store\n            mem_write = 1'b1;\n            alu_src = 1'b1;\n            alu_op = 2'b00;\n        end\n        7'b1100011: begin // Branch\n            branch = 1'b1;\n            alu_op = 2'b01;\n        end\n        7'b1101111: begin // JAL\n            reg_write = 1'b1;\n            jump = 1'b1;\n            reg_src = 2'b10;\n        end\n        7'b1100111: begin // JALR\n            reg_write = 1'b1;\n            jump = 1'b1;\n            alu_src = 1'b1;\n            alu_op = 2'b00;\n            reg_src = 2'b10;\n        end\n        7'b0110111: begin // LUI\n            reg_write = 1'b1;\n            alu_src = 1'b1;\n            alu_op = 2'b11;\n            reg_src = 2'b00;\n        end\n        7'b0010111: begin // AUIPC\n            reg_write = 1'b1;\n            alu_src = 1'b1;\n            alu_op = 2'b00;\n            reg_src = 2'b00;\n        end\n    endcase\nend\n\nendmodule\n\n//=============================================================================\n// ALU控制单元\n//=============================================================================\n\nmodule alu_control (\n    input  logic [1:0] alu_op,\n    input  logic [2:0] funct3,\n    input  logic [6:0] funct7,\n    output logic [3:0] alu_ctrl\n);\n\nalways_comb begin\n    case (alu_op)\n        2'b00: alu_ctrl = 4'b0010; // ADD (load/store/AUIPC)\n        2'b01: alu_ctrl = 4'b0110; // SUB (branch)\n        2'b11: alu_ctrl = 4'b0001; // Pass B (LUI)\n        2'b10: begin // R-type and I-type\n            case (funct3)\n                3'b000: alu_ctrl = (funct7[5] && alu_op[1]) ? 4'b0110 : 4'b0010; // SUB : ADD\n                3'b001: alu_ctrl = 4'b0011; // SLL\n                3'b010: alu_ctrl = 4'b0111; // SLT\n                3'b011: alu_ctrl = 4'b1000; // SLTU\n                3'b100: alu_ctrl = 4'b0100; // XOR\n                3'b101: alu_ctrl = funct7[5] ? 4'b1001 : 4'b0101; // SRA : SRL\n                3'b110: alu_ctrl = 4'b0001; // OR\n                3'b111: alu_ctrl = 4'b0000; // AND\n            endcase\n        end\n    endcase\nend\n\nendmodule\n\n//=============================================================================\n// ALU\n//=============================================================================\n\nmodule alu #(\n    parameter WIDTH = 32\n) (\n    input  logic [WIDTH-1:0] a,\n    input  logic [WIDTH-1:0] b,\n    input  logic [3:0]       ctrl,\n    output logic [WIDTH-1:0] result,\n    output logic             zero,\n    output logic             overflow\n);\n\nlogic [WIDTH-1:0] sum;\nlogic [WIDTH-1:0] diff;\nlogic             cout;\n\nassign {cout, sum} = a + b;\nassign diff = a - b;\n\nalways_comb begin\n    case (ctrl)\n        4'b0000: result = a & b;                    // AND\n        4'b0001: result = a | b;                    // OR\n        4'b0010: result = sum;                      // ADD\n        4'b0011: result = a << b[4:0];              // SLL\n        4'b0100: result = a ^ b;                    // XOR\n        4'b0101: result = a >> b[4:0];              // SRL\n        4'b0110: result = diff;                     // SUB\n        4'b0111: result = ($signed(a) < $signed(b)) ? 1 : 0; // SLT\n        4'b1000: result = (a < b) ? 1 : 0;          // SLTU\n        4'b1001: result = $signed(a) >>> b[4:0];    // SRA\n        default: result = 32'b0;\n    endcase\nend\n\nassign zero = (result == 0);\nassign overflow = (ctrl == 4'b0010) ? (a[WIDTH-1] == b[WIDTH-1]) && (result[WIDTH-1] != a[WIDTH-1]) :\n                 (ctrl == 4'b0110) ? (a[WIDTH-1] != b[WIDTH-1]) && (result[WIDTH-1] != a[WIDTH-1]) : 1'b0;\n\nendmodule",
+      "description": "完整的32位RISC-V处理器核心设计，包含5级流水线、分支预测、数据前递、缓存接口等高级特性",
+      "difficulty": "expert",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "EDA工具套件",
+      "type": "software",
+      "url": "https://eda.example.com/suite",
+      "description": "包含Synopsys、Cadence、Mentor等全套EDA工具",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "工艺库文件",
+      "type": "data",
+      "url": "https://foundry.example.com/pdk",
+      "description": "28nm/14nm/7nm工艺设计套件和标准单元库",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么专业背景？",
+      "answer": "需要微电子学、集成电路设计或相关专业背景，具备扎实的数字电路、模拟电路、半导体器件物理基础。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目完成后的就业前景如何？",
+      "answer": "芯片设计是高端技术领域，就业前景广阔，可在华为海思、紫光展锐、中芯国际等知名企业从事IC设计工作。",
+      "category": "职业发展"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "IC设计工程师",
+      "avatar": "👨‍💻",
+      "rating": 5,
+      "comment": "项目内容非常专业，从RTL设计到版图实现都有详细讲解，特别是时序分析和低功耗设计部分很有价值。",
+      "date": "2024-02-01",
+      "helpful": 67
+    }
+  ],
+  "environment": {
+    "id": "env-ic-design",
+    "name": "IC设计云平台",
+    "type": "cloud",
+    "url": "https://ic-design.example.com/cloud",
+    "embedUrl": "https://simulator.example.com/ic",
+    "authRequired": true,
+    "features": ["Synopsys工具链", "Cadence工具链", "工艺库", "IP库", "仿真环境", "版图编辑器"]
+  }
+}

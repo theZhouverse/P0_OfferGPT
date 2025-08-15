@@ -1,0 +1,211 @@
+{
+  "id": "ai-education-digital-strategy",
+  "title": "基于教育数字化战略的智能教学系统设计与实现",
+  "type": "project",
+  "category": "人工智能教育",
+  "difficulty": "advanced",
+  "duration": "16-20周",
+  "provider": "教育学院",
+  "description": "结合国家教育数字化战略，设计开发智能化教学系统，实现个性化学习路径推荐、智能评估和教育资源优化配置",
+  "tags": ["教育数字化", "智能教学", "个性化学习", "教育大数据", "学习分析", "知识图谱"],
+  "features": ["学习路径规划", "智能评估", "资源推荐", "学情分析", "教师辅助"],
+  "icon": "🎓",
+  "participants": 2156,
+  "rating": 4.7,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 799,
+  "currentPrice": 599,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "教育学院",
+    "type": "智能教育系统设计师认证"
+  },
+  "prerequisites": ["教育学基础", "Python编程", "机器学习", "数据分析", "Web开发"],
+  "outcomes": [
+    "掌握教育数字化转型理论",
+    "理解AI在教育中的应用模式",
+    "具备智能教学系统开发能力",
+    "获得教育技术创新项目经验"
+  ],
+  "majorRelevance": {
+    "人工智能教育": 98,
+    "教育技术学": 95,
+    "计算机科学与技术": 90,
+    "教育学": 88,
+    "数据科学与大数据技术": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 300,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 90,
+    "analytical": 88
+  },
+  "detailedDescription": "本项目深度结合国家教育数字化战略行动，分析人工智能教育专业设置的内在逻辑和发展需求。通过构建智能教学系统，探索AI技术如何重塑教育生态，实现教育的个性化、精准化和智能化。项目涵盖学习者画像构建、知识图谱建模、学习路径优化、智能评估等核心技术，为培养适应数字化时代的教育人才提供实践平台，体现了人工智能教育专业的前瞻性和实用性。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "教育数字化战略分析",
+      "description": "深入研究国家教育数字化战略，分析AI教育专业设置逻辑",
+      "duration": "3周",
+      "tasks": [
+        "教育数字化政策解读",
+        "AI教育专业培养目标分析",
+        "数字化教学模式研究",
+        "教育技术发展趋势调研"
+      ],
+      "resources": [
+        "教育部数字化战略文件",
+        "AI教育白皮书",
+        "国际教育技术报告"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "学习者建模与画像",
+      "description": "构建基于多维数据的学习者模型和个性化画像",
+      "duration": "5周",
+      "tasks": [
+        "学习行为数据采集",
+        "认知能力评估模型",
+        "学习风格识别算法",
+        "个性化画像生成"
+      ],
+      "resources": [
+        "教育数据挖掘工具",
+        "学习分析平台",
+        "认知诊断模型"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "知识图谱与路径规划",
+      "description": "构建学科知识图谱，实现智能学习路径推荐",
+      "duration": "6周",
+      "tasks": [
+        "学科知识图谱构建",
+        "知识点关联分析",
+        "学习路径优化算法",
+        "自适应推荐系统"
+      ],
+      "resources": [
+        "知识图谱工具",
+        "图数据库",
+        "推荐算法库"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "智能教学系统集成",
+      "description": "开发完整的智能教学平台，集成各项AI功能",
+      "duration": "6周",
+      "tasks": [
+        "系统架构设计",
+        "前端界面开发",
+        "后端服务集成",
+        "教学效果评估"
+      ],
+      "resources": [
+        "Web开发框架",
+        "云服务平台",
+        "教育数据接口"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "学习者画像构建系统",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom datetime import datetime, timedelta\nimport json\n\nclass LearnerProfileBuilder:\n    def __init__(self):\n        self.scaler = StandardScaler()\n        self.kmeans = KMeans(n_clusters=5, random_state=42)\n        self.pca = PCA(n_components=2)\n        \n    def extract_learning_features(self, learning_data):\n        \"\"\"提取学习行为特征\"\"\"\n        features = {}\n        \n        # 学习时长特征\n        features['total_study_time'] = learning_data['study_duration'].sum()\n        features['avg_session_time'] = learning_data['study_duration'].mean()\n        features['study_frequency'] = len(learning_data)\n        \n        # 学习效果特征\n        features['avg_score'] = learning_data['score'].mean()\n        features['score_variance'] = learning_data['score'].var()\n        features['improvement_rate'] = self.calculate_improvement_rate(learning_data['score'])\n        \n        # 学习习惯特征\n        features['preferred_time'] = self.get_preferred_study_time(learning_data['timestamp'])\n        features['consistency'] = self.calculate_consistency(learning_data['timestamp'])\n        \n        # 知识点掌握特征\n        features['mastery_rate'] = (learning_data['score'] >= 80).mean()\n        features['weak_areas'] = self.identify_weak_areas(learning_data)\n        \n        # 学习风格特征\n        features['visual_preference'] = learning_data[learning_data['resource_type'] == 'video']['engagement'].mean()\n        features['text_preference'] = learning_data[learning_data['resource_type'] == 'text']['engagement'].mean()\n        features['interactive_preference'] = learning_data[learning_data['resource_type'] == 'interactive']['engagement'].mean()\n        \n        return features\n    \n    def calculate_improvement_rate(self, scores):\n        \"\"\"计算学习进步率\"\"\"\n        if len(scores) < 2:\n            return 0\n        \n        # 使用线性回归计算趋势\n        x = np.arange(len(scores))\n        coeffs = np.polyfit(x, scores, 1)\n        return coeffs[0]  # 返回斜率作为进步率\n    \n    def get_preferred_study_time(self, timestamps):\n        \"\"\"获取偏好的学习时间\"\"\"\n        hours = [pd.to_datetime(ts).hour for ts in timestamps]\n        hour_counts = pd.Series(hours).value_counts()\n        return hour_counts.index[0]  # 返回最频繁的学习时间\n    \n    def calculate_consistency(self, timestamps):\n        \"\"\"计算学习一致性\"\"\"\n        dates = [pd.to_datetime(ts).date() for ts in timestamps]\n        unique_dates = len(set(dates))\n        total_days = (max(dates) - min(dates)).days + 1\n        return unique_dates / total_days if total_days > 0 else 0\n    \n    def identify_weak_areas(self, learning_data):\n        \"\"\"识别薄弱知识点\"\"\"\n        subject_scores = learning_data.groupby('subject')['score'].mean()\n        weak_threshold = subject_scores.mean() - subject_scores.std()\n        weak_subjects = subject_scores[subject_scores < weak_threshold].index.tolist()\n        return len(weak_subjects)\n    \n    def build_cognitive_model(self, features_dict):\n        \"\"\"构建认知能力模型\"\"\"\n        cognitive_features = [\n            'avg_score', 'improvement_rate', 'mastery_rate',\n            'score_variance', 'consistency'\n        ]\n        \n        cognitive_scores = {}\n        \n        # 学习能力评估\n        cognitive_scores['learning_ability'] = (\n            features_dict['avg_score'] * 0.4 +\n            features_dict['improvement_rate'] * 30 * 0.3 +\n            features_dict['mastery_rate'] * 100 * 0.3\n        )\n        \n        # 自主学习能力\n        cognitive_scores['self_regulation'] = (\n            features_dict['consistency'] * 0.6 +\n            (1 / (1 + features_dict['score_variance'])) * 0.4\n        ) * 100\n        \n        # 学习稳定性\n        cognitive_scores['stability'] = (\n            (1 / (1 + features_dict['score_variance'])) * 0.7 +\n            features_dict['consistency'] * 0.3\n        ) * 100\n        \n        return cognitive_scores\n    \n    def determine_learning_style(self, features_dict):\n        \"\"\"确定学习风格\"\"\"\n        visual_score = features_dict.get('visual_preference', 0)\n        text_score = features_dict.get('text_preference', 0)\n        interactive_score = features_dict.get('interactive_preference', 0)\n        \n        style_scores = {\n            'visual': visual_score,\n            'textual': text_score,\n            'interactive': interactive_score\n        }\n        \n        primary_style = max(style_scores, key=style_scores.get)\n        \n        # 学习偏好强度\n        max_score = max(style_scores.values())\n        avg_score = np.mean(list(style_scores.values()))\n        preference_strength = (max_score - avg_score) / max_score if max_score > 0 else 0\n        \n        return {\n            'primary_style': primary_style,\n            'preference_strength': preference_strength,\n            'style_distribution': style_scores\n        }\n    \n    def generate_learner_profile(self, student_id, learning_data):\n        \"\"\"生成完整的学习者画像\"\"\"\n        # 提取特征\n        features = self.extract_learning_features(learning_data)\n        \n        # 构建认知模型\n        cognitive_model = self.build_cognitive_model(features)\n        \n        # 确定学习风格\n        learning_style = self.determine_learning_style(features)\n        \n        # 生成学习建议\n        recommendations = self.generate_recommendations(features, cognitive_model, learning_style)\n        \n        profile = {\n            'student_id': student_id,\n            'timestamp': datetime.now().isoformat(),\n            'basic_features': features,\n            'cognitive_abilities': cognitive_model,\n            'learning_style': learning_style,\n            'recommendations': recommendations,\n            'profile_version': '1.0'\n        }\n        \n        return profile\n    \n    def generate_recommendations(self, features, cognitive_model, learning_style):\n        \"\"\"生成个性化学习建议\"\"\"\n        recommendations = []\n        \n        # 基于认知能力的建议\n        if cognitive_model['learning_ability'] < 60:\n            recommendations.append({\n                'type': 'cognitive_support',\n                'message': '建议加强基础知识学习，采用循序渐进的学习方式',\n                'priority': 'high'\n            })\n        \n        # 基于学习风格的建议\n        primary_style = learning_style['primary_style']\n        if primary_style == 'visual':\n            recommendations.append({\n                'type': 'resource_preference',\n                'message': '推荐使用视频、图表等可视化学习资源',\n                'priority': 'medium'\n            })\n        elif primary_style == 'interactive':\n            recommendations.append({\n                'type': 'resource_preference',\n                'message': '推荐参与互动练习、实验和项目实践',\n                'priority': 'medium'\n            })\n        \n        # 基于学习习惯的建议\n        if features['consistency'] < 0.5:\n            recommendations.append({\n                'type': 'habit_improvement',\n                'message': '建议制定规律的学习计划，提高学习一致性',\n                'priority': 'high'\n            })\n        \n        return recommendations\n\n# 使用示例\nprofile_builder = LearnerProfileBuilder()\n\n# 模拟学习数据\nsample_data = pd.DataFrame({\n    'study_duration': [45, 60, 30, 90, 75],\n    'score': [75, 82, 68, 88, 85],\n    'timestamp': ['2024-01-01 09:00', '2024-01-02 10:00', '2024-01-03 14:00', '2024-01-04 09:30', '2024-01-05 11:00'],\n    'subject': ['数学', '英语', '数学', '物理', '英语'],\n    'resource_type': ['video', 'text', 'interactive', 'video', 'text'],\n    'engagement': [0.8, 0.6, 0.9, 0.85, 0.7]\n})\n\n# 生成学习者画像\nprofile = profile_builder.generate_learner_profile('student_001', sample_data)\nprint(json.dumps(profile, indent=2, ensure_ascii=False))",
+      "description": "基于多维学习数据构建个性化学习者画像，包含认知能力评估和学习风格识别",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "教育数字化战略文件库",
+      "type": "document",
+      "url": "https://edu.gov.cn/digital-strategy",
+      "description": "国家教育数字化相关政策文件和指导意见",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "教育大数据平台",
+      "type": "platform",
+      "url": "https://data.education.edu/platform",
+      "description": "教育行为数据分析和挖掘平台",
+      "isPremium": true
+    },
+    {
+      "id": "resource-3",
+      "title": "智能教育工具包",
+      "type": "code",
+      "url": "https://github.com/ai-education/toolkit",
+      "description": "包含学习分析、知识图谱等教育AI工具",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "如何理解教育数字化战略的核心要义？",
+      "answer": "教育数字化战略旨在通过技术赋能教育，实现教育的个性化、精准化和智能化，培养数字时代所需人才。",
+      "category": "理论基础"
+    },
+    {
+      "id": "faq-2",
+      "question": "AI教育专业的设置逻辑是什么？",
+      "answer": "基于教育数字化转型需求，培养既懂教育又懂技术的复合型人才，推动教育创新发展。",
+      "category": "专业设置"
+    },
+    {
+      "id": "faq-3",
+      "question": "如何保护学习者隐私数据？",
+      "answer": "严格遵循数据保护法规，采用数据脱敏、加密存储等技术手段保护学习者隐私。",
+      "category": "数据安全"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "教育技术研究生",
+      "avatar": "👨‍🎓",
+      "rating": 5,
+      "comment": "项目很好地结合了教育理论和AI技术，对理解教育数字化转型很有帮助！",
+      "date": "2024-01-22",
+      "helpful": 45
+    },
+    {
+      "id": "review-2",
+      "userName": "AI专业学生",
+      "avatar": "👩‍💻",
+      "rating": 4,
+      "comment": "学习者建模部分很有创新性，代码实现也很清晰。",
+      "date": "2024-01-20",
+      "helpful": 32
+    }
+  ],
+  "environment": {
+    "id": "env-ai-education",
+    "name": "智能教育开发环境",
+    "type": "cloud",
+    "url": "https://lab.aiedu.edu/workspace",
+    "embedUrl": "https://ide.aiedu.edu/smart-teaching",
+    "authRequired": true,
+    "features": ["教育数据分析", "机器学习平台", "可视化工具", "协作开发"]
+  }
+}

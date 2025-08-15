@@ -1,0 +1,164 @@
+{
+  "id": "ui-designer",
+  "title": "UI设计师全栈实战项目",
+  "type": "project",
+  "category": "用户体验与设计",
+  "difficulty": "intermediate",
+  "duration": "10-12周",
+  "provider": "设计学院",
+  "description": "全面掌握UI设计核心技能，包含界面设计、交互设计、视觉设计、设计系统、用户体验等现代UI设计全流程能力",
+  "tags": ["界面设计", "视觉设计", "设计系统", "用户体验", "原型设计", "设计规范"],
+  "features": ["设计工具", "设计系统", "交互原型", "视觉规范", "用户测试"],
+  "icon": "🎨",
+  "participants": 892,
+  "rating": 4.7,
+  "hotness": 85,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "design",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "设计学院",
+    "type": "UI设计师专业认证"
+  },
+  "prerequisites": ["美术基础", "设计软件基础", "审美能力", "用户体验意识"],
+  "outcomes": [
+    "掌握现代UI设计方法",
+    "具备完整设计流程能力",
+    "熟练运用设计工具",
+    "能够构建设计系统",
+    "具备用户体验思维"
+  ],
+  "majorRelevance": {
+    "视觉传达设计": 100,
+    "数字媒体艺术": 95,
+    "工业设计": 80,
+    "计算机科学": 70
+  },
+  "projectStatus": "active",
+  "estimatedHours": 144,
+  "skillLevel": {
+    "technical": 75,
+    "creative": 95,
+    "analytical": 80
+  },
+  "detailedDescription": "这是一个全面的UI设计实战项目，以设计一套完整的移动应用界面为核心，涵盖用户研究、信息架构、交互设计、视觉设计、原型制作、设计系统构建等UI设计师的核心工作。项目包含真实的设计场景，你将学习如何进行用户调研、制定设计策略、创建设计规范、构建组件库、进行可用性测试等关键技能。通过这个项目，你将具备现代UI设计师的全面能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "用户研究与需求分析",
+      "description": "深入了解目标用户，分析设计需求和约束条件",
+      "duration": "1-2周",
+      "tasks": [
+        "进行用户访谈",
+        "分析竞品设计",
+        "制定设计目标",
+        "确定设计约束"
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "信息架构与交互设计",
+      "description": "设计产品信息架构和交互流程",
+      "duration": "2-3周",
+      "tasks": [
+        "绘制用户旅程图",
+        "设计信息架构",
+        "制作交互原型",
+        "进行可用性测试"
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "视觉设计与品牌表达",
+      "description": "创建视觉风格和品牌表达",
+      "duration": "3-4周",
+      "tasks": [
+        "制定视觉风格",
+        "设计色彩方案",
+        "选择字体系统",
+        "创建图标库"
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "界面设计与组件库",
+      "description": "设计完整界面和构建组件库",
+      "duration": "3-4周",
+      "tasks": [
+        "设计关键界面",
+        "构建组件库",
+        "制定设计规范",
+        "创建设计系统"
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "设计交付与迭代",
+      "description": "完成设计交付和持续优化",
+      "duration": "1-2周",
+      "tasks": [
+        "制作设计标注",
+        "输出设计资源",
+        "协助开发实现",
+        "收集反馈优化"
+      ]
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "设计系统管理工具",
+      "language": "javascript",
+      "code": "// 设计系统管理工具\nclass DesignSystem {\n  constructor() {\n    this.colors = {};\n    this.typography = {};\n    this.components = {};\n    this.spacing = {};\n  }\n\n  // 添加颜色\n  addColor(name, value, usage) {\n    this.colors[name] = {\n      value: value,\n      usage: usage,\n      createdAt: new Date()\n    };\n    console.log(`颜色已添加: ${name} - ${value}`);\n  }\n\n  // 添加字体样式\n  addTypography(name, styles) {\n    this.typography[name] = {\n      ...styles,\n      createdAt: new Date()\n    };\n    console.log(`字体样式已添加: ${name}`);\n  }\n\n  // 添加组件\n  addComponent(name, props, variants) {\n    this.components[name] = {\n      props: props,\n      variants: variants,\n      createdAt: new Date()\n    };\n    console.log(`组件已添加: ${name}`);\n  }\n\n  // 生成CSS变量\n  generateCSSVariables() {\n    let css = ':root {\\n';\n    \n    // 颜色变量\n    Object.entries(this.colors).forEach(([name, color]) => {\n      css += `  --color-${name}: ${color.value};\\n`;\n    });\n    \n    // 间距变量\n    Object.entries(this.spacing).forEach(([name, value]) => {\n      css += `  --spacing-${name}: ${value};\\n`;\n    });\n    \n    css += '}';\n    return css;\n  }\n\n  // 导出设计令牌\n  exportTokens() {\n    return {\n      colors: this.colors,\n      typography: this.typography,\n      spacing: this.spacing,\n      components: this.components\n    };\n  }\n}\n\n// 使用示例\nconst designSystem = new DesignSystem();\n\n// 添加颜色\ndesignSystem.addColor('primary', '#007AFF', '主要操作按钮');\ndesignSystem.addColor('secondary', '#5856D6', '次要操作按钮');\ndesignSystem.addColor('success', '#34C759', '成功状态');\ndesignSystem.addColor('danger', '#FF3B30', '错误状态');\n\n// 添加字体样式\ndesignSystem.addTypography('heading-1', {\n  fontSize: '32px',\n  fontWeight: 'bold',\n  lineHeight: '40px'\n});\n\ndesignSystem.addTypography('body', {\n  fontSize: '16px',\n  fontWeight: 'normal',\n  lineHeight: '24px'\n});\n\n// 添加组件\ndesignSystem.addComponent('Button', {\n  size: ['small', 'medium', 'large'],\n  variant: ['primary', 'secondary', 'outline']\n}, {\n  primary: { backgroundColor: 'var(--color-primary)' },\n  secondary: { backgroundColor: 'var(--color-secondary)' }\n});\n\n// 生成CSS\nconst cssVariables = designSystem.generateCSSVariables();\nconsole.log('生成的CSS变量:');\nconsole.log(cssVariables);\n\n// 导出设计令牌\nconst tokens = designSystem.exportTokens();\nconsole.log('设计系统令牌:', tokens);\n\nconsole.log('设计系统管理工具初始化完成');",
+      "description": "设计系统管理工具，包含颜色、字体、组件管理和设计令牌导出功能",
+      "difficulty": "intermediate",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "type": "tool",
+      "title": "Figma",
+      "url": "#",
+      "description": "现代化的界面设计工具"
+    },
+    {
+      "type": "tool",
+      "title": "Sketch",
+      "url": "#",
+      "description": "专业的UI设计软件"
+    },
+    {
+      "type": "resource",
+      "title": "Material Design",
+      "url": "#",
+      "description": "Google的设计系统指南"
+    },
+    {
+      "type": "resource",
+      "title": "Human Interface Guidelines",
+      "url": "#",
+      "description": "Apple的设计规范"
+    }
+  ],
+  "mentorship": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "张设计",
+        "title": "资深UI设计总监",
+        "company": "知名设计公司",
+        "experience": "8年UI设计经验"
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": true,
+    "studyGroups": true,
+    "peerReview": true
+  }
+}

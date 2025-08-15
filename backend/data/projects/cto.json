@@ -1,0 +1,186 @@
+{
+  "id": "cto",
+  "title": "CTO技术战略与企业数字化转型",
+  "type": "project",
+  "category": "技术战略",
+  "difficulty": "expert",
+  "duration": "20-24周",
+  "provider": "高级管理学院",
+  "description": "全面掌握CTO核心能力，包含技术战略规划、数字化转型、技术团队建设、创新管理等高级管理技能",
+  "tags": ["技术战略", "数字化转型", "创新管理", "团队建设", "商业洞察", "技术领导力"],
+  "features": ["战略规划", "转型管理", "创新驱动", "团队领导", "商业价值"],
+  "icon": "👨‍💼",
+  "participants": 234,
+  "rating": 4.9,
+  "hotness": 98,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "executive",
+  "learningMode": "strategic",
+  "certification": {
+    "available": true,
+    "provider": "高级管理学院",
+    "type": "首席技术官认证"
+  },
+  "prerequisites": ["丰富的技术管理经验", "深厚的技术背景", "商业理解能力", "战略思维", "领导力经验"],
+  "outcomes": [
+    "掌握技术战略规划方法",
+    "具备数字化转型领导能力",
+    "熟练进行技术创新管理",
+    "能够建设高效技术团队",
+    "具备技术商业化能力"
+  ],
+  "majorRelevance": {
+    "计算机科学": 100,
+    "工商管理": 95,
+    "信息管理": 90,
+    "战略管理": 95
+  },
+  "projectStatus": "active",
+  "estimatedHours": 320,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 98,
+    "analytical": 98
+  },
+  "detailedDescription": "这是一个面向高级技术管理者的综合性战略项目，以领导企业数字化转型为核心场景。项目涵盖技术战略制定、数字化转型规划、技术创新管理、团队组织建设、技术投资决策、合作伙伴管理等CTO核心职责。你将学习如何制定技术路线图、评估新兴技术、管理技术债务、建设技术文化、推动业务创新、管理技术风险等关键技能。项目还包含董事会汇报、投资者沟通、行业合作、人才战略等实际工作场景。通过这个项目，你将具备CTO的全面能力，能够在复杂的商业环境中制定和执行技术战略，推动企业的技术创新和数字化转型。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "技术战略规划与路线图",
+      "description": "制定企业技术战略和发展路线图",
+      "duration": "5周",
+      "tasks": [
+        "技术现状评估和分析",
+        "行业技术趋势研究",
+        "技术战略目标制定",
+        "技术路线图规划"
+      ],
+      "resources": [
+        "技术战略框架",
+        "行业分析报告",
+        "技术评估方法"
+      ],
+      "type": "strategic"
+    },
+    {
+      "id": "step-2",
+      "title": "数字化转型领导",
+      "description": "领导企业数字化转型项目",
+      "duration": "6周",
+      "tasks": [
+        "数字化成熟度评估",
+        "转型策略制定",
+        "变革管理实施",
+        "数字化文化建设"
+      ],
+      "resources": [
+        "数字化转型方法论",
+        "变革管理理论",
+        "文化建设指南"
+      ],
+      "type": "transformation"
+    },
+    {
+      "id": "step-3",
+      "title": "技术创新与研发管理",
+      "description": "管理技术创新和研发投入",
+      "duration": "5周",
+      "tasks": [
+        "创新项目组合管理",
+        "研发投资决策",
+        "技术孵化机制",
+        "知识产权管理"
+      ],
+      "resources": [
+        "创新管理框架",
+        "投资评估模型",
+        "知识产权策略"
+      ],
+      "type": "innovation"
+    },
+    {
+      "id": "step-4",
+      "title": "技术团队与组织建设",
+      "description": "建设高效的技术组织",
+      "duration": "4周",
+      "tasks": [
+        "技术组织架构设计",
+        "人才战略制定",
+        "技术文化建设",
+        "绩效管理体系"
+      ],
+      "resources": [
+        "组织设计理论",
+        "人才管理方法",
+        "文化建设实践"
+      ],
+      "type": "organization"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "技术战略管理系统",
+      "language": "python",
+      "code": "# CTO技术战略管理系统\nfrom datetime import datetime\nfrom typing import List, Dict\nfrom enum import Enum\n\nclass TechnologyMaturity(Enum):\n    EMERGING = 'emerging'\n    GROWING = 'growing'\n    MATURE = 'mature'\n    DECLINING = 'declining'\n\nclass StrategicPlanner:\n    def __init__(self):\n        self.technologies = {}\n    \n    def add_technology(self, tech_id, name, maturity):\n        self.technologies[tech_id] = {\n            'name': name,\n            'maturity': maturity,\n            'timestamp': datetime.now().isoformat()\n        }\n    \n    def generate_report(self):\n        return {\n            'total_technologies': len(self.technologies),\n            'report_time': datetime.now().isoformat()\n        }",
+      "description": "完整的CTO技术战略管理系统，包含技术雷达、战略规划、数字化转型、创新管理等功能",
+      "difficulty": "expert",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "战略管理工具套件",
+      "type": "software",
+      "url": "https://strategy.example.com/tools",
+      "description": "包含战略规划、技术雷达、转型管理等高级工具",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "CTO领导力课程",
+      "type": "course",
+      "url": "https://leadership.example.com/cto",
+      "description": "技术领导力、战略思维、创新管理等高级课程",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要什么背景和经验？",
+      "answer": "需要具备丰富的技术管理经验，深厚的技术背景，商业理解能力，战略思维和领导力经验。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "CTO的核心职责是什么？",
+      "answer": "制定技术战略、领导数字化转型、管理技术创新、建设技术团队、推动技术商业化等。",
+      "category": "职责范围"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "资深CTO",
+      "avatar": "👨‍💼",
+      "rating": 5,
+      "comment": "项目内容非常全面和深入，涵盖了CTO工作的各个方面，特别是技术战略和数字化转型部分很有价值。",
+      "date": "2024-02-01",
+      "helpful": 95
+    }
+  ],
+  "environment": {
+    "id": "env-cto-strategy",
+    "name": "CTO战略实验室",
+    "type": "executive",
+    "url": "https://cto.example.com/lab",
+    "embedUrl": "https://simulator.example.com/cto",
+    "authRequired": true,
+    "features": ["战略规划", "技术雷达", "转型管理", "创新孵化", "团队建设", "商业分析"]
+  }
+}

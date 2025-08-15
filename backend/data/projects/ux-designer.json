@@ -1,0 +1,164 @@
+{
+  "id": "ux-designer",
+  "title": "UX设计师全栈实战项目",
+  "type": "project",
+  "category": "用户体验与设计",
+  "difficulty": "intermediate",
+  "duration": "12-14周",
+  "provider": "设计学院",
+  "description": "全面掌握用户体验设计核心技能，包含用户研究、交互设计、信息架构、可用性测试、服务设计等UX设计全流程能力",
+  "tags": ["用户研究", "交互设计", "信息架构", "可用性测试", "服务设计", "用户旅程"],
+  "features": ["用户调研", "原型设计", "可用性测试", "数据分析", "设计思维"],
+  "icon": "🧠",
+  "participants": 756,
+  "rating": 4.8,
+  "hotness": 87,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "research",
+  "learningMode": "project-based",
+  "certification": {
+    "available": true,
+    "provider": "设计学院",
+    "type": "UX设计师专业认证"
+  },
+  "prerequisites": ["心理学基础", "逻辑思维能力", "沟通能力", "数据分析基础"],
+  "outcomes": [
+    "掌握用户体验设计方法",
+    "具备用户研究能力",
+    "熟练运用设计思维",
+    "能够进行可用性测试",
+    "具备服务设计思维"
+  ],
+  "majorRelevance": {
+    "心理学": 100,
+    "设计学": 95,
+    "人机交互": 90,
+    "认知科学": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 168,
+  "skillLevel": {
+    "technical": 70,
+    "creative": 90,
+    "analytical": 95
+  },
+  "detailedDescription": "这是一个全面的UX设计实战项目，以改善一个复杂产品的用户体验为核心，涵盖用户研究、需求分析、信息架构、交互设计、原型制作、可用性测试、数据分析等UX设计师的核心工作。项目包含真实的用户体验挑战，你将学习如何进行深度用户研究、运用设计思维解决问题、创建用户旅程地图、设计服务蓝图、进行A/B测试等关键技能。通过这个项目，你将具备专业UX设计师的全面能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "用户研究与问题发现",
+      "description": "深入了解用户需求，发现体验问题和改进机会",
+      "duration": "2-3周",
+      "tasks": [
+        "制定研究计划",
+        "进行用户访谈",
+        "观察用户行为",
+        "分析现有数据"
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "用户画像与需求分析",
+      "description": "构建用户画像，分析用户需求和行为模式",
+      "duration": "2-3周",
+      "tasks": [
+        "创建用户画像",
+        "绘制用户旅程图",
+        "识别痛点机会",
+        "定义设计目标"
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "信息架构与交互设计",
+      "description": "设计信息架构和交互流程",
+      "duration": "3-4周",
+      "tasks": [
+        "设计信息架构",
+        "创建任务流程",
+        "制作交互原型",
+        "设计微交互"
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "可用性测试与迭代",
+      "description": "进行可用性测试，基于反馈迭代设计",
+      "duration": "3-4周",
+      "tasks": [
+        "设计测试方案",
+        "执行可用性测试",
+        "分析测试结果",
+        "迭代优化设计"
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "数据分析与持续优化",
+      "description": "分析用户数据，持续优化用户体验",
+      "duration": "2-3周",
+      "tasks": [
+        "建立指标体系",
+        "分析用户行为",
+        "A/B测试设计",
+        "制定优化策略"
+      ]
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "用户行为分析工具",
+      "language": "python",
+      "code": "# 用户行为分析工具\nimport pandas as pd\nimport numpy as np\nfrom datetime import datetime, timedelta\nimport matplotlib.pyplot as plt\nfrom typing import Dict, List\n\nclass UserBehaviorAnalyzer:\n    def __init__(self):\n        self.user_sessions = []\n        self.events = []\n        self.funnels = {}\n    \n    def track_event(self, user_id: str, event_name: str, properties: Dict = None):\n        \"\"\"记录用户事件\"\"\"\n        event = {\n            'user_id': user_id,\n            'event_name': event_name,\n            'timestamp': datetime.now(),\n            'properties': properties or {}\n        }\n        self.events.append(event)\n        print(f'事件已记录: {user_id} - {event_name}')\n    \n    def create_user_journey(self, user_id: str) -> List[str]:\n        \"\"\"创建用户旅程\"\"\"\n        user_events = [e for e in self.events if e['user_id'] == user_id]\n        user_events.sort(key=lambda x: x['timestamp'])\n        journey = [e['event_name'] for e in user_events]\n        return journey\n    \n    def analyze_funnel(self, funnel_steps: List[str]) -> Dict:\n        \"\"\"分析转化漏斗\"\"\"\n        funnel_data = {}\n        users_in_step = set()\n        \n        for i, step in enumerate(funnel_steps):\n            if i == 0:\n                # 第一步：所有触发该事件的用户\n                users_in_step = set([e['user_id'] for e in self.events if e['event_name'] == step])\n            else:\n                # 后续步骤：在前一步基础上继续的用户\n                next_users = set([e['user_id'] for e in self.events \n                                if e['event_name'] == step and e['user_id'] in users_in_step])\n                users_in_step = next_users\n            \n            funnel_data[step] = len(users_in_step)\n        \n        return funnel_data\n    \n    def calculate_retention(self, days: int = 7) -> Dict:\n        \"\"\"计算用户留存率\"\"\"\n        # 获取所有用户的首次访问时间\n        first_visits = {}\n        for event in self.events:\n            user_id = event['user_id']\n            if user_id not in first_visits:\n                first_visits[user_id] = event['timestamp']\n        \n        retention_data = {}\n        for day in range(1, days + 1):\n            retained_users = 0\n            total_users = len(first_visits)\n            \n            for user_id, first_visit in first_visits.items():\n                target_date = first_visit + timedelta(days=day)\n                # 检查用户在目标日期是否有活动\n                has_activity = any(\n                    e['user_id'] == user_id and \n                    e['timestamp'].date() == target_date.date()\n                    for e in self.events\n                )\n                if has_activity:\n                    retained_users += 1\n            \n            retention_rate = (retained_users / total_users * 100) if total_users > 0 else 0\n            retention_data[f'day_{day}'] = round(retention_rate, 2)\n        \n        return retention_data\n    \n    def get_user_segments(self) -> Dict:\n        \"\"\"用户分群分析\"\"\"\n        user_activity = {}\n        \n        for event in self.events:\n            user_id = event['user_id']\n            if user_id not in user_activity:\n                user_activity[user_id] = {'events': 0, 'last_seen': event['timestamp']}\n            user_activity[user_id]['events'] += 1\n            if event['timestamp'] > user_activity[user_id]['last_seen']:\n                user_activity[user_id]['last_seen'] = event['timestamp']\n        \n        segments = {'高活跃': 0, '中活跃': 0, '低活跃': 0, '流失': 0}\n        now = datetime.now()\n        \n        for user_id, activity in user_activity.items():\n            days_since_last = (now - activity['last_seen']).days\n            event_count = activity['events']\n            \n            if days_since_last > 30:\n                segments['流失'] += 1\n            elif event_count > 50:\n                segments['高活跃'] += 1\n            elif event_count > 10:\n                segments['中活跃'] += 1\n            else:\n                segments['低活跃'] += 1\n        \n        return segments\n\nif __name__ == '__main__':\n    analyzer = UserBehaviorAnalyzer()\n    \n    # 模拟用户行为数据\n    users = ['user_001', 'user_002', 'user_003', 'user_004', 'user_005']\n    events = ['app_open', 'view_product', 'add_to_cart', 'checkout', 'purchase']\n    \n    # 记录事件\n    for user in users:\n        for i, event in enumerate(events):\n            if np.random.random() > i * 0.2:  # 模拟漏斗转化\n                analyzer.track_event(user, event)\n    \n    # 分析转化漏斗\n    funnel_result = analyzer.analyze_funnel(events)\n    print('转化漏斗分析:')\n    for step, count in funnel_result.items():\n        print(f'{step}: {count} 用户')\n    \n    # 用户分群\n    segments = analyzer.get_user_segments()\n    print('\\n用户分群:')\n    for segment, count in segments.items():\n        print(f'{segment}: {count} 用户')\n    \n    print('\\n用户行为分析完成')",
+      "description": "用户行为分析工具，包含事件追踪、漏斗分析、留存分析、用户分群等功能",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "type": "tool",
+      "title": "Miro",
+      "url": "#",
+      "description": "在线协作白板工具"
+    },
+    {
+      "type": "tool",
+      "title": "UserTesting",
+      "url": "#",
+      "description": "远程可用性测试平台"
+    },
+    {
+      "type": "methodology",
+      "title": "Design Thinking",
+      "url": "#",
+      "description": "设计思维方法论"
+    },
+    {
+      "type": "book",
+      "title": "Don't Make Me Think",
+      "url": "#",
+      "description": "经典的可用性设计书籍"
+    }
+  ],
+  "mentorship": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "王体验",
+        "title": "资深UX设计总监",
+        "company": "知名科技公司",
+        "experience": "10年用户体验设计经验"
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": true,
+    "studyGroups": true,
+    "peerReview": true
+  }
+}

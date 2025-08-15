@@ -1,0 +1,138 @@
+{
+  "id": "management-digital-transformation-research",
+  "title": "数字化转型背景下大数据管理与应用专业人才能力要求研究",
+  "type": "thesis",
+  "category": "管理学",
+  "difficulty": "advanced",
+  "duration": "16-20周",
+  "provider": "管理学院",
+  "description": "基于数字化转型的时代背景，深入研究大数据管理与应用专业人才的核心能力要求，探讨管理类人才培养模式的创新路径",
+  "tags": ["数字化转型", "大数据管理", "人才培养", "能力模型", "管理创新", "组织变革"],
+  "features": ["能力模型构建", "实证调研", "案例分析", "培养方案设计", "政策建议"],
+  "icon": "📊",
+  "participants": 756,
+  "rating": 4.4,
+  "hotness": 68,
+  "isNew": true,
+  "isHot": false,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 0,
+  "currentPrice": 0,
+  "environmentType": "academic",
+  "learningMode": "research",
+  "certification": {
+    "available": true,
+    "provider": "管理学院",
+    "type": "管理研究论文认证"
+  },
+  "prerequisites": ["管理学原理", "人力资源管理", "组织行为学", "统计学基础"],
+  "outcomes": [
+    "掌握数字化转型理论",
+    "理解大数据管理人才需求",
+    "具备人才能力模型构建能力",
+    "获得管理研究方法训练"
+  ],
+  "majorRelevance": {
+    "管理学": 98,
+    "大数据管理与应用": 95,
+    "人力资源管理": 88,
+    "信息管理与信息系统": 85,
+    "工商管理": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 210,
+  "skillLevel": {
+    "technical": 35,
+    "creative": 75,
+    "analytical": 90
+  },
+  "detailedDescription": "本研究聚焦数字化转型这一时代主题，深入探讨大数据管理与应用专业人才的核心能力要求。通过理论分析、实证调研和案例研究，构建适应数字化时代的管理人才能力模型，分析传统管理教育面临的挑战，提出人才培养模式的创新方案。研究将重点关注数据思维、数字化领导力、跨界整合能力等新兴能力要素，为高等管理教育改革和企业人才发展提供理论指导和实践参考。",
+  "researchSteps": [
+    {
+      "step": 1,
+      "title": "理论基础梳理",
+      "description": "梳理数字化转型和人才能力相关理论，构建研究的理论基础",
+      "duration": "3周",
+      "deliverables": ["理论综述", "概念框架"]
+    },
+    {
+      "step": 2,
+      "title": "能力要求识别",
+      "description": "通过文献分析和专家访谈，识别大数据管理人才的核心能力要求",
+      "duration": "4周",
+      "deliverables": ["能力清单", "专家访谈报告"]
+    },
+    {
+      "step": 3,
+      "title": "企业调研",
+      "description": "对典型企业进行实地调研，了解实际人才需求和能力要求",
+      "duration": "4周",
+      "deliverables": ["企业调研报告", "需求分析"]
+    },
+    {
+      "step": 4,
+      "title": "能力模型构建",
+      "description": "基于理论分析和实证研究，构建大数据管理人才能力模型",
+      "duration": "3周",
+      "deliverables": ["能力模型", "模型验证报告"]
+    },
+    {
+      "step": 5,
+      "title": "培养方案设计",
+      "description": "基于能力模型设计人才培养方案和课程体系",
+      "duration": "3周",
+      "deliverables": ["培养方案", "课程设计"]
+    },
+    {
+      "step": 6,
+      "title": "论文撰写",
+      "description": "撰写完整的学术论文，总结研究成果",
+      "duration": "3周",
+      "deliverables": ["学术论文", "研究报告"]
+    }
+  ],
+  "researchMethods": [
+    "文献研究法",
+    "专家访谈法",
+    "问卷调查法",
+    "案例研究法",
+    "德尔菲法",
+    "层次分析法"
+  ],
+  "expectedOutcomes": [
+    "发表管理类核心期刊论文1-2篇",
+    "构建大数据管理人才能力模型",
+    "形成人才培养指导方案",
+    "为企业人才发展提供参考"
+  ],
+  "academicValue": {
+    "theoretical": "丰富数字化管理理论体系",
+    "practical": "指导管理人才培养实践",
+    "policy": "为教育和人才政策提供依据"
+  },
+  "keyQuestions": [
+    "数字化转型对管理人才提出了哪些新要求？",
+    "大数据管理专业人才的核心能力是什么？",
+    "如何构建适应数字化时代的管理人才培养体系？",
+    "传统管理教育如何适应数字化转型需求？"
+  ],
+  "researchInnovation": [
+    "首次系统构建大数据管理人才能力模型",
+    "深入分析数字化转型对管理教育的影响",
+    "提出创新的管理人才培养路径",
+    "结合理论与实践的综合研究方法"
+  ],
+  "practicalSignificance": [
+    "为高校专业建设提供指导",
+    "为企业人才招聘和培养提供参考",
+    "为政府人才政策制定提供依据",
+    "推动管理教育改革创新"
+  ],
+  "references": [
+    "管理世界期刊文献",
+    "管理科学学报论文",
+    "国际管理研究报告",
+    "企业管理实践案例"
+  ]
+}

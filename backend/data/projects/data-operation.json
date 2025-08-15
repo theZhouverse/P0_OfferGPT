@@ -1,0 +1,186 @@
+{
+  "id": "data-operation",
+  "title": "数据运营与分析实战",
+  "type": "project",
+  "category": "运营与市场",
+  "difficulty": "advanced",
+  "duration": "6-8周",
+  "provider": "运营学院",
+  "description": "掌握数据运营核心技能，学会数据收集、分析、可视化和业务洞察的完整流程",
+  "tags": ["数据分析", "用户行为", "业务指标", "数据可视化", "A/B测试", "增长分析"],
+  "features": ["数据收集", "分析建模", "可视化展示", "业务洞察", "策略优化"],
+  "icon": "📊",
+  "participants": 1456,
+  "rating": 4.8,
+  "hotness": 95,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "运营学院",
+    "type": "数据运营专家认证"
+  },
+  "prerequisites": ["统计学基础", "Excel/SQL基础", "Python基础", "业务理解能力"],
+  "outcomes": [
+    "掌握数据运营完整方法论",
+    "具备数据收集和清洗能力",
+    "学会数据分析和建模技能",
+    "获得业务洞察和决策支持能力",
+    "建立数据驱动运营思维"
+  ],
+  "majorRelevance": {
+    "数据科学": 98,
+    "统计学": 95,
+    "市场营销": 88,
+    "工商管理": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 108,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 70,
+    "analytical": 95
+  },
+  "detailedDescription": "这是一个数据运营与分析实战项目，涵盖了数据运营的完整体系。项目包含数据收集、清洗、分析、可视化、A/B测试、用户行为分析等核心内容。你将学习如何构建数据指标体系，掌握数据分析工具和方法。项目还包含真实业务案例分析、工具使用、团队协作等实用技能。通过这个项目，你将获得扎实的数据运营基础，具备独立进行数据分析和业务洞察的能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "数据体系构建",
+      "description": "建立数据收集和指标体系",
+      "duration": "2周",
+      "tasks": [
+        "业务指标梳理",
+        "数据收集方案",
+        "数据质量管控",
+        "指标体系设计"
+      ],
+      "resources": [
+        "指标设计框架",
+        "数据收集工具",
+        "质量监控系统"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "数据分析技能",
+      "description": "掌握数据分析方法和工具",
+      "duration": "2.5周",
+      "tasks": [
+        "描述性统计分析",
+        "用户行为分析",
+        "漏斗转化分析",
+        "留存分析方法"
+      ],
+      "resources": [
+        "分析工具包",
+        "统计分析库",
+        "可视化工具"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "实验设计与A/B测试",
+      "description": "学习实验设计和效果评估",
+      "duration": "2周",
+      "tasks": [
+        "A/B测试设计",
+        "实验效果评估",
+        "统计显著性检验",
+        "实验结果解读"
+      ],
+      "resources": [
+        "实验设计工具",
+        "统计检验库",
+        "效果评估框架"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "业务洞察与决策支持",
+      "description": "完成业务分析和策略建议",
+      "duration": "1.5周",
+      "tasks": [
+        "业务问题诊断",
+        "数据洞察挖掘",
+        "策略建议制定",
+        "效果跟踪评估"
+      ],
+      "resources": [
+        "业务分析框架",
+        "洞察挖掘工具",
+        "报告模板"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "用户行为分析系统",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom datetime import datetime, timedelta\nimport plotly.graph_objects as go\nfrom plotly.subplots import make_subplots\nfrom scipy import stats\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\nimport warnings\nwarnings.filterwarnings('ignore')\n\nclass UserBehaviorAnalyzer:\n    def __init__(self):\n        self.user_data = None\n        self.event_data = None\n        self.cohort_data = None\n        \n    def load_user_data(self, source=None):\n        \"\"\"\n        加载用户行为数据\n        如果没有提供数据源，则生成模拟数据\n        \"\"\"\n        if source:\n            # 实际项目中这里会从数据库加载\n            pass\n        else:\n            # 生成模拟用户数据\n            np.random.seed(42)\n            \n            # 用户基础信息\n            user_count = 5000\n            user_data = []\n            \n            for i in range(user_count):\n                register_date = datetime.now() - timedelta(days=np.random.randint(1, 365))\n                user_type = np.random.choice(['新用户', '活跃用户', '沉睡用户'], p=[0.3, 0.5, 0.2])\n                \n                if user_type == '新用户':\n                    session_count = np.random.poisson(3)\n                    total_duration = np.random.exponential(300)  # 5分钟平均\n                    purchase_count = np.random.poisson(0.5)\n                elif user_type == '活跃用户':\n                    session_count = np.random.poisson(15)\n                    total_duration = np.random.exponential(1800)  # 30分钟平均\n                    purchase_count = np.random.poisson(3)\n                else:  # 沉睡用户\n                    session_count = np.random.poisson(1)\n                    total_duration = np.random.exponential(120)  # 2分钟平均\n                    purchase_count = np.random.poisson(0.1)\n                \n                user_data.append({\n                    'user_id': f'user_{i+1:05d}',\n                    'register_date': register_date,\n                    'user_type': user_type,\n                    'age': np.random.randint(18, 65),\n                    'gender': np.random.choice(['M', 'F']),\n                    'city_tier': np.random.choice(['一线', '二线', '三线', '其他'], p=[0.2, 0.3, 0.3, 0.2]),\n                    'session_count': session_count,\n                    'total_duration': total_duration,\n                    'page_views': session_count * np.random.randint(3, 15),\n                    'purchase_count': purchase_count,\n                    'total_amount': purchase_count * np.random.exponential(200),\n                    'last_active': register_date + timedelta(days=np.random.randint(0, 30))\n                })\n            \n            self.user_data = pd.DataFrame(user_data)\n            \n            # 生成用户事件数据\n            event_types = ['页面浏览', '商品查看', '加入购物车', '下单', '支付', '分享']\n            event_data = []\n            \n            for _, user in self.user_data.iterrows():\n                # 为每个用户生成事件\n                event_count = int(user['session_count'] * np.random.uniform(5, 20))\n                \n                for j in range(event_count):\n                    event_time = user['register_date'] + timedelta(\n                        days=np.random.randint(0, (datetime.now() - user['register_date']).days + 1),\n                        hours=np.random.randint(0, 24),\n                        minutes=np.random.randint(0, 60)\n                    )\n                    \n                    # 根据用户类型调整事件概率\n                    if user['user_type'] == '活跃用户':\n                        event_probs = [0.3, 0.25, 0.15, 0.15, 0.1, 0.05]\n                    elif user['user_type'] == '新用户':\n                        event_probs = [0.4, 0.3, 0.15, 0.1, 0.04, 0.01]\n                    else:  # 沉睡用户\n                        event_probs = [0.5, 0.3, 0.1, 0.05, 0.03, 0.02]\n                    \n                    event_type = np.random.choice(event_types, p=event_probs)\n                    \n                    event_data.append({\n                        'user_id': user['user_id'],\n                        'event_time': event_time,\n                        'event_type': event_type,\n                        'page_url': f'/page_{np.random.randint(1, 50)}',\n                        'device_type': np.random.choice(['mobile', 'desktop', 'tablet'], p=[0.7, 0.25, 0.05]),\n                        'channel': np.random.choice(['organic', 'paid', 'social', 'email'], p=[0.4, 0.3, 0.2, 0.1])\n                    })\n            \n            self.event_data = pd.DataFrame(event_data)\n            \n            return {\n                'user_data': self.user_data,\n                'event_data': self.event_data\n            }\n    \n    def analyze_user_segments(self):\n        \"\"\"\n        用户分群分析\n        \"\"\"\n        if self.user_data is None:\n            raise ValueError(\"请先加载用户数据\")\n        \n        # 基于RFM模型进行用户分群\n        current_date = datetime.now()\n        \n        # 计算RFM指标\n        rfm_data = self.user_data.copy()\n        rfm_data['recency'] = (current_date - rfm_data['last_active']).dt.days\n        rfm_data['frequency'] = rfm_data['session_count']\n        rfm_data['monetary'] = rfm_data['total_amount']\n        \n        # 标准化RFM指标\n        scaler = StandardScaler()\n        rfm_scaled = scaler.fit_transform(rfm_data[['recency', 'frequency', 'monetary']])\n        \n        # K-means聚类\n        kmeans = KMeans(n_clusters=5, random_state=42)\n        rfm_data['cluster'] = kmeans.fit_predict(rfm_scaled)\n        \n        # 分析各群体特征\n        cluster_analysis = rfm_data.groupby('cluster').agg({\n            'recency': 'mean',\n            'frequency': 'mean',\n            'monetary': 'mean',\n            'user_id': 'count'\n        }).round(2)\n        \n        cluster_analysis.columns = ['平均间隔天数', '平均访问频次', '平均消费金额', '用户数量']\n        \n        # 为每个群体命名\n        cluster_names = {\n            0: '高价值客户',\n            1: '重要发展客户',\n            2: '重要保持客户',\n            3: '一般客户',\n            4: '流失客户'\n        }\n        \n        cluster_analysis['群体名称'] = [cluster_names.get(i, f'群体{i}') for i in cluster_analysis.index]\n        \n        return {\n            'rfm_data': rfm_data,\n            'cluster_analysis': cluster_analysis,\n            'cluster_names': cluster_names\n        }\n    \n    def analyze_user_funnel(self):\n        \"\"\"\n        用户转化漏斗分析\n        \"\"\"\n        if self.event_data is None:\n            raise ValueError(\"请先加载事件数据\")\n        \n        # 定义转化漏斗步骤\n        funnel_steps = ['页面浏览', '商品查看', '加入购物车', '下单', '支付']\n        \n        # 计算每个步骤的用户数\n        funnel_data = {}\n        \n        for step in funnel_steps:\n            users_in_step = self.event_data[\n                self.event_data['event_type'] == step\n            ]['user_id'].nunique()\n            funnel_data[step] = users_in_step\n        \n        # 计算转化率\n        funnel_df = pd.DataFrame(list(funnel_data.items()), columns=['步骤', '用户数'])\n        funnel_df['转化率'] = funnel_df['用户数'] / funnel_df['用户数'].iloc[0]\n        funnel_df['步骤转化率'] = funnel_df['用户数'] / funnel_df['用户数'].shift(1)\n        funnel_df['步骤转化率'].iloc[0] = 1.0\n        \n        return funnel_df\n    \n    def analyze_user_retention(self):\n        \"\"\"\n        用户留存分析\n        \"\"\"\n        # 按注册月份分组\n        user_cohorts = self.user_data.copy()\n        user_cohorts['register_month'] = user_cohorts['register_date'].dt.to_period('M')\n        \n        # 计算每个月的留存情况\n        retention_data = []\n        \n        for month in user_cohorts['register_month'].unique():\n            cohort_users = user_cohorts[user_cohorts['register_month'] == month]['user_id'].tolist()\n            cohort_size = len(cohort_users)\n            \n            # 计算后续各月的留存\n            for i in range(12):  # 计算12个月的留存\n                target_month = month + i\n                \n                # 在目标月份有活动的用户\n                active_users = self.event_data[\n                    (self.event_data['user_id'].isin(cohort_users)) &\n                    (self.event_data['event_time'].dt.to_period('M') == target_month)\n                ]['user_id'].nunique()\n                \n                retention_rate = active_users / cohort_size if cohort_size > 0 else 0\n                \n                retention_data.append({\n                    'cohort_month': str(month),\n                    'period': i,\n                    'users': active_users,\n                    'retention_rate': retention_rate\n                })\n        \n        retention_df = pd.DataFrame(retention_data)\n        \n        # 创建留存热力图数据\n        retention_table = retention_df.pivot(index='cohort_month', \n                                           columns='period', \n                                           values='retention_rate')\n        \n        return {\n            'retention_data': retention_df,\n            'retention_table': retention_table\n        }\n    \n    def analyze_user_lifetime_value(self):\n        \"\"\"\n        用户生命周期价值分析\n        \"\"\"\n        ltv_data = self.user_data.copy()\n        \n        # 计算用户生命周期（天数）\n        current_date = datetime.now()\n        ltv_data['lifetime_days'] = (current_date - ltv_data['register_date']).dt.days\n        ltv_data['lifetime_days'] = ltv_data['lifetime_days'].clip(lower=1)  # 至少1天\n        \n        # 计算各项LTV指标\n        ltv_data['daily_value'] = ltv_data['total_amount'] / ltv_data['lifetime_days']\n        ltv_data['session_value'] = ltv_data['total_amount'] / ltv_data['session_count'].clip(lower=1)\n        \n        # 按用户类型分析LTV\n        ltv_by_type = ltv_data.groupby('user_type').agg({\n            'total_amount': ['mean', 'median', 'sum'],\n            'lifetime_days': 'mean',\n            'daily_value': 'mean',\n            'session_value': 'mean',\n            'user_id': 'count'\n        }).round(2)\n        \n        # 按城市等级分析LTV\n        ltv_by_city = ltv_data.groupby('city_tier').agg({\n            'total_amount': ['mean', 'median'],\n            'daily_value': 'mean',\n            'user_id': 'count'\n        }).round(2)\n        \n        return {\n            'ltv_data': ltv_data,\n            'ltv_by_type': ltv_by_type,\n            'ltv_by_city': ltv_by_city\n        }\n    \n    def analyze_user_behavior_patterns(self):\n        \"\"\"\n        用户行为模式分析\n        \"\"\"\n        # 分析用户活跃时间模式\n        event_patterns = self.event_data.copy()\n        event_patterns['hour'] = event_patterns['event_time'].dt.hour\n        event_patterns['weekday'] = event_patterns['event_time'].dt.day_name()\n        \n        # 按小时分析活跃度\n        hourly_activity = event_patterns.groupby('hour').agg({\n            'user_id': 'nunique',\n            'event_type': 'count'\n        }).rename(columns={'user_id': '活跃用户数', 'event_type': '事件总数'})\n        \n        # 按星期分析活跃度\n        weekday_activity = event_patterns.groupby('weekday').agg({\n            'user_id': 'nunique',\n            'event_type': 'count'\n        }).rename(columns={'user_id': '活跃用户数', 'event_type': '事件总数'})\n        \n        # 分析设备使用模式\n        device_patterns = event_patterns.groupby(['device_type', 'event_type']).size().unstack(fill_value=0)\n        \n        # 分析渠道效果\n        channel_performance = event_patterns.groupby('channel').agg({\n            'user_id': 'nunique',\n            'event_type': 'count'\n        }).rename(columns={'user_id': '用户数', 'event_type': '事件数'})\n        \n        return {\n            'hourly_activity': hourly_activity,\n            'weekday_activity': weekday_activity,\n            'device_patterns': device_patterns,\n            'channel_performance': channel_performance\n        }\n    \n    def conduct_ab_test_analysis(self, test_group_ratio=0.5):\n        \"\"\"\n        A/B测试分析示例\n        \"\"\"\n        # 随机分配用户到A/B组\n        test_users = self.user_data.copy()\n        test_users['test_group'] = np.random.choice(['A', 'B'], \n                                                   size=len(test_users),\n                                                   p=[test_group_ratio, 1-test_group_ratio])\n        \n        # 模拟A/B测试效果（B组转化率更高）\n        test_users['conversion'] = 0\n        for idx, user in test_users.iterrows():\n            if user['test_group'] == 'A':\n                conversion_prob = 0.15  # A组基础转化率\n            else:\n                conversion_prob = 0.18  # B组提升后转化率\n            \n            test_users.loc[idx, 'conversion'] = np.random.binomial(1, conversion_prob)\n        \n        # 计算A/B测试结果\n        ab_results = test_users.groupby('test_group').agg({\n            'conversion': ['sum', 'mean', 'count'],\n            'total_amount': 'mean'\n        }).round(4)\n        \n        # 统计显著性检验\n        group_a = test_users[test_users['test_group'] == 'A']['conversion']\n        group_b = test_users[test_users['test_group'] == 'B']['conversion']\n        \n        # 进行t检验\n        t_stat, p_value = stats.ttest_ind(group_a, group_b)\n        \n        # 计算效果提升\n        conversion_a = group_a.mean()\n        conversion_b = group_b.mean()\n        lift = (conversion_b - conversion_a) / conversion_a\n        \n        ab_summary = {\n            'group_a_conversion': conversion_a,\n            'group_b_conversion': conversion_b,\n            'lift': lift,\n            'p_value': p_value,\n            'is_significant': p_value < 0.05\n        }\n        \n        return {\n            'test_data': test_users,\n            'ab_results': ab_results,\n            'statistical_test': ab_summary\n        }\n    \n    def generate_insights_report(self):\n        \"\"\"\n        生成用户行为洞察报告\n        \"\"\"\n        segments = self.analyze_user_segments()\n        funnel = self.analyze_user_funnel()\n        retention = self.analyze_user_retention()\n        ltv = self.analyze_user_lifetime_value()\n        patterns = self.analyze_user_behavior_patterns()\n        ab_test = self.conduct_ab_test_analysis()\n        \n        # 生成关键洞察\n        insights = []\n        \n        # 用户分群洞察\n        top_cluster = segments['cluster_analysis']['用户数量'].idxmax()\n        insights.append(f\"最大用户群体为{segments['cluster_names'][top_cluster]}，占比{segments['cluster_analysis'].loc[top_cluster, '用户数量']/segments['cluster_analysis']['用户数量'].sum():.1%}\")\n        \n        # 转化漏斗洞察\n        biggest_drop = funnel['步骤转化率'].idxmin()\n        insights.append(f\"转化漏斗最大流失点在{funnel.loc[biggest_drop, '步骤']}，转化率仅{funnel.loc[biggest_drop, '步骤转化率']:.1%}\")\n        \n        # LTV洞察\n        highest_ltv_type = ltv['ltv_by_type']['total_amount']['mean'].idxmax()\n        insights.append(f\"{highest_ltv_type}的平均LTV最高，达到¥{ltv['ltv_by_type'].loc[highest_ltv_type, ('total_amount', 'mean')]:.2f}\")\n        \n        # 行为模式洞察\n        peak_hour = patterns['hourly_activity']['活跃用户数'].idxmax()\n        insights.append(f\"用户最活跃时间为{peak_hour}点，建议在此时段加强运营活动\")\n        \n        report = {\n            'user_overview': {\n                'total_users': len(self.user_data),\n                'total_events': len(self.event_data),\n                'avg_ltv': ltv['ltv_data']['total_amount'].mean()\n            },\n            'key_insights': insights,\n            'segment_summary': segments['cluster_analysis'],\n            'funnel_performance': funnel,\n            'retention_summary': retention['retention_table'].iloc[:, :6],  # 前6个月\n            'behavior_patterns': patterns,\n            'ab_test_results': ab_test['statistical_test']\n        }\n        \n        return report\n    \n    def visualize_user_dashboard(self):\n        \"\"\"\n        可视化用户行为分析仪表板\n        \"\"\"\n        segments = self.analyze_user_segments()\n        funnel = self.analyze_user_funnel()\n        patterns = self.analyze_user_behavior_patterns()\n        \n        # 创建子图\n        fig = make_subplots(\n            rows=2, cols=2,\n            subplot_titles=('用户分群分布', '转化漏斗', '每日活跃模式', '渠道表现'),\n            specs=[[{\"type\": \"pie\"}, {\"type\": \"funnel\"}],\n                   [{\"type\": \"bar\"}, {\"type\": \"bar\"}]]\n        )\n        \n        # 1. 用户分群分布\n        cluster_counts = segments['cluster_analysis']['用户数量']\n        cluster_labels = [segments['cluster_names'][i] for i in cluster_counts.index]\n        \n        fig.add_trace(\n            go.Pie(labels=cluster_labels, values=cluster_counts.values, name=\"用户分群\"),\n            row=1, col=1\n        )\n        \n        # 2. 转化漏斗\n        fig.add_trace(\n            go.Funnel(\n                y=funnel['步骤'],\n                x=funnel['用户数'],\n                name=\"转化漏斗\"\n            ),\n            row=1, col=2\n        )\n        \n        # 3. 每日活跃模式\n        hourly_data = patterns['hourly_activity']\n        fig.add_trace(\n            go.Bar(x=hourly_data.index, y=hourly_data['活跃用户数'], name=\"小时活跃度\"),\n            row=2, col=1\n        )\n        \n        # 4. 渠道表现\n        channel_data = patterns['channel_performance']\n        fig.add_trace(\n            go.Bar(x=channel_data.index, y=channel_data['用户数'], name=\"渠道用户数\"),\n            row=2, col=2\n        )\n        \n        # 更新布局\n        fig.update_layout(\n            title_text=\"用户行为分析仪表板\",\n            showlegend=True,\n            height=800\n        )\n        \n        fig.show()\n        \n        return fig\n\n# 使用示例\nif __name__ == '__main__':\n    # 初始化分析器\n    analyzer = UserBehaviorAnalyzer()\n    \n    # 加载用户数据\n    data = analyzer.load_user_data()\n    print(f'用户总数: {len(data[\"user_data\"])}')\n    print(f'事件总数: {len(data[\"event_data\"])}')\n    \n    # 用户分群分析\n    segments = analyzer.analyze_user_segments()\n    print('\\n=== 用户分群分析 ===')\n    for cluster_id, name in segments['cluster_names'].items():\n        count = segments['cluster_analysis'].loc[cluster_id, '用户数量']\n        print(f'{name}: {count} 用户')\n    \n    # 转化漏斗分析\n    funnel = analyzer.analyze_user_funnel()\n    print('\\n=== 转化漏斗分析 ===')\n    for _, step in funnel.iterrows():\n        print(f'{step[\"步骤\"]}: {step[\"用户数\"]} 用户 ({step[\"转化率\"]:.2%})')\n    \n    # 用户留存分析\n    retention = analyzer.analyze_user_retention()\n    print('\\n=== 用户留存分析 ===')\n    print('首月留存率分布:')\n    first_month_retention = retention['retention_table'].iloc[:, 1]\n    print(f'平均首月留存率: {first_month_retention.mean():.2%}')\n    \n    # LTV分析\n    ltv = analyzer.analyze_user_lifetime_value()\n    print('\\n=== 用户生命周期价值 ===')\n    for user_type in ltv['ltv_by_type'].index:\n        avg_ltv = ltv['ltv_by_type'].loc[user_type, ('total_amount', 'mean')]\n        print(f'{user_type}: ¥{avg_ltv:.2f}')\n    \n    # A/B测试分析\n    ab_test = analyzer.conduct_ab_test_analysis()\n    print('\\n=== A/B测试结果 ===')\n    test_result = ab_test['statistical_test']\n    print(f'A组转化率: {test_result[\"group_a_conversion\"]:.2%}')\n    print(f'B组转化率: {test_result[\"group_b_conversion\"]:.2%}')\n    print(f'提升幅度: {test_result[\"lift\"]:.2%}')\n    print(f'统计显著性: {\"是\" if test_result[\"is_significant\"] else \"否\"} (p={test_result[\"p_value\"]:.4f})')\n    \n    # 生成洞察报告\n    report = analyzer.generate_insights_report()\n    print('\\n=== 关键洞察 ===')\n    for insight in report['key_insights']:\n        print(f'• {insight}')\n    \n    # 可视化仪表板\n    analyzer.visualize_user_dashboard()",
+      "description": "用户行为分析系统，包含用户分群、漏斗分析、留存分析、A/B测试等功能",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "数据分析工具包",
+      "type": "tool",
+      "url": "https://tools.example.com/data-analysis",
+      "description": "包含Python分析库、SQL查询工具、可视化平台等",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "数据运营案例库",
+      "type": "case_study",
+      "url": "https://cases.example.com/data-operations",
+      "description": "各行业数据运营成功案例分析",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "如何设计有效的数据指标体系？",
+      "answer": "需要结合业务目标，设计北极星指标、关键结果指标和过程指标的层次化体系。",
+      "category": "指标设计"
+    },
+    {
+      "id": "faq-2",
+      "question": "A/B测试需要多大的样本量？",
+      "answer": "样本量取决于预期效果大小、统计功效和显著性水平，通常需要进行功效分析计算。",
+      "category": "实验设计"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "数据分析师",
+      "avatar": "📈",
+      "rating": 5,
+      "comment": "课程内容很专业，从基础到高级都有涉及，特别是A/B测试部分讲得很详细。",
+      "date": "2024-01-22",
+      "helpful": 48
+    }
+  ],
+  "environment": {
+    "id": "env-data-operation",
+    "name": "数据分析工作台",
+    "type": "browser",
+    "url": "https://data.example.com/workspace",
+    "embedUrl": "https://analytics.example.com/data-dashboard",
+    "authRequired": false,
+    "features": ["数据查询工具", "分析建模平台", "可视化系统", "实验管理工具"]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "id": "market-planning",
+  "title": "市场策划实战训练营",
+  "type": "project",
+  "category": "运营与市场",
+  "difficulty": "intermediate",
+  "duration": "5-7周",
+  "provider": "策划学院",
+  "description": "掌握市场策划核心技能，学会活动策划、品牌推广、整合营销和创意执行的完整体系",
+  "tags": ["市场策划", "活动策划", "品牌推广", "整合营销", "创意策划", "项目管理"],
+  "features": ["策划方案", "创意设计", "活动执行", "效果评估", "团队协作"],
+  "icon": "🎯",
+  "participants": 2156,
+  "rating": 4.7,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "策划学院",
+    "type": "市场策划专家认证"
+  },
+  "prerequisites": ["市场营销基础", "创意思维", "项目管理基础", "沟通协调能力"],
+  "outcomes": [
+    "掌握市场策划完整方法论",
+    "具备活动策划和执行能力",
+    "学会品牌推广和传播策略",
+    "获得整合营销实战经验",
+    "建立创意思维和项目管理能力"
+  ],
+  "majorRelevance": {
+    "市场营销": 98,
+    "广告学": 95,
+    "工商管理": 90,
+    "新闻传播": 88
+  },
+  "projectStatus": "active",
+  "estimatedHours": 95,
+  "skillLevel": {
+    "technical": 75,
+    "creative": 95,
+    "analytical": 85
+  },
+  "detailedDescription": "这是一个市场策划实战训练营，涵盖了市场策划的完整体系。项目包含策划思维、创意开发、活动策划、品牌推广、整合营销、项目执行等核心内容。你将学习如何从0到1制定策划方案，掌握创意开发和执行技巧。项目还包含真实策划案例分析、工具使用、团队协作等实用技能。通过这个项目，你将获得扎实的策划基础，具备独立完成市场策划工作的能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "策划思维与创意开发",
+      "description": "建立策划思维和创意开发能力",
+      "duration": "1.5周",
+      "tasks": [
+        "策划思维训练",
+        "创意开发方法",
+        "头脑风暴实践",
+        "创意评估标准"
+      ],
+      "resources": [
+        "创意开发工具",
+        "思维导图软件",
+        "案例参考库"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "活动策划与设计",
+      "description": "掌握活动策划的完整流程",
+      "duration": "2周",
+      "tasks": [
+        "活动目标设定",
+        "活动方案设计",
+        "执行计划制定",
+        "风险预案准备"
+      ],
+      "resources": [
+        "策划模板库",
+        "项目管理工具",
+        "预算管理系统"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "品牌推广与传播",
+      "description": "学习品牌推广和传播策略",
+      "duration": "2周",
+      "tasks": [
+        "品牌定位分析",
+        "传播策略制定",
+        "媒体组合规划",
+        "内容创作执行"
+      ],
+      "resources": [
+        "品牌分析工具",
+        "媒体资源库",
+        "内容创作平台"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "整合营销与效果评估",
+      "description": "完成整合营销和效果评估",
+      "duration": "1.5周",
+      "tasks": [
+        "整合营销方案",
+        "执行监控管理",
+        "效果数据分析",
+        "优化建议报告"
+      ],
+      "resources": [
+        "营销自动化工具",
+        "数据分析平台",
+        "报告模板"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "营销活动策划管理系统",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom datetime import datetime, timedelta\nimport plotly.graph_objects as go\nfrom plotly.subplots import make_subplots\nimport plotly.express as px\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\nimport warnings\nwarnings.filterwarnings('ignore')\n\nclass MarketingCampaignPlanner:\n    def __init__(self):\n        self.campaigns = []\n        self.budget_data = None\n        self.performance_data = None\n        self.audience_data = None\n        \n    def create_campaign_brief(self, campaign_name, objectives, target_audience, budget, timeline):\n        \"\"\"\n        创建营销活动策划简报\n        \"\"\"\n        campaign_brief = {\n            'campaign_id': f'CAMP_{len(self.campaigns)+1:04d}',\n            'campaign_name': campaign_name,\n            'objectives': objectives,\n            'target_audience': target_audience,\n            'budget': budget,\n            'timeline': timeline,\n            'created_date': datetime.now(),\n            'status': 'planning',\n            'kpis': [],\n            'channels': [],\n            'creative_assets': [],\n            'milestones': []\n        }\n        \n        self.campaigns.append(campaign_brief)\n        return campaign_brief\n    \n    def define_campaign_strategy(self, campaign_id, strategy_type='integrated'):\n        \"\"\"\n        制定营销活动策略\n        \"\"\"\n        campaign = self.get_campaign_by_id(campaign_id)\n        if not campaign:\n            raise ValueError(f\"Campaign {campaign_id} not found\")\n        \n        # 根据策略类型生成不同的策略框架\n        if strategy_type == 'integrated':\n            strategy = {\n                'strategy_type': 'integrated',\n                'core_message': '统一品牌信息传播',\n                'channels': ['digital', 'traditional', 'social', 'pr'],\n                'phases': [\n                    {'phase': 'awareness', 'duration': '2周', 'focus': '品牌认知'},\n                    {'phase': 'consideration', 'duration': '3周', 'focus': '产品考虑'},\n                    {'phase': 'conversion', 'duration': '2周', 'focus': '购买转化'},\n                    {'phase': 'retention', 'duration': '持续', 'focus': '客户保留'}\n                ],\n                'budget_allocation': {\n                    'digital': 0.4,\n                    'traditional': 0.3,\n                    'social': 0.2,\n                    'pr': 0.1\n                }\n            }\n        elif strategy_type == 'digital_first':\n            strategy = {\n                'strategy_type': 'digital_first',\n                'core_message': '数字化优先传播',\n                'channels': ['social', 'search', 'display', 'email'],\n                'phases': [\n                    {'phase': 'targeting', 'duration': '1周', 'focus': '精准定位'},\n                    {'phase': 'engagement', 'duration': '4周', 'focus': '用户互动'},\n                    {'phase': 'conversion', 'duration': '2周', 'focus': '转化优化'}\n                ],\n                'budget_allocation': {\n                    'social': 0.35,\n                    'search': 0.3,\n                    'display': 0.25,\n                    'email': 0.1\n                }\n            }\n        elif strategy_type == 'event_driven':\n            strategy = {\n                'strategy_type': 'event_driven',\n                'core_message': '事件驱动营销',\n                'channels': ['event', 'pr', 'social', 'content'],\n                'phases': [\n                    {'phase': 'pre_event', 'duration': '3周', 'focus': '预热造势'},\n                    {'phase': 'event_live', 'duration': '1周', 'focus': '现场执行'},\n                    {'phase': 'post_event', 'duration': '2周', 'focus': '后续跟进'}\n                ],\n                'budget_allocation': {\n                    'event': 0.5,\n                    'pr': 0.2,\n                    'social': 0.2,\n                    'content': 0.1\n                }\n            }\n        \n        campaign['strategy'] = strategy\n        return strategy\n    \n    def develop_creative_concept(self, campaign_id, concept_type='emotional'):\n        \"\"\"\n        开发创意概念\n        \"\"\"\n        campaign = self.get_campaign_by_id(campaign_id)\n        if not campaign:\n            raise ValueError(f\"Campaign {campaign_id} not found\")\n        \n        # 生成创意概念\n        if concept_type == 'emotional':\n            creative_concept = {\n                'concept_type': 'emotional',\n                'main_theme': '情感共鸣',\n                'key_message': '触动内心的品牌故事',\n                'visual_style': '温暖、真实、有感染力',\n                'tone_of_voice': '亲切、真诚、有温度',\n                'creative_elements': [\n                    '真实用户故事',\n                    '情感化视觉设计',\n                    '音乐情感渲染',\n                    '互动体验设计'\n                ],\n                'execution_formats': [\n                    '品牌微电影',\n                    '用户故事海报',\n                    '互动H5页面',\n                    '社交媒体内容'\n                ]\n            }\n        elif concept_type == 'functional':\n            creative_concept = {\n                'concept_type': 'functional',\n                'main_theme': '功能价值',\n                'key_message': '解决实际问题的产品价值',\n                'visual_style': '简洁、专业、清晰',\n                'tone_of_voice': '专业、可信、直接',\n                'creative_elements': [\n                    '产品功能演示',\n                    '对比测试结果',\n                    '专家权威背书',\n                    '用户使用场景'\n                ],\n                'execution_formats': [\n                    '产品演示视频',\n                    '功能对比图表',\n                    '专家推荐内容',\n                    '使用教程指南'\n                ]\n            }\n        elif concept_type == 'lifestyle':\n            creative_concept = {\n                'concept_type': 'lifestyle',\n                'main_theme': '生活方式',\n                'key_message': '融入理想生活的品牌体验',\n                'visual_style': '时尚、精致、有品味',\n                'tone_of_voice': '时尚、优雅、有态度',\n                'creative_elements': [\n                    '生活场景展示',\n                    '时尚视觉设计',\n                    'KOL生活分享',\n                    '品味文化内容'\n                ],\n                'execution_formats': [\n                    '生活方式大片',\n                    'KOL合作内容',\n                    '品牌文化视频',\n                    '社交媒体话题'\n                ]\n            }\n        \n        campaign['creative_concept'] = creative_concept\n        return creative_concept\n    \n    def plan_media_mix(self, campaign_id, media_strategy='balanced'):\n        \"\"\"\n        规划媒体组合\n        \"\"\"\n        campaign = self.get_campaign_by_id(campaign_id)\n        if not campaign:\n            raise ValueError(f\"Campaign {campaign_id} not found\")\n        \n        total_budget = campaign['budget']\n        \n        if media_strategy == 'balanced':\n            media_mix = {\n                'strategy': 'balanced',\n                'channels': {\n                    'digital_advertising': {\n                        'budget_percentage': 0.35,\n                        'budget_amount': total_budget * 0.35,\n                        'platforms': ['Google Ads', '百度推广', '今日头条', '腾讯广告'],\n                        'objectives': ['awareness', 'traffic', 'conversion'],\n                        'kpis': ['CTR', 'CPC', 'CVR', 'ROAS']\n                    },\n                    'social_media': {\n                        'budget_percentage': 0.25,\n                        'budget_amount': total_budget * 0.25,\n                        'platforms': ['微信', '微博', '抖音', '小红书'],\n                        'objectives': ['engagement', 'brand_awareness', 'community'],\n                        'kpis': ['engagement_rate', 'reach', 'share', 'mention']\n                    },\n                    'content_marketing': {\n                        'budget_percentage': 0.2,\n                        'budget_amount': total_budget * 0.2,\n                        'platforms': ['公众号', '知乎', 'B站', '官网博客'],\n                        'objectives': ['thought_leadership', 'seo', 'education'],\n                        'kpis': ['page_views', 'time_on_page', 'shares', 'leads']\n                    },\n                    'traditional_media': {\n                        'budget_percentage': 0.15,\n                        'budget_amount': total_budget * 0.15,\n                        'platforms': ['电视', '广播', '户外', '报纸'],\n                        'objectives': ['mass_awareness', 'credibility'],\n                        'kpis': ['reach', 'frequency', 'brand_recall']\n                    },\n                    'pr_events': {\n                        'budget_percentage': 0.05,\n                        'budget_amount': total_budget * 0.05,\n                        'platforms': ['媒体发布会', '行业活动', 'KOL合作'],\n                        'objectives': ['credibility', 'thought_leadership'],\n                        'kpis': ['media_mentions', 'sentiment', 'reach']\n                    }\n                }\n            }\n        elif media_strategy == 'digital_heavy':\n            media_mix = {\n                'strategy': 'digital_heavy',\n                'channels': {\n                    'digital_advertising': {\n                        'budget_percentage': 0.45,\n                        'budget_amount': total_budget * 0.45,\n                        'platforms': ['Google Ads', '百度推广', '今日头条', '腾讯广告'],\n                        'objectives': ['awareness', 'traffic', 'conversion'],\n                        'kpis': ['CTR', 'CPC', 'CVR', 'ROAS']\n                    },\n                    'social_media': {\n                        'budget_percentage': 0.35,\n                        'budget_amount': total_budget * 0.35,\n                        'platforms': ['微信', '微博', '抖音', '小红书'],\n                        'objectives': ['engagement', 'brand_awareness', 'community'],\n                        'kpis': ['engagement_rate', 'reach', 'share', 'mention']\n                    },\n                    'content_marketing': {\n                        'budget_percentage': 0.15,\n                        'budget_amount': total_budget * 0.15,\n                        'platforms': ['公众号', '知乎', 'B站', '官网博客'],\n                        'objectives': ['thought_leadership', 'seo', 'education'],\n                        'kpis': ['page_views', 'time_on_page', 'shares', 'leads']\n                    },\n                    'influencer_marketing': {\n                        'budget_percentage': 0.05,\n                        'budget_amount': total_budget * 0.05,\n                        'platforms': ['KOL合作', '网红直播', '达人种草'],\n                        'objectives': ['credibility', 'conversion'],\n                        'kpis': ['engagement', 'conversion', 'roi']\n                    }\n                }\n            }\n        \n        campaign['media_mix'] = media_mix\n        return media_mix\n    \n    def create_campaign_timeline(self, campaign_id, duration_weeks=8):\n        \"\"\"\n        创建活动时间线\n        \"\"\"\n        campaign = self.get_campaign_by_id(campaign_id)\n        if not campaign:\n            raise ValueError(f\"Campaign {campaign_id} not found\")\n        \n        start_date = datetime.now()\n        timeline = []\n        \n        # 策划阶段 (1周)\n        timeline.append({\n            'phase': 'planning',\n            'week': 1,\n            'start_date': start_date,\n            'end_date': start_date + timedelta(weeks=1),\n            'activities': [\n                '最终策略确认',\n                '创意素材制作',\n                '媒体资源预订',\n                '团队角色分工'\n            ],\n            'deliverables': ['策略文档', '创意素材', '媒体计划', '项目计划'],\n            'responsible_team': ['策划', '创意', '媒介', '项目管理']\n        })\n        \n        # 预热阶段 (2周)\n        for week in range(2, 4):\n            timeline.append({\n                'phase': 'pre_launch',\n                'week': week,\n                'start_date': start_date + timedelta(weeks=week-1),\n                'end_date': start_date + timedelta(weeks=week),\n                'activities': [\n                    '预热内容发布',\n                    '媒体关系维护',\n                    '渠道伙伴沟通',\n                    '内部培训准备'\n                ],\n                'deliverables': ['预热内容', '媒体素材包', '培训材料'],\n                'responsible_team': ['内容', '公关', '渠道', '培训']\n            })\n        \n        # 主推阶段 (3周)\n        for week in range(4, 7):\n            timeline.append({\n                'phase': 'main_launch',\n                'week': week,\n                'start_date': start_date + timedelta(weeks=week-1),\n                'end_date': start_date + timedelta(weeks=week),\n                'activities': [\n                    '全媒体投放',\n                    '社交媒体互动',\n                    '活动执行监控',\n                    '实时优化调整'\n                ],\n                'deliverables': ['投放报告', '互动数据', '监控报告', '优化方案'],\n                'responsible_team': ['媒介', '社交', '数据', '优化']\n            })\n        \n        # 收尾阶段 (1周)\n        timeline.append({\n            'phase': 'wrap_up',\n            'week': duration_weeks,\n            'start_date': start_date + timedelta(weeks=duration_weeks-1),\n            'end_date': start_date + timedelta(weeks=duration_weeks),\n            'activities': [\n                '活动效果评估',\n                '数据收集整理',\n                '总结报告撰写',\n                '经验分享会议'\n            ],\n            'deliverables': ['效果报告', '数据分析', '总结文档', '经验分享'],\n            'responsible_team': ['数据分析', '项目管理', '策划', '全团队']\n        })\n        \n        campaign['timeline'] = timeline\n        return timeline\n    \n    def simulate_campaign_performance(self, campaign_id):\n        \"\"\"\n        模拟活动表现数据\n        \"\"\"\n        campaign = self.get_campaign_by_id(campaign_id)\n        if not campaign:\n            raise ValueError(f\"Campaign {campaign_id} not found\")\n        \n        # 生成模拟表现数据\n        np.random.seed(42)\n        \n        # 基础指标\n        total_budget = campaign['budget']\n        duration_days = 56  # 8周\n        \n        # 按天生成数据\n        daily_data = []\n        for day in range(duration_days):\n            # 模拟不同阶段的表现\n            if day < 7:  # 策划阶段\n                impressions = np.random.randint(1000, 5000)\n                clicks = int(impressions * np.random.uniform(0.01, 0.02))\n                conversions = int(clicks * np.random.uniform(0.02, 0.05))\n            elif day < 21:  # 预热阶段\n                impressions = np.random.randint(10000, 30000)\n                clicks = int(impressions * np.random.uniform(0.02, 0.04))\n                conversions = int(clicks * np.random.uniform(0.03, 0.06))\n            elif day < 42:  # 主推阶段\n                impressions = np.random.randint(50000, 100000)\n                clicks = int(impressions * np.random.uniform(0.03, 0.06))\n                conversions = int(clicks * np.random.uniform(0.04, 0.08))\n            else:  # 收尾阶段\n                impressions = np.random.randint(20000, 40000)\n                clicks = int(impressions * np.random.uniform(0.025, 0.045))\n                conversions = int(clicks * np.random.uniform(0.035, 0.065))\n            \n            daily_spend = total_budget / duration_days * np.random.uniform(0.8, 1.2)\n            \n            daily_data.append({\n                'date': datetime.now() + timedelta(days=day),\n                'impressions': impressions,\n                'clicks': clicks,\n                'conversions': conversions,\n                'spend': daily_spend,\n                'ctr': clicks / impressions if impressions > 0 else 0,\n                'cvr': conversions / clicks if clicks > 0 else 0,\n                'cpc': daily_spend / clicks if clicks > 0 else 0,\n                'cpa': daily_spend / conversions if conversions > 0 else 0\n            })\n        \n        performance_df = pd.DataFrame(daily_data)\n        \n        # 计算累计指标\n        performance_summary = {\n            'total_impressions': performance_df['impressions'].sum(),\n            'total_clicks': performance_df['clicks'].sum(),\n            'total_conversions': performance_df['conversions'].sum(),\n            'total_spend': performance_df['spend'].sum(),\n            'overall_ctr': performance_df['clicks'].sum() / performance_df['impressions'].sum(),\n            'overall_cvr': performance_df['conversions'].sum() / performance_df['clicks'].sum(),\n            'average_cpc': performance_df['spend'].sum() / performance_df['clicks'].sum(),\n            'average_cpa': performance_df['spend'].sum() / performance_df['conversions'].sum(),\n            'roi': (performance_df['conversions'].sum() * 100 - performance_df['spend'].sum()) / performance_df['spend'].sum()\n        }\n        \n        campaign['performance_data'] = performance_df\n        campaign['performance_summary'] = performance_summary\n        \n        return performance_df, performance_summary\n    \n    def analyze_campaign_effectiveness(self, campaign_id):\n        \"\"\"\n        分析活动效果\n        \"\"\"\n        campaign = self.get_campaign_by_id(campaign_id)\n        if not campaign or 'performance_data' not in campaign:\n            raise ValueError(f\"Campaign {campaign_id} performance data not found\")\n        \n        performance_df = campaign['performance_data']\n        summary = campaign['performance_summary']\n        \n        # 效果分析\n        analysis = {\n            'overall_performance': {\n                'budget_utilization': summary['total_spend'] / campaign['budget'],\n                'efficiency_score': summary['overall_cvr'] * summary['overall_ctr'] * 100,\n                'roi_category': 'excellent' if summary['roi'] > 3 else 'good' if summary['roi'] > 1 else 'poor'\n            },\n            'trend_analysis': {\n                'impression_trend': 'increasing' if performance_df['impressions'].iloc[-7:].mean() > performance_df['impressions'].iloc[:7].mean() else 'decreasing',\n                'ctr_trend': 'improving' if performance_df['ctr'].iloc[-7:].mean() > performance_df['ctr'].iloc[:7].mean() else 'declining',\n                'cvr_trend': 'improving' if performance_df['cvr'].iloc[-7:].mean() > performance_df['cvr'].iloc[:7].mean() else 'declining'\n            },\n            'optimization_opportunities': []\n        }\n        \n        # 优化建议\n        if summary['overall_ctr'] < 0.02:\n            analysis['optimization_opportunities'].append('CTR偏低，建议优化创意素材和定向设置')\n        if summary['overall_cvr'] < 0.03:\n            analysis['optimization_opportunities'].append('转化率偏低，建议优化落地页和转化流程')\n        if summary['average_cpc'] > 5:\n            analysis['optimization_opportunities'].append('CPC偏高，建议优化关键词和出价策略')\n        if summary['roi'] < 1:\n            analysis['optimization_opportunities'].append('ROI为负，需要全面检查策略和执行')\n        \n        return analysis\n    \n    def generate_campaign_report(self, campaign_id):\n        \"\"\"\n        生成活动报告\n        \"\"\"\n        campaign = self.get_campaign_by_id(campaign_id)\n        if not campaign:\n            raise ValueError(f\"Campaign {campaign_id} not found\")\n        \n        # 确保有表现数据\n        if 'performance_data' not in campaign:\n            self.simulate_campaign_performance(campaign_id)\n        \n        effectiveness = self.analyze_campaign_effectiveness(campaign_id)\n        \n        report = {\n            'campaign_overview': {\n                'name': campaign['campaign_name'],\n                'duration': f\"{len(campaign['timeline'])} weeks\",\n                'budget': campaign['budget'],\n                'objectives': campaign['objectives']\n            },\n            'key_metrics': campaign['performance_summary'],\n            'effectiveness_analysis': effectiveness,\n            'timeline_execution': campaign.get('timeline', []),\n            'media_performance': self._analyze_media_performance(campaign),\n            'recommendations': self._generate_recommendations(campaign, effectiveness)\n        }\n        \n        return report\n    \n    def _analyze_media_performance(self, campaign):\n        \"\"\"\n        分析媒体表现\n        \"\"\"\n        if 'media_mix' not in campaign:\n            return {}\n        \n        media_mix = campaign['media_mix']\n        performance = {}\n        \n        for channel, details in media_mix['channels'].items():\n            # 模拟各渠道表现\n            if channel == 'digital_advertising':\n                performance[channel] = {\n                    'budget_spent': details['budget_amount'] * 0.95,\n                    'impressions': 2000000,\n                    'clicks': 60000,\n                    'conversions': 2400,\n                    'ctr': 0.03,\n                    'cvr': 0.04\n                }\n            elif channel == 'social_media':\n                performance[channel] = {\n                    'budget_spent': details['budget_amount'] * 0.98,\n                    'reach': 1500000,\n                    'engagement': 75000,\n                    'shares': 12000,\n                    'engagement_rate': 0.05\n                }\n            # 可以继续添加其他渠道\n        \n        return performance\n    \n    def _generate_recommendations(self, campaign, effectiveness):\n        \"\"\"\n        生成优化建议\n        \"\"\"\n        recommendations = []\n        \n        # 基于效果分析生成建议\n        if effectiveness['overall_performance']['roi_category'] == 'excellent':\n            recommendations.append('活动表现优秀，建议扩大投入规模')\n            recommendations.append('总结成功经验，复制到其他产品线')\n        elif effectiveness['overall_performance']['roi_category'] == 'good':\n            recommendations.append('活动表现良好，可进一步优化提升')\n            recommendations.extend(effectiveness['optimization_opportunities'])\n        else:\n            recommendations.append('活动表现需要改进，建议暂停并重新评估策略')\n            recommendations.extend(effectiveness['optimization_opportunities'])\n        \n        # 基于趋势分析生成建议\n        if effectiveness['trend_analysis']['ctr_trend'] == 'declining':\n            recommendations.append('CTR呈下降趋势，建议更新创意素材')\n        if effectiveness['trend_analysis']['cvr_trend'] == 'declining':\n            recommendations.append('转化率呈下降趋势，建议优化用户体验')\n        \n        return recommendations\n    \n    def get_campaign_by_id(self, campaign_id):\n        \"\"\"\n        根据ID获取活动\n        \"\"\"\n        for campaign in self.campaigns:\n            if campaign['campaign_id'] == campaign_id:\n                return campaign\n        return None\n    \n    def visualize_campaign_dashboard(self, campaign_id):\n        \"\"\"\n        可视化活动仪表板\n        \"\"\"\n        campaign = self.get_campaign_by_id(campaign_id)\n        if not campaign or 'performance_data' not in campaign:\n            raise ValueError(f\"Campaign {campaign_id} performance data not found\")\n        \n        performance_df = campaign['performance_data']\n        \n        # 创建子图\n        fig = make_subplots(\n            rows=2, cols=2,\n            subplot_titles=('每日展现量趋势', '点击率和转化率趋势', '每日花费', '累计转化'),\n            specs=[[{\"secondary_y\": False}, {\"secondary_y\": True}],\n                   [{\"secondary_y\": False}, {\"secondary_y\": False}]]\n        )\n        \n        # 1. 每日展现量趋势\n        fig.add_trace(\n            go.Scatter(x=performance_df['date'], y=performance_df['impressions'],\n                      name=\"展现量\", line=dict(color='blue')),\n            row=1, col=1\n        )\n        \n        # 2. 点击率和转化率趋势\n        fig.add_trace(\n            go.Scatter(x=performance_df['date'], y=performance_df['ctr']*100,\n                      name=\"CTR(%)\", line=dict(color='green')),\n            row=1, col=2\n        )\n        fig.add_trace(\n            go.Scatter(x=performance_df['date'], y=performance_df['cvr']*100,\n                      name=\"CVR(%)\", line=dict(color='red')),\n            row=1, col=2\n        )\n        \n        # 3. 每日花费\n        fig.add_trace(\n            go.Bar(x=performance_df['date'], y=performance_df['spend'],\n                  name=\"每日花费\"),\n            row=2, col=1\n        )\n        \n        # 4. 累计转化\n        cumulative_conversions = performance_df['conversions'].cumsum()\n        fig.add_trace(\n            go.Scatter(x=performance_df['date'], y=cumulative_conversions,\n                      name=\"累计转化\", line=dict(color='purple')),\n            row=2, col=2\n        )\n        \n        # 更新布局\n        fig.update_layout(\n            title_text=f\"营销活动仪表板 - {campaign['campaign_name']}\",\n            showlegend=True,\n            height=800\n        )\n        \n        fig.show()\n        \n        return fig\n\n# 使用示例\nif __name__ == '__main__':\n    # 初始化策划管理器\n    planner = MarketingCampaignPlanner()\n    \n    # 创建活动简报\n    campaign = planner.create_campaign_brief(\n        campaign_name=\"春季新品推广活动\",\n        objectives=[\"提升品牌知名度\", \"增加产品销量\", \"扩大用户群体\"],\n        target_audience=\"25-40岁都市白领女性\",\n        budget=500000,\n        timeline=\"8周\"\n    )\n    \n    campaign_id = campaign['campaign_id']\n    print(f'活动ID: {campaign_id}')\n    print(f'活动名称: {campaign[\"campaign_name\"]}')\n    \n    # 制定策略\n    strategy = planner.define_campaign_strategy(campaign_id, 'integrated')\n    print('\\n=== 活动策略 ===')\n    print(f'策略类型: {strategy[\"strategy_type\"]}')\n    print(f'核心信息: {strategy[\"core_message\"]}')\n    print('预算分配:')\n    for channel, allocation in strategy['budget_allocation'].items():\n        print(f'  {channel}: {allocation:.1%}')\n    \n    # 开发创意概念\n    creative = planner.develop_creative_concept(campaign_id, 'emotional')\n    print('\\n=== 创意概念 ===')\n    print(f'概念类型: {creative[\"concept_type\"]}')\n    print(f'主题: {creative[\"main_theme\"]}')\n    print(f'核心信息: {creative[\"key_message\"]}')\n    \n    # 规划媒体组合\n    media_mix = planner.plan_media_mix(campaign_id, 'balanced')\n    print('\\n=== 媒体组合 ===')\n    for channel, details in media_mix['channels'].items():\n        print(f'{channel}: {details[\"budget_percentage\"]:.1%} (¥{details[\"budget_amount\"]:,.0f})')\n    \n    # 创建时间线\n    timeline = planner.create_campaign_timeline(campaign_id, 8)\n    print('\\n=== 活动时间线 ===')\n    for milestone in timeline:\n        print(f'第{milestone[\"week\"]}周 - {milestone[\"phase\"]}: {len(milestone[\"activities\"])}项活动')\n    \n    # 模拟活动表现\n    performance_df, summary = planner.simulate_campaign_performance(campaign_id)\n    print('\\n=== 活动表现概览 ===')\n    print(f'总展现量: {summary[\"total_impressions\"]:,}')\n    print(f'总点击量: {summary[\"total_clicks\"]:,}')\n    print(f'总转化量: {summary[\"total_conversions\"]:,}')\n    print(f'总花费: ¥{summary[\"total_spend\"]:,.2f}')\n    print(f'整体CTR: {summary[\"overall_ctr\"]:.2%}')\n    print(f'整体CVR: {summary[\"overall_cvr\"]:.2%}')\n    print(f'平均CPC: ¥{summary[\"average_cpc\"]:.2f}')\n    print(f'ROI: {summary[\"roi\"]:.2f}')\n    \n    # 分析活动效果\n    effectiveness = planner.analyze_campaign_effectiveness(campaign_id)\n    print('\\n=== 效果分析 ===')\n    print(f'预算使用率: {effectiveness[\"overall_performance\"][\"budget_utilization\"]:.1%}')\n    print(f'效率评分: {effectiveness[\"overall_performance\"][\"efficiency_score\"]:.2f}')\n    print(f'ROI等级: {effectiveness[\"overall_performance\"][\"roi_category\"]}')\n    \n    if effectiveness['optimization_opportunities']:\n        print('\\n优化建议:')\n        for opportunity in effectiveness['optimization_opportunities']:\n            print(f'• {opportunity}')\n    \n    # 生成完整报告\n    report = planner.generate_campaign_report(campaign_id)\n    print('\\n=== 活动报告 ===')\n    print(f'活动名称: {report[\"campaign_overview\"][\"name\"]}')\n    print(f'活动周期: {report[\"campaign_overview\"][\"duration\"]}')\n    print(f'活动预算: ¥{report[\"campaign_overview\"][\"budget\"]:,}')\n    \n    print('\\n关键建议:')\n    for recommendation in report['recommendations']:\n        print(f'• {recommendation}')\n    \n    # 可视化仪表板\n    planner.visualize_campaign_dashboard(campaign_id)",
+      "description": "营销活动策划管理系统，包含策略制定、创意开发、媒体规划、执行监控、效果分析等功能",
+      "difficulty": "intermediate",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "策划工具包",
+      "type": "tool",
+      "url": "https://tools.example.com/marketing-planning",
+      "description": "包含策划模板、创意工具、项目管理系统等",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "策划案例库",
+      "type": "case_study",
+      "url": "https://cases.example.com/marketing-campaigns",
+      "description": "各行业成功营销策划案例分析",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "如何制定有效的营销策略？",
+      "answer": "需要明确目标、分析受众、选择合适渠道、制定创意概念，并建立完整的执行和监控体系。",
+      "category": "策略制定"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何评估营销活动效果？",
+      "answer": "通过设定KPI指标、收集数据、分析ROI、对比目标达成情况，并总结经验教训。",
+      "category": "效果评估"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "营销策划经理",
+      "avatar": "🎯",
+      "rating": 5,
+      "comment": "课程很全面，从策略到执行都有详细讲解，实战案例很有参考价值。",
+      "date": "2024-01-24",
+      "helpful": 67
+    }
+  ],
+  "environment": {
+    "id": "env-market-planning",
+    "name": "策划工作台",
+    "type": "browser",
+    "url": "https://planning.example.com/workspace",
+    "embedUrl": "https://tools.example.com/planning-dashboard",
+    "authRequired": false,
+    "features": ["策划模板库", "创意开发工具", "项目管理系统", "效果监控平台"]
+  }
+}
