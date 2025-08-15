@@ -1,0 +1,258 @@
+{
+  "id": "supply-chain-planner-1",
+  "title": "供应链计划与优化系统",
+  "type": "project",
+  "category": "企业应用",
+  "difficulty": "intermediate",
+  "duration": "8-10周",
+  "provider": "企业培训中心",
+  "description": "使用Python和React构建的供应链计划与优化系统，包含需求预测、库存管理、物流优化等功能",
+  "tags": ["供应链管理", "Python", "React", "数据分析", "优化算法"],
+  "features": ["需求预测", "库存优化", "物流路径规划", "供应商管理", "报表分析"],
+  "icon": "🚚",
+  "participants": 2156,
+  "rating": 4.8,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "desktop",
+  "learningMode": "self-paced",
+  "certification": {
+    "available": true,
+    "provider": "供应链管理协会",
+    "type": "供应链计划师认证"
+  },
+  "prerequisites": ["供应链管理基础", "Python编程基础", "数据分析基础", "Excel高级应用"],
+  "outcomes": [
+    "掌握供应链计划核心技能",
+    "学会使用Python进行需求预测",
+    "理解库存优化模型",
+    "获得完整供应链系统开发经验"
+  ],
+  "majorRelevance": {
+    "物流管理": 95,
+    "供应链管理": 100,
+    "工业工程": 90,
+    "数据科学": 85
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 150,
+  "skillLevel": {
+    "technical": 80,
+    "analytical": 95,
+    "creative": 75
+  },
+  "detailedDescription": "这是一个完整的供应链计划与优化系统项目，你将从零开始构建一个现代化的供应链管理平台。项目采用Python作为后端分析引擎，React作为前端框架。通过这个项目，你将学会如何设计供应链数据模型、实现需求预测算法、构建库存优化系统，以及开发直观的数据分析 dashboard。项目包含完整的供应链计划功能、数据分析报表、优化算法实现等实用模块。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "项目初始化与环境搭建",
+      "description": "创建项目结构，配置开发环境，安装必要依赖",
+      "duration": "1周",
+      "tasks": [
+        "创建React前端项目",
+        "搭建Python后端服务",
+        "配置数据库",
+        "设置开发工具链"
+      ],
+      "resources": [
+        "React官方文档",
+        "Python入门指南",
+        "供应链管理基础教程"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "供应链数据模型设计",
+      "description": "设计并实现供应链核心数据模型",
+      "duration": "2周",
+      "tasks": [
+        "设计产品与库存模型",
+        "实现供应商管理模块",
+        "开发需求预测数据结构",
+        "设计订单与物流模型"
+      ],
+      "resources": [
+        "数据库设计教程",
+        "供应链数据模型",
+        "Python数据结构"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "需求预测算法实现",
+      "description": "实现时间序列预测和机器学习预测模型",
+      "duration": "2周",
+      "tasks": [
+        "实现移动平均预测",
+        "开发指数平滑模型",
+        "集成机器学习预测算法",
+        "评估预测准确性"
+      ],
+      "resources": [
+        "时间序列分析教程",
+        "scikit-learn文档",
+        "需求预测最佳实践"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "库存优化系统开发",
+      "description": "开发安全库存和订货点优化模型",
+      "duration": "2周",
+      "tasks": [
+        "实现经济订货批量模型",
+        "开发安全库存计算",
+        "创建库存预警系统",
+        "优化库存周转率"
+      ],
+      "resources": [
+        "库存管理理论",
+        "优化算法教程",
+        "供应链成本控制"
+      ],
+      "type": "project"
+    },
+    {
+      "id": "step-5",
+      "title": "前端界面与报表开发",
+      "description": "构建响应式用户界面和数据分析报表",
+      "duration": "2周",
+      "tasks": [
+        "设计数据可视化界面",
+        "实现交互式报表",
+        "开发供应链仪表盘",
+        "优化用户体验"
+      ],
+      "resources": [
+        "React Hooks教程",
+        "数据可视化指南",
+        "UI/UX设计原则"
+      ],
+      "type": "practice"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "需求预测算法",
+      "language": "python",
+      "code": "import pandas as pd\nfrom statsmodels.tsa.holtwinters import ExponentialSmoothing\n\nclass DemandForecast:\n    def __init__(self):\n        self.model = None\n        self.fitted = False\n\n    def train(self, data, seasonal_periods=12):\n        \"\"\"\n        训练指数平滑模型\n        data: 时间序列数据\n        seasonal_periods: 季节性周期\n        \"\"\"\n        self.model = ExponentialSmoothing(\n            data,\n            trend='add',\n            seasonal='add',\n            seasonal_periods=seasonal_periods\n        )\n        self.fitted = self.model.fit()\n        return self\n\n    def forecast(self, steps=30):\n        \"\"\"\n        预测未来需求\n        steps: 预测步数\n        \"\"\"\n        if not self.fitted:\n            raise ValueError(\"模型尚未训练，请先调用train方法\")\n        return self.fitted.forecast(steps)\n\n# 使用示例\n# forecast = DemandForecast()\n# forecast.train(historical_data)\n# predictions = forecast.forecast(90)\n",
+      "description": "指数平滑需求预测算法实现",
+      "difficulty": "medium",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "库存优化计算",
+      "language": "python",
+      "code": "class InventoryOptimization:\n    def __init__(self):\n        pass\n\n    def calculate_eoq(self, annual_demand, ordering_cost, holding_cost):\n        \"\"\"\n        计算经济订货批量(EOQ)\n        annual_demand: 年需求量\n        ordering_cost: 订货成本\n        holding_cost: 持有成本\n        \"\"\"\n        import math\n        return math.sqrt((2 * annual_demand * ordering_cost) / holding_cost)\n\n    def calculate_safety_stock(self, demand_std, lead_time, service_level_z=1.65):\n        \"\"\"\n        计算安全库存\n        demand_std: 需求标准差\n        lead_time: 提前期\n        service_level_z: 服务水平对应的Z值\n        \"\"\"\n        return service_level_z * demand_std * (lead_time ** 0.5)\n\n    def calculate_reorder_point(self, avg_demand, lead_time, safety_stock):\n        \"\"\"\n        计算再订货点\n        avg_demand: 平均需求\n        lead_time: 提前期\n        safety_stock: 安全库存\n        \"\"\"\n        return (avg_demand * lead_time) + safety_stock\n",
+      "description": "库存优化模型实现，包括EOQ、安全库存和再订货点计算",
+      "difficulty": "easy",
+      "runnable": true
+    },
+    {
+      "id": "example-3",
+      "title": "供应链数据可视化组件",
+      "language": "jsx",
+      "code": "import React, { useState, useEffect } from 'react';\nimport axios from 'axios';\nimport { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend }\n  from 'recharts';\n\nconst SupplyChainDashboard = () => {\n  const [forecastData, setForecastData] = useState([]);\n  const [inventoryData, setInventoryData] = useState([]);\n  const [loading, setLoading] = useState(true);\n\n  useEffect(() => {\n    const fetchData = async () => {\n      try {\n        // 获取预测数据\n        const forecastResponse = await axios.get('/api/forecast');\n        setForecastData(forecastResponse.data);\n\n        // 获取库存数据\n        const inventoryResponse = await axios.get('/api/inventory');\n        setInventoryData(inventoryResponse.data);\n      } catch (error) {\n        console.error('获取数据失败:', error);\n      } finally {\n        setLoading(false);\n      }\n    };\n\n    fetchData();\n  }, []);\n\n  if (loading) return <div>加载中...</div>;\n\n  return (\n    <div className=\"dashboard-container\">\n      <h2>供应链管理仪表盘</h2>\n\n      <div className=\"chart-section\">\n        <h3>需求预测趋势</h3>\n        <ResponsiveContainer width=\"100%\" height={300}>\n          <LineChart data={forecastData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>\n            <CartesianGrid strokeDasharray=\"3 3\" />\n            <XAxis dataKey=\"date\" />\n            <YAxis />\n            <Tooltip />\n            <Legend />\n            <Line type=\"monotone\" dataKey=\"actual\" stroke=\"#8884d8\" name=\"实际需求\" />\n            <Line type=\"monotone\" dataKey=\"forecast\" stroke=\"#82ca9d\" name=\"预测需求\" />\n          </LineChart>\n        </ResponsiveContainer>\n      </div>\n\n      <div className=\"chart-section\">\n        <h3>库存水平分析</h3>\n        <ResponsiveContainer width=\"100%\" height={300}>\n          <BarChart data={inventoryData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>\n            <CartesianGrid strokeDasharray=\"3 3\" />\n            <XAxis dataKey=\"product\" />\n            <YAxis />\n            <Tooltip />\n            <Legend />\n            <Bar dataKey=\"current\" fill=\"#8884d8\" name=\"当前库存\" />\n            <Bar dataKey=\"safety\" fill=\"#82ca9d\" name=\"安全库存\" />\n            <Bar dataKey=\"reorder\" fill=\"#ffc658\" name=\"再订货点\" />\n          </BarChart>\n        </ResponsiveContainer>\n      </div>\n    </div>\n  );\n};\n\nexport default SupplyChainDashboard;\n",
+      "description": "供应链仪表盘组件，展示需求预测和库存水平可视化",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "项目源码模板",
+      "type": "code",
+      "url": "https://github.com/example/supply-chain-template",
+      "description": "完整的项目初始模板，包含基础结构和配置",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "供应链计划手册",
+      "type": "document",
+      "url": "https://docs.example.com/supply-chain-handbook",
+      "description": "详细的供应链计划理论和实践指南",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "优化算法库",
+      "type": "code",
+      "url": "https://github.com/example/supply-chain-optimization",
+      "description": "供应链优化算法集合，包含需求预测和库存优化",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "这个项目适合没有编程经验的供应链从业者吗？",
+      "answer": "需要有Python编程基础和数据分析基础。如果您是供应链从业者但缺乏编程经验，建议先学习Python和数据分析的基础课程。",
+      "category": "难度"
+    },
+    {
+      "id": "faq-2",
+      "question": "完成项目需要多长时间？",
+      "answer": "根据您的编程经验和投入时间，通常需要8-10周。每周建议投入15-20小时的学习时间。",
+      "category": "时间"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目完成后能获得什么认证？",
+      "answer": "完成项目后可以获得供应链管理协会颁发的供应链计划师认证，这对求职和职业发展有很大帮助。",
+      "category": "认证"
+    },
+    {
+      "id": "faq-4",
+      "question": "项目中使用的优化算法是否适用于实际工作场景？",
+      "answer": "是的，项目中使用的需求预测和库存优化算法都是行业内广泛应用的成熟算法，可以直接应用于实际工作场景。",
+      "category": "实用性"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "陈经理",
+      "avatar": "👨‍💼",
+      "rating": 5,
+      "comment": "非常实用的项目！通过学习，我成功将需求预测准确率提高了25%，极大优化了我们的库存管理。",
+      "date": "2024-02-15",
+      "helpful": 42
+    },
+    {
+      "id": "review-2",
+      "userName": "林计划",
+      "avatar": "👩‍💼",
+      "rating": 5,
+      "comment": "项目内容与实际工作紧密结合，算法讲解深入浅出，非常适合供应链从业者提升技能。",
+      "date": "2024-02-10",
+      "helpful": 36
+    },
+    {
+      "id": "review-3",
+      "userName": "王分析",
+      "avatar": "🧑‍💻",
+      "rating": 4,
+      "comment": "作为数据分析师，这个项目帮助我更好地理解了供应链业务，算法实现也很专业。唯一建议是增加更多的案例分析。",
+      "date": "2024-02-05",
+      "helpful": 28
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "供应链分析环境",
+    "type": "desktop",
+    "embedUrl": "https://codesandbox.io/embed/supply-chain-template",
+    "authRequired": false,
+    "features": ["在线编辑", "实时预览", "代码提示", "数据可视化"]
+  }
+}

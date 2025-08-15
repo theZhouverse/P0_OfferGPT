@@ -1,0 +1,225 @@
+{
+  "id": "procurement-1",
+  "title": "采购管理系统实战",
+  "type": "project",
+  "category": "企业应用",
+  "difficulty": "intermediate",
+  "duration": "4-6周",
+  "provider": "职业技能提升平台",
+  "description": "专为采购专员设计的采购管理系统实战项目，包含供应商管理、采购订单、库存跟踪等核心功能",
+  "tags": ["采购管理", "供应链", "Excel", "数据库", "项目管理"],
+  "features": ["供应商管理", "采购订单处理", "库存跟踪", "数据分析", "报表生成"],
+  "icon": "📦",
+  "participants": 1876,
+  "rating": 4.6,
+  "hotness": 82,
+  "isNew": false,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "desktop",
+  "learningMode": "self-paced",
+  "certification": {
+    "available": true,
+    "provider": "职业技能提升平台",
+    "type": "采购管理系统实操证书"
+  },
+  "prerequisites": ["基础Excel操作", "采购流程基础知识", "计算机基础操作"],
+  "outcomes": [
+    "掌握采购管理系统核心功能",
+    "提升供应商管理能力",
+    "学会采购数据分析",
+    "获得完整采购项目实战经验"
+  ],
+  "majorRelevance": {
+    "供应链管理": 95,
+    "采购管理": 100,
+    "物流管理": 85,
+    "工商管理": 80
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 80,
+  "skillLevel": {
+    "technical": 70,
+    "creative": 65,
+    "analytical": 85
+  },
+  "detailedDescription": "这是一个专为采购专员设计的实战项目，你将学习如何使用现代采购管理系统处理日常工作。项目涵盖了采购流程的各个环节，包括供应商选择与评估、采购订单创建与跟踪、库存管理、数据分析与报表生成等核心功能。通过这个项目，你将掌握采购管理系统的实际操作技能，提升工作效率，同时学习如何利用数据进行采购决策优化。项目采用模拟真实工作场景的方式，让你在实践中提升专业能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "系统初始化与基础设置",
+      "description": "了解系统架构，完成基础信息设置",
+      "duration": "1周",
+      "tasks": [
+        "系统用户注册与登录",
+        "公司信息设置",
+        "采购参数配置",
+        "基础数据导入"
+      ],
+      "resources": [
+        "采购管理系统操作手册",
+        "基础数据模板",
+        "系统配置指南"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "供应商管理模块",
+      "description": "学习如何管理供应商信息和评估供应商",
+      "duration": "1周",
+      "tasks": [
+        "供应商信息录入与维护",
+        "供应商分类与标签管理",
+        "供应商评估与评级",
+        "供应商关系管理"
+      ],
+      "resources": [
+        "供应商管理最佳实践",
+        "供应商评估指标体系",
+        "合同管理模板"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "采购订单管理",
+      "description": "掌握采购订单的创建、跟踪与管理",
+      "duration": "1.5周",
+      "tasks": [
+        "采购需求分析与汇总",
+        "采购订单创建与审批流程",
+        "订单执行跟踪",
+        "订单变更与异常处理"
+      ],
+      "resources": [
+        "采购订单模板",
+        "审批流程设计指南",
+        "订单异常处理案例"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "库存与数据分析",
+      "description": "学习库存管理和采购数据分析",
+      "duration": "1.5周",
+      "tasks": [
+        "库存水平监控",
+        "采购数据分析与报表生成",
+        "采购成本控制",
+        "数据驱动的采购决策"
+      ],
+      "resources": [
+        "库存管理技巧",
+        "Excel数据分析函数",
+        "采购报表模板"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "采购订单数据统计",
+      "language": "excel",
+      "code": "=SUMIFS(订单表!C:C, 订单表!A:A, \"<=2024-03-31\")",
+      "description": "使用SUMIFS函数统计特定时间段内的采购金额",
+      "difficulty": "easy",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "供应商评分计算",
+      "language": "excel",
+      "code": "=SUMPRODUCT(B2:E2, $B$1:$E$1)/SUM($B$1:$E$1)",
+      "description": "使用加权平均法计算供应商综合评分",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "采购管理系统演示版",
+      "type": "software",
+      "url": "https://demo.example.com/procurement-system",
+      "description": "系统演示版本，包含所有功能模块的体验权限",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "采购流程文档",
+      "type": "document",
+      "url": "https://docs.example.com/procurement-process",
+      "description": "详细的采购流程说明和标准化操作指南",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "Excel高级应用教程",
+      "type": "video",
+      "url": "https://video.example.com/excel-for-procurement",
+      "description": "专为采购人员设计的Excel高级应用教程",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "这个项目适合没有系统使用经验的采购专员吗？",
+      "answer": "是的，项目从基础开始讲解，只要具备基础的计算机操作能力和采购知识，就可以顺利完成学习。",
+      "category": "难度"
+    },
+    {
+      "id": "faq-2",
+      "question": "完成项目需要什么软件？",
+      "answer": "只需要安装Excel和浏览器即可，系统提供在线演示版本，无需额外安装采购管理系统。",
+      "category": "环境"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目证书对职业发展有帮助吗？",
+      "answer": "是的，完成项目后获得的证书可以证明你具备采购管理系统的实际操作能力，对求职和职业晋升都有积极影响。",
+      "category": "证书"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "陈采购",
+      "avatar": "👨‍💼",
+      "rating": 5,
+      "comment": "非常实用的项目！学完后立即在工作中应用，大大提高了工作效率。",
+      "date": "2024-02-15",
+      "helpful": 42
+    },
+    {
+      "id": "review-2",
+      "userName": "林专员",
+      "avatar": "👩‍💼",
+      "rating": 4,
+      "comment": "项目内容很贴合实际工作场景，特别是数据分析部分对我帮助很大。",
+      "date": "2024-02-10",
+      "helpful": 31
+    },
+    {
+      "id": "review-3",
+      "userName": "王主管",
+      "avatar": "🧑‍💼",
+      "rating": 5,
+      "comment": "我们部门全员都参加了这个项目学习，系统操作水平显著提升，推荐采购从业者学习！",
+      "date": "2024-02-05",
+      "helpful": 56
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "采购管理系统演示环境",
+    "type": "browser",
+    "embedUrl": "https://demo.example.com/procurement-system-embed",
+    "authRequired": false,
+    "features": ["在线操作", "模拟数据", "实时反馈", "案例分析"]
+  }
+}

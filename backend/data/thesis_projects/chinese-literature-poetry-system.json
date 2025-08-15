@@ -1,0 +1,131 @@
+{
+  "id": "chinese-literature-poetry-system",
+  "title": "智能诗词创作辅助系统的开发与实现",
+  "category": "汉语言文学(050101)",
+  "difficulty": "medium",
+  "estimatedTime": "4-5个月",
+  "description": "本研究结合汉语言文学理论与人工智能技术，开发一款智能诗词创作辅助系统。系统将基于古典诗词的格律规则、意象库和语言特点，为用户提供诗词创作的智能辅助功能，包括格律检测、意象推荐、诗句生成等。项目旨在探索传统文学与现代技术的融合路径，为诗词创作提供新工具和新方法。",
+  "objectives": [
+    "掌握古典诗词的格律规则和创作理论",
+    "了解自然语言处理技术在文学创作中的应用",
+    "构建古典诗词语料库和意象数据库",
+    "开发智能诗词创作辅助系统",
+    "分析系统在诗词创作中的辅助效果"
+  ],
+  "keyTechnologies": [
+    "古典诗词格律学",
+    "汉语音韵学",
+    "自然语言处理",
+    "深度学习模型(如GPT、BERT)",
+    "数据库技术",
+    "Web前端开发",
+    "中国古代文学理论"
+  ],
+  "practiceSteps": [
+    {
+      "step": 1,
+      "title": "理论研究与需求分析",
+      "description": "研究古典诗词格律规则、创作理论，分析用户需求和系统功能",
+      "duration": "2周",
+      "deliverables": ["文献综述报告", "需求分析文档", "系统功能规划"]
+    },
+    {
+      "step": 2,
+      "title": "语料库构建",
+      "description": "收集整理古典诗词数据，构建格律规则库和意象数据库",
+      "duration": "3周",
+      "deliverables": ["诗词语料库", "格律规则库", "意象数据库"]
+    },
+    {
+      "step": 3,
+      "title": "算法模型设计",
+      "description": "设计格律检测、意象推荐和诗句生成等核心算法模型",
+      "duration": "4周",
+      "deliverables": ["算法设计文档", "模型原型", "核心功能验证"]
+    },
+    {
+      "step": 4,
+      "title": "系统开发",
+      "description": "开发智能诗词创作辅助系统的前后端功能",
+      "duration": "5周",
+      "deliverables": ["系统代码", "开发文档", "测试报告"]
+    },
+    {
+      "step": 5,
+      "title": "系统测试与优化",
+      "description": "对系统进行全面测试，优化算法性能和用户体验",
+      "duration": "2周",
+      "deliverables": ["测试用例", "优化报告", "系统原型"]
+    },
+    {
+      "step": 6,
+      "title": "应用验证",
+      "description": "邀请用户使用系统进行诗词创作，收集反馈意见",
+      "duration": "2周",
+      "deliverables": ["用户反馈报告", "系统应用案例", "效果分析"]
+    },
+    {
+      "step": 7,
+      "title": "论文撰写和答辩",
+      "description": "整理研究成果，撰写毕业论文并准备答辩",
+      "duration": "4周",
+      "deliverables": ["毕业论文", "答辩PPT", "研究总结"]
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "中国古典诗词数据库",
+      "type": "database",
+      "url": "https://docs.example.com/classical-poetry",
+      "description": "包含唐诗、宋词等经典作品的数据库",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "诗词格律大全",
+      "type": "documentation",
+      "url": "https://docs.example.com/poetry-rules",
+      "description": "详细的诗词格律规则和示例",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "自然语言处理工具包",
+      "type": "api",
+      "url": "https://api.example.com/nlp-tools",
+      "description": "用于中文文本处理的API工具包",
+      "isPremium": true
+    },
+    {
+      "id": "resource-4",
+      "title": "中国古代文学理论教程",
+      "type": "documentation",
+      "url": "https://docs.example.com/classical-literature",
+      "description": "中国古代文学理论的系统教程",
+      "isPremium": false
+    }
+  ],
+  "mentorSupport": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "陈教授",
+        "title": "汉语言文学博士",
+        "expertise": ["古典文学", "诗词研究", "文学理论"],
+        "rating": 4.9
+      },
+      {
+        "name": "林工程师",
+        "title": "AI研究员",
+        "expertise": ["自然语言处理", "深度学习", "智能系统开发"],
+        "rating": 4.8
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": "https://forum.example.com/chinese-literature",
+    "discord": "https://discord.gg/poetry-ai",
+    "studyGroups": 8
+  }
+}

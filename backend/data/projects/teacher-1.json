@@ -1,0 +1,212 @@
+{
+  "id": "teacher-1",
+  "title": "智慧课堂教学平台",
+  "type": "project",
+  "category": "教育与教学设计",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "教育技术创新中心",
+  "description": "一个面向中小学与高校教师的智慧课堂平台，支持课件制作、在线互动、作业批改、学习数据分析，帮助教师提升课堂互动性与教学效果。",
+  "tags": ["教学设计", "智慧课堂", "作业批改", "学习分析", "在线教育"],
+  "features": ["课件制作", "课堂互动", "在线作业", "成绩分析", "个性化学习建议"],
+  "icon": "📚",
+  "participants": 1420,
+  "rating": 4.8,
+  "hotness": 96,
+  "isNew": false,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "self-paced",
+  "certification": {
+    "available": false,
+    "provider": "教育技术创新中心",
+    "type": "项目完成证书"
+  },
+  "prerequisites": ["教学基础知识", "常用办公软件能力", "一定的互联网应用技能"],
+  "outcomes": [
+    "能够独立设计数字化教学方案",
+    "掌握在线互动与学习数据分析工具",
+    "能够制作多媒体课件并优化教学体验",
+    "具备智慧课堂管理能力"
+  ],
+  "majorRelevance": {
+    "教育学": 95,
+    "教育技术学": 90,
+    "心理学": 80,
+    "信息技术": 70
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 120,
+  "skillLevel": {
+    "technical": 70,
+    "creative": 85,
+    "analytical": 80
+  },
+  "detailedDescription": "本项目模拟教师在智慧课堂中的教学场景，构建一个集课件制作、课堂互动、作业批改与学习分析于一体的教学平台，提升教学效率与学生参与度。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "教学需求分析与课程设计",
+      "description": "分析学生学习需求并设计教学方案",
+      "duration": "1周",
+      "tasks": [
+        "制定课程目标与大纲",
+        "选择教学工具与平台",
+        "设计互动环节与学习评估方式"
+      ],
+      "resources": [
+        "教学设计模板",
+        "智慧课堂案例",
+        "互动教学方法"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "多媒体课件制作",
+      "description": "制作支持图文、视频、互动的课件",
+      "duration": "2周",
+      "tasks": [
+        "选择课件制作工具（如PPT、H5）",
+        "加入互动元素与测验题",
+        "优化视觉与信息呈现"
+      ],
+      "resources": [
+        "PPT进阶教程",
+        "H5课件开发指南",
+        "教育可视化设计原则"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "课堂互动与作业批改",
+      "description": "实现实时互动与作业管理",
+      "duration": "2周",
+      "tasks": [
+        "使用投票与抢答功能",
+        "布置并批改在线作业",
+        "提供学习反馈与改进建议"
+      ],
+      "resources": [
+        "在线课堂互动工具对比",
+        "作业批改与反馈技巧",
+        "学生学习行为分析方法"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "学习数据分析与个性化教学",
+      "description": "分析学生学习表现并调整教学策略",
+      "duration": "1周",
+      "tasks": [
+        "收集学生参与度与作业完成率数据",
+        "分析成绩与学习行为模式",
+        "制定个性化学习计划"
+      ],
+      "resources": [
+        "学习分析平台操作指南",
+        "个性化教学案例研究",
+        "数据驱动教学方法"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "学生成绩平均分计算（Python）",
+      "language": "python",
+      "code": "scores = [88, 92, 79, 85, 90]\navg = sum(scores) / len(scores)\nprint(f'平均成绩: {avg}')",
+      "description": "计算学生平均成绩",
+      "difficulty": "easy",
+      "runnable": false
+    },
+    {
+      "id": "example-2",
+      "title": "课堂互动投票统计（JavaScript）",
+      "language": "javascript",
+      "code": "const votes = {A: 12, B: 8, C: 5};\nconst winner = Object.keys(votes).reduce((a,b) => votes[a] > votes[b] ? a : b);\nconsole.log('最高票选项:', winner);",
+      "description": "统计课堂投票结果",
+      "difficulty": "medium",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "智慧课堂设计指南",
+      "type": "document",
+      "url": "https://example.com/smart-classroom-guide",
+      "description": "智慧课堂建设与教学设计方法",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "PPT与多媒体课件制作技巧",
+      "type": "document",
+      "url": "https://example.com/ppt-courseware-tips",
+      "description": "提升课件互动性与吸引力的技巧",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "学习数据分析工具使用手册",
+      "type": "document",
+      "url": "https://example.com/learning-analytics-manual",
+      "description": "分析学习行为并优化教学的实用工具",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要编程才能完成这个项目吗？",
+      "answer": "不需要，主要使用可视化教学工具即可，但懂编程可增加自定义功能。",
+      "category": "难度"
+    },
+    {
+      "id": "faq-2",
+      "question": "是否适合做教育类毕业设计？",
+      "answer": "非常适合，尤其是智慧课堂与教育信息化相关的研究。",
+      "category": "应用"
+    },
+    {
+      "id": "faq-3",
+      "question": "可以用于线上线下混合教学吗？",
+      "answer": "可以，支持线上线下结合的混合式教学模式。",
+      "category": "功能"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "李老师",
+      "avatar": "👩‍🏫",
+      "rating": 5,
+      "comment": "互动功能很实用，学生参与度显著提高。",
+      "date": "2024-06-12",
+      "helpful": 22
+    },
+    {
+      "id": "review-2",
+      "userName": "赵老师",
+      "avatar": "👨‍🏫",
+      "rating": 4,
+      "comment": "数据分析功能不错，帮助我发现了学生学习问题。",
+      "date": "2024-06-15",
+      "helpful": 17
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "智慧课堂平台",
+    "type": "browser",
+    "embedUrl": "https://moodle.org",
+    "authRequired": false,
+    "features": ["课件制作", "在线互动", "作业管理", "成绩分析"]
+  }
+}

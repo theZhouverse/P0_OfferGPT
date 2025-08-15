@@ -1,0 +1,138 @@
+{
+  "id": "news-communication-lda-system",
+  "title": "基于LDA主题模型的网络舆情分析系统设计",
+  "category": "新闻传播学(050301)",
+  "difficulty": "medium",
+  "estimatedTime": "4-5个月",
+  "description": "本研究结合新闻传播学理论与数据挖掘技术，设计并实现一个基于LDA主题模型的网络舆情分析系统。系统将能够自动收集、整理网络舆情数据，利用LDA主题模型进行主题提取和情感分析，为舆情监测和决策提供支持。项目旨在探索文本挖掘技术在新闻传播领域的应用，提升网络舆情分析的效率和准确性。",
+  "objectives": [
+    "掌握网络舆情分析的基本理论和方法",
+    "学习LDA主题模型的原理及实现",
+    "培养数据收集、处理和分析的能力",
+    "了解新闻传播规律和网络舆情演变机制",
+    "提升利用数据挖掘技术解决传播问题的能力"
+  ],
+  "keyTechnologies": [
+    "LDA主题模型",
+    "自然语言处理",
+    "网络爬虫技术",
+    "情感分析",
+    "数据可视化",
+    "Python数据分析",
+    "新闻传播学理论"
+  ],
+  "practiceSteps": [
+    {
+      "step": 1,
+      "title": "理论研究与需求分析",
+      "description": "研究网络舆情分析理论、LDA主题模型原理，分析系统需求和功能",
+      "duration": "2周",
+      "deliverables": ["文献综述报告", "需求分析文档", "系统功能规划"]
+    },
+    {
+      "step": 2,
+      "title": "数据收集与预处理",
+      "description": "设计网络爬虫，收集网络舆情数据，进行数据清洗和预处理",
+      "duration": "3周",
+      "deliverables": ["爬虫程序", "舆情数据集", "数据预处理报告"]
+    },
+    {
+      "step": 3,
+      "title": "LDA模型构建与优化",
+      "description": "构建LDA主题模型，进行参数调优和模型验证",
+      "duration": "4周",
+      "deliverables": ["LDA模型代码", "模型评估报告", "主题提取结果"]
+    },
+    {
+      "step": 4,
+      "title": "情感分析模块开发",
+      "description": "开发情感分析模块，对舆情文本进行情感倾向分析",
+      "duration": "2周",
+      "deliverables": ["情感分析代码", "情感分析结果", "模块测试报告"]
+    },
+    {
+      "step": 5,
+      "title": "系统集成与可视化",
+      "description": "集成各功能模块，设计数据可视化界面",
+      "duration": "3周",
+      "deliverables": ["系统集成代码", "可视化界面", "系统测试报告"]
+    },
+    {
+      "step": 6,
+      "title": "系统测试与优化",
+      "description": "对系统进行全面测试，优化性能和用户体验",
+      "duration": "2周",
+      "deliverables": ["测试用例", "优化报告", "系统原型"]
+    },
+    {
+      "step": 7,
+      "title": "舆情分析应用",
+      "description": "应用系统进行实际网络舆情分析，生成分析报告",
+      "duration": "2周",
+      "deliverables": ["舆情分析报告", "案例分析", "系统应用效果评估"]
+    },
+    {
+      "step": 8,
+      "title": "论文撰写和答辩",
+      "description": "整理研究成果，撰写毕业论文并准备答辩",
+      "duration": "4周",
+      "deliverables": ["毕业论文", "答辩PPT", "研究总结"]
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "LDA主题模型教程",
+      "type": "documentation",
+      "url": "https://docs.example.com/lda-tutorial",
+      "description": "详细的LDA主题模型原理和实现教程",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "网络舆情分析案例集",
+      "type": "documentation",
+      "url": "https://docs.example.com/public-opinion-cases",
+      "description": "网络舆情分析的实际案例和方法",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "网络爬虫API",
+      "type": "api",
+      "url": "https://api.example.com/web-crawler",
+      "description": "用于收集网络数据的API接口",
+      "isPremium": true
+    },
+    {
+      "id": "resource-4",
+      "title": "新闻传播学理论教材",
+      "type": "documentation",
+      "url": "https://docs.example.com/journalism-textbook",
+      "description": "新闻传播学的核心理论教材",
+      "isPremium": false
+    }
+  ],
+  "mentorSupport": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "赵教授",
+        "title": "新闻传播学博士",
+        "expertise": ["网络传播", "舆情分析", "传播学理论"],
+        "rating": 4.9
+      },
+      {
+        "name": "孙工程师",
+        "title": "数据挖掘专家",
+        "expertise": ["自然语言处理", "机器学习", "数据可视化"],
+        "rating": 4.7
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": "https://forum.example.com/journalism",
+    "discord": "https://discord.gg/public-opinion-analysis",
+    "studyGroups": 10
+  }
+}

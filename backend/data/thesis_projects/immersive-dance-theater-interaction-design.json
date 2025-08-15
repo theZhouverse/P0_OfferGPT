@@ -1,0 +1,208 @@
+{
+  "id": "immersive-dance-theater-interaction-design",
+  "title": "沉浸式舞蹈剧场交互设计研究",
+  "type": "project",
+  "category": "舞蹈教育",
+  "difficulty": "advanced",
+  "duration": "16-20周",
+  "provider": "舞蹈学院",
+  "description": "构建基于动作捕捉技术和交互媒体的沉浸式舞蹈剧场系统，实现观众与舞者的实时互动，创造全新的舞蹈艺术体验",
+  "tags": ["舞蹈教育", "沉浸式体验", "动作捕捉", "交互设计", "新媒体艺术", "虚拟现实"],
+  "features": ["动作捕捉系统", "实时交互引擎", "虚拟场景构建", "观众参与机制", "表演效果可视化"],
+  "icon": "💃",
+  "participants": 856,
+  "rating": 4.8,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 1199,
+  "currentPrice": 899,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "舞蹈学院",
+    "type": "舞蹈交互设计专家认证"
+  },
+  "prerequisites": ["舞蹈基础", "艺术理论", "新媒体技术基础", "交互设计原理", "计算机操作能力"],
+  "outcomes": [
+    "掌握沉浸式舞蹈剧场设计方法",
+    "理解动作捕捉技术在舞蹈中的应用",
+    "具备交互媒体艺术创作能力",
+    "获得舞蹈与科技融合项目经验"
+  ],
+  "majorRelevance": {
+    "舞蹈教育": 98,
+    "舞蹈编导": 95,
+    "戏剧影视文学": 90,
+    "数字媒体艺术": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 300,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 95,
+    "analytical": 85
+  },
+  "detailedDescription": "本项目聚焦于舞蹈艺术与科技的深度融合，运用最新的动作捕捉、虚拟现实和交互技术，打造全新的沉浸式舞蹈剧场体验。通过构建实时交互系统，使观众能够参与到舞蹈表演中，改变传统观演关系，探索舞蹈艺术的新表现形式。项目涵盖从动作捕捉、交互设计到虚拟场景构建的完整流程，为舞蹈教育和表演艺术提供创新的技术支撑，代表了艺术科技领域的前沿发展方向。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "舞蹈动作分析与捕捉基础",
+      "description": "学习舞蹈动作分析方法和动作捕捉技术原理",
+      "duration": "4周",
+      "tasks": [
+        "舞蹈动作元素分析",
+        "动作捕捉设备使用",
+        "动作风格数据采集",
+        "动作数据处理基础"
+      ],
+      "resources": [
+        "Motion Capture系统",
+        "舞蹈动作数据库",
+        "动作分析软件"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "交互系统设计与开发",
+      "description": "构建用于观众与舞者互动的实时交互系统",
+      "duration": "6周",
+      "tasks": [
+        "交互逻辑设计",
+        "实时引擎开发",
+        "传感器技术应用",
+        "系统优化调参"
+      ],
+      "resources": [
+        "Unity3D开发环境",
+        "TouchDesigner可视化编程",
+        "交互设备套件"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "虚拟场景构建与渲染",
+      "description": "开发支持沉浸式体验的虚拟舞蹈场景",
+      "duration": "5周",
+      "tasks": [
+        "三维场景设计",
+        "材质与灯光系统",
+        "实时渲染优化",
+        "特效与氛围营造"
+      ],
+      "resources": [
+        "Blender建模软件",
+        "Unreal Engine引擎",
+        "虚拟现实开发套件"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "沉浸式剧场整合与展示",
+      "description": "构建完整的沉浸式舞蹈剧场系统并进行公开展示",
+      "duration": "5周",
+      "tasks": [
+        "系统集成测试",
+        "用户体验优化",
+        "舞台效果调试",
+        "成果展示与评估"
+      ],
+      "resources": [
+        "沉浸式剧场空间",
+        "专业音响设备",
+        "投影与显示系统"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "动作数据实时处理",
+      "language": "python",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "舞蹈动作捕捉数据库",
+      "type": "dataset",
+      "url": "https://www.dancemocap.edu/database",
+      "description": "包含多种舞蹈风格的动作捕捉数据",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "交互媒体艺术工具包",
+      "type": "code",
+      "url": "https://github.com/creativecoding/dance-interaction",
+      "description": "舞蹈交互设计开发工具集",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "沉浸式剧场设计案例",
+      "type": "document",
+      "url": "https://data.dancetheater.edu/cases",
+      "description": "真实沉浸式舞蹈剧场项目案例分析",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要舞蹈专业背景吗？",
+      "answer": "建议有舞蹈基础，项目提供舞蹈动作分析入门培训。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何验证交互设计效果？",
+      "answer": "通过用户测试、专家评估和实际演出反馈来验证设计效果。",
+      "category": "技术问题"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目成果能否用于实际演出？",
+      "answer": "项目提供完整解决方案，可直接应用于小型剧场演出。",
+      "category": "应用前景"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "舞蹈编导研究生",
+      "avatar": "👨‍🎨",
+      "rating": 5,
+      "comment": "项目内容前沿，很好地结合了舞蹈艺术与科技，对未来创作很有启发！",
+      "date": "2024-03-15",
+      "helpful": 32
+    },
+    {
+      "id": "review-2",
+      "userName": "新媒体艺术专业学生",
+      "avatar": "👩‍💻",
+      "rating": 5,
+      "comment": "交互技术在舞蹈中的应用讲解得很清楚，代码实例很实用。",
+      "date": "2024-03-12",
+      "helpful": 26
+    }
+  ],
+  "environment": {
+    "id": "env-dance-interaction",
+    "name": "舞蹈交互设计实验室",
+    "type": "cloud",
+    "url": "https://lab.danceinteraction.edu/workspace",
+    "embedUrl": "https://ide.danceinteraction.edu/dance-design",
+    "authRequired": true,
+    "features": ["动作捕捉系统", "交互开发平台", "虚拟现实设备", "可视化工具"]
+  }
+}

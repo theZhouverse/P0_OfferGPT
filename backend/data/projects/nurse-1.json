@@ -1,0 +1,212 @@
+{
+  "id": "nurse-1",
+  "title": "智慧病房护理流程管理系统",
+  "type": "project",
+  "category": "护理信息化",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "医疗技术学习社区",
+  "description": "基于移动端和Web端的智慧病房护理管理系统，包含病人信息管理、护理计划安排、用药提醒与病情记录等功能，旨在提升护理工作效率与准确性。",
+  "tags": ["护理管理", "病人信息系统", "健康记录", "移动应用", "数据可视化"],
+  "features": ["病人信息录入与查询", "护理计划制定与提醒", "用药时间管理", "病情变化可视化", "数据导出与报告"],
+  "icon": "🏥",
+  "participants": 1287,
+  "rating": 4.8,
+  "hotness": 85,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "self-paced",
+  "certification": {
+    "available": false,
+    "provider": "医疗技术学习社区",
+    "type": "项目完成证书"
+  },
+  "prerequisites": ["基础护理知识", "Excel数据整理", "简单的移动应用操作技能"],
+  "outcomes": [
+    "掌握护理信息化工具的使用方法",
+    "理解护理计划制定与执行的数字化流程",
+    "学会通过数据可视化观察病情变化",
+    "提升跨平台记录与汇报能力"
+  ],
+  "majorRelevance": {
+    "护理学": 95,
+    "公共卫生": 80,
+    "医疗信息管理": 85,
+    "健康管理": 75
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 110,
+  "skillLevel": {
+    "technical": 70,
+    "creative": 60,
+    "analytical": 80
+  },
+  "detailedDescription": "本项目旨在让护理专业学生模拟真实病房中的信息化工作流程。你将学习如何建立病人电子档案、制定护理计划、添加用药提醒，并通过可视化工具追踪病情变化趋势。系统支持移动端与Web端操作，方便在不同护理场景中使用。项目包含从需求分析、界面设计到数据管理的完整流程，让你在毕业前熟悉现代医院的护理信息化系统。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "项目需求分析与环境搭建",
+      "description": "了解智慧病房护理系统的基本需求，搭建所需工具环境",
+      "duration": "1周",
+      "tasks": [
+        "分析护理工作中常见的数据记录需求",
+        "选择合适的病人信息管理工具或框架",
+        "安装并配置必要的软件（如Excel、Google Sheets或AppSheet）"
+      ],
+      "resources": [
+        "护理信息系统基础教程",
+        "AppSheet入门指南",
+        "医疗数据标准化参考"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "病人信息与护理计划模块开发",
+      "description": "实现病人信息录入与护理计划安排功能",
+      "duration": "2周",
+      "tasks": [
+        "设计病人信息表单",
+        "添加护理计划字段",
+        "设置自动提醒功能"
+      ],
+      "resources": [
+        "护理计划模板示例",
+        "表单设计最佳实践",
+        "自动化提醒功能设置指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "用药管理与病情可视化",
+      "description": "添加用药时间管理和病情数据可视化功能",
+      "duration": "2周",
+      "tasks": [
+        "设计用药时间记录表",
+        "建立病情指标监测表（体温、血压等）",
+        "使用图表工具可视化数据"
+      ],
+      "resources": [
+        "护理用药管理规范",
+        "Google Data Studio可视化教程",
+        "临床数据图表示例"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "测试与优化",
+      "description": "对系统进行测试，优化交互体验和数据准确性",
+      "duration": "1周",
+      "tasks": [
+        "模拟多名病人信息录入与查询",
+        "测试提醒功能的准确性",
+        "改进界面易用性"
+      ],
+      "resources": [
+        "医疗软件可用性测试方法",
+        "用户体验优化指南",
+        "护理工作案例分析"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "病人信息录入表单",
+      "language": "excel",
+      "code": "PatientID | Name | Age | Ward | Diagnosis | CarePlan\n001       | 张三 | 68  | 内科 | 高血压     | 每日测血压三次，低盐饮食\n002       | 李四 | 45  | 外科 | 骨折       | 按时翻身，监测体温",
+      "description": "示例病人信息与护理计划录入表单",
+      "difficulty": "easy",
+      "runnable": false
+    },
+    {
+      "id": "example-2",
+      "title": "用药提醒设置脚本（Google Sheets）",
+      "language": "javascript",
+      "code": "function sendMedicationReminder() {\n  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Medications');\n  var data = sheet.getDataRange().getValues();\n  var now = new Date();\n  data.forEach(function(row, index) {\n    if (index > 0) {\n      var medicationTime = new Date(row[2]);\n      if (Math.abs(medicationTime - now) < 600000) { // 10分钟内\n        MailApp.sendEmail(row[3], '用药提醒', '请为病人 ' + row[0] + ' 按时用药');\n      }\n    }\n  });\n}",
+      "description": "Google Sheets 脚本示例，用于在接近用药时间时自动发送提醒邮件",
+      "difficulty": "medium",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "护理信息化案例库",
+      "type": "document",
+      "url": "https://example.com/nursing-it-cases",
+      "description": "包含多个医院智慧病房系统案例的详细介绍",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "AppSheet护理项目模板",
+      "type": "code",
+      "url": "https://example.com/nurse-app-template",
+      "description": "预制的护理管理App模板，可直接修改使用",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "临床护理数据可视化指南",
+      "type": "document",
+      "url": "https://example.com/nurse-data-visual",
+      "description": "教你如何用图表展示护理数据",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "没有编程基础可以完成这个项目吗？",
+      "answer": "可以，本项目支持使用无代码工具实现，重点在护理流程与数据管理能力。",
+      "category": "难度"
+    },
+    {
+      "id": "faq-2",
+      "question": "需要真实病人数据吗？",
+      "answer": "不需要，可以使用模拟数据，避免涉及隐私问题。",
+      "category": "数据"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目成果可以用来找工作吗？",
+      "answer": "可以，将系统截图、功能说明和设计文档作为作品集的一部分，会对求职有帮助。",
+      "category": "收获"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "王护士",
+      "avatar": "👩‍⚕️",
+      "rating": 5,
+      "comment": "很贴近真实工作场景，做完以后对护理信息化有了全面了解。",
+      "date": "2024-11-20",
+      "helpful": 17
+    },
+    {
+      "id": "review-2",
+      "userName": "赵同学",
+      "avatar": "🧑‍🎓",
+      "rating": 4,
+      "comment": "用AppSheet做起来很方便，唯一就是数据可视化部分有点难度。",
+      "date": "2024-11-18",
+      "helpful": 9
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "无代码护理管理平台",
+    "type": "browser",
+    "embedUrl": "https://appsheet.com",
+    "authRequired": false,
+    "features": ["在线编辑", "移动端同步", "自动提醒", "数据可视化"]
+  }
+}

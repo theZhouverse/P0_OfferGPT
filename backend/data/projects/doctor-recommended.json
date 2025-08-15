@@ -1,0 +1,254 @@
+{
+  "id": "doctor-recommended",
+  "title": "智能医疗诊断辅助系统",
+  "type": "project",
+  "category": "医疗健康",
+  "difficulty": "advanced",
+  "duration": "8-12周",
+  "provider": "智能医疗研究院",
+  "description": "开发基于人工智能的医疗诊断辅助系统，提升诊断准确性和效率",
+  "tags": ["人工智能", "医疗诊断", "Python", "机器学习", "数据分析"],
+  "features": ["病例分析", "诊断辅助", "治疗建议", "数据可视化"],
+  "icon": "🏥",
+  "participants": 856,
+  "rating": 4.8,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "cloud",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "智能医疗研究院",
+    "type": "医疗AI开发认证"
+  },
+  "prerequisites": ["医学基础知识", "Python编程", "统计学基础", "医疗数据概念"],
+  "outcomes": [
+    "掌握医疗AI系统开发技能",
+    "理解医疗数据分析方法",
+    "学会构建诊断预测模型",
+    "获得医疗信息化实践经验"
+  ],
+  "majorRelevance": {
+    "临床医学": 95,
+    "生物医学工程": 90,
+    "数据科学": 85,
+    "人工智能": 80
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 140,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 75,
+    "analytical": 90
+  },
+  "detailedDescription": "本项目专注于开发智能医疗诊断辅助系统，通过结合医学专业知识和人工智能技术，帮助医生提高诊断准确性和效率。项目涵盖医疗数据处理、特征工程、机器学习模型构建、诊断辅助算法开发等关键环节。通过真实医疗案例分析和系统开发实践，学员将学会如何处理医疗数据、构建诊断模型、评估模型性能，并最终开发出一个实用的医疗诊断辅助系统。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "医疗AI基础与数据处理",
+      "description": "学习医疗AI基础知识和医疗数据处理技术",
+      "duration": "2周",
+      "tasks": [
+        "医疗AI发展现状分析",
+        "医疗数据特点与挑战",
+        "数据清洗与预处理方法",
+        "案例分析：医疗数据集处理"
+      ],
+      "resources": [
+        "医疗AI导论",
+        "医疗数据处理指南",
+        "Python数据处理教程"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "特征工程与模型选择",
+      "description": "掌握医疗数据特征工程方法和机器学习模型选择技巧",
+      "duration": "2周",
+      "tasks": [
+        "医疗特征提取方法",
+        "特征选择与降维技术",
+        "模型评估指标学习",
+        "实践：诊断模型构建"
+      ],
+      "resources": [
+        "特征工程手册",
+        "机器学习算法指南",
+        "医疗诊断模型案例集"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "深度学习在医疗诊断中的应用",
+      "description": "学习深度学习技术在医疗图像和文本诊断中的应用",
+      "duration": "3周",
+      "tasks": [
+        "卷积神经网络在医学影像中的应用",
+        "自然语言处理在病历分析中的应用",
+        "模型训练与调优",
+        "实战项目：医疗诊断模型开发"
+      ],
+      "resources": [
+        "深度学习医疗应用教程",
+        "医学影像处理指南",
+        "NLP医疗文本分析"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "诊断辅助系统开发",
+      "description": "开发完整的医疗诊断辅助系统",
+      "duration": "3周",
+      "tasks": [
+        "系统架构设计",
+        "用户界面开发",
+        "模型集成与部署",
+        "系统测试与优化"
+      ],
+      "resources": [
+        "Web开发技术",
+        "模型部署指南",
+        "医疗系统安全规范"
+      ],
+      "type": "project"
+    },
+    {
+      "id": "step-5",
+      "title": "系统评估与改进",
+      "description": "学习医疗AI系统评估方法并持续改进",
+      "duration": "2周",
+      "tasks": [
+        "模型性能评估",
+        "临床验证方法",
+        "系统改进建议",
+        "综合项目：系统优化升级"
+      ],
+      "resources": [
+        "医疗AI评估标准",
+        "临床试验设计",
+        "系统改进案例库"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "医疗数据预处理",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nfrom sklearn.preprocessing import StandardScaler\n\n# 加载医疗数据\ndata = pd.read_csv('medical_data.csv')\n\n# 处理缺失值\ndata = data.fillna(data.mean())\n\n# 标准化数值特征\nscaler = StandardScaler()\nnumeric_features = ['age', 'blood_pressure', 'cholesterol']\ndata[numeric_features] = scaler.fit_transform(data[numeric_features])\n\n# 编码分类变量\ndata = pd.get_dummies(data, columns=['gender', 'disease_type'])\n\nprint(f\"处理后数据形状: {data.shape}\")\nprint(data.head())",
+      "description": "医疗数据预处理示例，包括缺失值处理和特征标准化",
+      "difficulty": "medium",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "诊断模型训练",
+      "language": "python",
+      "code": "from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score, classification_report\n\n# 准备数据\nX = data.drop('diagnosis', axis=1)\ny = data['diagnosis']\n\n# 划分训练集和测试集\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\n# 训练随机森林模型\nmodel = RandomForestClassifier(n_estimators=100, random_state=42)\nmodel.fit(X_train, y_train)\n\n# 预测和评估\ny_pred = model.predict(X_test)\naccuracy = accuracy_score(y_test, y_pred)\n\nprint(f\"模型准确率: {accuracy:.2%}\")\nprint(classification_report(y_test, y_pred))\n\n# 特征重要性\nfeature_importance = pd.DataFrame({\n    'feature': X.columns,\n    'importance': model.feature_importances_\n}).sort_values('importance', ascending=False)\n\nprint(\"特征重要性排序:\")\nprint(feature_importance.head(10))",
+      "description": "使用随机森林训练医疗诊断模型并评估性能",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "医疗AI开发手册",
+      "type": "document",
+      "url": "https://docs.example.com/medical-ai-handbook",
+      "description": "全面的医疗AI开发参考手册，包含理论基础与实践指南",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "医疗数据集",
+      "type": "data",
+      "url": "https://data.example.com/medical-datasets",
+      "description": "公开的医疗数据集，用于模型训练和测试",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "医疗AI视频课程",
+      "type": "video",
+      "url": "https://video.example.com/medical-ai-course",
+      "description": "系统的医疗AI开发视频教程，涵盖核心知识点",
+      "isPremium": false
+    },
+    {
+      "id": "resource-4",
+      "title": "医疗AI论文库",
+      "type": "document",
+      "url": "https://papers.example.com/medical-ai-research",
+      "description": "最新的医疗AI研究论文，按主题分类",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "这个项目需要哪些前置知识？",
+      "answer": "需要具备基础的医学知识、Python编程能力和统计学基础。如果没有相关背景，建议先学习项目提供的预备课程。",
+      "category": "前置要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目中的数据集可以用于实际医疗诊断吗？",
+      "answer": "项目提供的数据集仅用于学习和研究目的，不能直接用于实际医疗诊断。实际应用需要经过严格的临床验证和监管审批。",
+      "category": "数据使用"
+    },
+    {
+      "id": "faq-3",
+      "question": "完成项目后能获得什么证书？",
+      "answer": "完成所有学习任务和项目评估后，将获得智能医疗研究院颁发的医疗AI开发认证证书，该证书在医疗信息化领域具有较高认可度。",
+      "category": "证书认证"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "user": "张医生",
+      "role": "心内科医生",
+      "avatar": "👨‍⚕️",
+      "rating": 5,
+      "comment": "项目内容非常前沿，帮助我掌握了医疗AI技术，对我的临床工作有很大帮助。特别是诊断模型部分，让我对数据分析有了新的认识。",
+      "date": "2024-04-20",
+      "helpful": 45
+    },
+    {
+      "id": "review-2",
+      "user": "李研究员",
+      "role": "生物医学工程",
+      "avatar": "👩‍🔬",
+      "rating": 5,
+      "comment": "项目设计很专业，理论与实践结合紧密。代码示例清晰易懂，医疗数据处理部分尤其有价值。",
+      "date": "2024-04-12",
+      "helpful": 38
+    },
+    {
+      "id": "review-3",
+      "user": "王主任",
+      "role": "医院信息科",
+      "avatar": "👨‍💻",
+      "rating": 4,
+      "comment": "项目帮助我们医院的信息科人员掌握了医疗AI开发技能，为医院的数字化转型提供了技术支持。建议增加更多关于医疗系统安全的内容。",
+      "date": "2024-04-05",
+      "helpful": 32
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "医疗AI开发云环境",
+    "type": "cloud",
+    "embedUrl": "https://cloud.example.com/medical-ai-lab",
+    "authRequired": true,
+    "features": ["GPU支持", "医疗数据集", "模型训练平台", "协作开发环境"]
+  }
+}

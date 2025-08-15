@@ -1,0 +1,202 @@
+{
+  "id": "low-carbon-eco-friendly-home-product-design",
+  "title": "低碳环保家居产品创新设计研究",
+  "type": "project",
+  "category": "产品设计",
+  "difficulty": "advanced",
+  "duration": "18-22周",
+  "provider": "艺术设计学院",
+  "description": "本项目聚焦于可持续发展理念，通过创新设计方法开发低碳环保的家居产品，结合新材料应用与循环经济理念，打造绿色生活方式",
+  "tags": ["低碳设计", "环保材料", "家居产品", "可持续设计", "循环经济", "绿色生活"],
+  "features": ["环保材料应用", "低碳设计策略", "用户体验优化", "生命周期评估", "模块化设计"],
+  "icon": "🌱",
+  "participants": 1120,
+  "rating": 4.8,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 1199,
+  "currentPrice": 899,
+  "environmentType": "local",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "艺术设计学院",
+    "type": "可持续产品设计专家认证"
+  },
+  "prerequisites": ["设计基础", "材料学基础", "3D建模", "产品设计原理", "环保理念"],
+  "outcomes": [
+    "掌握低碳设计理念与方法",
+    "熟悉环保材料特性与应用",
+    "具备可持续产品设计能力",
+    "获得绿色产品开发项目经验"
+  ],
+  "majorRelevance": {
+    "产品设计": 98,
+    "工业设计": 95,
+    "环境设计": 90,
+    "材料科学与工程": 85,
+    "可持续发展": 88
+  },
+  "projectStatus": "active",
+  "estimatedHours": 300,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 95,
+    "analytical": 85
+  },
+  "detailedDescription": "本项目专注于应对全球气候变化挑战，通过创新设计理念推动家居产品向低碳环保方向转型。项目将深入研究环保材料特性、低碳制造工艺与产品生命周期评估方法，结合用户需求分析与人机工程学原理，开发具有实用价值的低碳环保家居产品。项目成果将为推动绿色消费和可持续发展提供创新解决方案，代表了产品设计领域的重要发展方向。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "可持续设计理论基础",
+      "description": "学习可持续设计理念、环保材料特性与低碳设计原则",
+      "duration": "4周",
+      "tasks": [
+        "可持续设计理论",
+        "环保材料分类与特性",
+        "生命周期评估方法",
+        "低碳设计原则"
+      ],
+      "resources": [
+        "环保材料数据库",
+        "生命周期评估工具",
+        "可持续设计案例集"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "用户需求与市场调研",
+      "description": "分析目标用户群体需求，调研环保家居产品市场现状",
+      "duration": "5周",
+      "tasks": [
+        "用户访谈与问卷",
+        "竞品分析",
+        "需求痛点挖掘",
+        "用户画像构建"
+      ],
+      "resources": [
+        "用户调研工具",
+        "市场分析报告",
+        "设计调研方法"
+      ],
+      "type": "research"
+    },
+    {
+      "id": "step-3",
+      "title": "概念设计与方案开发",
+      "description": "基于调研结果进行概念设计，开发多个设计方案",
+      "duration": "6周",
+      "tasks": [
+        "头脑风暴与创意生成",
+        "草图绘制与概念表达",
+        "方案筛选与优化",
+        "设计说明文档"
+      ],
+      "resources": [
+        "设计软件(如Rhino、KeyShot)",
+        "手绘工具",
+        "设计思维方法"
+      ],
+      "type": "design"
+    },
+    {
+      "id": "step-4",
+      "title": "原型制作与测试",
+      "description": "制作产品原型并进行功能测试与用户反馈收集",
+      "duration": "7周",
+      "tasks": [
+        "3D建模与渲染",
+        "原型制作",
+        "功能测试",
+        "用户测试与反馈"
+      ],
+      "resources": [
+        "3D打印机",
+        "原型制作材料",
+        "测试评估工具"
+      ],
+      "type": "prototype"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "产品生命周期评估工具",
+      "language": "python",
+      "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nclass ProductLCA:\n    def __init__(self, product_name):\n        self.product_name = product_name\n        self.phases = ['原材料获取', '生产制造', '运输配送', '使用阶段', '废弃处理']\n        self.impacts = {\n            'carbon_footprint': [30, 25, 10, 20, 15],  # 碳足迹 (kg CO2e)\n            'water_usage': [120, 80, 15, 5, 20],       # 水资源消耗 (L)\n            'energy_consumption': [150, 200, 30, 10, 25]  # 能源消耗 (kWh)\n        }\n    \n    def calculate_total_impact(self):\n        \"\"\"计算总环境影响\"\"\"\n        total_carbon = sum(self.impacts['carbon_footprint'])\n        total_water = sum(self.impacts['water_usage'])\n        total_energy = sum(self.impacts['energy_consumption'])\n        \n        return {\n            'total_carbon_footprint': total_carbon,\n            'total_water_usage': total_water,\n            'total_energy_consumption': total_energy\n        }\n    \n    def compare_with_benchmark(self, benchmark):\n        \"\"\"与基准产品进行比较\"\"\"\n        current_impact = self.calculate_total_impact()\n        comparison = {}\n        \n        for key, value in current_impact.items():\n            benchmark_value = benchmark.get(key, 0)\n            improvement = ((benchmark_value - value) / benchmark_value) * 100 if benchmark_value > 0 else 0\n            comparison[key] = {\n                'current': value,\n                'benchmark': benchmark_value,\n                'improvement': improvement\n            }\n        \n        return comparison\n    \n    def visualize_impact(self):\n        \"\"\"可视化环境影响\"\"\"\n        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6))\n        \n        # 各阶段环境影响\n        x = np.arange(len(self.phases))\n        width = 0.25\n        \n        ax1.bar(x - width, self.impacts['carbon_footprint'], width, label='碳足迹 (kg CO2e)', color='green')\n        ax1.bar(x, self.impacts['water_usage'], width, label='水资源消耗 (L)', color='blue')\n        ax1.bar(x + width, self.impacts['energy_consumption'], width, label='能源消耗 (kWh)', color='orange')\n        \n        ax1.set_xlabel('生命周期阶段')\n        ax1.set_ylabel('环境影响值')\n        ax1.set_title(f'{self.product_name} 生命周期环境影响分析')\n        ax1.set_xticks(x)\n        ax1.set_xticklabels(self.phases, rotation=45, ha='right')\n        ax1.legend()\n        ax1.grid(axis='y', alpha=0.3)\n        \n        # 总环境影响饼图\n        total_impact = self.calculate_total_impact()\n        labels = ['碳足迹', '水资源消耗', '能源消耗']\n        sizes = [total_impact['total_carbon_footprint'], \n                total_impact['total_water_usage'], \n                total_impact['total_energy_consumption']]\n        colors = ['green', 'blue', 'orange']\n        \n        ax2.pie(sizes, labels=labels, colors=colors, autopct='%1.1f%%', startangle=90)\n        ax2.set_title(f'{self.product_name} 总环境影响构成')\n        \n        plt.tight_layout()\n        plt.show()\n\n# 使用示例\nlca = ProductLCA(\"环保书架\")\n\n# 计算总环境影响\ntotal_impact = lca.calculate_total_impact()\nprint(f\"总环境影响: {total_impact}\")\n\n# 与基准产品比较\nbenchmark = {\n    'total_carbon_footprint': 120,\n    'total_water_usage': 300,\n    'total_energy_consumption': 450\n}\n\ncomparison = lca.compare_with_benchmark(benchmark)\nprint(\"\n与基准产品比较:\")\nfor key, value in comparison.items():\n    print(f\"{key}: 当前值={value['current']}, 基准值={value['benchmark']}, 改善率={value['improvement']:.1f}%\")\n\n# 可视化环境影响\nlca.visualize_impact()\n",
+      "description": "产品生命周期环境影响评估工具，支持碳足迹、水资源消耗和能源消耗的计算与可视化",
+      "difficulty": "intermediate",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "环保材料数据库",
+      "type": "dataset",
+      "url": "https://www.eco-materials.org/database",
+      "description": "包含各类环保材料特性和应用案例的综合数据库",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "可持续设计指南",
+      "type": "document",
+      "url": "https://www.sustainable-design.edu/guide",
+      "description": "系统介绍可持续设计理念和实践方法的权威指南",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "低碳产品案例库",
+      "type": "dataset",
+      "url": "https://data.lowcarbon-design.edu/cases",
+      "description": "真实低碳产品设计案例和评估数据",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要材料学背景吗？",
+      "answer": "建议有基础材料学知识，项目提供环保材料应用培训。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何评估产品的环保性能？",
+      "answer": "通过生命周期评估(LCA)方法，从原材料获取到废弃处理全阶段分析环境影响。",
+      "category": "技术问题"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目成果能否商业化？",
+      "answer": "项目提供商业化可行性分析，优秀作品有机会对接产业资源进行产品化。",
+      "category": "应用前景"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "产品设计研究生",
+      "avatar": "👨‍🎨",
+      "rating": 5,
+      "comment": "项目紧扣时代发展需求，将环保理念与产品设计完美结合，非常有意义！",
+      "date": "2024-02-15",
+      "helpful": 42
+    },
+    {
+      "id": "review-2",
+      "userName": "工业设计本科生",
+      "avatar": "👩‍🔧",
+      "rating": 5,
+      "comment": "从理论到实践的完整训练，特别是LCA评估工具很实用，对设计决策帮助很大。",
+      "date": "2024-02-10",
+      "helpful": 35
+    }
+  ]
+}

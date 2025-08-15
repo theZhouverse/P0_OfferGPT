@@ -1,0 +1,212 @@
+{
+  "id": "nmt-medical-translation-quality",
+  "title": "基于NMT的医学文献翻译质量提升研究",
+  "type": "project",
+  "category": "英语",
+  "majorCode": "050201",
+  "difficulty": "advanced",
+  "duration": "18-22周",
+  "provider": "外国语学院",
+  "description": "构建基于神经网络机器翻译（NMT）技术的医学文献翻译质量提升系统，能够自动识别和修正医学翻译中的专业术语错误、语义偏差等问题，提高医学文献翻译的准确性和专业性",
+  "tags": ["医学翻译", "NMT", "神经网络", "翻译质量", "术语识别", "语义分析"],
+  "features": ["医学术语库构建", "翻译错误识别", "语义偏差纠正", "翻译质量评估", "专业词典集成"],
+  "icon": "⚕️",
+  "participants": 423,
+  "rating": 4.7,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 1299,
+  "currentPrice": 999,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "外国语学院",
+    "type": "医学翻译技术专家认证"
+  },
+  "prerequisites": ["英语专业基础", "翻译理论与实践", "Python编程", "语言学基础", "医学基础知识"],
+  "outcomes": [
+    "掌握NMT在医学翻译中的应用方法",
+    "理解医学翻译质量评估体系",
+    "具备医学术语识别与纠正能力",
+    "获得医学翻译系统开发经验"
+  ],
+  "majorRelevance": {
+    "英语": 98,
+    "翻译": 95,
+    "医学英语": 92,
+    "语言学": 88
+  },
+  "projectStatus": "active",
+  "estimatedHours": 340,
+  "skillLevel": {
+    "technical": 88,
+    "creative": 85,
+    "analytical": 90
+  },
+  "detailedDescription": "本项目聚焦于英语专业与医学领域的交叉应用，运用先进的神经网络机器翻译（NMT）技术解决医学文献翻译中的质量问题。通过构建专业医学术语库、开发翻译错误识别算法和语义偏差纠正模型，实现对医学文献翻译质量的智能提升。项目涵盖从医学语料收集、NMT模型训练到翻译质量优化的完整流程，为医学翻译的智能化发展提供技术支撑，代表了语言学与人工智能融合的前沿发展方向。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "医学翻译语料基础",
+      "description": "学习医学翻译语料收集方法、术语标注技术和医学语言学基础",
+      "duration": "4周",
+      "tasks": [
+        "医学文献收集",
+        "双语语料对齐",
+        "术语标注工具使用",
+        "医学语言特征分析"
+      ],
+      "resources": [
+        "医学翻译语料库",
+        "术语标注工具文档",
+        "医学语言学教材"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "NMT翻译模型开发",
+      "description": "构建用于医学文献翻译的神经网络机器翻译模型",
+      "duration": "6周",
+      "tasks": [
+        "Transformer模型实现",
+        "医学语料预处理",
+        "NMT模型训练",
+        "翻译质量评估"
+      ],
+      "resources": [
+        "TensorFlow/PyTorch框架",
+        "OpenNMT工具包",
+        "医学翻译数据集"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "翻译质量优化系统",
+      "description": "开发医学翻译质量优化系统，包括错误识别和语义纠正模块",
+      "duration": "6周",
+      "tasks": [
+        "术语错误识别",
+        "语义偏差分析",
+        "纠正算法实现",
+        "质量评估模块开发"
+      ],
+      "resources": [
+        "NLTK/SpaCy工具包",
+        "医学词典API",
+        "语义分析工具"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "系统测试与优化",
+      "description": "在实际医学翻译场景中测试系统效果，并根据反馈进行优化",
+      "duration": "6周",
+      "tasks": [
+        "翻译测试设计",
+        "专家评估收集",
+        "系统性能优化",
+        "翻译效果验证"
+      ],
+      "resources": [
+        "医学翻译专家",
+        "真实医学文献",
+        "翻译质量评估工具"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "医学术语错误识别算法",
+      "language": "python",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "医学双语语料库",
+      "type": "dataset",
+      "url": "https://data.translation.edu.cn/medical-corpus",
+      "description": "包含中英文医学文献的高质量双语语料数据",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "NMT翻译模型库",
+      "type": "code",
+      "url": "https://github.com/nmt-research/medical-models",
+      "description": "医学翻译领域的神经网络机器翻译模型工具包",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "医学专业词典",
+      "type": "dataset",
+      "url": "https://data.translation.edu.cn/medical-dict",
+      "description": "权威医学专业术语词典数据",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要医学专业背景吗？",
+      "answer": "建议有基础医学知识，项目提供医学翻译入门培训。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何评估翻译质量提升效果？",
+      "answer": "通过BLEU、TER等自动评估指标和医学专家人工评估相结合的方式验证翻译质量提升效果。",
+      "category": "技术问题"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目成果能否用于实际医学翻译？",
+      "answer": "项目提供翻译辅助工具，实际应用需要结合具体医学领域和翻译需求进行调整。",
+      "category": "应用前景"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "英语专业研究生",
+      "avatar": "👨‍🎓",
+      "rating": 5,
+      "comment": "项目内容前沿，很好地结合了AI技术和翻译学，对未来医学翻译研究很有启发！",
+      "date": "2024-02-10",
+      "helpful": 32
+    },
+    {
+      "id": "review-2",
+      "userName": "医学翻译工作者",
+      "avatar": "👩‍⚕️",
+      "rating": 5,
+      "comment": "NMT在医学翻译中的应用讲解得很清楚，代码实例很实用。",
+      "date": "2024-02-08",
+      "helpful": 28
+    }
+  ],
+  "environment": {
+    "id": "env-medical-translation",
+    "name": "医学翻译开发环境",
+    "description": "为医学翻译项目提供的云端开发环境，预装NMT框架和医学语料库",
+    "tools": ["Python 3.8", "TensorFlow 2.0", "PyTorch 1.9", "OpenNMT", "NLTK", "SpaCy"],
+    "hardware": {
+      "cpu": "4核",
+      "memory": "16GB",
+      "storage": "100GB SSD",
+      "gpu": "Tesla T4 16GB"
+    }
+  }
+}

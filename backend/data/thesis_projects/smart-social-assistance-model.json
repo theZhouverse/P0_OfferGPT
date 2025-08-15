@@ -1,0 +1,208 @@
+{
+  "id": "smart-social-assistance-model",
+  "title": "智能社会救助精准识别模型构建",
+  "type": "project",
+  "category": "社会政策",
+  "difficulty": "advanced",
+  "duration": "18-22周",
+  "provider": "社会政策学院",
+  "description": "构建基于大数据分析和机器学习的智能社会救助精准识别模型，能够自动识别需要社会救助的群体，提高社会救助的精准度和效率",
+  "tags": ["社会救助", "精准识别", "机器学习", "大数据分析", "社会政策", "数据挖掘"],
+  "features": ["困难群体识别", "救助需求评估", "风险预警", "资源配置优化", "政策效果评估"],
+  "icon": "🤝",
+  "participants": 856,
+  "rating": 4.8,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 1199,
+  "currentPrice": 899,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "社会政策学院",
+    "type": "社会救助智能识别专家认证"
+  },
+  "prerequisites": ["社会学基础", "统计学基础", "Python编程", "数据分析", "社会政策理论"],
+  "outcomes": [
+    "掌握AI驱动的社会救助识别方法",
+    "理解机器学习在社会政策中的应用",
+    "具备社会数据分析能力",
+    "获得社会救助项目设计经验"
+  ],
+  "majorRelevance": {
+    "社会政策": 98,
+    "社会工作": 95,
+    "社会保障": 92,
+    "社会学": 90
+  },
+  "projectStatus": "active",
+  "estimatedHours": 320,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 85,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目聚焦于社会政策领域的技术革新，运用最新的人工智能技术革命性地改变传统社会救助模式。通过构建基于机器学习和大数据分析的精准识别模型，实现对困难群体的自动识别和救助需求的精准评估。项目涵盖从社会数据处理、模型训练到救助政策优化的完整流程，为智慧社会建设和精准救助提供技术支撑，代表了社会政策与AI融合的前沿发展方向。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "社会数据分析基础",
+      "description": "学习社会数据收集方法、数据处理技术和统计分析基础",
+      "duration": "4周",
+      "tasks": [
+        "社会调查方法",
+        "统计数据处理",
+        "SPSS/R软件应用",
+        "社会政策数据库使用"
+      ],
+      "resources": [
+        "社会统计学教材",
+        "国家统计局数据平台",
+        "社会政策数据库"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "机器学习模型开发",
+      "description": "构建用于困难群体识别和救助需求评估的机器学习模型",
+      "duration": "6周",
+      "tasks": [
+        "特征工程设计",
+        "分类算法选择",
+        "模型训练与验证",
+        "模型优化调参"
+      ],
+      "resources": [
+        "Scikit-learn工具包",
+        "TensorFlow/PyTorch框架",
+        "社会救助数据集"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "精准识别系统开发",
+      "description": "开发社会救助精准识别系统，包括数据处理和模型部署",
+      "duration": "6周",
+      "tasks": [
+        "系统架构设计",
+        "数据接口开发",
+        "模型服务部署",
+        "可视化界面设计"
+      ],
+      "resources": [
+        "Flask/Django框架",
+        "云服务平台",
+        "前端开发工具"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "政策优化与评估",
+      "description": "基于模型结果进行社会救助政策优化和效果评估",
+      "duration": "6周",
+      "tasks": [
+        "政策模拟分析",
+        "救助效果评估",
+        "资源配置优化",
+        "政策建议报告"
+      ],
+      "resources": [
+        "政策分析方法",
+        "社会实验设计",
+        "政府合作数据"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "社会救助识别模型",
+      "language": "python",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "社会救助统计数据",
+      "type": "dataset",
+      "url": "https://data.social.gov.cn/assistance",
+      "description": "包含历年社会救助对象的详细数据",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "机器学习模型库",
+      "type": "code",
+      "url": "https://github.com/social-ai/assistance-models",
+      "description": "社会政策领域的机器学习模型工具包",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "社会政策案例数据",
+      "type": "dataset",
+      "url": "https://data.social.edu.cn/policy-cases",
+      "description": "真实社会救助政策案例数据",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要社会学专业背景吗？",
+      "answer": "建议有基础社会学知识，项目提供社会政策分析入门培训。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何验证识别模型的准确性？",
+      "answer": "通过历史数据验证、专家评估和实地调研等方式验证模型识别准确性。",
+      "category": "技术问题"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目成果能否用于实际政策制定？",
+      "answer": "项目提供决策支持，实际应用需要结合政策环境和专家意见进行调整。",
+      "category": "应用前景"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "社会政策研究生",
+      "avatar": "👨‍💼",
+      "rating": 5,
+      "comment": "项目内容前沿，很好地结合了AI技术和社会政策，对未来研究和工作都很有启发！",
+      "date": "2024-01-25",
+      "helpful": 32
+    },
+    {
+      "id": "review-2",
+      "userName": "社会工作师",
+      "avatar": "👩‍💼",
+      "rating": 5,
+      "comment": "机器学习在社会救助中的应用讲解得很清楚，代码实例很实用。",
+      "date": "2024-01-22",
+      "helpful": 26
+    }
+  ],
+  "environment": {
+    "id": "env-social-assistance",
+    "name": "社会政策AI实验室",
+    "type": "cloud",
+    "url": "https://lab.social.edu.cn/assistance",
+    "embedUrl": "https://ide.social.edu.cn/ai-assistance",
+    "authRequired": true,
+    "features": ["大数据平台", "社会数据库", "机器学习工具", "可视化平台"]
+  }
+}

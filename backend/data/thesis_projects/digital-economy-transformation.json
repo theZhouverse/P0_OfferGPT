@@ -1,0 +1,131 @@
+{
+  "id": "digital-economy-transformation",
+  "title": "基于\"数字中国\"战略的制造业数字化转型路径研究",
+  "category": "数字经济",
+  "difficulty": "medium",
+  "estimatedTime": "4-5个月",
+  "description": "本研究以'数字中国'战略为背景，探讨制造业数字化转型的路径与模式。通过分析典型制造企业的数字化转型案例，结合数字经济理论和技术，构建适合中国制造业特点的数字化转型框架，并提出具体实施路径和政策建议。项目旨在为制造企业提供可操作的数字化转型指南，助力'数字中国'战略在制造业的落地。",
+  "objectives": [
+    "掌握数字经济和数字化转型的理论基础",
+    "了解'数字中国'战略的核心内涵和对制造业的要求",
+    "分析制造业数字化转型的关键成功因素和挑战",
+    "研究典型制造企业数字化转型的案例和经验",
+    "构建制造业数字化转型的路径框架和实施策略"
+  ],
+  "keyTechnologies": [
+    "数字经济理论",
+    "数字化转型方法论",
+    "工业互联网平台",
+    "大数据分析与应用",
+    "人工智能在制造业的应用",
+    "物联网技术",
+    "智能制造标准体系"
+  ],
+  "practiceSteps": [
+    {
+      "step": 1,
+      "title": "理论基础与战略解读",
+      "description": "研究数字经济理论、数字化转型内涵以及'数字中国'战略的核心内容",
+      "duration": "2周",
+      "deliverables": ["文献综述报告", "'数字中国'战略解读", "研究方案设计"]
+    },
+    {
+      "step": 2,
+      "title": "行业现状与问题分析",
+      "description": "分析制造业发展现状、数字化水平及面临的挑战",
+      "duration": "3周",
+      "deliverables": ["行业分析报告", "数字化水平评估", "问题清单梳理"]
+    },
+    {
+      "step": 3,
+      "title": "案例研究与经验总结",
+      "description": "选取典型制造企业进行案例分析，总结数字化转型的成功经验",
+      "duration": "3周",
+      "deliverables": ["案例分析报告", "成功因素提取", "经验总结"]
+    },
+    {
+      "step": 4,
+      "title": "转型路径框架构建",
+      "description": "构建制造业数字化转型的路径框架，包括技术路线、组织变革和商业模式创新",
+      "duration": "4周",
+      "deliverables": ["转型路径框架", "实施阶段模型", "关键要素分析"]
+    },
+    {
+      "step": 5,
+      "title": "实施策略与政策建议",
+      "description": "提出具体的数字化转型实施策略和支持政策建议",
+      "duration": "3周",
+      "deliverables": ["实施策略报告", "政策建议稿", "转型路线图"]
+    },
+    {
+      "step": 6,
+      "title": "验证与完善",
+      "description": "通过专家咨询和小型试点验证框架的有效性，并进行完善",
+      "duration": "2周",
+      "deliverables": ["验证报告", "框架完善方案", "试点案例分析"]
+    },
+    {
+      "step": 7,
+      "title": "论文撰写和答辩",
+      "description": "整理研究成果，撰写毕业论文并准备答辩",
+      "duration": "4周",
+      "deliverables": ["毕业论文", "答辩PPT", "研究总结"]
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "数字经济与数字化转型导论",
+      "type": "documentation",
+      "url": "https://docs.example.com/digital-economy",
+      "description": "数字经济理论和数字化转型的全面指南",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "'数字中国'战略解读",
+      "type": "documentation",
+      "url": "https://docs.example.com/digital-china",
+      "description": "'数字中国'战略的官方解读和实施路径",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "制造业数字化转型案例库",
+      "type": "database",
+      "url": "https://api.example.com/manufacturing-cases",
+      "description": "国内外制造企业数字化转型的案例数据库",
+      "isPremium": true
+    },
+    {
+      "id": "resource-4",
+      "title": "工业互联网平台白皮书",
+      "type": "documentation",
+      "url": "https://docs.example.com/industrial-iot",
+      "description": "工业互联网平台的技术标准和应用案例",
+      "isPremium": false
+    }
+  ],
+  "mentorSupport": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "张教授",
+        "title": "数字经济研究院院长",
+        "expertise": ["数字经济", "产业数字化", "政策研究"],
+        "rating": 4.9
+      },
+      {
+        "name": "刘工程师",
+        "title": "智能制造专家",
+        "expertise": ["工业互联网", "智能制造", "数字化转型实践"],
+        "rating": 4.8
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": "https://forum.example.com/digital-economy",
+    "discord": "https://discord.gg/digital-transformation",
+    "studyGroups": 12
+  }
+}

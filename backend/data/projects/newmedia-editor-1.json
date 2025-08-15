@@ -1,0 +1,139 @@
+{
+  "id": "newmedia-editor-1",
+  "title": "新媒体内容策划与编辑项目",
+  "type": "project",
+  "category": "新媒体运营",
+  "difficulty": "intermediate",
+  "duration": "4-5周",
+  "provider": "数字传媒工作室",
+  "description": "围绕微信公众号、抖音、B站等新媒体平台，策划并编辑高质量内容，涵盖文章、短视频文案与排版设计。",
+  "tags": ["新媒体运营", "内容策划", "排版设计", "社交平台"],
+  "features": ["内容选题策划", "文章编辑", "多平台排版", "数据分析与优化"],
+  "icon": "📰",
+  "participants": 650,
+  "rating": 4.7,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "browser",
+  "learningMode": "mentor-led",
+  "certification": {
+    "available": true,
+    "provider": "数字传媒工作室",
+    "type": "新媒体编辑认证"
+  },
+  "prerequisites": ["基础写作能力", "简单图片处理能力", "新媒体平台了解"],
+  "outcomes": [
+    "掌握新媒体内容策划流程",
+    "提升编辑与排版能力",
+    "熟悉多平台运营规则",
+    "学会分析内容数据并优化策略"
+  ],
+  "majorRelevance": {
+    "传播学": 95,
+    "新闻学": 90,
+    "中文/传媒": 85
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 90,
+  "skillLevel": {
+    "technical": 50,
+    "creative": 80,
+    "analytical": 70
+  },
+  "detailedDescription": "该项目模拟新媒体团队工作场景，学员需完成内容选题、文案编辑、排版设计及数据分析，最终发布在目标平台。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "选题与内容策划",
+      "description": "根据平台热点和用户需求，制定选题方案并规划内容结构。",
+      "duration": "1周",
+      "tasks": [
+        "调研平台热门内容",
+        "制定选题清单",
+        "规划内容框架"
+      ],
+      "resources": ["新媒体选题模板", "热点分析工具", "用户画像工具"],
+      "type": "practice"
+    },
+    {
+      "id": "step-2",
+      "title": "文章编辑与排版",
+      "description": "撰写文章或短文案，并进行排版设计，保证内容吸引力。",
+      "duration": "2周",
+      "tasks": [
+        "撰写图文内容",
+        "优化文章标题与摘要",
+        "进行排版与图片编辑"
+      ],
+      "resources": ["排版工具指南", "图片素材库", "编辑规范手册"],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "发布与数据分析",
+      "description": "将内容发布到不同平台，并分析数据反馈优化内容策略。",
+      "duration": "1-2周",
+      "tasks": [
+        "多平台发布内容",
+        "收集阅读量、点赞、评论数据",
+        "优化后续内容策略"
+      ],
+      "resources": ["数据分析工具", "平台后台指南", "内容优化模板"],
+      "type": "project"
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "新媒体编辑实用指南",
+      "type": "document",
+      "url": "https://example.com/newmedia-guide",
+      "description": "讲解内容策划、排版设计及平台运营技巧",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "热门内容分析工具",
+      "type": "document",
+      "url": "https://example.com/content-analysis",
+      "description": "提供内容数据分析与优化方法",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要熟悉所有平台吗？",
+      "answer": "不需要，主要掌握平台内容策划与编辑方法即可。",
+      "category": "技能要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "适合零基础入门吗？",
+      "answer": "适合，但建议先了解基础写作和图片处理。",
+      "category": "入门"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "小李",
+      "avatar": "📰",
+      "rating": 5,
+      "comment": "通过项目实践，我学会了完整的新媒体编辑流程，收益很大。",
+      "date": "2025-06-03",
+      "helpful": 15
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "在线新媒体编辑平台",
+    "type": "browser",
+    "embedUrl": "https://example-newmedia-platform.com",
+    "authRequired": true,
+    "features": ["内容策划工具", "文章排版工具", "数据分析功能"]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "id": "ideological-politics-recommendation-system",
+  "title": "基于智能推荐算法的理论学习系统开发",
+  "type": "project",
+  "category": "思想政治教育",
+  "difficulty": "advanced",
+  "duration": "18-22周",
+  "provider": "马克思主义学院",
+  "description": "构建基于协同过滤和深度学习的智能推荐系统，能够根据学生的学习行为和知识掌握情况，个性化推荐思想政治理论学习内容，提高学习效率和效果",
+  "tags": ["智能推荐", "思想政治教育", "协同过滤", "深度学习", "个性化学习", "理论学习"],
+  "features": ["学习行为分析", "个性化内容推荐", "知识掌握评估", "学习路径规划", "学习效果跟踪"],
+  "icon": "📚",
+  "participants": 789,
+  "rating": 4.7,
+  "hotness": 85,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 1099,
+  "currentPrice": 799,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "马克思主义学院",
+    "type": "思想政治教育技术应用专家认证"
+  },
+  "prerequisites": ["思想政治教育基础", "心理学基础", "Python编程", "数据分析", "教育学理论"],
+  "outcomes": [
+    "掌握智能推荐算法在教育领域的应用",
+    "理解个性化学习系统设计原理",
+    "具备教育数据分析能力",
+    "获得智能教育系统开发经验"
+  ],
+  "majorRelevance": {
+    "思想政治教育": 98,
+    "教育技术学": 92,
+    "心理学": 88,
+    "教育学": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 320,
+  "skillLevel": {
+    "technical": 88,
+    "creative": 90,
+    "analytical": 92
+  },
+  "detailedDescription": "本项目聚焦于思想政治教育领域的技术创新，运用最新的智能推荐算法革命性地改变传统理论学习模式。通过构建基于协同过滤和深度学习的个性化推荐模型，实现对学生学习行为的精准分析和理论学习内容的智能推荐。项目涵盖从教育数据处理、推荐算法训练到学习系统部署的完整流程，为智慧教育和个性化学习提供技术支撑，代表了思想政治教育与AI技术融合的前沿发展方向。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "教育数据分析基础",
+      "description": "学习教育数据收集方法、学习行为分析技术和教育统计基础",
+      "duration": "4周",
+      "tasks": [
+        "学习行为数据收集",
+        "教育数据预处理",
+        "SPSS/R软件应用",
+        "学习分析工具使用"
+      ],
+      "resources": [
+        "教育统计学教材",
+        "学习分析技术文档",
+        "教育数据集"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "推荐算法模型开发",
+      "description": "构建用于个性化学习内容推荐的协同过滤和深度学习模型",
+      "duration": "6周",
+      "tasks": [
+        "用户画像构建",
+        "协同过滤算法实现",
+        "深度学习模型训练",
+        "推荐效果评估"
+      ],
+      "resources": [
+        "Scikit-learn工具包",
+        "TensorFlow/PyTorch框架",
+        "推荐系统数据集"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "智能推荐系统开发",
+      "description": "开发思想政治理论学习智能推荐系统，包括前端界面和后端服务",
+      "duration": "6周",
+      "tasks": [
+        "系统架构设计",
+        "前端界面开发",
+        "后端API开发",
+        "模型部署集成"
+      ],
+      "resources": [
+        "React/Vue框架",
+        "Flask/Django框架",
+        "云服务平台"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "教学实践与优化",
+      "description": "在实际教学环境中测试系统效果，并根据反馈进行优化",
+      "duration": "6周",
+      "tasks": [
+        "教学实验设计",
+        "学生反馈收集",
+        "系统性能优化",
+        "教学效果评估"
+      ],
+      "resources": [
+        "教学实验方法",
+        "学生样本数据",
+        "教学效果评估工具"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "协同过滤推荐算法",
+      "language": "python",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "思想政治教育学习数据",
+      "type": "dataset",
+      "url": "https://data.ideological.edu.cn/learning",
+      "description": "包含学生理论学习行为的详细数据",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "推荐算法模型库",
+      "type": "code",
+      "url": "https://github.com/edu-ai/recommendation-models",
+      "description": "教育领域的推荐算法模型工具包",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "思想政治教育资源库",
+      "type": "dataset",
+      "url": "https://data.ideological.edu.cn/resources",
+      "description": "思想政治理论学习资源数据",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要思想政治教育专业背景吗？",
+      "answer": "建议有基础思想政治教育知识，项目提供教育技术应用入门培训。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何验证推荐算法的准确性？",
+      "answer": "通过A/B测试、用户满意度调查和学习效果对比等方式验证算法推荐准确性。",
+      "category": "技术问题"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目成果能否用于实际教学？",
+      "answer": "项目提供教学辅助工具，实际应用需要结合具体教学环境和教师指导进行调整。",
+      "category": "应用前景"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "思想政治教育研究生",
+      "avatar": "👨‍🏫",
+      "rating": 5,
+      "comment": "项目内容前沿，很好地结合了AI技术和思想政治教育，对未来教学研究很有启发！",
+      "date": "2024-01-30",
+      "helpful": 28
+    },
+    {
+      "id": "review-2",
+      "userName": "思政课教师",
+      "avatar": "👩‍🏫",
+      "rating": 5,
+      "comment": "智能推荐在理论学习中的应用讲解得很清楚，代码实例很实用。",
+      "date": "2024-01-27",
+      "helpful": 24
+    }
+  ],
+  "environment": {
+    "id": "env-ideological-education",
+    "name": "思想政治教育AI实验室",
+    "type": "cloud",
+    "url": "https://lab.ideological.edu.cn/learning",
+    "embedUrl": "https://ide.ideological.edu.cn/ai-learning",
+    "authRequired": true,
+    "features": ["教育大数据平台", "学习资源库", "推荐算法工具", "教学分析平台"]
+  }
+}

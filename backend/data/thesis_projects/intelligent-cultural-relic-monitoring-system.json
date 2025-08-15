@@ -1,0 +1,202 @@
+{
+  "id": "intelligent-cultural-relic-monitoring-system",
+  "title": "智能文物监测与预警系统设计",
+  "type": "project",
+  "category": "文物保护与修复",
+  "difficulty": "advanced",
+  "duration": "18-22周",
+  "provider": "文化遗产学院",
+  "description": "构建基于物联网和人工智能的智能文物监测与预警系统，能够实时监测文物环境参数、识别潜在风险、提供预警信息，保护珍贵文化遗产",
+  "tags": ["文物保护", "物联网", "环境监测", "风险预警", "AI辅助", "文化遗产"],
+  "features": ["环境参数监测", "文物状态识别", "风险预警", "数据分析", "远程监控"],
+  "icon": "🏛️",
+  "participants": 876,
+  "rating": 4.9,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 1299,
+  "currentPrice": 999,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "文化遗产学院",
+    "type": "文物监测系统专家认证"
+  },
+  "prerequisites": ["文物保护基础", "化学基础", "传感器技术", "Python编程", "数据分析基础"],
+  "outcomes": [
+    "掌握AI驱动的文物保护方法",
+    "理解物联网在文化遗产中的应用",
+    "具备文物监测系统开发能力",
+    "获得文物保护项目实践经验"
+  ],
+  "majorRelevance": {
+    "文物保护与修复": 98,
+    "考古学": 95,
+    "博物馆学": 90,
+    "化学": 88,
+    "计算机科学与技术": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 320,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 85,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目聚焦于文物保护领域的技术革新，运用最新的物联网和人工智能技术革命性地改变传统文物保护模式。通过构建基于传感器网络和深度学习的智能监测模型，实现对文物环境参数的实时监测、文物状态的智能识别和潜在风险的及时预警。项目涵盖从传感器数据采集、模型训练到预警系统实现的完整流程，为文物保护工作者提供智能化的监测工具，代表了文化遗产保护领域的前沿发展方向。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "文物环境监测基础",
+      "description": "学习文物保护环境参数监测方法、传感器技术和数据采集",
+      "duration": "4周",
+      "tasks": [
+        "温湿度监测",
+        "光照度检测",
+        "空气质量分析",
+        "振动监测"
+      ],
+      "resources": [
+        "传感器数据采集模块",
+        "环境监测设备",
+        "数据采集工具"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "文物状态识别模型开发",
+      "description": "构建用于识别文物状态变化的深度学习模型",
+      "duration": "6周",
+      "tasks": [
+        "图像特征提取",
+        "文物损伤识别",
+        "状态变化检测",
+        "模型优化调参"
+      ],
+      "resources": [
+        "TensorFlow/Keras深度学习框架",
+        "文物图像数据集",
+        "图像识别工具"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "风险预警算法设计",
+      "description": "开发文物风险预警的核心算法",
+      "duration": "5周",
+      "tasks": [
+        "异常检测算法",
+        "风险评估模型",
+        "预警阈值设定",
+        "报警机制设计"
+      ],
+      "resources": [
+        "时间序列分析工具",
+        "机器学习算法库",
+        "预警系统框架"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "监测预警系统实现",
+      "description": "构建完整的智能文物监测与预警系统",
+      "duration": "7周",
+      "tasks": [
+        "系统架构设计",
+        "用户界面开发",
+        "数据可视化",
+        "性能测试与评估"
+      ],
+      "resources": [
+        "Web前端框架",
+        "后端服务框架",
+        "数据库系统"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "文物环境监测数据处理",
+      "language": "python",
+      "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.ensemble import IsolationForest\n\nclass CulturalRelicMonitor:\n    def __init__(self):\n        self.scaler = StandardScaler()\n        self.anomaly_detector = IsolationForest(contamination=0.1, random_state=42)\n    \n    def preprocess_sensor_data(self, data):\n        \"\"\"预处理传感器数据\"\"\"\n        # 转换为DataFrame\n        df = pd.DataFrame(data)\n        \n        # 数据清洗\n        df = df.dropna()\n        \n        # 标准化\n        scaled_data = self.scaler.fit_transform(df)\n        \n        return scaled_data\n    \n    def detect_anomalies(self, data):\n        \"\"\"检测异常数据\"\"\"\n        # 预处理数据\n        processed_data = self.preprocess_sensor_data(data)\n        \n        # 训练异常检测模型\n        self.anomaly_detector.fit(processed_data)\n        \n        # 预测异常\n        anomalies = self.anomaly_detector.predict(processed_data)\n        \n        # 将-1(异常)转换为1，1(正常)转换为0\n        anomalies = [1 if x == -1 else 0 for x in anomalies]\n        \n        return anomalies\n    \n    def generate_alert(self, timestamp, sensor_type, value, is_anomaly):\n        \"\"\"生成预警信息\"\"\"\n        if is_anomaly:\n            alert = {\n                'timestamp': timestamp,\n                'sensor_type': sensor_type,\n                'value': value,\n                'alert_level': 'high' if value > 1.5 else 'medium',\n                'message': f'{sensor_type}数值异常，请及时检查文物状态'\n            }\n            return alert\n        return None\n\n# 使用示例\n# monitor = CulturalRelicMonitor()\n# anomalies = monitor.detect_anomalies(sensor_data)\n# for i, is_anomaly in enumerate(anomalies):\n#     alert = monitor.generate_alert(timestamps[i], sensor_types[i], values[i], is_anomaly)\n#     if alert:\n#         print(f\"预警: {alert['message']}\")",
+      "description": "基于机器学习的文物环境监测数据异常检测算法，能够识别传感器数据中的异常值并生成预警信息",
+      "difficulty": "intermediate",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "文物环境监测数据库",
+      "type": "dataset",
+      "url": "https://www.culturalrelic.edu/monitoring",
+      "description": "包含各类文物环境监测数据的数据集",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "传感器数据采集工具",
+      "type": "code",
+      "url": "https://github.com/sensor-data-acquisition",
+      "description": "开源传感器数据采集和处理工具",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "文物保护案例数据",
+      "type": "dataset",
+      "url": "https://data.culturalrelic.edu/protection",
+      "description": "带有保护记录的文物案例数据集",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要文物保护专业背景吗？",
+      "answer": "建议有基础文物保护知识，项目提供传感器技术入门培训。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何评估监测效果？",
+      "answer": "通过实际文物环境监测、异常检测准确率和专家评审等方法评估系统性能。",
+      "category": "技术问题"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目成果能否用于实际文物保护？",
+      "answer": "项目提供概念验证，实际应用需要进一步优化和定制开发。",
+      "category": "应用前景"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "文物保护专业学生",
+      "avatar": "👨‍🎨",
+      "rating": 5,
+      "comment": "项目内容前沿，很好地结合了物联网技术和文物保护，对文化遗产保护很有意义！",
+      "date": "2024-01-28",
+      "helpful": 48
+    },
+    {
+      "id": "review-2",
+      "userName": "考古学研究生",
+      "avatar": "👩‍🎓",
+      "rating": 5,
+      "comment": "人工智能在文物保护中的应用讲解得很清楚，代码实例很实用。",
+      "date": "2024-01-26",
+      "helpful": 41
+    }
+  ]
+}

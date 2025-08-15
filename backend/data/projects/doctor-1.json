@@ -1,0 +1,212 @@
+{
+  "id": "doctor-1",
+  "title": "智能诊疗辅助系统",
+  "type": "project",
+  "category": "医学与健康科技",
+  "difficulty": "advanced",
+  "duration": "8-10周",
+  "provider": "医学人工智能研究中心",
+  "description": "一个结合医学知识库与人工智能诊断算法的临床辅助系统，能够帮助医生快速初步判断病情、推荐检查方案，并提供个性化治疗建议。",
+  "tags": ["临床诊断", "医学AI", "健康数据分析", "远程医疗", "电子病历"],
+  "features": ["病历录入", "智能初诊", "检查建议", "治疗方案推荐", "健康档案管理"],
+  "icon": "🩺",
+  "participants": 980,
+  "rating": 4.9,
+  "hotness": 97,
+  "isNew": false,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "browser",
+  "learningMode": "mentor-led",
+  "certification": {
+    "available": true,
+    "provider": "医学人工智能研究中心",
+    "type": "医学AI应用证书"
+  },
+  "prerequisites": ["基础医学知识", "医学统计基础", "一定的计算机操作能力"],
+  "outcomes": [
+    "掌握AI在临床诊断中的应用方法",
+    "能够处理与分析患者病历与检查数据",
+    "了解常见疾病的诊疗流程",
+    "具备使用医学AI工具辅助决策的能力"
+  ],
+  "majorRelevance": {
+    "临床医学": 95,
+    "医学影像学": 90,
+    "公共卫生": 85,
+    "生物信息学": 80
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 160,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 60,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目模拟医生在临床诊断过程中的工作场景，结合AI算法实现智能病情分析与治疗建议，支持多科室应用与远程会诊功能。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "临床需求分析与系统架构设计",
+      "description": "分析医院诊疗流程并设计智能辅助系统的核心功能",
+      "duration": "1周",
+      "tasks": [
+        "调研常见临床诊疗痛点",
+        "制定系统功能模块",
+        "设计用户交互界面"
+      ],
+      "resources": [
+        "医院诊疗流程资料",
+        "临床信息系统架构案例",
+        "医疗UI设计指南"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "医学数据集成与预处理",
+      "description": "处理电子病历、影像与检验数据",
+      "duration": "2周",
+      "tasks": [
+        "数据清洗与标准化",
+        "整合病历与检验数据",
+        "去除敏感信息确保隐私合规"
+      ],
+      "resources": [
+        "电子病历格式规范",
+        "医学数据清洗实例",
+        "HIPAA隐私保护标准"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "智能诊断模型集成",
+      "description": "引入AI算法进行疾病识别与诊疗建议",
+      "duration": "3周",
+      "tasks": [
+        "选择合适的医学AI模型",
+        "训练模型并验证精度",
+        "与系统前端交互集成"
+      ],
+      "resources": [
+        "TensorFlow医学案例",
+        "疾病分类算法文献",
+        "临床AI应用研究报告"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "测试与临床场景模拟",
+      "description": "在模拟病患案例中测试诊断与建议的准确性",
+      "duration": "2周",
+      "tasks": [
+        "建立病患案例数据库",
+        "进行多轮模拟诊疗",
+        "优化模型输出与交互体验"
+      ],
+      "resources": [
+        "医学案例集",
+        "模拟诊疗场景工具",
+        "用户体验评估表"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "BMI指数计算（Python）",
+      "language": "python",
+      "code": "weight = 70  # kg\nheight = 1.75  # m\nbmi = weight / (height ** 2)\nprint(f'BMI指数: {bmi:.2f}')",
+      "description": "计算患者的BMI值用于健康评估",
+      "difficulty": "easy",
+      "runnable": false
+    },
+    {
+      "id": "example-2",
+      "title": "医学影像诊断结果排序（JavaScript）",
+      "language": "javascript",
+      "code": "const cases = [{id:1,score:0.92},{id:2,score:0.85}];\ncases.sort((a,b)=>b.score-a.score);\nconsole.log(cases);",
+      "description": "按AI模型的置信度排序影像诊断结果",
+      "difficulty": "medium",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "医学人工智能应用指南",
+      "type": "document",
+      "url": "https://example.com/ai-in-medicine",
+      "description": "介绍AI在临床诊断中的应用方法与案例",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "电子病历数据处理手册",
+      "type": "document",
+      "url": "https://example.com/emr-processing",
+      "description": "标准化与整合电子病历数据的实用指南",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "医疗数据隐私与合规白皮书",
+      "type": "document",
+      "url": "https://example.com/healthcare-privacy",
+      "description": "医疗信息安全与隐私保护的政策与实践",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "是否需要医学背景才能完成这个项目？",
+      "answer": "建议有一定医学基础，但也可以与医学专业同学合作完成。",
+      "category": "难度"
+    },
+    {
+      "id": "faq-2",
+      "question": "这个项目可以用于医学类毕业设计吗？",
+      "answer": "非常适合，尤其是与医疗信息化或AI应用相关的方向。",
+      "category": "应用"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目涉及的医学数据如何获取？",
+      "answer": "可以使用公开医学数据集或自行构建模拟病历数据。",
+      "category": "资源"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "王医生",
+      "avatar": "👨‍⚕️",
+      "rating": 5,
+      "comment": "AI辅助诊断的精度很高，临床模拟非常真实。",
+      "date": "2024-05-20",
+      "helpful": 28
+    },
+    {
+      "id": "review-2",
+      "userName": "刘医生",
+      "avatar": "👩‍⚕️",
+      "rating": 4,
+      "comment": "很适合作为研究项目，尤其是医学信息化方向。",
+      "date": "2024-05-25",
+      "helpful": 19
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "智能诊疗平台",
+    "type": "browser",
+    "embedUrl": "https://example-medical-ai.com",
+    "authRequired": true,
+    "features": ["病历录入", "智能诊断", "检查建议", "治疗推荐"]
+  }
+}

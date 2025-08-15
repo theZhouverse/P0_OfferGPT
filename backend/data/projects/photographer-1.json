@@ -1,0 +1,139 @@
+{
+  "id": "photographer-1",
+  "title": "摄影师实战项目",
+  "type": "project",
+  "category": "视觉创意",
+  "difficulty": "intermediate",
+  "duration": "4-6周",
+  "provider": "视觉创意学院",
+  "description": "系统学习摄影基础、构图、光影运用及后期处理，完成摄影作品集并提升创作能力。",
+  "tags": ["摄影", "拍摄技巧", "构图", "光影", "后期处理"],
+  "features": ["实景拍摄", "作品集制作", "后期修图", "创意指导"],
+  "icon": "📷",
+  "participants": 420,
+  "rating": 4.8,
+  "hotness": 80,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "offline-online",
+  "learningMode": "mentor-led",
+  "certification": {
+    "available": true,
+    "provider": "视觉创意学院",
+    "type": "摄影师认证"
+  },
+  "prerequisites": ["基础摄影知识", "相机操作技能", "视觉美学理解"],
+  "outcomes": [
+    "掌握摄影构图与光影运用技巧",
+    "能够完成主题摄影作品",
+    "熟悉后期处理软件操作",
+    "提升个人作品集质量"
+  ],
+  "majorRelevance": {
+    "艺术设计": 90,
+    "视觉传达": 85,
+    "新媒体": 70
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 100,
+  "skillLevel": {
+    "technical": 80,
+    "creative": 90,
+    "analytical": 60
+  },
+  "detailedDescription": "项目涵盖摄影基础、拍摄实操、光影运用、创意构图及后期处理，帮助学员完成个人摄影作品集，提升视觉表达能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "摄影基础训练",
+      "description": "学习相机操作、曝光、光圈、快门、焦距等基础知识，并进行拍摄练习。",
+      "duration": "1周",
+      "tasks": [
+        "熟悉相机参数与模式",
+        "拍摄基础练习（静物、人像、风景）",
+        "分析拍摄作品优缺点"
+      ],
+      "resources": ["相机手册", "摄影基础教程", "拍摄练习题"],
+      "type": "practice"
+    },
+    {
+      "id": "step-2",
+      "title": "光影与构图实操",
+      "description": "掌握光影运用、构图技巧及场景选择，完成实景拍摄。",
+      "duration": "2周",
+      "tasks": [
+        "理解自然光与人工光的运用",
+        "练习构图和画面平衡",
+        "拍摄主题作品集照片"
+      ],
+      "resources": ["光影教学视频", "构图指南", "拍摄场景参考"],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "后期处理与作品集制作",
+      "description": "学习照片后期修图及作品集排版，输出高质量作品。",
+      "duration": "1-2周",
+      "tasks": [
+        "掌握常用修图软件操作",
+        "对拍摄作品进行后期调整",
+        "制作完整摄影作品集"
+      ],
+      "resources": ["Photoshop/LR教程", "作品集模板", "色彩修正工具"],
+      "type": "project"
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "摄影基础指南",
+      "type": "document",
+      "url": "https://example.com/photography-guide",
+      "description": "系统讲解摄影基础、光影运用与构图方法",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "摄影后期处理教程",
+      "type": "document",
+      "url": "https://example.com/photography-post",
+      "description": "学习照片后期修图和色彩调整技巧",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "没有专业相机能参与吗？",
+      "answer": "可以，入门阶段手机或普通数码相机足够练习基础拍摄。",
+      "category": "设备要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目是否需要外出拍摄？",
+      "answer": "需要，实景拍摄是练习光影和构图的重要环节。",
+      "category": "实践要求"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "小王",
+      "avatar": "📷",
+      "rating": 5,
+      "comment": "学会了光影和构图技巧，作品集完成后获得导师高度评价。",
+      "date": "2025-07-10",
+      "helpful": 12
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "摄影实训平台",
+    "type": "offline-online",
+    "embedUrl": "https://example-photography-platform.com",
+    "authRequired": true,
+    "features": ["拍摄指导", "作品上传与点评", "后期处理工具", "导师互动"]
+  }
+}

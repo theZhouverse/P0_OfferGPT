@@ -1,0 +1,212 @@
+{
+  "id": "social-work-1",
+  "title": "社区帮扶与资源管理平台",
+  "type": "project",
+  "category": "社会服务与公益管理",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "社会工作与社区管理学习平台",
+  "description": "一个面向社区与公益组织的在线帮扶与资源管理平台，支持服务需求登记、志愿者匹配、资源调配与活动管理，帮助社会工作者高效协调服务与资源。",
+  "tags": ["社会工作", "社区管理", "志愿者管理", "公益项目", "资源调配"],
+  "features": ["服务需求登记", "志愿者数据库", "资源库存管理", "活动策划与跟踪", "服务数据分析"],
+  "icon": "🤝",
+  "participants": 754,
+  "rating": 4.8,
+  "hotness": 91,
+  "isNew": false,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "self-paced",
+  "certification": {
+    "available": false,
+    "provider": "社会工作与社区管理学习平台",
+    "type": "项目完成证书"
+  },
+  "prerequisites": ["社会工作基础知识", "Excel或数据库操作能力", "活动策划经验"],
+  "outcomes": [
+    "能独立规划并实施社区帮扶项目",
+    "掌握志愿者与资源管理的数字化工具",
+    "能分析服务需求与资源匹配情况",
+    "具备社区活动策划与评估能力"
+  ],
+  "majorRelevance": {
+    "社会工作": 95,
+    "公共管理": 85,
+    "社会学": 80,
+    "心理学": 65
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 120,
+  "skillLevel": {
+    "technical": 60,
+    "creative": 75,
+    "analytical": 80
+  },
+  "detailedDescription": "本项目模拟社会工作者在社区中的帮扶与协调工作，搭建一个支持服务需求登记、志愿者匹配、资源库存管理与活动策划的数字化平台。通过系统化的流程，社会工作者可以快速响应社区需求，合理调配志愿者与资源，并记录项目成效。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "需求调研与平台功能设计",
+      "description": "分析社区帮扶的业务流程，确定平台功能",
+      "duration": "1周",
+      "tasks": [
+        "访谈社区居民与志愿者",
+        "确定服务需求类别与资源类型",
+        "绘制平台功能结构图"
+      ],
+      "resources": [
+        "社会工作项目调研指南",
+        "平台原型设计案例",
+        "公益项目需求分析报告"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "服务需求登记与志愿者管理模块",
+      "description": "实现服务需求录入、志愿者信息库与匹配算法",
+      "duration": "2周",
+      "tasks": [
+        "设计需求登记表单",
+        "建立志愿者数据库（技能、时间、区域）",
+        "实现基于技能和时间的志愿者匹配"
+      ],
+      "resources": [
+        "志愿者管理系统案例",
+        "表单设计与用户体验优化",
+        "匹配算法示例"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "资源库存与活动策划模块",
+      "description": "实现资源管理与社区活动策划功能",
+      "duration": "2周",
+      "tasks": [
+        "设计资源库存管理表（物资、资金、服务）",
+        "实现物资入库、出库与库存报警功能",
+        "建立活动策划与跟踪页面"
+      ],
+      "resources": [
+        "资源管理系统设计指南",
+        "公益活动策划案例",
+        "库存管理最佳实践"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "成效评估与数据分析",
+      "description": "分析帮扶项目成效并可视化展示",
+      "duration": "1周",
+      "tasks": [
+        "计算志愿者参与时长与覆盖人群",
+        "生成帮扶成果数据图表",
+        "导出报告供项目复盘使用"
+      ],
+      "resources": [
+        "公益项目评估指标",
+        "数据可视化工具指南",
+        "Excel/PowerBI案例"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "志愿者数据结构（JavaScript）",
+      "language": "javascript",
+      "code": "const volunteer = {\n  name: '张伟',\n  skills: ['家政服务', '心理辅导'],\n  availability: ['周末'],\n  location: '北京市海淀区'\n};\n\nconsole.log('志愿者信息:', volunteer);",
+      "description": "定义一个志愿者对象，用于匹配服务需求",
+      "difficulty": "easy",
+      "runnable": false
+    },
+    {
+      "id": "example-2",
+      "title": "资源库存报警逻辑（Python）",
+      "language": "python",
+      "code": "inventory = {'大米': 50, '毛毯': 10}\nthreshold = 20\n\nfor item, qty in inventory.items():\n    if qty < threshold:\n        print(f\"库存不足: {item}, 当前数量 {qty}\")",
+      "description": "检测库存数量，低于阈值时报警",
+      "difficulty": "medium",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "社区帮扶需求分析表",
+      "type": "document",
+      "url": "https://example.com/community-need-analysis",
+      "description": "标准化社区需求分析表格模板",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "志愿者管理最佳实践",
+      "type": "document",
+      "url": "https://example.com/volunteer-management-best-practice",
+      "description": "志愿者招募、培训与留存策略",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "公益活动策划案例集",
+      "type": "document",
+      "url": "https://example.com/social-work-case-study",
+      "description": "成功的公益与社区活动策划案例",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要懂编程才能做吗？",
+      "answer": "不一定，可以使用现成的社区管理软件搭建原型。",
+      "category": "难度"
+    },
+    {
+      "id": "faq-2",
+      "question": "这个项目适合毕业论文吗？",
+      "answer": "适合，尤其是与社区管理、公益数字化相关的主题。",
+      "category": "应用"
+    },
+    {
+      "id": "faq-3",
+      "question": "是否需要真实的社区数据？",
+      "answer": "可以用模拟数据进行开发与测试。",
+      "category": "数据"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "王老师",
+      "avatar": "👩‍🏫",
+      "rating": 5,
+      "comment": "这个项目对社会工作实务有很强的借鉴意义，尤其是志愿者匹配模块。",
+      "date": "2024-07-20",
+      "helpful": 15
+    },
+    {
+      "id": "review-2",
+      "userName": "刘同学",
+      "avatar": "👨‍🎓",
+      "rating": 4,
+      "comment": "活动策划模块做出来后，可以直接用在学校公益社团活动中。",
+      "date": "2024-07-22",
+      "helpful": 10
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "社区帮扶平台",
+    "type": "browser",
+    "embedUrl": "https://airtable.com",
+    "authRequired": false,
+    "features": ["服务需求登记", "志愿者匹配", "资源管理", "活动策划", "成效分析"]
+  }
+}

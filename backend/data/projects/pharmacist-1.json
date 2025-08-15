@@ -1,0 +1,212 @@
+{
+  "id": "pharmacist-1",
+  "title": "智能药品库存与处方管理系统",
+  "type": "project",
+  "category": "药学信息化",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "药学技能与信息化学习平台",
+  "description": "基于Web和移动端的药品库存与处方管理系统，包含药品信息录入、库存自动预警、处方审核与发药记录等功能，帮助药剂师高效管理药房运营。",
+  "tags": ["药品管理", "库存管理系统", "处方审核", "药房信息化", "数据可视化"],
+  "features": ["药品信息录入", "批次与有效期管理", "库存预警提醒", "处方录入与审核", "药品发放记录"],
+  "icon": "💊",
+  "participants": 947,
+  "rating": 4.9,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "self-paced",
+  "certification": {
+    "available": false,
+    "provider": "药学技能与信息化学习平台",
+    "type": "项目完成证书"
+  },
+  "prerequisites": ["药学基础知识", "Excel或数据库操作基础", "基本信息化系统使用经验"],
+  "outcomes": [
+    "掌握药品库存与批次管理方法",
+    "熟悉处方审核与记录流程",
+    "学会药品有效期与库存自动预警设置",
+    "提升药房数据化运营能力"
+  ],
+  "majorRelevance": {
+    "药学": 95,
+    "公共卫生": 70,
+    "医疗信息管理": 85,
+    "供应链管理": 80
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 115,
+  "skillLevel": {
+    "technical": 75,
+    "creative": 55,
+    "analytical": 85
+  },
+  "detailedDescription": "本项目模拟药房日常运营场景，重点在药品库存与处方的数字化管理。你将建立药品数据库，添加批次与有效期信息，设置库存预警机制，并实现处方录入与审核功能。项目支持移动端扫码录入药品数据，让操作更高效，同时提供库存与发药数据的可视化报表，方便药剂师做决策。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "项目需求分析与系统环境搭建",
+      "description": "了解药品库存与处方管理需求，搭建开发环境",
+      "duration": "1周",
+      "tasks": [
+        "分析药房库存管理流程",
+        "选择合适的系统搭建工具（如Airtable、MySQL）",
+        "准备药品分类与批次数据"
+      ],
+      "resources": [
+        "药房管理基础教程",
+        "Airtable使用指南",
+        "WHO药品编码标准"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "药品信息与库存模块开发",
+      "description": "实现药品录入、批次与有效期管理",
+      "duration": "2周",
+      "tasks": [
+        "设计药品信息表（药名、规格、批次、有效期、库存量）",
+        "添加批次与有效期自动计算功能",
+        "设置低库存提醒"
+      ],
+      "resources": [
+        "药品信息录入表模板",
+        "数据有效性验证方法",
+        "库存预警配置教程"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "处方管理与审核模块",
+      "description": "实现处方录入、药品匹配与审核功能",
+      "duration": "2周",
+      "tasks": [
+        "设计处方录入表单",
+        "实现药品库存自动扣减",
+        "添加处方审核标记（通过/拒绝）"
+      ],
+      "resources": [
+        "处方审核流程指南",
+        "药品与疾病匹配表",
+        "表单与数据库联动教程"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "报表与可视化",
+      "description": "生成库存与发药记录可视化报表",
+      "duration": "1周",
+      "tasks": [
+        "制作库存变化趋势图",
+        "统计常用药品Top 10",
+        "生成库存状态月报"
+      ],
+      "resources": [
+        "Google Data Studio教程",
+        "药房数据分析案例",
+        "库存可视化模板"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "库存预警查询SQL示例",
+      "language": "sql",
+      "code": "SELECT drug_name, batch_no, expiry_date, stock_quantity\nFROM drugs\nWHERE stock_quantity < 20 OR expiry_date < DATE_ADD(CURDATE(), INTERVAL 30 DAY);",
+      "description": "查询库存低于20或30天内过期的药品列表",
+      "difficulty": "easy",
+      "runnable": false
+    },
+    {
+      "id": "example-2",
+      "title": "处方录入与库存更新脚本（JavaScript）",
+      "language": "javascript",
+      "code": "function dispenseMedicine(prescription) {\n  prescription.items.forEach(item => {\n    let drug = inventory.find(d => d.id === item.drugId);\n    if (drug.stock >= item.quantity) {\n      drug.stock -= item.quantity;\n      console.log(`已发放 ${item.quantity} 单位的 ${drug.name}`);\n    } else {\n      console.log(`库存不足: ${drug.name}`);\n    }\n  });\n}",
+      "description": "在录入处方时自动更新库存的简单示例",
+      "difficulty": "medium",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "药房管理系统模板",
+      "type": "code",
+      "url": "https://example.com/pharmacy-system-template",
+      "description": "可直接部署的药房管理系统模板",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "WHO药品分类标准",
+      "type": "document",
+      "url": "https://example.com/who-drug-classification",
+      "description": "世界卫生组织药品分类及编码标准",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "药学信息化应用案例",
+      "type": "document",
+      "url": "https://example.com/pharmacy-it-cases",
+      "description": "国内外药房信息化系统案例与分析",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "这个项目需要懂编程吗？",
+      "answer": "不一定，可以使用Airtable、AppSheet等低代码平台实现，编程部分是进阶选项。",
+      "category": "难度"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目中药品数据从哪里来？",
+      "answer": "可使用模拟药品数据集，避免涉及真实商业数据。",
+      "category": "数据"
+    },
+    {
+      "id": "faq-3",
+      "question": "完成后可以展示给面试官吗？",
+      "answer": "完全可以，尤其是库存预警和处方审核功能，会体现你的专业能力。",
+      "category": "收获"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "陈药师",
+      "avatar": "🧑‍⚕️",
+      "rating": 5,
+      "comment": "很实用的项目，库存预警功能特别好，做完后对药房运营理解更深入了。",
+      "date": "2024-10-12",
+      "helpful": 14
+    },
+    {
+      "id": "review-2",
+      "userName": "李同学",
+      "avatar": "👩‍🎓",
+      "rating": 4,
+      "comment": "用低代码平台做起来很快，就是数据可视化需要多练习。",
+      "date": "2024-10-10",
+      "helpful": 7
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "药房管理低代码平台",
+    "type": "browser",
+    "embedUrl": "https://airtable.com",
+    "authRequired": false,
+    "features": ["在线编辑", "库存预警", "移动端扫码录入", "可视化报表"]
+  }
+}

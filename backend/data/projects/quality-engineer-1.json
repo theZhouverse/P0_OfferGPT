@@ -1,0 +1,225 @@
+{
+  "id": "quality-engineer-1",
+  "title": "质量工程师全流程实战",
+  "type": "project",
+  "category": "质量管理",
+  "difficulty": "intermediate",
+  "duration": "4-6周",
+  "provider": "质量管理培训中心",
+  "description": "模拟企业质量管控全流程，掌握质量检验、统计过程控制、质量改进和质量管理体系等核心技能",
+  "tags": ["质量控制", "统计过程控制", "质量改进", "质量管理体系", "6σ"],
+  "features": ["全流程模拟", "真实案例分析", "质量工具应用", "统计方法实践"],
+  "icon": "✅",
+  "participants": 1560,
+  "rating": 4.7,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "online",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "质量管理培训中心",
+    "type": "质量工程师认证"
+  },
+  "prerequisites": ["基础数学能力", "办公软件操作", "质量管理基础概念"],
+  "outcomes": [
+    "掌握质量检验和控制方法",
+    "提升统计过程控制技能",
+    "熟练运用质量改进工具",
+    "建立质量管理体系思维"
+  ],
+  "majorRelevance": {
+    "质量管理": 100,
+    "工业工程": 95,
+    "机械制造": 90,
+    "生产管理": 85
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 70,
+  "skillLevel": {
+    "technical": 75,
+    "creative": 70,
+    "analytical": 85
+  },
+  "detailedDescription": "这是一个完整的质量工程师实战项目，你将系统学习质量管控的核心知识和技能。项目涵盖质量检验、统计过程控制(SPC)、质量改进工具(如6σ、PDCA)、以及质量管理体系(如ISO9001)等关键内容。通过真实案例分析和模拟练习，你将掌握如何识别质量问题、分析根本原因、实施改进措施，并建立有效的质量管控体系。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "质量管理基础与质量检验",
+      "description": "学习质量管理基本概念和质量检验方法",
+      "duration": "1周",
+      "tasks": [
+        "理解质量管理发展历程",
+        "掌握质量检验基本方法",
+        "学习抽样检验方案",
+        "熟悉检验设备使用"
+      ],
+      "resources": [
+        "质量管理手册",
+        "抽样检验标准",
+        "检验设备操作指南"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "统计过程控制(SPC)",
+      "description": "学习SPC理论和控制图应用",
+      "duration": "1.5周",
+      "tasks": [
+        "理解过程变异和控制原理",
+        "掌握控制图绘制方法",
+        "学习过程能力分析",
+        "实践SPC在生产线中的应用"
+      ],
+      "resources": [
+        "SPC手册",
+        "控制图绘制工具",
+        "过程能力分析案例"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "质量改进工具与方法",
+      "description": "学习常用质量改进工具和方法论",
+      "duration": "1.5周",
+      "tasks": [
+        "掌握PDCA循环",
+        "学习6σ方法论",
+        "熟悉因果图、直方图等工具",
+        "实践质量改进项目"
+      ],
+      "resources": [
+        "质量改进工具手册",
+        "6σ绿带培训材料",
+        "质量改进案例集"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "质量管理体系",
+      "description": "学习质量管理体系标准和实施方法",
+      "duration": "1周",
+      "tasks": [
+        "理解ISO9001标准",
+        "学习质量体系文件编写",
+        "掌握内部审核技巧",
+        "实践质量体系建立"
+      ],
+      "resources": [
+        "ISO9001标准手册",
+        "质量体系文件模板",
+        "内部审核指南"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "控制图数据统计",
+      "language": "excel",
+      "code": "=AVERAGE(B2:B11)\n=STDEV.S(B2:B11)\n=上限: $B$13 + 3*$B$14\n=下限: $B$13 - 3*$B$14",
+      "description": "使用Excel函数计算控制图的中心线和控制限",
+      "difficulty": "easy",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "过程能力分析",
+      "language": "python",
+      "code": "import numpy as np\nimport pandas as pd\n\ndef process_capability(data, usl, lsl):\n    # 计算过程能力指数\n    mean = np.mean(data)\n    std = np.std(data, ddof=1)\n    \n    # 计算Cp\n    cp = (usl - lsl) / (6 * std)\n    \n    # 计算Cpk\n    cpu = (usl - mean) / (3 * std)\n    cpl = (mean - lsl) / (3 * std)\n    cpk = min(cpu, cpl)\n    \n    return {\n        'mean': mean,\n        'std': std,\n        'cp': cp,\n        'cpu': cpu,\n        'cpl': cpl,\n        'cpk': cpk\n    }\n\n# 使用示例\n# production_data = [10.2, 9.8, 10.1, 10.3, 9.9, 10.0, 10.1, 9.7, 10.2, 9.9]\n# usl = 10.5\n# lsl = 9.5\n# pc = process_capability(production_data, usl, lsl)\n# print('过程能力分析结果:', pc)",
+      "description": "使用Python计算过程能力指数Cp和Cpk",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "质量工具模板库",
+      "type": "document",
+      "url": "https://docs.example.com/quality-tools",
+      "description": "包含各种质量工具的使用模板和示例",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "SPC软件演示版",
+      "type": "tool",
+      "url": "https://demo.example.com/spc-software",
+      "description": "统计过程控制软件的在线演示版本",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "ISO9001标准解读",
+      "type": "document",
+      "url": "https://docs.example.com/iso9001",
+      "description": "ISO9001:2015标准的详细解读和实施指南",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "这个项目适合没有质量工作经验的人吗？",
+      "answer": "是的，项目从基础开始讲解，只要具备基础的数学能力和办公软件操作经验，就可以顺利完成学习。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "需要准备哪些工具？",
+      "answer": "只需电脑和网络连接，项目提供所有必要的工具和软件的在线版本或演示版。",
+      "category": "准备事项"
+    },
+    {
+      "id": "faq-3",
+      "question": "获得的认证有什么用？",
+      "answer": "完成项目后获得的质量工程师认证可以作为你质量管理能力的证明，有助于职业发展和岗位晋升。",
+      "category": "认证价值"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "王质量",
+      "avatar": "👨‍🔧",
+      "rating": 5,
+      "comment": "非常实用的项目！帮助我系统学习了质量管理知识，特别是SPC部分对我的工作帮助很大。",
+      "date": "2024-03-10",
+      "helpful": 42
+    },
+    {
+      "id": "review-2",
+      "userName": "李改进",
+      "avatar": "👩‍💼",
+      "rating": 4,
+      "comment": "项目内容全面，案例丰富。通过学习，我成功在公司主导了一个质量改进项目。",
+      "date": "2024-02-25",
+      "helpful": 36
+    },
+    {
+      "id": "review-3",
+      "userName": "张体系",
+      "avatar": "👨‍🏫",
+      "rating": 5,
+      "comment": "作为质量体系专员，这个项目帮助我更深入地理解了ISO9001标准，提升了体系运行效率。",
+      "date": "2024-02-15",
+      "helpful": 29
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "质量管理模拟平台",
+    "type": "browser",
+    "embedUrl": "https://simulator.example.com/quality-engineering",
+    "authRequired": false,
+    "features": ["质量工具模拟", "SPC软件演示", "案例分析平台", "在线学习社区"]
+  }
+}

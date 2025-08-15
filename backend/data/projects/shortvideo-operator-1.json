@@ -1,0 +1,139 @@
+{
+  "id": "shortvideo-operator-1",
+  "title": "短视频内容运营与推广项目",
+  "type": "project",
+  "category": "新媒体运营",
+  "difficulty": "intermediate",
+  "duration": "4-6周",
+  "provider": "短视频工作室",
+  "description": "围绕抖音、快手、B站等短视频平台，进行内容规划、拍摄指导、剪辑协作及数据分析，提升账号曝光与互动。",
+  "tags": ["短视频运营", "内容策划", "视频推广", "数据分析"],
+  "features": ["选题策划", "视频内容优化", "多平台发布", "运营数据分析"],
+  "icon": "🎬",
+  "participants": 720,
+  "rating": 4.8,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "browser",
+  "learningMode": "mentor-led",
+  "certification": {
+    "available": true,
+    "provider": "短视频工作室",
+    "type": "短视频运营认证"
+  },
+  "prerequisites": ["基础视频拍摄与剪辑", "社交平台了解", "内容创意思维"],
+  "outcomes": [
+    "掌握短视频内容策划流程",
+    "提升视频运营与推广能力",
+    "熟悉多平台短视频发布规则",
+    "学会数据分析优化视频效果"
+  ],
+  "majorRelevance": {
+    "传播学": 95,
+    "数字媒体": 90,
+    "市场营销": 85
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 100,
+  "skillLevel": {
+    "technical": 60,
+    "creative": 85,
+    "analytical": 75
+  },
+  "detailedDescription": "该项目模拟短视频运营团队工作场景，学员需完成视频选题策划、拍摄指导、剪辑协作及数据分析，最终提升账号曝光和粉丝互动。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "短视频选题策划",
+      "description": "根据热点、用户兴趣和平台趋势，制定短视频选题及脚本。",
+      "duration": "1周",
+      "tasks": [
+        "调研热门视频内容",
+        "确定选题方向",
+        "撰写短视频脚本"
+      ],
+      "resources": ["短视频选题模板", "热点分析工具", "脚本编写指南"],
+      "type": "practice"
+    },
+    {
+      "id": "step-2",
+      "title": "视频制作与优化",
+      "description": "拍摄、剪辑视频，并优化视频内容以提高观看体验和互动率。",
+      "duration": "2-3周",
+      "tasks": [
+        "指导拍摄素材",
+        "视频剪辑与特效处理",
+        "优化封面、标题与描述"
+      ],
+      "resources": ["剪辑软件教程", "视频优化指南", "素材库"],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "发布与数据分析",
+      "description": "将视频发布到目标平台，收集数据并进行分析优化内容策略。",
+      "duration": "1-2周",
+      "tasks": [
+        "多平台发布视频",
+        "收集播放量、点赞、评论数据",
+        "分析数据优化后续视频"
+      ],
+      "resources": ["数据分析工具", "平台后台指南", "内容优化模板"],
+      "type": "project"
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "短视频运营指南",
+      "type": "document",
+      "url": "https://example.com/shortvideo-guide",
+      "description": "讲解短视频策划、制作、发布及运营优化方法",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "短视频数据分析工具",
+      "type": "document",
+      "url": "https://example.com/shortvideo-analysis",
+      "description": "提供数据分析与优化策略",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要专业拍摄设备吗？",
+      "answer": "不需要，手机拍摄即可，重点是内容策划与剪辑。",
+      "category": "设备要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "零基础可以参与吗？",
+      "answer": "可以，但建议先学习基础拍摄与剪辑技巧。",
+      "category": "入门"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "小张",
+      "avatar": "🎬",
+      "rating": 5,
+      "comment": "项目实操感强，让我快速掌握了短视频运营全流程。",
+      "date": "2025-06-10",
+      "helpful": 20
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "短视频运营在线平台",
+    "type": "browser",
+    "embedUrl": "https://example-shortvideo-platform.com",
+    "authRequired": true,
+    "features": ["选题策划工具", "视频剪辑工具", "数据分析功能"]
+  }
+}

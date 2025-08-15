@@ -1,0 +1,202 @@
+{
+  "id": "ethnic-dance-motion-capture-teaching-system",
+  "title": "民族舞蹈动作捕捉与教学系统设计",
+  "type": "project",
+  "category": "音乐教育",
+  "difficulty": "advanced",
+  "duration": "18-22周",
+  "provider": "音乐舞蹈学院",
+  "description": "构建基于动作捕捉技术的民族舞蹈教学系统，通过高精度捕捉与分析舞蹈动作，为学生提供个性化的舞蹈学习体验，传承和发扬民族舞蹈文化",
+  "tags": ["动作捕捉", "民族舞蹈", "音乐教育", "数字化教学", "文化传承", "人工智能"],
+  "features": ["高精度动作捕捉", "舞蹈动作分析", "个性化教学", "实时反馈", "文化传承"],
+  "icon": "💃",
+  "participants": 980,
+  "rating": 4.7,
+  "hotness": 85,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 1399,
+  "currentPrice": 1099,
+  "environmentType": "local",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "音乐舞蹈学院",
+    "type": "民族舞蹈数字化教学专家认证"
+  },
+  "prerequisites": ["舞蹈基础", "音乐理论", "计算机基础", "教育学原理", "民族文化认知"],
+  "outcomes": [
+    "掌握动作捕捉技术原理与应用",
+    "具备民族舞蹈数字化教学能力",
+    "理解舞蹈动作分析方法",
+    "获得舞蹈教学系统开发经验"
+  ],
+  "majorRelevance": {
+    "音乐教育": 98,
+    "舞蹈表演": 95,
+    "教育技术学": 90,
+    "计算机科学与技术": 85,
+    "民族学": 88
+  },
+  "projectStatus": "active",
+  "estimatedHours": 340,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 95,
+    "analytical": 88
+  },
+  "detailedDescription": "本项目聚焦于传统文化与现代科技的融合，通过先进的动作捕捉技术记录和分析民族舞蹈的精髓动作，构建智能化的舞蹈教学系统。项目将深入研究不同民族舞蹈的动作特点、文化内涵与教学方法，结合计算机视觉与人工智能技术，开发具有实时反馈功能的舞蹈教学平台。项目成果将为民族舞蹈的传承与推广提供创新解决方案，推动音乐教育领域的数字化转型。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "民族舞蹈文化与动作基础",
+      "description": "学习民族舞蹈文化背景、基本动作与教学理论",
+      "duration": "4周",
+      "tasks": [
+        "民族舞蹈文化研究",
+        "基本动作分类与分析",
+        "舞蹈教学理论",
+        "动作捕捉技术原理"
+      ],
+      "resources": [
+        "民族舞蹈文献资料",
+        "舞蹈教学视频库",
+        "动作捕捉设备手册"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "动作捕捉系统搭建",
+      "description": "搭建基于摄像头的动作捕捉系统，进行设备调试与校准",
+      "duration": "5周",
+      "tasks": [
+        "硬件设备选型",
+        "软件环境配置",
+        "系统标定与测试",
+        "数据采集流程设计"
+      ],
+      "resources": [
+        "动作捕捉设备",
+        "OpenPose开源库",
+        "计算机视觉工具"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "舞蹈动作数据处理与分析",
+      "description": "对采集的舞蹈动作数据进行处理、分析与特征提取",
+      "duration": "6周",
+      "tasks": [
+        "数据预处理",
+        "关键点识别与跟踪",
+        "动作特征提取",
+        "动作质量评估"
+      ],
+      "resources": [
+        "Python数据分析库",
+        "机器学习工具",
+        "动作分析算法"
+      ],
+      "type": "analysis"
+    },
+    {
+      "id": "step-4",
+      "title": "教学系统开发与测试",
+      "description": "开发舞蹈教学系统，实现动作对比、实时反馈与个性化教学功能",
+      "duration": "7周",
+      "tasks": [
+        "用户界面设计",
+        "核心功能开发",
+        "系统集成测试",
+        "教学效果评估"
+      ],
+      "resources": [
+        "前端开发框架",
+        "后端服务技术",
+        "数据库系统"
+      ],
+      "type": "development"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "舞蹈动作相似度计算",
+      "language": "python",
+      "code": "import numpy as np\nfrom scipy.spatial.distance import cosine\nimport matplotlib.pyplot as plt\n\nclass DanceMotionAnalyzer:\n    def __init__(self):\n        self.keypoints = [\n            'nose', 'left_eye', 'right_eye', 'left_ear', 'right_ear',\n            'left_shoulder', 'right_shoulder', 'left_elbow', 'right_elbow',\n            'left_wrist', 'right_wrist', 'left_hip', 'right_hip',\n            'left_knee', 'right_knee', 'left_ankle', 'right_ankle'\n        ]\n    \n    def calculate_joint_angles(self, keypoints):\n        \"\"\"计算关节角度\"\"\"\n        angles = {}\n        \n        # 计算左臂角度\n        if all(key in keypoints for key in ['left_shoulder', 'left_elbow', 'left_wrist']):\n            angles['left_arm'] = self._calculate_angle(\n                keypoints['left_shoulder'],\n                keypoints['left_elbow'],\n                keypoints['left_wrist']\n            )\n        \n        # 计算右臂角度\n        if all(key in keypoints for key in ['right_shoulder', 'right_elbow', 'right_wrist']):\n            angles['right_arm'] = self._calculate_angle(\n                keypoints['right_shoulder'],\n                keypoints['right_elbow'],\n                keypoints['right_wrist']\n            )\n        \n        # 计算左腿角度\n        if all(key in keypoints for key in ['left_hip', 'left_knee', 'left_ankle']):\n            angles['left_leg'] = self._calculate_angle(\n                keypoints['left_hip'],\n                keypoints['left_knee'],\n                keypoints['left_ankle']\n            )\n        \n        # 计算右腿角度\n        if all(key in keypoints for key in ['right_hip', 'right_knee', 'right_ankle']):\n            angles['right_leg'] = self._calculate_angle(\n                keypoints['right_hip'],\n                keypoints['right_knee'],\n                keypoints['right_ankle']\n            )\n        \n        return angles\n    \n    def _calculate_angle(self, a, b, c):\n        \"\"\"计算三点间的角度\"\"\"\n        # 向量ba和bc\n        ba = np.array(a) - np.array(b)\n        bc = np.array(c) - np.array(b)\n        \n        # 计算角度\n        cosine_angle = np.dot(ba, bc) / (np.linalg.norm(ba) * np.linalg.norm(bc))\n        angle = np.arccos(cosine_angle)\n        \n        return np.degrees(angle)\n    \n    def compare_dance_motions(self, student_motion, expert_motion):\n        \"\"\"比较学生与专家的舞蹈动作相似度\"\"\"\n        similarities = {}\n        \n        # 计算关键点位置相似度\n        for keypoint in self.keypoints:\n            if keypoint in student_motion and keypoint in expert_motion:\n                # 使用余弦相似度\n                similarity = 1 - cosine(\n                    np.array(student_motion[keypoint]),\n                    np.array(expert_motion[keypoint])\n                )\n                similarities[keypoint] = similarity\n        \n        # 计算整体相似度\n        overall_similarity = np.mean(list(similarities.values()))\n        \n        return {\n            'keypoint_similarities': similarities,\n            'overall_similarity': overall_similarity\n        }\n    \n    def visualize_motion_comparison(self, student_motion, expert_motion, timestamp):\n        \"\"\"可视化动作对比\"\"\"\n        fig, ax = plt.subplots(1, 2, figsize=(12, 6))\n        \n        # 学生动作\n        student_x = [point[0] for point in student_motion.values()]\n        student_y = [point[1] for point in student_motion.values()]\n        ax[0].scatter(student_x, student_y, c='blue', s=50)\n        ax[0].set_title(f'学生动作 - 时间: {timestamp}')\n        ax[0].set_xlabel('X坐标')\n        ax[0].set_ylabel('Y坐标')\n        ax[0].invert_yaxis()\n        \n        # 专家动作\n        expert_x = [point[0] for point in expert_motion.values()]\n        expert_y = [point[1] for point in expert_motion.values()]\n        ax[1].scatter(expert_x, expert_y, c='red', s=50)\n        ax[1].set_title(f'专家动作 - 时间: {timestamp}')\n        ax[1].set_xlabel('X坐标')\n        ax[1].set_ylabel('Y坐标')\n        ax[1].invert_yaxis()\n        \n        plt.tight_layout()\n        plt.show()\n\n# 使用示例\nanalyzer = DanceMotionAnalyzer()\n\n# 示例关键点数据\nstudent_keypoints = {\n    'left_shoulder': [100, 150],\n    'left_elbow': [120, 200],\n    'left_wrist': [140, 250]\n}\n\nexpert_keypoints = {\n    'left_shoulder': [100, 150],\n    'left_elbow': [125, 205],\n    'left_wrist': [150, 255]\n}\n\n# 计算关节角度\nstudent_angles = analyzer.calculate_joint_angles(student_keypoints)\nexpert_angles = analyzer.calculate_joint_angles(expert_keypoints)\n\nprint('学生关节角度:', student_angles)\nprint('专家关节角度:', expert_angles)\n\n# 比较动作相似度\ncomparison = analyzer.compare_dance_motions(student_keypoints, expert_keypoints)\nprint(f'\n动作相似度: {comparison[\"overall_similarity\"]:.2f}')\n",
+      "description": "舞蹈动作相似度计算工具，支持关键点角度计算和动作对比分析",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "民族舞蹈动作数据库",
+      "type": "dataset",
+      "url": "https://www.ethnic-dance.org/motion-database",
+      "description": "包含多种民族舞蹈动作捕捉数据的综合数据库",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "OpenPose动作捕捉工具",
+      "type": "code",
+      "url": "https://github.com/CMU-Perceptual-Computing-Lab/openpose",
+      "description": "开源实时多人关键点检测库",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "舞蹈教学案例库",
+      "type": "dataset",
+      "url": "https://data.dance-education.edu/cases",
+      "description": "真实舞蹈教学案例和评估数据",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要舞蹈专业背景吗？",
+      "answer": "建议有基础舞蹈知识，项目提供民族舞蹈动作分析培训。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何评估舞蹈动作的准确性？",
+      "answer": "通过关键点检测、角度计算和专家评分相结合的方法进行综合评估。",
+      "category": "技术问题"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目成果能否用于实际教学？",
+      "answer": "项目提供教学应用指南，成果可直接应用于舞蹈教学实践。",
+      "category": "应用前景"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "舞蹈教育研究生",
+      "avatar": "👩‍🏫",
+      "rating": 5,
+      "comment": "项目将传统文化与现代科技完美结合，为民族舞蹈教学提供了创新解决方案！",
+      "date": "2024-03-10",
+      "helpful": 38
+    },
+    {
+      "id": "review-2",
+      "userName": "音乐教育本科生",
+      "avatar": "👨‍🎓",
+      "rating": 5,
+      "comment": "从理论到实践的完整训练，特别是动作相似度计算工具对教学很有帮助。",
+      "date": "2024-03-05",
+      "helpful": 32
+    }
+  ]
+}

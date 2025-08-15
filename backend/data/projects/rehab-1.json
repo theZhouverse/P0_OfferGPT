@@ -1,0 +1,212 @@
+{
+  "id": "rehab-1",
+  "title": "康复训练进度追踪与评估系统",
+  "type": "project",
+  "category": "康复信息化",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "康复治疗技能与信息化学习平台",
+  "description": "基于Web与移动端的康复训练进度追踪系统，支持康复计划制定、训练记录、进度可视化以及患者功能评估，帮助康复治疗师高效管理康复过程。",
+  "tags": ["康复计划", "训练记录", "功能评估", "数据可视化", "康复信息化"],
+  "features": ["康复计划制定", "训练日志记录", "进度趋势图", "功能评估表", "患者档案管理"],
+  "icon": "🦾",
+  "participants": 765,
+  "rating": 4.9,
+  "hotness": 90,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "self-paced",
+  "certification": {
+    "available": false,
+    "provider": "康复治疗技能与信息化学习平台",
+    "type": "项目完成证书"
+  },
+  "prerequisites": ["康复评定基础知识", "Excel或数据库操作能力", "康复训练记录经验"],
+  "outcomes": [
+    "掌握康复训练计划的数字化管理方法",
+    "能记录并分析患者康复进度",
+    "学会通过可视化工具呈现康复效果",
+    "熟悉功能评估表的设计与应用"
+  ],
+  "majorRelevance": {
+    "康复治疗学": 95,
+    "运动康复": 90,
+    "医疗信息管理": 80,
+    "健康管理": 75
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 118,
+  "skillLevel": {
+    "technical": 70,
+    "creative": 65,
+    "analytical": 85
+  },
+  "detailedDescription": "本项目模拟康复治疗师日常管理康复患者的过程，包括制定康复训练计划、记录训练数据、分析进度变化、生成评估报告。你将建立患者康复档案，使用功能评估表（如Barthel指数、FIM评估）记录康复效果，并通过趋势图直观展示康复变化，让治疗师与患者都能清晰了解康复进程。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "康复需求分析与数据结构设计",
+      "description": "分析康复训练记录与评估需求，设计数据结构",
+      "duration": "1周",
+      "tasks": [
+        "确定康复训练项目与评估指标",
+        "设计患者档案与训练记录表结构",
+        "规划康复计划的制定流程"
+      ],
+      "resources": [
+        "康复计划设计指南",
+        "FIM评估方法",
+        "数据库表设计基础"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "康复计划与训练记录模块",
+      "description": "实现康复计划制定与训练日志记录功能",
+      "duration": "2周",
+      "tasks": [
+        "创建康复训练计划表单",
+        "添加训练完成情况记录功能",
+        "支持移动端实时录入"
+      ],
+      "resources": [
+        "康复训练计划模板",
+        "表单设计原则",
+        "移动端数据录入技巧"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "进度分析与功能评估模块",
+      "description": "实现康复进度趋势图与功能评估表",
+      "duration": "2周",
+      "tasks": [
+        "绘制康复训练频率与时长变化图",
+        "实现Barthel指数与FIM评估自动评分",
+        "支持生成PDF评估报告"
+      ],
+      "resources": [
+        "康复数据可视化案例",
+        "评分系统实现方法",
+        "PDF生成教程"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "系统测试与优化",
+      "description": "测试数据准确性与交互体验，优化界面",
+      "duration": "1周",
+      "tasks": [
+        "模拟多名患者康复记录",
+        "检查评估分数准确性",
+        "优化界面可用性"
+      ],
+      "resources": [
+        "康复数据测试方法",
+        "用户体验优化建议",
+        "康复软件案例"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "Barthel指数评分公式（JavaScript）",
+      "language": "javascript",
+      "code": "function calculateBarthelScore(tasks) {\n  return tasks.reduce((total, task) => total + task.score, 0);\n}\n\nconst examplePatient = [\n  { name: '进食', score: 10 },\n  { name: '洗澡', score: 5 },\n  { name: '行走', score: 15 }\n];\n\nconsole.log('Barthel总分:', calculateBarthelScore(examplePatient));",
+      "description": "根据Barthel指数各项得分计算总分",
+      "difficulty": "easy",
+      "runnable": false
+    },
+    {
+      "id": "example-2",
+      "title": "康复进度趋势图（Chart.js）",
+      "language": "javascript",
+      "code": "const ctx = document.getElementById('rehabChart').getContext('2d');\nnew Chart(ctx, {\n  type: 'line',\n  data: {\n    labels: ['第1周', '第2周', '第3周', '第4周'],\n    datasets: [{\n      label: '行走距离（米）',\n      data: [50, 80, 120, 150],\n      borderColor: '#4CAF50',\n      borderWidth: 2,\n      fill: false\n    }]\n  }\n});",
+      "description": "展示患者康复训练进度变化的折线图",
+      "difficulty": "medium",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "康复训练记录模板",
+      "type": "document",
+      "url": "https://example.com/rehab-template",
+      "description": "标准化康复训练记录表格模板",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "Barthel指数与FIM评估手册",
+      "type": "document",
+      "url": "https://example.com/rehab-assessment",
+      "description": "国际通用功能评估方法及评分标准",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "康复信息化案例库",
+      "type": "document",
+      "url": "https://example.com/rehab-it-cases",
+      "description": "康复医院数字化管理案例与经验",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "这个项目可以用来做毕业设计吗？",
+      "answer": "可以，尤其适合康复治疗与信息化结合的方向。",
+      "category": "应用"
+    },
+    {
+      "id": "faq-2",
+      "question": "不懂编程可以完成吗？",
+      "answer": "可以，数据记录与分析功能可用低代码平台实现。",
+      "category": "难度"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目数据怎么获取？",
+      "answer": "可使用模拟患者数据或公开康复案例数据集。",
+      "category": "数据"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "周治疗师",
+      "avatar": "🧑‍⚕️",
+      "rating": 5,
+      "comment": "非常贴近临床康复场景，进度图功能对患者沟通特别有帮助。",
+      "date": "2024-08-05",
+      "helpful": 13
+    },
+    {
+      "id": "review-2",
+      "userName": "林同学",
+      "avatar": "👩‍🎓",
+      "rating": 4,
+      "comment": "用AppSheet做起来很快，就是功能评估表部分需要多查资料。",
+      "date": "2024-08-03",
+      "helpful": 6
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "康复进度管理系统",
+    "type": "browser",
+    "embedUrl": "https://appsheet.com",
+    "authRequired": false,
+    "features": ["康复计划制定", "训练日志", "进度可视化", "评估报告生成"]
+  }
+}

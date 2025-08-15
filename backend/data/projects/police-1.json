@@ -1,0 +1,211 @@
+{
+  "id": "police-1",
+  "title": "智能警务与社区安全管理系统",
+  "type": "project",
+  "category": "公共安全与执法",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "公安信息化研究中心",
+  "description": "一个集案件管理、巡逻调度、社区安全监控与数据分析于一体的智能警务系统，旨在提升警务效率、增强社区安全感和执法透明度。",
+  "tags": ["案件管理", "巡逻调度", "社区安全", "智能监控", "数据分析"],
+  "features": ["案件录入与跟踪", "巡逻路线优化", "视频监控与告警", "社区安全评分", "数据分析与报表"],
+  "icon": "👮‍♂️",
+  "participants": 720,
+  "rating": 4.7,
+  "hotness": 88,
+  "isNew": false,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "browser",
+  "learningMode": "mentor-led",
+  "certification": {
+    "available": true,
+    "provider": "公安信息化研究中心",
+    "type": "智能警务应用证书"
+  },
+  "prerequisites": ["基础法律知识", "公共安全知识", "数据分析基础"],
+  "outcomes": [
+    "掌握智能警务系统的使用与管理",
+    "能够进行案件跟踪与巡逻调度优化",
+    "具备社区安全分析与数据报告能力",
+    "了解公安信息化建设与技术应用"
+  ],
+  "majorRelevance": {
+    "公安学": 95,
+    "法学": 85,
+    "社会学": 75
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 130,
+  "skillLevel": {
+    "technical": 70,
+    "creative": 60,
+    "analytical": 90
+  },
+  "detailedDescription": "项目模拟警务工作场景，包括案件处理、巡逻调度、社区监控与数据分析，帮助警员提升信息化能力和社区服务水平。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "警务需求分析与流程设计",
+      "description": "分析案件管理和巡逻调度中的关键环节，设计智能化流程",
+      "duration": "1周",
+      "tasks": [
+        "调研警务工作流程",
+        "梳理案件处理与巡逻需求",
+        "确定系统核心功能模块"
+      ],
+      "resources": [
+        "警务流程图",
+        "社区安全报告",
+        "智能警务案例分析"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "案件管理与数据录入",
+      "description": "实现案件信息录入、跟踪及数据分析",
+      "duration": "2周",
+      "tasks": [
+        "配置案件管理模块",
+        "设计案件数据录入表单",
+        "实现数据统计与报表生成"
+      ],
+      "resources": [
+        "案件管理手册",
+        "数据录入规范",
+        "报表模板"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "巡逻与社区安全监控",
+      "description": "开发巡逻路线优化与社区监控告警功能",
+      "duration": "2周",
+      "tasks": [
+        "设计巡逻路线优化算法",
+        "集成视频监控告警",
+        "实现社区安全评分系统"
+      ],
+      "resources": [
+        "巡逻调度案例",
+        "监控系统API文档",
+        "安全评分指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "模拟警务场景与优化",
+      "description": "在模拟环境中测试系统功能，收集反馈并优化",
+      "duration": "1周",
+      "tasks": [
+        "模拟案件处理与巡逻任务",
+        "收集警员和社区反馈",
+        "优化系统交互与功能"
+      ],
+      "resources": [
+        "警务模拟工具",
+        "用户反馈表",
+        "系统优化指南"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "巡逻路线优化算法（Python）",
+      "language": "python",
+      "code": "locations = [(0,0),(1,2),(3,1)]\nlocations.sort(key=lambda x: x[0]+x[1])\nprint('巡逻路线:', locations)",
+      "description": "根据坐标简单排序生成巡逻路线",
+      "difficulty": "easy",
+      "runnable": false
+    },
+    {
+      "id": "example-2",
+      "title": "案件优先级排序（JavaScript）",
+      "language": "javascript",
+      "code": "const cases = [{id:1,priority:2},{id:2,priority:1}];\ncases.sort((a,b)=>a.priority-b.priority);\nconsole.log(cases);",
+      "description": "按照优先级排序案件",
+      "difficulty": "medium",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "智能警务系统建设指南",
+      "type": "document",
+      "url": "https://example.com/smart-police-guide",
+      "description": "介绍智能警务系统的设计与实施方法",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "公安信息化白皮书",
+      "type": "document",
+      "url": "https://example.com/police-it",
+      "description": "公安信息化发展现状与应用趋势",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "社区安全与巡逻策略",
+      "type": "document",
+      "url": "https://example.com/community-safety-strategy",
+      "description": "提升社区安全的巡逻与监控方法",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "没有技术背景可以参与吗？",
+      "answer": "可以，项目提供可视化工具，重点在流程设计与数据管理。",
+      "category": "难度"
+    },
+    {
+      "id": "faq-2",
+      "question": "适合警务专业学生毕业设计吗？",
+      "answer": "非常适合，尤其是智能警务与社区安全相关方向。",
+      "category": "应用"
+    },
+    {
+      "id": "faq-3",
+      "question": "是否需要实际监控设备？",
+      "answer": "可使用模拟视频数据进行练习，不强制要求真实设备。",
+      "category": "资源"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "张警官",
+      "avatar": "👮‍♀️",
+      "rating": 5,
+      "comment": "模拟警务系统非常实用，提升了巡逻和案件管理效率。",
+      "date": "2024-06-10",
+      "helpful": 18
+    },
+    {
+      "id": "review-2",
+      "userName": "李警官",
+      "avatar": "👮‍♂️",
+      "rating": 4,
+      "comment": "社区安全分析功能很好，适合实习练习。",
+      "date": "2024-06-12",
+      "helpful": 12
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "智能警务平台",
+    "type": "browser",
+    "embedUrl": "https://example-police-platform.com",
+    "authRequired": true,
+    "features": ["案件管理", "巡逻调度", "社区监控", "数据分析"]
+  }
+}

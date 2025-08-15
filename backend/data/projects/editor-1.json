@@ -1,0 +1,139 @@
+{
+  "id": "editor-1",
+  "title": "剪辑师实战项目",
+  "type": "project",
+  "category": "视频制作",
+  "difficulty": "intermediate",
+  "duration": "4-6周",
+  "provider": "影视创意学院",
+  "description": "系统学习视频剪辑基础、剪辑软件操作、节奏把控及后期特效，完成完整视频作品集。",
+  "tags": ["视频剪辑", "后期制作", "节奏把控", "特效", "作品集"],
+  "features": ["实战剪辑训练", "作品集制作", "特效运用", "创意指导"],
+  "icon": "🎬",
+  "participants": 380,
+  "rating": 4.7,
+  "hotness": 78,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "offline-online",
+  "learningMode": "mentor-led",
+  "certification": {
+    "available": true,
+    "provider": "影视创意学院",
+    "type": "剪辑师认证"
+  },
+  "prerequisites": ["基础视频剪辑知识", "剪辑软件操作技能", "视觉审美能力"],
+  "outcomes": [
+    "掌握视频剪辑基本技巧",
+    "能够独立完成短视频和宣传片剪辑",
+    "熟悉后期特效与调色",
+    "提升个人作品集质量"
+  ],
+  "majorRelevance": {
+    "影视制作": 90,
+    "新媒体": 85,
+    "广告传媒": 75
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 100,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 80,
+    "analytical": 70
+  },
+  "detailedDescription": "项目涵盖视频剪辑基础、软件操作、节奏掌握、后期特效与调色，帮助学员完成完整视频作品集，提升剪辑创作能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "剪辑基础训练",
+      "description": "学习剪辑基本操作、素材整理、剪辑节奏与转场技巧。",
+      "duration": "1周",
+      "tasks": [
+        "熟悉剪辑软件界面及功能",
+        "练习基本剪辑操作（剪切、合并、转场）",
+        "分析视频节奏和画面衔接"
+      ],
+      "resources": ["剪辑软件教程", "基础剪辑练习素材"],
+      "type": "practice"
+    },
+    {
+      "id": "step-2",
+      "title": "特效与调色实操",
+      "description": "掌握基础特效、滤镜及调色技巧，完成素材优化。",
+      "duration": "2周",
+      "tasks": [
+        "学习应用特效和滤镜",
+        "练习色彩调整与风格化调色",
+        "制作主题视频短片"
+      ],
+      "resources": ["特效与调色教程", "参考视频素材"],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "完整作品集制作",
+      "description": "整合剪辑、特效、调色完成个人作品集，提升展示能力。",
+      "duration": "1-2周",
+      "tasks": [
+        "挑选素材并进行剪辑",
+        "应用特效与调色优化视频",
+        "输出完整作品集并提交评审"
+      ],
+      "resources": ["作品集模板", "视频素材库", "导师点评平台"],
+      "type": "project"
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "剪辑软件入门教程",
+      "type": "document",
+      "url": "https://example.com/video-editing-guide",
+      "description": "详细讲解视频剪辑软件的基础操作与技巧",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "视频后期特效教程",
+      "type": "document",
+      "url": "https://example.com/video-effects",
+      "description": "学习视频特效应用、调色和风格化处理技巧",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要高配置电脑吗？",
+      "answer": "初学阶段普通电脑即可，但处理高分辨率视频推荐使用中高配置设备。",
+      "category": "设备要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "是否需要自己提供视频素材？",
+      "answer": "项目提供基础素材，学员也可使用自有素材进行练习。",
+      "category": "实践要求"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "小李",
+      "avatar": "🎬",
+      "rating": 5,
+      "comment": "通过项目系统掌握了剪辑和调色技巧，作品集完成后收到面试青睐。",
+      "date": "2025-07-12",
+      "helpful": 15
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "视频剪辑实训平台",
+    "type": "offline-online",
+    "embedUrl": "https://example-video-platform.com",
+    "authRequired": true,
+    "features": ["剪辑练习", "作品上传与点评", "特效与调色工具", "导师互动"]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "id": "smart-union-service-platform",
+  "title": "智能工会服务平台的开发与应用",
+  "type": "project",
+  "category": "工会学",
+  "difficulty": "advanced",
+  "duration": "18-22周",
+  "provider": "工会学院",
+  "description": "构建基于大数据分析和人工智能技术的智能工会服务平台，能够为工会成员提供个性化服务、智能化工会管理，提升工会服务效率和成员满意度",
+  "tags": ["工会服务", "智能平台", "大数据分析", "人工智能", "工会管理", "会员服务"],
+  "features": ["会员信息管理", "个性化服务推荐", "活动组织优化", "权益保障跟踪", "数据分析报告"],
+  "icon": "🤝",
+  "participants": 654,
+  "rating": 4.6,
+  "hotness": 82,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 1199,
+  "currentPrice": 899,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "工会学院",
+    "type": "工会数字化服务专家认证"
+  },
+  "prerequisites": ["工会学基础", "管理学基础", "Python编程", "数据分析", "劳动关系理论"],
+  "outcomes": [
+    "掌握工会数字化服务平台设计方法",
+    "理解AI在工会管理中的应用场景",
+    "具备工会数据分析能力",
+    "获得智能工会系统开发经验"
+  ],
+  "majorRelevance": {
+    "工会学": 98,
+    "劳动关系": 95,
+    "人力资源管理": 90,
+    "社会学": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 320,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 90,
+    "analytical": 92
+  },
+  "detailedDescription": "本项目聚焦于工会学领域的数字化转型，运用最新的人工智能和大数据技术革命性地改变传统工会服务模式。通过构建基于数据分析和机器学习的智能服务平台，实现对工会成员需求的精准识别和服务的个性化推荐。项目涵盖从工会数据处理、智能算法训练到服务平台部署的完整流程，为智慧工会建设和数字化服务提供技术支撑，代表了工会学与信息技术融合的前沿发展方向。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "工会数据分析基础",
+      "description": "学习工会数据收集方法、会员行为分析技术和工会统计基础",
+      "duration": "4周",
+      "tasks": [
+        "会员数据收集",
+        "工会数据预处理",
+        "SPSS/R软件应用",
+        "工会数据分析工具使用"
+      ],
+      "resources": [
+        "工会统计学教材",
+        "数据分析技术文档",
+        "工会数据集"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "智能服务算法开发",
+      "description": "构建用于个性化服务推荐和工会管理优化的机器学习模型",
+      "duration": "6周",
+      "tasks": [
+        "会员画像构建",
+        "协同过滤算法实现",
+        "服务推荐模型训练",
+        "管理优化算法设计"
+      ],
+      "resources": [
+        "Scikit-learn工具包",
+        "TensorFlow/PyTorch框架",
+        "推荐系统数据集"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "智能服务平台开发",
+      "description": "开发工会智能服务平台，包括前端界面和后端服务",
+      "duration": "6周",
+      "tasks": [
+        "系统架构设计",
+        "前端界面开发",
+        "后端API开发",
+        "模型部署集成"
+      ],
+      "resources": [
+        "React/Vue框架",
+        "Flask/Django框架",
+        "云服务平台"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "应用实践与优化",
+      "description": "在实际工会环境中测试平台效果，并根据反馈进行优化",
+      "duration": "6周",
+      "tasks": [
+        "应用测试设计",
+        "用户反馈收集",
+        "系统性能优化",
+        "服务效果评估"
+      ],
+      "resources": [
+        "工会合作组织",
+        "会员样本数据",
+        "服务效果评估工具"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "工会会员服务推荐算法",
+      "language": "python",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "工会会员数据",
+      "type": "dataset",
+      "url": "https://data.union.edu.cn/members",
+      "description": "包含工会会员基本信息和服务需求的详细数据",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "智能服务算法库",
+      "type": "code",
+      "url": "https://github.com/union-ai/service-models",
+      "description": "工会服务领域的智能算法模型工具包",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "工会管理案例数据",
+      "type": "dataset",
+      "url": "https://data.union.edu.cn/management",
+      "description": "真实工会管理和服务案例数据",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要工会学专业背景吗？",
+      "answer": "建议有基础工会学知识，项目提供工会数字化服务入门培训。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何验证平台服务效果？",
+      "answer": "通过用户满意度调查、服务效率对比和实际应用反馈等方式验证平台效果。",
+      "category": "技术问题"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目成果能否用于实际工会管理？",
+      "answer": "项目提供管理辅助工具，实际应用需要结合具体工会组织和管理需求进行调整。",
+      "category": "应用前景"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "工会学研究生",
+      "avatar": "👨‍💼",
+      "rating": 5,
+      "comment": "项目内容前沿，很好地结合了AI技术和工会学，对未来工会工作研究很有启发！",
+      "date": "2024-02-05",
+      "helpful": 25
+    },
+    {
+      "id": "review-2",
+      "userName": "工会工作者",
+      "avatar": "👩‍💼",
+      "rating": 5,
+      "comment": "智能平台在工会服务中的应用讲解得很清楚，代码实例很实用。",
+      "date": "2024-02-02",
+      "helpful": 22
+    }
+  ],
+  "environment": {
+    "id": "env-union-service",
+    "name": "工会学AI实验室",
+    "type": "cloud",
+    "url": "https://lab.union.edu.cn/service",
+    "embedUrl": "https://ide.union.edu.cn/ai-service",
+    "authRequired": true,
+    "features": ["工会大数据平台", "服务资源库", "智能算法工具", "管理分析平台"]
+  }
+}

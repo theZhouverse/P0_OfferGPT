@@ -1,0 +1,212 @@
+{
+  "id": "hr-specialist-1",
+  "title": "智能招聘与员工管理系统",
+  "type": "project",
+  "category": "人力资源与招聘管理",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "人力资源数字化学习平台",
+  "description": "一个面向企业与HR部门的在线招聘与员工管理平台，支持职位发布、简历筛选、面试安排、员工档案管理与绩效评估，帮助HR高效完成招聘与人才管理工作。",
+  "tags": ["招聘管理", "简历筛选", "员工档案", "绩效管理", "人力资源数字化"],
+  "features": ["职位管理", "智能简历筛选", "面试日程安排", "员工档案库", "绩效评估报表"],
+  "icon": "💼",
+  "participants": 1280,
+  "rating": 4.7,
+  "hotness": 93,
+  "isNew": false,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "self-paced",
+  "certification": {
+    "available": false,
+    "provider": "人力资源数字化学习平台",
+    "type": "项目完成证书"
+  },
+  "prerequisites": ["人力资源管理基础知识", "Excel或数据库操作能力", "招聘流程认知"],
+  "outcomes": [
+    "能独立策划并执行招聘流程",
+    "掌握简历筛选与面试安排的数字化工具",
+    "能进行员工绩效评估与数据分析",
+    "具备企业人力资源信息化管理能力"
+  ],
+  "majorRelevance": {
+    "人力资源管理": 95,
+    "工商管理": 85,
+    "心理学": 75,
+    "劳动与社会保障": 80
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 130,
+  "skillLevel": {
+    "technical": 65,
+    "creative": 70,
+    "analytical": 85
+  },
+  "detailedDescription": "本项目模拟人力资源专员在企业招聘与员工管理中的工作场景，搭建一个支持职位发布、简历筛选、面试日程安排、员工档案管理与绩效评估的数字化平台。通过流程优化与自动化，提升招聘效率与员工管理质量。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "职位需求分析与发布模块设计",
+      "description": "分析招聘需求并设计职位发布功能",
+      "duration": "1周",
+      "tasks": [
+        "与用人部门沟通职位需求",
+        "撰写职位说明书",
+        "设计职位发布表单与界面"
+      ],
+      "resources": [
+        "职位说明书模板",
+        "招聘渠道分析报告",
+        "职位发布最佳实践"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "智能简历筛选与面试安排",
+      "description": "开发自动筛选简历与安排面试的模块",
+      "duration": "2周",
+      "tasks": [
+        "设计简历数据库结构",
+        "实现关键词匹配与评分算法",
+        "开发面试日程安排与通知功能"
+      ],
+      "resources": [
+        "简历筛选算法案例",
+        "人力资源管理系统界面设计",
+        "日程管理系统开发指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "员工档案与绩效管理模块",
+      "description": "实现员工信息管理与绩效评估功能",
+      "duration": "2周",
+      "tasks": [
+        "设计员工档案字段（个人信息、岗位信息、绩效记录）",
+        "建立绩效评估表与评分体系",
+        "生成绩效分析报表"
+      ],
+      "resources": [
+        "员工档案管理指南",
+        "绩效考核指标体系",
+        "数据可视化工具教程"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "招聘与绩效数据分析",
+      "description": "分析招聘效率与员工绩效表现",
+      "duration": "1周",
+      "tasks": [
+        "统计招聘周期与录用率",
+        "分析绩效评分分布",
+        "生成管理层决策报告"
+      ],
+      "resources": [
+        "招聘数据分析方法",
+        "绩效管理案例分析",
+        "PowerBI人力资源仪表盘"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "简历关键词匹配算法（Python）",
+      "language": "python",
+      "code": "keywords = ['Java', '项目管理', '团队合作']\nresume_text = '具备3年Java开发经验，擅长团队合作，参与多个项目管理工作'\nscore = sum(1 for kw in keywords if kw in resume_text)\nprint(f'匹配得分: {score}')",
+      "description": "根据关键词对简历进行简单评分",
+      "difficulty": "medium",
+      "runnable": false
+    },
+    {
+      "id": "example-2",
+      "title": "员工绩效数据分析（JavaScript）",
+      "language": "javascript",
+      "code": "const performance = [85, 90, 78, 92, 88];\nconst average = performance.reduce((a,b) => a+b, 0) / performance.length;\nconsole.log('平均绩效分数:', average);",
+      "description": "计算员工绩效平均分",
+      "difficulty": "easy",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "职位说明书模板",
+      "type": "document",
+      "url": "https://example.com/job-description-template",
+      "description": "标准化职位说明书模板，便于职位发布",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "招聘流程与最佳实践",
+      "type": "document",
+      "url": "https://example.com/recruitment-best-practices",
+      "description": "招聘效率与质量优化方法",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "绩效考核指标体系",
+      "type": "document",
+      "url": "https://example.com/performance-evaluation-framework",
+      "description": "建立绩效考核与分析体系的参考资料",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "这个项目需要编程基础吗？",
+      "answer": "不一定，可以用无代码工具实现原型，但懂编程可以做更多功能。",
+      "category": "难度"
+    },
+    {
+      "id": "faq-2",
+      "question": "是否适合做毕业设计？",
+      "answer": "适合，尤其是与招聘数字化、人力资源信息化相关的主题。",
+      "category": "应用"
+    },
+    {
+      "id": "faq-3",
+      "question": "可以接入现有招聘网站吗？",
+      "answer": "可以，通过API对接主流招聘平台获取职位与简历数据。",
+      "category": "功能"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "张经理",
+      "avatar": "👨‍💼",
+      "rating": 5,
+      "comment": "招聘效率提升明显，绩效分析报表很直观。",
+      "date": "2024-07-25",
+      "helpful": 20
+    },
+    {
+      "id": "review-2",
+      "userName": "王同学",
+      "avatar": "👩‍🎓",
+      "rating": 4,
+      "comment": "非常贴近HR实际工作流程，适合做模拟练习。",
+      "date": "2024-07-27",
+      "helpful": 14
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "招聘与员工管理平台",
+    "type": "browser",
+    "embedUrl": "https://airtable.com",
+    "authRequired": false,
+    "features": ["职位发布", "简历筛选", "面试安排", "员工档案", "绩效管理"]
+  }
+}

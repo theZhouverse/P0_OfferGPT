@@ -1,0 +1,139 @@
+{
+  "id": "content-creator-1",
+  "title": "自媒体内容创作与运营项目",
+  "type": "project",
+  "category": "新媒体运营",
+  "difficulty": "intermediate",
+  "duration": "4-6周",
+  "provider": "自媒体学院",
+  "description": "学习自媒体内容创作、账号运营、粉丝互动与变现策略，打造个人IP并提升影响力。",
+  "tags": ["自媒体", "内容创作", "账号运营", "粉丝增长", "变现策略"],
+  "features": ["选题策划", "内容制作", "多平台运营", "数据分析", "粉丝互动"],
+  "icon": "📝",
+  "participants": 580,
+  "rating": 4.7,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "browser",
+  "learningMode": "mentor-led",
+  "certification": {
+    "available": true,
+    "provider": "自媒体学院",
+    "type": "自媒体创作认证"
+  },
+  "prerequisites": ["基础写作能力", "简单视频拍摄与剪辑", "社交媒体了解"],
+  "outcomes": [
+    "掌握自媒体选题与内容策划方法",
+    "学会多平台账号运营技巧",
+    "提高粉丝互动和内容曝光",
+    "具备自媒体变现能力"
+  ],
+  "majorRelevance": {
+    "传播学": 95,
+    "新媒体": 90,
+    "市场营销": 85
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 90,
+  "skillLevel": {
+    "technical": 60,
+    "creative": 90,
+    "analytical": 70
+  },
+  "detailedDescription": "项目模拟自媒体运营全流程，包括内容选题、制作、发布、互动和数据分析，帮助学员打造个人品牌并实现内容变现。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "自媒体选题策划",
+      "description": "根据热点、兴趣与用户需求，制定内容方向和创作计划。",
+      "duration": "1周",
+      "tasks": [
+        "调研热门话题和趋势",
+        "制定内容日历",
+        "撰写文章/视频脚本"
+      ],
+      "resources": ["选题模板", "趋势分析工具", "内容策划指南"],
+      "type": "practice"
+    },
+    {
+      "id": "step-2",
+      "title": "内容制作与发布",
+      "description": "进行文字、图片、视频等多种形式的内容创作与发布优化。",
+      "duration": "2-3周",
+      "tasks": [
+        "内容撰写与排版",
+        "图片/视频拍摄与剪辑",
+        "优化标题、封面和标签"
+      ],
+      "resources": ["剪辑软件教程", "排版工具", "素材库"],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "账号运营与粉丝互动",
+      "description": "管理社交账号，与粉丝互动并分析数据优化运营策略。",
+      "duration": "1-2周",
+      "tasks": [
+        "发布内容并维护账号",
+        "分析浏览量、点赞、评论数据",
+        "优化内容和运营策略"
+      ],
+      "resources": ["社交平台后台", "数据分析工具", "互动模板"],
+      "type": "project"
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "自媒体运营指南",
+      "type": "document",
+      "url": "https://example.com/content-creator-guide",
+      "description": "系统讲解自媒体选题、创作、运营与变现方法",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "自媒体数据分析工具",
+      "type": "document",
+      "url": "https://example.com/content-creator-analysis",
+      "description": "提供粉丝互动和内容效果分析工具",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "零基础可以参与吗？",
+      "answer": "可以，但建议具备基础写作或视频拍摄能力。",
+      "category": "入门"
+    },
+    {
+      "id": "faq-2",
+      "question": "需要购买高级设备吗？",
+      "answer": "不需要，普通手机与基础软件即可完成大部分内容创作。",
+      "category": "设备要求"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "小李",
+      "avatar": "📝",
+      "rating": 5,
+      "comment": "学会了自媒体选题和运营方法，账号粉丝明显增长。",
+      "date": "2025-07-05",
+      "helpful": 15
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "自媒体创作平台",
+    "type": "browser",
+    "embedUrl": "https://example-content-platform.com",
+    "authRequired": true,
+    "features": ["选题策划工具", "内容编辑工具", "数据分析功能", "粉丝互动模块"]
+  }
+}

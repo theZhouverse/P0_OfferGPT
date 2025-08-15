@@ -1,0 +1,202 @@
+{
+  "id": "ar-calligraphy-teaching-system",
+  "title": "基于AR的书法教学交互系统开发",
+  "type": "project",
+  "category": "书法学",
+  "difficulty": "advanced",
+  "duration": "18-22周",
+  "provider": "美术学院",
+  "description": "构建基于增强现实和计算机视觉的书法教学交互系统，能够实时识别书写笔画、提供个性化指导、模拟名家作品，提升书法学习效率和体验",
+  "tags": ["书法教学", "增强现实", "笔画识别", "交互系统", "AI辅助", "传统文化"],
+  "features": ["笔画实时识别", "书写姿势纠正", "名家作品模拟", "个性化指导", "进度跟踪"],
+  "icon": "🖌️",
+  "participants": 987,
+  "rating": 4.9,
+  "hotness": 90,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 1299,
+  "currentPrice": 999,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "美术学院",
+    "type": "书法教学系统专家认证"
+  },
+  "prerequisites": ["书法基础", "美术史", "计算机操作", "Python编程", "图像处理基础"],
+  "outcomes": [
+    "掌握AI驱动的书法教学方法",
+    "理解增强现实在传统文化中的应用",
+    "具备书法教学系统开发能力",
+    "获得传统文化数字化项目经验"
+  ],
+  "majorRelevance": {
+    "书法学": 98,
+    "美术学": 95,
+    "数字媒体艺术": 90,
+    "教育技术学": 88,
+    "计算机科学与技术": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 320,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 95,
+    "analytical": 90
+  },
+  "detailedDescription": "本项目聚焦于传统文化教育领域的技术革新，运用最新的增强现实技术革命性地改变传统书法教学模式。通过构建基于计算机视觉和深度学习的智能分析模型，实现对书写笔画的实时识别、书写姿势的智能纠正和名家作品的沉浸式模拟。项目涵盖从图像数据处理、模型训练到交互系统实现的完整流程，为书法学习者提供个性化的智能教学辅助工具，代表了传统文化数字化领域的前沿发展方向。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "书法图像处理基础",
+      "description": "学习书法图像处理方法、笔画特征提取和书法字体识别",
+      "duration": "4周",
+      "tasks": [
+        "书法图像预处理",
+        "笔画特征提取",
+        "字体识别算法",
+        "书法作品分析"
+      ],
+      "resources": [
+        "OpenCV图像处理库",
+        "书法字体数据集",
+        "图像处理工具"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "笔画识别模型开发",
+      "description": "构建用于识别书写笔画的深度学习模型",
+      "duration": "6周",
+      "tasks": [
+        "笔画轨迹检测",
+        "笔画类型识别",
+        "书写质量评估",
+        "模型优化调参"
+      ],
+      "resources": [
+        "TensorFlow/Keras深度学习框架",
+        "笔画数据集",
+        "图像识别工具"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "AR交互系统设计",
+      "description": "开发增强现实书法教学交互系统的核心功能",
+      "duration": "5周",
+      "tasks": [
+        "AR场景构建",
+        "手势识别",
+        "虚拟笔画渲染",
+        "交互界面设计"
+      ],
+      "resources": [
+        "Unity3D开发平台",
+        "AR开发工具包",
+        "3D建模软件"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "书法教学系统实现",
+      "description": "构建完整的AR书法教学交互系统",
+      "duration": "7周",
+      "tasks": [
+        "系统架构设计",
+        "用户界面开发",
+        "教学内容集成",
+        "性能测试与评估"
+      ],
+      "resources": [
+        "Web前端框架",
+        "后端服务框架",
+        "数据库系统"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "书法笔画识别算法",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\nfrom sklearn.cluster import KMeans\n\nclass CalligraphyStrokeDetector:\n    def __init__(self, threshold=50):\n        self.threshold = threshold\n    \n    def preprocess_image(self, image):\n        \"\"\"预处理书法图像\"\"\"\n        # 转换为灰度图\n        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)\n        \n        # 高斯模糊\n        blurred = cv2.GaussianBlur(gray, (5, 5), 0)\n        \n        # 自适应阈值二值化\n        binary = cv2.adaptiveThreshold(blurred, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 11, 2)\n        \n        return binary\n    \n    def detect_strokes(self, image):\n        \"\"\"检测书法笔画\"\"\"\n        # 预处理图像\n        binary = self.preprocess_image(image)\n        \n        # 查找轮廓\n        contours, _ = cv2.findContours(binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)\n        \n        # 筛选笔画轮廓\n        strokes = []\n        for contour in contours:\n            # 计算轮廓面积\n            area = cv2.contourArea(contour)\n            \n            # 根据面积筛选笔画\n            if area > self.threshold:\n                strokes.append(contour)\n        \n        return strokes\n    \n    def analyze_stroke_quality(self, image, strokes):\n        \"\"\"分析笔画质量\"\"\"\n        qualities = []\n        \n        for stroke in strokes:\n            # 计算笔画的边界框\n            x, y, w, h = cv2.boundingRect(stroke)\n            \n            # 计算笔画的长宽比\n            aspect_ratio = w / h if h != 0 else 0\n            \n            # 计算笔画的紧凑度\n            area = cv2.contourArea(stroke)\n            perimeter = cv2.arcLength(stroke, True)\n            compactness = (perimeter * perimeter) / area if area != 0 else 0\n            \n            # 简单的质量评估\n            quality = {\n                'aspect_ratio': aspect_ratio,\n                'compactness': compactness,\n                'area': area\n            }\n            \n            qualities.append(quality)\n        \n        return qualities\n\n# 使用示例\n# detector = CalligraphyStrokeDetector(threshold=50)\n# strokes = detector.detect_strokes(image)\n# qualities = detector.analyze_stroke_quality(image, strokes)\n# print(f\"检测到的笔画数量: {len(strokes)}\")",
+      "description": "基于图像处理的书法笔画检测算法，能够识别书法作品中的笔画并分析其质量特征",
+      "difficulty": "intermediate",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "书法字体数据库",
+      "type": "dataset",
+      "url": "https://www.calligraphy.edu/fonts",
+      "description": "包含历代名家书法字体的数据集",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "OpenCV图像处理库",
+      "type": "code",
+      "url": "https://opencv.org/",
+      "description": "开源计算机视觉和图像处理软件库",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "书法教学案例数据",
+      "type": "dataset",
+      "url": "https://data.calligraphy.edu/teaching",
+      "description": "带有教学指导的书法练习数据集",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要书法专业背景吗？",
+      "answer": "建议有基础书法知识，项目提供图像处理技术入门培训。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何评估书写质量？",
+      "answer": "通过笔画识别、结构分析和与标准字帖对比等方法评估书写质量。",
+      "category": "技术问题"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目成果能否用于书法教学？",
+      "answer": "项目提供概念验证，实际教学应用需要进一步优化和定制开发。",
+      "category": "应用前景"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "书法学专业学生",
+      "avatar": "👨‍🎨",
+      "rating": 5,
+      "comment": "项目内容前沿，很好地结合了AR技术和书法教学，对传统文化传承很有意义！",
+      "date": "2024-01-25",
+      "helpful": 45
+    },
+    {
+      "id": "review-2",
+      "userName": "美术教育研究生",
+      "avatar": "👩‍🏫",
+      "rating": 5,
+      "comment": "计算机视觉在书法教学中的应用讲解得很清楚，代码实例很实用。",
+      "date": "2024-01-23",
+      "helpful": 38
+    }
+  ]
+}

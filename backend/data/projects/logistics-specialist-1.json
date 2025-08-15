@@ -1,0 +1,242 @@
+{
+  "id": "logistics-specialist-1",
+  "title": "物流专员全流程实战",
+  "type": "project",
+  "category": "供应链管理",
+  "difficulty": "intermediate",
+  "duration": "4-6周",
+  "provider": "物流发展培训中心",
+  "description": "模拟企业物流全流程，掌握运输管理、仓储操作、配送计划和物流成本控制技能",
+  "tags": ["运输管理", "仓储操作", "配送计划", "物流成本", "WMS系统"],
+  "features": ["全流程模拟", "真实场景演练", "物流系统操作", "成本控制分析"],
+  "icon": "🚛",
+  "participants": 1245,
+  "rating": 4.5,
+  "hotness": 85,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "online",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "物流发展培训中心",
+    "type": "物流专员认证"
+  },
+  "prerequisites": ["基础数学能力", "办公软件操作", "物流基础概念"],
+  "outcomes": [
+    "掌握运输路线规划技能",
+    "提升仓储管理效率",
+    "熟练制定配送计划",
+    "建立物流成本控制体系"
+  ],
+  "majorRelevance": {
+    "物流管理": 100,
+    "供应链管理": 95,
+    "交通运输": 90,
+    "工商管理": 80
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 75,
+  "skillLevel": {
+    "technical": 75,
+    "creative": 70,
+    "analytical": 80
+  },
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "物流系统初始化与基础设置",
+      "description": "了解物流系统架构，完成基础信息设置",
+      "duration": "1周",
+      "tasks": [
+        "系统用户注册与登录",
+        "公司信息设置",
+        "物流参数配置",
+        "基础数据导入"
+      ],
+      "resources": [
+        "物流系统操作手册",
+        "基础数据模板",
+        "系统配置指南"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "运输管理模块",
+      "description": "学习运输计划制定和运输过程管理",
+      "duration": "1周",
+      "tasks": [
+        "运输需求分析与汇总",
+        "运输路线规划",
+        "承运商选择与管理",
+        "运输过程跟踪"
+      ],
+      "resources": [
+        "运输管理最佳实践",
+        "路线优化算法介绍"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "仓储操作管理",
+      "description": "掌握仓储入库、出库和库存管理操作",
+      "duration": "1.5周",
+      "tasks": [
+        "货物入库操作",
+        "库存盘点与调整",
+        "出库拣选与包装",
+        "仓储设备使用"
+      ],
+      "resources": [
+        "仓储管理流程",
+        "WMS系统操作指南",
+        "库存管理技巧"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "配送计划与执行",
+      "description": "学习配送计划制定和配送执行管理",
+      "duration": "1.5周",
+      "tasks": [
+        "配送需求分析",
+        "配送路线优化",
+        "配送时间窗管理",
+        "配送异常处理"
+      ],
+      "resources": [
+        "配送优化算法",
+        "最后一公里配送案例",
+        "配送成本控制方法"
+      ],
+      "type": "project"
+    },
+    {
+      "id": "step-5",
+      "title": "物流成本分析与优化",
+      "description": "学习物流成本构成分析和优化策略",
+      "duration": "1周",
+      "tasks": [
+        "物流成本构成分析",
+        "成本数据收集与整理",
+        "成本优化方案制定",
+        "成本控制效果评估"
+      ],
+      "resources": [
+        "物流成本管理方法",
+        "成本分析工具",
+        "优化案例集"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "运输成本计算",
+      "language": "excel",
+      "code": "=SUMPRODUCT(距离范围, 单价范围)+固定费用",
+      "description": "使用SUMPRODUCT函数计算运输成本",
+      "difficulty": "easy",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "配送路线优化",
+      "language": "python",
+      "code": "from ortools.constraint_solver import routing_enums_pb2\nfrom ortools.constraint_solver import pywrapcp\n\ndef create_data_model():\n    data = {}\n    data['distance_matrix'] = [[0, 10, 15], [10, 0, 20], [15, 20, 0]]\n    data['num_vehicles'] = 1\n    data['depot'] = 0\n    return data",
+      "description": "使用OR-Tools库解决配送路线优化问题",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "物流管理系统演示版",
+      "type": "software",
+      "url": "https://demo.example.com/logistics-system",
+      "description": "系统演示版本，包含所有功能模块的体验权限",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "物流操作流程文档",
+      "type": "document",
+      "url": "https://docs.example.com/logistics-process",
+      "description": "详细的物流操作流程说明和标准化操作指南",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "Excel在物流中的应用教程",
+      "type": "video",
+      "url": "https://video.example.com/excel-for-logistics",
+      "description": "专为物流人员设计的Excel应用教程",
+      "isPremium": false
+    },
+    {
+      "id": "resource-4",
+      "title": "物流成本分析工具集",
+      "type": "tool",
+      "url": "https://tools.example.com/logistics-cost",
+      "description": "包含成本分析模板、计算工具和报告生成器",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "这个项目适合没有系统使用经验的物流专员吗？",
+      "answer": "是的，项目从基础开始讲解，只要具备基础的计算机操作能力和物流知识，就可以顺利完成学习。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "需要准备哪些工具？",
+      "answer": "只需电脑和网络连接，所有物流工具都提供在线版本。",
+      "category": "准备事项"
+    },
+    {
+      "id": "faq-3",
+      "question": "如何获得实战经验？",
+      "answer": "通过模拟真实物流场景的练习和项目实战，您将获得接近实际工作的操作经验。",
+      "category": "实践经验"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "user": "张明",
+      "role": "物流专员",
+      "avatar": "🚚",
+      "rating": 5,
+      "comment": "作为一个有3年经验的物流专员，这个项目帮助我系统化了知识体系，特别是路线优化部分让我在工作中效率提升了20%。",
+      "date": "2024-03-15",
+      "helpful": 32
+    },
+    {
+      "id": "review-2",
+      "user": "李华",
+      "role": "仓储主管",
+      "avatar": "📦",
+      "rating": 4,
+      "comment": "项目内容很实用，特别是仓储管理模块。建议增加更多关于自动化仓储的内容。",
+      "date": "2024-02-28",
+      "helpful": 18
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "物流管理系统模拟环境",
+    "type": "browser",
+    "embedUrl": "https://simulator.example.com/logistics-scenario",
+    "authRequired": false,
+    "features": ["物流系统模拟", "运输管理工具", "仓储操作演练", "成本分析平台"]
+  }
+}

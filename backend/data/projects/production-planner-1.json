@@ -1,0 +1,243 @@
+{
+  "id": "production-planner-1",
+  "title": "智能生产计划系统",
+  "type": "project",
+  "category": "工业软件",
+  "difficulty": "intermediate",
+  "duration": "8-10周",
+  "provider": "工业4.0研究院",
+  "description": "使用Python和数据分析技术构建的智能生产计划系统，包含需求预测、产能规划、排产优化等功能",
+  "tags": ["Python", "Pandas", "NumPy", "线性规划", "优化算法", "数据分析"],
+  "features": ["需求预测", "产能分析", "智能排产", "可视化报表"],
+  "icon": "🏭",
+  "participants": 1876,
+  "rating": 4.8,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "desktop",
+  "learningMode": "self-paced",
+  "certification": {
+    "available": false,
+    "provider": "工业4.0研究院",
+    "type": "项目完成证书"
+  },
+  "prerequisites": ["Python基础", "数据分析基础", "Excel熟练使用", "基本的统计学知识"],
+  "outcomes": [
+    "掌握生产计划核心算法",
+    "理解产能约束与优化",
+    "学会需求预测建模",
+    "获得工业软件开发经验"
+  ],
+  "majorRelevance": {
+    "工业工程": 95,
+    "机械制造": 90,
+    "物流管理": 85,
+    "计算机科学": 75
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 160,
+  "skillLevel": {
+    "technical": 80,
+    "creative": 65,
+    "analytical": 90
+  },
+  "detailedDescription": "这是一个完整的智能生产计划系统项目，你将从零开始构建一个现代化的生产计划平台。项目采用Python作为主要开发语言，利用Pandas和NumPy进行数据分析，使用线性规划和优化算法解决生产排程问题。通过这个项目，你将学会如何分析历史生产数据、预测未来需求、优化生产排程，以及生成可视化报表。项目包含完整的产能分析、物料需求计划、生产排程优化等实用功能。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "项目初始化与数据准备",
+      "description": "创建项目结构，准备历史生产数据，安装必要依赖",
+      "duration": "1周",
+      "tasks": [
+        "创建Python项目",
+        "收集历史生产数据",
+        "安装数据分析库",
+        "设置开发环境"
+      ],
+      "resources": [
+        "Python官方文档",
+        "Pandas入门指南",
+        "NumPy使用教程"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "数据分析与需求预测",
+      "description": "分析历史数据，建立需求预测模型",
+      "duration": "2周",
+      "tasks": [
+        "清洗和预处理数据",
+        "分析生产趋势",
+        "建立预测模型",
+        "验证模型准确性"
+      ],
+      "resources": [
+        "时间序列分析教程",
+        "Scikit-learn文档",
+        "统计学基础"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "产能分析与约束建模",
+      "description": "分析生产线产能，建立约束条件模型",
+      "duration": "2周",
+      "tasks": [
+        "分析设备产能",
+        "识别瓶颈工序",
+        "建立约束模型",
+        "优化资源配置"
+      ],
+      "resources": [
+        "线性规划教程",
+        "PuLP使用指南",
+        "工业工程基础"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "智能排产与优化",
+      "description": "实现智能排产算法，优化生产计划",
+      "duration": "2周",
+      "tasks": [
+        "设计排产算法",
+        "实现优化模型",
+        "生成生产计划",
+        "评估计划效果"
+      ],
+      "resources": [
+        "优化算法教程",
+        "遗传算法实现",
+        "生产计划与控制"
+      ],
+      "type": "project"
+    },
+    {
+      "id": "step-5",
+      "title": "可视化报表与系统集成",
+      "description": "开发可视化界面，集成各功能模块",
+      "duration": "1周",
+      "tasks": [
+        "设计报表界面",
+        "实现数据可视化",
+        "集成各功能模块",
+        "系统测试与优化"
+      ],
+      "resources": [
+        "Matplotlib教程",
+        "Plotly使用指南",
+        "系统集成最佳实践"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "需求预测模型",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import train_test_split\n\ndef demand_forecast(data):\n    # 准备特征和目标变量\n    X = data[['month', 'seasonality', 'marketing_spend']]\n    y = data['demand']\n    \n    # 分割训练和测试数据\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n    \n    # 训练线性回归模型\n    model = LinearRegression()\n    model.fit(X_train, y_train)\n    \n    # 预测未来需求\n    future_data = pd.DataFrame({\n        'month': [13, 14, 15, 16],\n        'seasonality': [1, 2, 3, 4],\n        'marketing_spend': [10000, 12000, 11000, 13000]\n    })\n    \n    predictions = model.predict(future_data)\n    \n    return predictions\n\n# 使用示例\n# historical_data = pd.read_csv('production_data.csv')\n# forecast = demand_forecast(historical_data)\n# print('未来4个月的需求预测:', forecast)",
+      "description": "基于线性回归的需求预测模型，用于预测未来生产需求",
+      "difficulty": "medium",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "产能约束建模",
+      "language": "python",
+      "code": "import pulp\n\ndef capacity_model(products, capacity_constraints, profit_per_unit):\n    # 创建线性规划问题\n    prob = pulp.LpProblem('Production_Planning', pulp.LpMaximize)\n    \n    # 定义决策变量\n    production_vars = pulp.LpVariable.dicts('Production', products, lowBound=0, cat='Integer')\n    \n    # 目标函数：最大化利润\n    prob += pulp.lpSum([profit_per_unit[i] * production_vars[i] for i in products]), 'Total_Profit'\n    \n    # 添加约束条件\n    for constraint in capacity_constraints:\n        prob += pulp.lpSum([constraint['usage'][i] * production_vars[i] for i in products]) <= constraint['limit'], constraint['name']\n    \n    # 求解问题\n    prob.solve()\n    \n    # 输出结果\n    result = {}\n    for product in products:\n        result[product] = production_vars[product].varValue\n    \n    return result\n\n# 使用示例\n# products = ['A', 'B', 'C']\n# capacity_constraints = [\n#     {'name': 'Machine_Hours', 'limit': 1000, 'usage': {'A': 2, 'B': 3, 'C': 1}},\n#     {'name': 'Labor_Hours', 'limit': 800, 'usage': {'A': 1, 'B': 2, 'C': 2}}\n# ]\n# profit_per_unit = {'A': 50, 'B': 40, 'C': 30}\n# optimal_plan = capacity_model(products, capacity_constraints, profit_per_unit)\n# print('最优生产计划:', optimal_plan)",
+      "description": "使用PuLP库建立产能约束优化模型，最大化生产利润",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "项目数据模板",
+      "type": "data",
+      "url": "https://github.com/example/production-planning-data",
+      "description": "包含历史生产数据的模板，用于项目开发和测试",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "算法设计文档",
+      "type": "document",
+      "url": "https://docs.example.com/production-algorithms",
+      "description": "详细的算法设计说明和数学模型文档",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "工业工程手册",
+      "type": "document",
+      "url": "https://iehandbook.example.com/",
+      "description": "工业工程核心概念和最佳实践指南",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "这个项目适合没有工业背景的人吗？",
+      "answer": "需要有一定的数据分析和Python编程基础。项目会从基础概念开始讲解，但了解基本的生产流程会有帮助。",
+      "category": "背景要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "完成项目需要多长时间？",
+      "answer": "根据你的编程经验和投入时间，通常需要8-10周。每周投入15-20小时的学习时间。",
+      "category": "时间"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目完成后能应用在实际工作中吗？",
+      "answer": "完全可以。项目中的需求预测、产能分析和排产优化算法都是实际生产计划中的核心技术，可以直接应用到工作中。",
+      "category": "实用性"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "陈计划",
+      "avatar": "👨‍💼",
+      "rating": 5,
+      "comment": "非常实用的项目！帮助我掌握了生产计划的核心算法，已经在实际工作中应用了。",
+      "date": "2024-02-20",
+      "helpful": 31
+    },
+    {
+      "id": "review-2",
+      "userName": "刘分析",
+      "avatar": "👩‍🔬",
+      "rating": 4,
+      "comment": "项目内容很专业，代码示例详细。对于理解生产约束优化很有帮助。",
+      "date": "2024-02-15",
+      "helpful": 22
+    },
+    {
+      "id": "review-3",
+      "userName": "赵主管",
+      "avatar": "👨‍🏫",
+      "rating": 5,
+      "comment": "作为生产计划团队的培训项目非常合适，团队成员完成项目后技能明显提升。",
+      "date": "2024-02-10",
+      "helpful": 28
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "Python数据分析环境",
+    "type": "desktop",
+    "embedUrl": "https://jupyter.org/try-jupyter/retro/notebooks/?path=production-planning.ipynb",
+    "authRequired": false,
+    "features": ["在线编辑", "数据可视化", "代码提示", "实时计算"]
+  }
+}

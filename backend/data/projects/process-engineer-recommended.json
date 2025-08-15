@@ -1,0 +1,254 @@
+{
+  "id": "process-engineer-recommended",
+  "title": "智能制造工艺优化推荐项目",
+  "type": "project",
+  "category": "工业工程",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "智能制造培训中心",
+  "description": "掌握智能制造环境下的工艺优化技能，提升生产效率与产品质量",
+  "tags": ["工艺优化", "智能制造", "质量控制", "IE方法", "数字化转型"],
+  "features": ["工艺分析", "流程优化", "质量改进", "设备效率提升", "数字化工具应用"],
+  "icon": "⚙️",
+  "participants": 1856,
+  "rating": 4.6,
+  "hotness": 82,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "online",
+  "learningMode": "blended",
+  "certification": {
+    "available": true,
+    "provider": "智能制造培训中心",
+    "type": "工艺工程师认证"
+  },
+  "prerequisites": ["机械基础知识", "工业工程基础", "办公软件操作", "制造流程概念"],
+  "outcomes": [
+    "掌握工艺分析与优化方法",
+    "提升质量控制与改进能力",
+    "学会使用数字化工艺工具",
+    "提高设备利用率与生产效率"
+  ],
+  "majorRelevance": {
+    "工业工程": 100,
+    "机械工程": 90,
+    "智能制造": 95,
+    "质量管理": 85
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 90,
+  "skillLevel": {
+    "technical": 80,
+    "creative": 75,
+    "analytical": 85
+  },
+  "detailedDescription": "本项目专注于智能制造环境下的工艺工程师核心技能培养，通过理论学习与实战演练相结合的方式，帮助学员掌握现代工艺优化方法。项目涵盖工艺分析、流程优化、质量控制、设备效率提升等关键领域，结合数字化工具应用，培养学员解决实际生产问题的能力。通过真实案例分析和模拟实战，学员将学会如何识别工艺瓶颈、制定优化方案并实施改进，从而提升生产效率和产品质量。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "工艺工程基础与数字化转型",
+      "description": "学习工艺工程基础知识与智能制造背景下的数字化转型趋势",
+      "duration": "1周",
+  "tasks": [
+        "工艺工程核心概念学习",
+        "智能制造对工艺工程的影响分析",
+        "数字化工艺工具介绍",
+        "案例分析：优秀企业的工艺数字化实践"
+      ],
+      "resources": [
+        "工艺工程基础教材",
+        "智能制造白皮书",
+        "数字化工艺工具手册"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "工艺分析与数据收集方法",
+      "description": "掌握工艺分析方法与生产数据收集技术",
+      "duration": "1.5周",
+      "tasks": [
+        "工艺流程图绘制与分析",
+        "生产数据收集与整理",
+        "工艺参数优化方法学习",
+        "案例练习：某汽车零部件生产工艺分析"
+      ],
+      "resources": [
+        "工业工程手册",
+        "数据收集与分析指南",
+        "工艺优化案例集"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "质量控制与改进技术",
+      "description": "学习先进的质量控制方法与持续改进技术",
+      "duration": "2周",
+      "tasks": [
+        "SPC统计过程控制学习",
+        "六西格玛改进方法应用",
+        "质量问题根因分析",
+        "实战项目：某电子产品质量提升"
+      ],
+      "resources": [
+        "SPC手册",
+        "六西格玛绿带教程",
+        "质量改进工具集"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "设备效率提升与维护管理",
+      "description": "学习设备效率提升方法与现代维护管理技术",
+      "duration": "1.5周",
+      "tasks": [
+        "OEE设备综合效率分析",
+        "TPM全员生产维护实施",
+        "设备故障分析与预防",
+        "模拟练习：设备效率提升项目"
+      ],
+      "resources": [
+        "TPM实施指南",
+        "OEE计算与分析工具",
+        "设备维护管理系统介绍"
+      ],
+      "type": "project"
+    },
+    {
+      "id": "step-5",
+      "title": "数字化工艺工具应用与实践",
+      "description": "学习并应用现代数字化工艺工具",
+      "duration": "2周",
+      "tasks": [
+        "工艺仿真软件操作",
+        "数字化工艺规划系统应用",
+        "智能工厂模拟环境实践",
+        "综合项目：某机械加工厂工艺全面优化"
+      ],
+      "resources": [
+        "工艺仿真软件教程",
+        "数字化工艺系统操作手册",
+        "智能工厂模拟平台"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "OEE计算工具",
+      "language": "python",
+      "code": "def calculate_oee(availability, performance, quality):\n    \"\"\"计算设备综合效率(OEE)\"\"\"\n    return availability * performance * quality\n\n# 示例用法\navailability = 0.9  # 设备可用率\nperformance = 0.85  # 性能效率\nquality = 0.95  # 质量合格率\n\noee = calculate_oee(availability, performance, quality)\nprint(f\"设备综合效率(OEE): {oee:.2%}\")",
+      "description": "计算设备综合效率(OEE)的Python工具",
+      "difficulty": "easy",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "工艺数据统计分析",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# 加载工艺数据\ndata = pd.read_csv('process_data.csv')\n\n# 计算关键统计指标\nmean_value = data['process_parameter'].mean()\nstd_dev = data['process_parameter'].std()\ncpk = (min(mean_value - data['lower_spec'], data['upper_spec'] - mean_value)) / (3 * std_dev)\n\n# 绘制控制图\nplt.figure(figsize=(10, 6))\nplt.plot(data['sample'], data['process_parameter'], marker='o')\nplt.axhline(y=mean_value, color='r', linestyle='-')\nplt.axhline(y=mean_value + 3*std_dev, color='g', linestyle='--')\nplt.axhline(y=mean_value - 3*std_dev, color='g', linestyle='--')\nplt.title('工艺参数控制图')\nplt.xlabel('样本号')\nplt.ylabel('工艺参数值')\nplt.grid(True)\nplt.show()\n\nprint(f\"过程能力指数Cpk: {cpk:.2f}\")",
+      "description": "工艺数据统计分析与控制图绘制",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "工艺工程师手册",
+      "type": "document",
+      "url": "https://docs.example.com/process-engineer-handbook",
+      "description": "全面的工艺工程师参考手册，包含核心知识与实践指南",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "数字化工艺仿真软件",
+      "type": "software",
+      "url": "https://software.example.com/process-simulation",
+      "description": "用于工艺仿真与优化的专业软件，提供免费试用版",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "工业工程视频课程",
+      "type": "video",
+      "url": "https://video.example.com/industrial-engineering",
+      "description": "系统的工业工程视频教程，涵盖工艺优化核心内容",
+      "isPremium": false
+    },
+    {
+      "id": "resource-4",
+      "title": "工艺优化案例库",
+      "type": "database",
+      "url": "https://case.example.com/process-optimization",
+      "description": "大量真实的工艺优化成功案例，按行业分类",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "这个项目需要哪些前置知识？",
+      "answer": "需要具备基础的机械知识、工业工程概念和办公软件操作能力。如果没有相关背景，建议先学习项目提供的基础课程。",
+      "category": "前置要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目中的软件需要单独购买吗？",
+      "answer": "不需要，项目提供所有需要的软件工具的免费试用版或开源替代方案，足以完成学习任务。",
+      "category": "工具准备"
+    },
+    {
+      "id": "faq-3",
+      "question": "完成项目后能获得什么证书？",
+      "answer": "完成所有学习任务和项目评估后，将获得智能制造培训中心颁发的工艺工程师认证证书，该证书在制造业内具有较高认可度。",
+      "category": "证书认证"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "user": "王刚",
+      "role": "工艺工程师",
+      "avatar": "👨‍🔧",
+      "rating": 5,
+      "comment": "项目内容非常实用，特别是质量控制和设备效率提升部分，直接应用到我的工作中，帮助我们车间的OEE提升了15%。",
+      "date": "2024-04-10",
+      "helpful": 42
+    },
+    {
+      "id": "review-2",
+      "user": "李娜",
+      "role": "质量主管",
+      "avatar": "👩‍🔬",
+      "rating": 4,
+      "comment": "工艺分析方法和数据统计部分讲解得很透彻，案例也很贴近实际。建议增加更多关于智能制造新技术应用的内容。",
+      "date": "2024-03-25",
+      "helpful": 28
+    },
+    {
+      "id": "review-3",
+      "user": "张伟",
+      "role": "生产经理",
+      "avatar": "👨‍💼",
+      "rating": 5,
+      "comment": "这个项目帮助我们团队系统性地学习了工艺优化方法，团队成员的能力得到了显著提升，生产效率也随之提高。非常推荐！",
+      "date": "2024-03-18",
+      "helpful": 35
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "智能制造工艺仿真环境",
+    "type": "browser",
+    "embedUrl": "https://simulator.example.com/manufacturing-process",
+    "authRequired": false,
+    "features": ["工艺仿真", "数据采集分析", "质量控制模拟", "设备效率优化"]
+  }
+}

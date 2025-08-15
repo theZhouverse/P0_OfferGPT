@@ -1,0 +1,202 @@
+{
+  "id": "ancient-architecture-iot-monitoring",
+  "title": "古建筑病害监测物联网系统开发（以赵州桥为例）",
+  "type": "project",
+  "category": "历史学",
+  "difficulty": "advanced",
+  "duration": "18-22周",
+  "provider": "历史学院",
+  "description": "构建基于物联网和传感器技术的古建筑病害监测系统，能够实时监测古桥结构状态、识别病害并提供保护建议",
+  "tags": ["古建筑保护", "物联网", "传感器网络", "结构健康监测", "病害识别", "文物保护"],
+  "features": ["结构变形监测", "环境参数采集", "病害自动识别", "预警系统", "数据分析"],
+  "icon": "🌉",
+  "participants": 923,
+  "rating": 4.9,
+  "hotness": 90,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 1299,
+  "currentPrice": 999,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "历史学院",
+    "type": "古建筑保护技术专家认证"
+  },
+  "prerequisites": ["历史学基础", "文物保护基础", "传感器技术", "Python编程", "数据分析"],
+  "outcomes": [
+    "掌握古建筑保护原理",
+    "理解物联网监测技术",
+    "具备传感器网络设计能力",
+    "获得文物保护实践经验"
+  ],
+  "majorRelevance": {
+    "历史学": 98,
+    "考古学": 95,
+    "文物保护技术": 92,
+    "土木工程": 88,
+    "电子工程": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 320,
+  "skillLevel": {
+    "technical": 92,
+    "creative": 88,
+    "analytical": 94
+  },
+  "detailedDescription": "本项目聚焦于文物保护领域的技术革新，运用物联网和传感器技术对古建筑进行智能化监测和保护。通过构建基于传感器网络的监测系统，实现对古桥结构状态的实时监控、病害的早期识别和预警。项目涵盖从传感器部署、数据采集、病害识别算法到保护决策支持的完整流程，为文物保护和古建筑维护提供技术支撑，代表了科技与人文交叉领域的前沿发展方向。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "古建筑保护基础",
+      "description": "学习古建筑结构特点、常见病害类型和保护原则",
+      "duration": "4周",
+      "tasks": [
+        "古建筑结构分析",
+        "常见病害类型识别",
+        "保护法规与标准",
+        "监测技术概述"
+      ],
+      "resources": [
+        "古建筑保护教材",
+        "文物保护研究论文",
+        "赵州桥历史资料"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "传感器网络设计",
+      "description": "设计适用于古建筑监测的传感器网络",
+      "duration": "6周",
+      "tasks": [
+        "传感器选型与配置",
+        "网络拓扑设计",
+        "数据传输协议",
+        "低功耗优化"
+      ],
+      "resources": [
+        "传感器技术手册",
+        "物联网开发平台",
+        "监测设备清单"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "病害识别算法开发",
+      "description": "开发基于机器学习的古建筑病害识别算法",
+      "duration": "5周",
+      "tasks": [
+        "图像数据采集",
+        "特征提取方法",
+        "分类模型设计",
+        "准确率优化"
+      ],
+      "resources": [
+        "OpenCV图像处理库",
+        "TensorFlow机器学习框架",
+        "病害图像数据集"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "监测系统集成",
+      "description": "构建完整的古建筑病害监测系统",
+      "duration": "7周",
+      "tasks": [
+        "硬件集成测试",
+        "软件平台开发",
+        "预警机制实现",
+        "系统部署优化"
+      ],
+      "resources": [
+        "系统集成指南",
+        "云平台服务",
+        "部署工具"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "古建筑监测系统",
+      "language": "python",
+      "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score\nimport matplotlib.pyplot as plt\nimport json\n\nclass AncientArchitectureMonitor:\n    def __init__(self):\n        # 初始化传感器数据结构\n        self.sensor_data = {\n            'acceleration': [],  # 加速度传感器\n            'humidity': [],      # 湿度传感器\n            'temperature': [],   # 温度传感器\n            'strain': []         # 应变传感器\n        }\n        \n        # 病害类型\n        self.damage_types = ['裂缝', '风化', '渗水', '结构变形', '生物侵蚀']\n        \n        # 初始化模型\n        self.model = RandomForestClassifier(n_estimators=100, random_state=42)\n        \n    def collect_sensor_data(self, sensor_type, value):\n        \"\"\"收集传感器数据\"\"\"\n        if sensor_type in self.sensor_data:\n            self.sensor_data[sensor_type].append(value)\n            return True\n        return False\n    \n    def preprocess_data(self):\n        \"\"\"预处理传感器数据\"\"\"\n        # 将传感器数据转换为特征向量\n        features = []\n        for sensor_type, values in self.sensor_data.items():\n            if values:\n                # 计算统计特征\n                mean_val = np.mean(values)\n                std_val = np.std(values)\n                max_val = np.max(values)\n                min_val = np.min(values)\n                \n                features.extend([mean_val, std_val, max_val, min_val])\n            else:\n                features.extend([0, 0, 0, 0])\n        \n        return np.array(features).reshape(1, -1)\n    \n    def train_damage_model(self, training_data, labels):\n        \"\"\"训练病害识别模型\"\"\"\n        X_train, X_test, y_train, y_test = train_test_split(\n            training_data, labels, test_size=0.2, random_state=42\n        )\n        \n        self.model.fit(X_train, y_train)\n        \n        # 评估模型\n        y_pred = self.model.predict(X_test)\n        accuracy = accuracy_score(y_test, y_pred)\n        \n        return accuracy\n    \n    def predict_damage(self, sensor_features):\n        \"\"\"预测病害类型\"\"\"\n        prediction = self.model.predict(sensor_features)\n        probability = self.model.predict_proba(sensor_features)\n        \n        damage_type = self.damage_types[prediction[0]]\n        confidence = np.max(probability)\n        \n        return {\n            'damage_type': damage_type,\n            'confidence': confidence\n        }\n    \n    def generate_alert(self, damage_prediction):\n        \"\"\"生成预警信息\"\"\"\n        if damage_prediction['confidence'] > 0.8:\n            alert_level = 'high'\n            message = f'高风险预警：检测到{damage_prediction[\"damage_type\"]}，置信度{damage_prediction[\"confidence\"]:.2f}'\n        elif damage_prediction['confidence'] > 0.6:\n            alert_level = 'medium'\n            message = f'中风险预警：可能为{damage_prediction[\"damage_type\"]}，置信度{damage_prediction[\"confidence\"]:.2f}'\n        else:\n            alert_level = 'low'\n            message = f'低风险：当前状态正常，持续监测中'\n        \n        return {\n            'level': alert_level,\n            'message': message,\n            'timestamp': pd.Timestamp.now().isoformat()\n        }\n\n# 使用示例\nmonitor = AncientArchitectureMonitor()\n\n# 模拟传感器数据收集\nsensor_readings = {\n    'acceleration': [0.1, 0.2, 0.15, 0.18, 0.22],\n    'humidity': [45, 48, 50, 47, 49],\n    'temperature': [22, 23, 21, 22, 24],\n    'strain': [0.01, 0.02, 0.015, 0.018, 0.025]\n}\n\nfor sensor_type, values in sensor_readings.items():\n    for value in values:\n        monitor.collect_sensor_data(sensor_type, value)\n\n# 预处理数据\nfeatures = monitor.preprocess_data()\nprint(f'特征向量: {features}')\n\n# 模拟训练数据\n# 在实际应用中，这里应该是历史监测数据和对应的病害标签\ntraining_data = np.random.rand(100, 16)  # 100个样本，16个特征\nlabels = np.random.randint(0, 5, 100)     # 5种病害类型\n\n# 训练模型\naccuracy = monitor.train_damage_model(training_data, labels)\nprint(f'模型准确率: {accuracy:.2f}')\n\n# 预测病害\ndamage_pred = monitor.predict_damage(features)\nprint(f'病害预测: {damage_pred}')\n\n# 生成预警\nalert = monitor.generate_alert(damage_pred)\nprint(f'预警信息: {alert}')",
+      "description": "基于物联网的古建筑病害监测系统，支持传感器数据采集、病害识别和预警功能",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "古建筑病害数据库",
+      "type": "dataset",
+      "url": "https://www.heritage-data.edu/ancient-damage",
+      "description": "包含5000张古建筑病害图像和标注的数据集",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "文物保护研究论文",
+      "type": "paper",
+      "url": "https://www.jstor.org/collection/heritage-conservation",
+      "description": "文物保护与修复技术相关研究论文集",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "物联网监测平台",
+      "type": "code",
+      "url": "https://github.com/iot-heritage/monitoring-platform",
+      "description": "开源古建筑物联网监测平台",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要文物保护专业背景吗？",
+      "answer": "建议有基础文物保护知识，项目提供古建筑保护入门培训。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何验证监测系统的效果？",
+      "answer": "通过准确率、误报率和漏报率等指标评估系统性能。",
+      "category": "技术问题"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目成果能否用于实际文物保护？",
+      "answer": "项目提供概念验证，实际应用需要进一步的现场测试和专家评估。",
+      "category": "应用前景"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "考古学博士生",
+      "avatar": "👨‍🏫",
+      "rating": 5,
+      "comment": "项目内容前沿，很好地结合了历史学和现代科技，对文物保护很有价值！",
+      "date": "2024-03-10",
+      "helpful": 42
+    },
+    {
+      "id": "review-2",
+      "userName": "文物保护工程师",
+      "avatar": "👩‍🔧",
+      "rating": 5,
+      "comment": "物联网技术在古建筑保护中的应用讲解得很清楚，代码实例很实用。",
+      "date": "2024-03-08",
+      "helpful": 35
+    }
+  ]
+}

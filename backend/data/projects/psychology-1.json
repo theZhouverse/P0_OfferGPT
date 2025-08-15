@@ -1,0 +1,212 @@
+{
+  "id": "psychology-1",
+  "title": "心理咨询预约与情绪追踪系统",
+  "type": "project",
+  "category": "心理健康管理",
+  "difficulty": "intermediate",
+  "duration": "5-7周",
+  "provider": "心理咨询与健康信息化学习平台",
+  "description": "基于Web和移动端的心理咨询管理与情绪追踪系统，支持在线预约、情绪记录、心理测评、会谈记录管理，帮助心理咨询师提升工作效率与服务质量。",
+  "tags": ["心理咨询", "情绪追踪", "心理测评", "预约管理", "心理健康信息化"],
+  "features": ["在线预约", "情绪日记", "心理测评问卷", "会谈记录", "数据可视化"],
+  "icon": "🧠",
+  "participants": 832,
+  "rating": 4.9,
+  "hotness": 94,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "self-paced",
+  "certification": {
+    "available": false,
+    "provider": "心理咨询与健康信息化学习平台",
+    "type": "项目完成证书"
+  },
+  "prerequisites": ["心理学基础知识", "Excel或数据库操作能力", "心理测评工具使用经验"],
+  "outcomes": [
+    "掌握心理咨询过程数字化管理方法",
+    "能设计并实施情绪追踪系统",
+    "学会制作并分析心理测评数据",
+    "熟悉咨询记录的结构化管理"
+  ],
+  "majorRelevance": {
+    "心理学": 95,
+    "应用心理学": 90,
+    "社会工作": 80,
+    "教育学": 70
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 105,
+  "skillLevel": {
+    "technical": 65,
+    "creative": 80,
+    "analytical": 85
+  },
+  "detailedDescription": "本项目模拟心理咨询师的日常工作场景，构建一个支持在线预约、情绪日记、心理测评、会谈记录管理的数字化平台。用户（来访者）可以通过平台填写预约信息、记录每日情绪、完成心理测评，咨询师则可管理会谈记录并分析测评结果，从而提供更精准的心理支持。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "需求分析与数据模型设计",
+      "description": "分析心理咨询业务流程与数据结构",
+      "duration": "1周",
+      "tasks": [
+        "明确预约、测评、情绪追踪、记录管理的需求",
+        "设计数据库表结构",
+        "确定数据隐私与加密策略"
+      ],
+      "resources": [
+        "心理咨询业务流程图",
+        "数据建模入门",
+        "信息安全与隐私保护指南"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "在线预约与情绪追踪模块",
+      "description": "实现心理咨询预约与情绪日记功能",
+      "duration": "2周",
+      "tasks": [
+        "创建预约表单并添加日历显示",
+        "设计情绪记录界面（含情绪选择与备注）",
+        "支持移动端填写"
+      ],
+      "resources": [
+        "预约系统设计案例",
+        "情绪日记模板",
+        "移动端UI设计指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "心理测评与会谈记录模块",
+      "description": "实现心理测评问卷与咨询记录管理功能",
+      "duration": "2周",
+      "tasks": [
+        "集成常用心理测评工具（如SCL-90、PHQ-9）",
+        "设计会谈记录表单",
+        "支持测评结果自动分析与评分"
+      ],
+      "resources": [
+        "心理测评工具使用手册",
+        "咨询记录规范",
+        "自动评分算法示例"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "数据可视化与系统优化",
+      "description": "展示情绪变化趋势，优化用户体验",
+      "duration": "1周",
+      "tasks": [
+        "绘制情绪趋势折线图",
+        "实现测评结果柱状图",
+        "优化界面交互与数据加载速度"
+      ],
+      "resources": [
+        "心理数据可视化案例",
+        "前端性能优化方法",
+        "用户体验优化建议"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "情绪日记数据结构（JavaScript）",
+      "language": "javascript",
+      "code": "const moodEntry = {\n  date: '2024-08-15',\n  mood: '开心',\n  intensity: 8,\n  notes: '今天和朋友见面，心情很放松'\n};\n\nconsole.log('情绪日记:', moodEntry);",
+      "description": "定义一个情绪日记数据对象",
+      "difficulty": "easy",
+      "runnable": false
+    },
+    {
+      "id": "example-2",
+      "title": "情绪趋势折线图（Chart.js）",
+      "language": "javascript",
+      "code": "const ctx = document.getElementById('moodChart').getContext('2d');\nnew Chart(ctx, {\n  type: 'line',\n  data: {\n    labels: ['周一', '周二', '周三', '周四', '周五'],\n    datasets: [{\n      label: '情绪强度',\n      data: [6, 7, 5, 8, 7],\n      borderColor: '#FF9800',\n      borderWidth: 2,\n      fill: false\n    }]\n  }\n});",
+      "description": "展示一周内的情绪变化趋势",
+      "difficulty": "medium",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "心理咨询预约表模板",
+      "type": "document",
+      "url": "https://example.com/psychology-reserve-template",
+      "description": "心理咨询预约信息标准化模板",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "心理测评工具库",
+      "type": "document",
+      "url": "https://example.com/psychology-tools",
+      "description": "常用心理测评工具与评分方法",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "情绪追踪案例集",
+      "type": "document",
+      "url": "https://example.com/mood-tracking-cases",
+      "description": "国际心理健康情绪追踪案例",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "这个项目涉及隐私数据处理吗？",
+      "answer": "是的，需要在设计中加入数据加密与隐私保护措施。",
+      "category": "隐私"
+    },
+    {
+      "id": "faq-2",
+      "question": "需要懂心理测评工具才能做吗？",
+      "answer": "不一定，可以先用已有的测评问卷模板进行集成。",
+      "category": "难度"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目适合毕业论文吗？",
+      "answer": "适合，尤其是心理健康与信息化结合的方向。",
+      "category": "应用"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "陈咨询师",
+      "avatar": "🧑‍⚕️",
+      "rating": 5,
+      "comment": "功能很贴近实际工作场景，情绪趋势图对后续咨询特别有帮助。",
+      "date": "2024-08-10",
+      "helpful": 18
+    },
+    {
+      "id": "review-2",
+      "userName": "李同学",
+      "avatar": "👩‍🎓",
+      "rating": 4,
+      "comment": "用Notion也能快速搭出原型，适合课程作业。",
+      "date": "2024-08-08",
+      "helpful": 9
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "心理咨询管理系统",
+    "type": "browser",
+    "embedUrl": "https://notion.so",
+    "authRequired": false,
+    "features": ["在线预约", "情绪日记", "心理测评", "会谈记录", "趋势分析"]
+  }
+}

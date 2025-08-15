@@ -1,0 +1,212 @@
+{
+  "id": "aigc-smart-packaging-design",
+  "title": "基于AIGC的智能包装设计工具开发",
+  "type": "project",
+  "category": "艺术学",
+  "majorCode": "130502",
+  "difficulty": "advanced",
+  "duration": "18-22周",
+  "provider": "艺术设计学院",
+  "description": "开发一个基于人工智能生成内容（AIGC）技术的智能包装设计工具，能够根据产品特性和品牌要求自动生成创意包装设计方案，支持风格迁移、色彩搭配和版式优化功能",
+  "tags": ["包装设计", "AIGC", "生成式AI", "创意设计", "视觉传达", "品牌设计"],
+  "features": ["智能构图生成", "色彩方案推荐", "风格迁移应用", "品牌元素集成", "3D包装预览"],
+  "icon": "📦",
+  "participants": 756,
+  "rating": 4.9,
+  "hotness": 93,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 1399,
+  "currentPrice": 1099,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "艺术设计学院",
+    "type": "智能设计工具专家认证"
+  },
+  "prerequisites": ["设计基础", "视觉传达原理", "色彩构成", "包装设计理论", "图形创意"],
+  "outcomes": [
+    "掌握AIGC在包装设计中的应用方法",
+    "理解生成式AI设计原理",
+    "具备智能设计工具开发能力",
+    "获得创意包装系统设计经验"
+  ],
+  "majorRelevance": {
+    "视觉传达设计": 98,
+    "艺术设计": 95,
+    "工业设计": 85,
+    "计算机科学与技术": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 340,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 95,
+    "analytical": 80
+  },
+  "detailedDescription": "本项目聚焦于包装设计领域的智能化创新，运用最新的人工智能生成内容技术实现创意包装设计的自动化。通过结合生成式对抗网络、风格迁移算法和视觉设计原理，构建一个能够根据产品特性和品牌要求自动生成多样化包装设计方案的智能工具。项目涵盖从设计需求分析、创意生成、方案优化到3D可视化的完整流程，为品牌包装的快速迭代和个性化定制提供技术支撑，代表了视觉传达设计行业的前沿发展方向。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "AIGC设计理论基础",
+      "description": "学习生成式AI在设计领域的应用原理，掌握创意生成算法基础",
+      "duration": "4周",
+      "tasks": [
+        "生成式AI原理",
+        "GAN/VAE模型基础",
+        "设计数据集构建",
+        "创意评估方法"
+      ],
+      "resources": [
+        "深度学习框架教程",
+        "设计数据集资源",
+        "创意评估标准"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "智能包装设计核心算法",
+      "description": "构建用于包装设计的生成式AI模型，实现自动构图和色彩搭配",
+      "duration": "6周",
+      "tasks": [
+        "包装设计GAN模型",
+        "色彩搭配算法",
+        "构图生成模块",
+        "风格迁移实现"
+      ],
+      "resources": [
+        "TensorFlow/PyTorch框架",
+        "设计元素数据集",
+        "色彩理论资料"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "智能设计工具开发",
+      "description": "开发完整的智能包装设计工具，包括用户界面和设计优化模块",
+      "duration": "6周",
+      "tasks": [
+        "用户需求分析",
+        "交互界面设计",
+        "设计参数调节",
+        "方案评估系统"
+      ],
+      "resources": [
+        "UI设计工具",
+        "前端开发框架",
+        "用户体验设计指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "系统测试与应用验证",
+      "description": "在实际包装设计项目中测试工具效果，并根据反馈进行优化",
+      "duration": "6周",
+      "tasks": [
+        "设计测试项目",
+        "专家评估收集",
+        "系统性能优化",
+        "商业应用验证"
+      ],
+      "resources": [
+        "设计专家团队",
+        "真实商业项目",
+        "用户反馈平台"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "包装设计生成模型核心算法",
+      "language": "python",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "包装设计数据集",
+      "type": "dataset",
+      "url": "https://data.design.edu/packaging-dataset",
+      "description": "包含各类产品包装设计案例的高质量图像数据集",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "AIGC设计工具包",
+      "type": "code",
+      "url": "https://github.com/aigc-design/packaging-toolkit",
+      "description": "智能包装设计相关的生成模型和工具集",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "品牌视觉元素库",
+      "type": "dataset",
+      "url": "https://data.branding.edu/visual-elements",
+      "description": "知名品牌视觉元素数据，用于训练品牌一致性模型",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要美术功底吗？",
+      "answer": "建议有基础设计能力，项目提供从理论到实践的完整培训。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何评估设计创意质量？",
+      "answer": "通过多样性、美学评分和专家评估相结合的方式验证设计创意质量。",
+      "category": "技术问题"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目成果能否用于商业设计？",
+      "answer": "项目提供智能设计工具基础，商业应用需要结合具体品牌需求进行调整。",
+      "category": "应用前景"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "视觉传达设计研究生",
+      "avatar": "👨‍🎨",
+      "rating": 5,
+      "comment": "项目内容前沿，很好地结合了AI技术和设计学，对未来创意设计研究很有启发！",
+      "date": "2024-04-20",
+      "helpful": 36
+    },
+    {
+      "id": "review-2",
+      "userName": "包装设计师",
+      "avatar": "👩‍🎨",
+      "rating": 5,
+      "comment": "AIGC在包装设计中的应用讲解得很清楚，代码实例很实用，大大提高了我的设计效率。",
+      "date": "2024-04-18",
+      "helpful": 42
+    }
+  ],
+  "environment": {
+    "id": "env-packaging-design",
+    "name": "智能包装设计环境",
+    "description": "为智能包装设计项目提供的云端开发环境，预装AIGC框架和设计工具",
+    "tools": ["Python 3.8", "TensorFlow 2.0", "PyTorch 1.9", "Stable Diffusion", "OpenCV", "Blender"],
+    "hardware": {
+      "cpu": "6核",
+      "memory": "32GB",
+      "storage": "200GB SSD",
+      "gpu": "RTX 3090 24GB"
+    }
+  }
+}

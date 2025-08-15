@@ -1,0 +1,254 @@
+{
+  "id": "workshop-manager-recommended",
+  "title": "智能制造车间管理实战",
+  "type": "project",
+  "category": "生产管理",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "智能制造培训中心",
+  "description": "掌握智能制造环境下的车间管理技能，提升生产效率与团队协作能力",
+  "tags": ["车间管理", "生产计划", "人员管理", "质量控制", "智能制造"],
+  "features": ["生产计划制定", "人员调度优化", "质量监控", "设备维护协调", "数据分析决策"],
+  "icon": "🏭",
+  "participants": 1560,
+  "rating": 4.7,
+  "hotness": 85,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "online",
+  "learningMode": "blended",
+  "certification": {
+    "available": true,
+    "provider": "智能制造培训中心",
+    "type": "车间主管认证"
+  },
+  "prerequisites": ["生产管理基础", "办公软件操作", "制造流程概念", "基础数据分析"],
+  "outcomes": [
+    "掌握车间生产计划制定方法",
+    "提升团队管理与协调能力",
+    "学会质量监控与改进技巧",
+    "熟练运用车间数据分析工具"
+  ],
+  "majorRelevance": {
+    "工业工程": 95,
+    "生产管理": 100,
+    "机械工程": 90,
+    "质量管理": 85
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 95,
+  "skillLevel": {
+    "technical": 75,
+    "creative": 70,
+    "analytical": 80
+  },
+  "detailedDescription": "本项目专注于智能制造环境下的车间主管核心技能培养，通过理论学习与实战演练相结合的方式，帮助学员掌握现代车间管理方法。项目涵盖生产计划制定、人员调度优化、质量监控、设备维护协调等关键领域，结合数字化工具应用，培养学员解决实际生产管理问题的能力。通过真实案例分析和模拟实战，学员将学会如何优化生产流程、提升团队效率、控制产品质量，从而提升车间整体绩效。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "车间管理基础与智能制造趋势",
+      "description": "学习车间管理基础知识与智能制造背景下的管理变革",
+      "duration": "1周",
+      "tasks": [
+        "车间管理核心概念学习",
+        "智能制造对车间管理的影响分析",
+        "数字化管理工具介绍",
+        "案例分析：优秀企业的车间数字化管理实践"
+      ],
+      "resources": [
+        "车间管理基础教材",
+        "智能制造白皮书",
+        "数字化管理工具手册"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "生产计划制定与执行监控",
+      "description": "掌握生产计划制定方法与执行过程监控技术",
+      "duration": "1.5周",
+      "tasks": [
+        "生产计划编制方法学习",
+        "生产进度跟踪与调整",
+        "产能分析与优化",
+        "案例练习：某制造企业生产计划优化"
+      ],
+      "resources": [
+        "生产计划管理指南",
+        "MES系统操作手册",
+        "产能优化案例集"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "团队管理与人员调度",
+      "description": "学习团队管理技巧与人员调度优化方法",
+      "duration": "2周",
+      "tasks": [
+        "车间团队建设与激励",
+        "人员技能矩阵分析",
+        "排班优化与调度",
+        "实战项目：某车间人员效率提升"
+      ],
+      "resources": [
+        "团队管理手册",
+        "人员调度优化指南",
+        "车间绩效管理工具"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "质量控制与持续改进",
+      "description": "学习车间质量控制方法与持续改进机制",
+      "duration": "1.5周",
+      "tasks": [
+        "质量标准制定与执行",
+        "质量问题分析与解决",
+        "质量改进项目实施",
+        "模拟练习：车间质量提升项目"
+      ],
+      "resources": [
+        "质量管理手册",
+        "质量工具应用指南",
+        "质量改进案例库"
+      ],
+      "type": "project"
+    },
+    {
+      "id": "step-5",
+      "title": "设备维护协调与数据分析",
+      "description": "学习设备维护协调方法与车间数据分析技术",
+      "duration": "2周",
+      "tasks": [
+        "设备维护计划制定",
+        "故障预防与处理",
+        "车间数据收集与分析",
+        "综合项目：某车间运营效率全面提升"
+      ],
+      "resources": [
+        "设备管理手册",
+        "数据分析工具教程",
+        "车间KPI管理平台"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "生产效率计算工具",
+      "language": "python",
+      "code": "def calculate_efficiency(actual_output, standard_output, working_time, available_time):\n    \"\"\"计算生产效率\"\"\"\n    production_rate = actual_output / standard_output\n    time_utilization = working_time / available_time\n    return production_rate * time_utilization\n\n# 示例用法\nactual_output = 950  # 实际产量\nstandard_output = 1000  # 标准产量\nworking_time = 7.5  # 实际工作时间\navailable_time = 8  # 可用时间\n\nefficiency = calculate_efficiency(actual_output, standard_output, working_time, available_time)\nprint(f\"生产效率: {efficiency:.2%}\")",
+      "description": "计算生产效率的Python工具",
+      "difficulty": "easy",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "车间数据分析与可视化",
+      "language": "python",
+      "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\n# 加载车间数据\ndata = pd.read_csv('workshop_data.csv')\n\n# 计算关键指标\nproduction_efficiency = data['actual_output'] / data['standard_output']\nquality_rate = data['qualified_products'] / data['total_products']\n\n# 绘制效率趋势图\nplt.figure(figsize=(12, 6))\nplt.subplot(1, 2, 1)\nplt.plot(data['date'], production_efficiency, marker='o')\nplt.title('生产效率趋势')\nplt.xlabel('日期')\nplt.ylabel('效率')\nplt.xticks(rotation=45)\n\n# 绘制质量趋势图\nplt.subplot(1, 2, 2)\nplt.plot(data['date'], quality_rate, marker='s', color='green')\nplt.title('产品质量趋势')\nplt.xlabel('日期')\nplt.ylabel('合格率')\nplt.xticks(rotation=45)\n\nplt.tight_layout()\nplt.show()\n\n# 输出统计摘要\nprint(f\"平均生产效率: {production_efficiency.mean():.2%}\")\nprint(f\"平均合格率: {quality_rate.mean():.2%}\")",
+      "description": "车间数据分析与可视化展示",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "车间主管管理手册",
+      "type": "document",
+      "url": "https://docs.example.com/workshop-manager-handbook",
+      "description": "全面的车间主管参考手册，包含管理技巧与实践指南",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "MES制造执行系统",
+      "type": "software",
+      "url": "https://software.example.com/mes-system",
+      "description": "用于车间管理的制造执行系统，提供免费试用版",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "车间管理视频课程",
+      "type": "video",
+      "url": "https://video.example.com/workshop-management",
+      "description": "系统的车间管理视频教程，涵盖核心管理技能",
+      "isPremium": false
+    },
+    {
+      "id": "resource-4",
+      "title": "车间管理案例库",
+      "type": "database",
+      "url": "https://case.example.com/workshop-management",
+      "description": "大量真实的车间管理成功案例，按行业分类",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "这个项目需要哪些前置知识？",
+      "answer": "需要具备基础的生产管理概念、办公软件操作能力和制造流程基础知识。如果没有相关背景，建议先学习项目提供的基础课程。",
+      "category": "前置要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目中的软件需要单独购买吗？",
+      "answer": "不需要，项目提供所有需要的软件工具的免费试用版或开源替代方案，足以完成学习任务。",
+      "category": "工具准备"
+    },
+    {
+      "id": "faq-3",
+      "question": "完成项目后能获得什么证书？",
+      "answer": "完成所有学习任务和项目评估后，将获得智能制造培训中心颁发的车间主管认证证书，该证书在制造业内具有较高认可度。",
+      "category": "证书认证"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "user": "张伟",
+      "role": "车间主管",
+      "avatar": "👨‍💼",
+      "rating": 5,
+      "comment": "项目内容非常实用，特别是人员调度和质量控制部分，直接应用到我的工作中，帮助我们车间的生产效率提升了18%。",
+      "date": "2024-04-15",
+      "helpful": 38
+    },
+    {
+      "id": "review-2",
+      "user": "李芳",
+      "role": "生产经理",
+      "avatar": "👩‍💼",
+      "rating": 4,
+      "comment": "生产计划和数据分析部分讲解得很透彻，案例也很贴近实际。建议增加更多关于智能制造设备管理的内容。",
+      "date": "2024-03-28",
+      "helpful": 25
+    },
+    {
+      "id": "review-3",
+      "user": "王强",
+      "role": "制造总监",
+      "avatar": "👨‍🔧",
+      "rating": 5,
+      "comment": "这个项目帮助我们培养了一批优秀的车间主管，团队管理能力和生产效率都得到了显著提升。非常推荐！",
+      "date": "2024-03-22",
+      "helpful": 32
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "智能制造车间模拟环境",
+    "type": "browser",
+    "embedUrl": "https://simulator.example.com/smart-workshop",
+    "authRequired": false,
+    "features": ["车间管理模拟", "生产计划制定", "团队调度演练", "数据分析实践"]
+  }
+}

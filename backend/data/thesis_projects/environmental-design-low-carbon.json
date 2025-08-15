@@ -1,0 +1,138 @@
+{
+  "id": "environmental-design-low-carbon",
+  "title": "低碳城市公共空间生态设计研究",
+  "category": "环境设计(130503)",
+  "difficulty": "medium",
+  "estimatedTime": "4-5个月",
+  "description": "本研究以低碳城市建设为背景，探索公共空间的生态设计方法与策略。通过分析城市公共空间的现状与问题，结合生态设计理论和低碳技术，提出可持续的公共空间设计方案。项目旨在提升城市公共空间的生态效益，减少碳排放，创造更宜居的城市环境，为低碳城市建设提供实践参考。",
+  "objectives": [
+    "掌握低碳城市与生态设计的理论基础",
+    "了解城市公共空间的设计原则与方法",
+    "学习生态技术在公共空间设计中的应用",
+    "培养可持续设计思维和实践能力",
+    "提升环境评估和优化设计的能力"
+  ],
+  "keyTechnologies": [
+    "生态设计理论",
+    "低碳城市规划",
+    "景观生态学",
+    "可持续材料应用",
+    "雨水花园技术",
+    "绿色基础设施设计",
+    "环境影响评估"
+  ],
+  "practiceSteps": [
+    {
+      "step": 1,
+      "title": "理论研究与案例分析",
+      "description": "研究低碳城市、生态设计和公共空间相关理论，分析国内外优秀案例",
+      "duration": "2周",
+      "deliverables": ["文献综述报告", "案例分析报告", "研究方案设计"]
+    },
+    {
+      "step": 2,
+      "title": "场地调研与问题分析",
+      "description": "选取目标城市公共空间进行实地调研，分析现状与存在的问题",
+      "duration": "3周",
+      "deliverables": ["场地调研报告", "问题清单", "现状分析图"]
+    },
+    {
+      "step": 3,
+      "title": "初步设计方案",
+      "description": "基于理论研究和场地调研，提出初步的生态设计方案",
+      "duration": "3周",
+      "deliverables": ["概念设计方案", "设计草图", "设计说明"]
+    },
+    {
+      "step": 4,
+      "title": "低碳技术应用与优化",
+      "description": "融入低碳技术和生态策略，优化设计方案",
+      "duration": "4周",
+      "deliverables": ["技术应用报告", "优化设计方案", "效果分析图"]
+    },
+    {
+      "step": 5,
+      "title": "模型制作与展示",
+      "description": "制作实体模型或数字模型，展示设计方案",
+      "duration": "3周",
+      "deliverables": ["设计模型", "展示图纸", "模型说明"]
+    },
+    {
+      "step": 6,
+      "title": "环境影响评估",
+      "description": "对设计方案进行环境影响评估，特别是碳减排效果评估",
+      "duration": "2周",
+      "deliverables": ["环境评估报告", "碳减排分析", "优化建议"]
+    },
+    {
+      "step": 7,
+      "title": "方案完善与深化",
+      "description": "根据评估结果，完善和深化设计方案",
+      "duration": "2周",
+      "deliverables": ["最终设计方案", "详细设计图纸", "设计说明书"]
+    },
+    {
+      "step": 8,
+      "title": "论文撰写和答辩",
+      "description": "整理研究成果，撰写毕业论文并准备答辩",
+      "duration": "4周",
+      "deliverables": ["毕业论文", "答辩PPT", "研究总结"]
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "低碳城市设计指南",
+      "type": "documentation",
+      "url": "https://docs.example.com/low-carbon-urban-design",
+      "description": "低碳城市设计的理论与实践指南",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "生态设计案例集",
+      "type": "documentation",
+      "url": "https://docs.example.com/ecological-design-cases",
+      "description": "国内外优秀生态设计案例分析",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "可持续材料数据库",
+      "type": "database",
+      "url": "https://docs.example.com/sustainable-materials",
+      "description": "建筑和景观设计中的可持续材料信息",
+      "isPremium": true
+    },
+    {
+      "id": "resource-4",
+      "title": "环境影响评估工具",
+      "type": "software",
+      "url": "https://docs.example.com/environmental-assessment",
+      "description": "用于评估设计方案环境影响的软件工具",
+      "isPremium": false
+    }
+  ],
+  "mentorSupport": {
+    "available": true,
+    "mentors": [
+      {
+        "name": "刘教授",
+        "title": "环境设计博士",
+        "expertise": ["生态设计", "景观规划", "可持续设计"],
+        "rating": 4.9
+      },
+      {
+        "name": "陈工程师",
+        "title": "低碳城市顾问",
+        "expertise": ["低碳技术", "城市规划", "环境评估"],
+        "rating": 4.7
+      }
+    ]
+  },
+  "communitySupport": {
+    "forum": "https://forum.example.com/environmental-design",
+    "discord": "https://discord.gg/ecological-urban-design",
+    "studyGroups": 9
+  }
+}

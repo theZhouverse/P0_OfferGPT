@@ -1,0 +1,152 @@
+{
+  "id": "copywriter-1",
+  "title": "品牌营销文案策划项目",
+  "type": "project",
+  "category": "文案与营销",
+  "difficulty": "intermediate",
+  "duration": "4-6周",
+  "provider": "创意营销工作室",
+  "description": "围绕品牌宣传与市场推广，设计完整的文案策划方案，包括产品卖点提炼、创意文案撰写及多渠道推广方案。",
+  "tags": ["品牌策划", "文案创作", "市场推广", "创意营销"],
+  "features": ["创意概念设计", "广告文案撰写", "社交媒体文案", "推广方案策划"],
+  "icon": "✍️",
+  "participants": 820,
+  "rating": 4.8,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "browser",
+  "learningMode": "mentor-led",
+  "certification": {
+    "available": true,
+    "provider": "创意营销工作室",
+    "type": "文案策划认证"
+  },
+  "prerequisites": ["基础文案写作", "市场营销知识", "创意思维"],
+  "outcomes": [
+    "掌握品牌文案撰写技巧",
+    "能够设计完整推广方案",
+    "熟悉不同媒体渠道的文案策略",
+    "提升创意思维与市场敏感度"
+  ],
+  "majorRelevance": {
+    "广告学": 95,
+    "市场营销": 90,
+    "中文/传媒": 85
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 100,
+  "skillLevel": {
+    "technical": 40,
+    "creative": 90,
+    "analytical": 60
+  },
+  "detailedDescription": "该项目模拟企业品牌推广场景，学员需完成市场调研、产品卖点提炼、创意文案撰写以及推广方案设计。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "品牌与市场调研",
+      "description": "收集品牌信息和市场数据，分析目标用户与竞品。",
+      "duration": "1周",
+      "tasks": [
+        "品牌定位分析",
+        "竞品文案收集与分析",
+        "目标用户调研"
+      ],
+      "resources": ["品牌报告模板", "市场分析工具", "竞品案例库"],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "创意概念设计",
+      "description": "基于调研结果，设计创意文案概念和主视觉方向。",
+      "duration": "1周",
+      "tasks": [
+        "头脑风暴创意概念",
+        "撰写创意文案初稿",
+        "确定推广主题与风格"
+      ],
+      "resources": ["创意手册", "案例参考", "头脑风暴模板"],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "多渠道文案撰写",
+      "description": "针对社交媒体、广告平台和官网撰写文案，形成完整套案。",
+      "duration": "2周",
+      "tasks": [
+        "撰写广告文案",
+        "设计社交媒体推文与标题",
+        "优化官网及宣传页面文案"
+      ],
+      "resources": ["社交媒体文案规范", "广告文案模板", "SEO文案指南"],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "推广方案与展示",
+      "description": "整合文案成果，制作推广方案并进行展示。",
+      "duration": "1-2周",
+      "tasks": [
+        "撰写完整推广方案",
+        "制作展示PPT或演示文稿",
+        "模拟推广执行与反馈"
+      ],
+      "resources": ["推广方案模板", "展示PPT素材库", "案例分析工具"],
+      "type": "project"
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "文案创作指南",
+      "type": "document",
+      "url": "https://example.com/copywriting-guide",
+      "description": "详细讲解广告、营销及社交媒体文案创作方法",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "市场调研方法",
+      "type": "document",
+      "url": "https://example.com/market-research",
+      "description": "提供市场调研与用户分析方法",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要有写作基础吗？",
+      "answer": "有基础会更容易上手，但项目提供文案模板和指导。",
+      "category": "难度"
+    },
+    {
+      "id": "faq-2",
+      "question": "适合小白入门吗？",
+      "answer": "适合，但建议先熟悉基础文案写作。",
+      "category": "入门"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "小王",
+      "avatar": "📝",
+      "rating": 5,
+      "comment": "文案实战很有趣，提升了创意思维和实际操作能力。",
+      "date": "2025-05-12",
+      "helpful": 20
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "在线文案创作平台",
+    "type": "browser",
+    "embedUrl": "https://example-copywriting-platform.com",
+    "authRequired": true,
+    "features": ["创意模板", "文案优化工具", "展示与反馈"]
+  }
+}

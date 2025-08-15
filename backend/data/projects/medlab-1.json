@@ -1,0 +1,212 @@
+{
+  "id": "medlab-1",
+  "title": "医学检验结果数字化管理与分析系统",
+  "type": "project",
+  "category": "医学检验信息化",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "医学检验技能与信息化学习平台",
+  "description": "基于Web端与数据库的检验结果管理与分析系统，支持录入、查询、比对和趋势分析，帮助医学检验师提升检验数据处理与质量控制能力。",
+  "tags": ["检验结果管理", "实验室信息系统", "数据录入", "趋势分析", "医学统计"],
+  "features": ["检验结果录入与存档", "数据对比分析", "自动异常标记", "质量控制图", "检验报告生成"],
+  "icon": "🧪",
+  "participants": 876,
+  "rating": 4.8,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "self-paced",
+  "certification": {
+    "available": false,
+    "provider": "医学检验技能与信息化学习平台",
+    "type": "项目完成证书"
+  },
+  "prerequisites": ["医学检验基础知识", "Excel或数据库操作基础", "基础数据统计能力"],
+  "outcomes": [
+    "掌握医学检验结果的数字化录入与管理",
+    "学会进行数据比对与趋势分析",
+    "能独立生成可视化检验报告",
+    "理解实验室质量控制方法"
+  ],
+  "majorRelevance": {
+    "医学检验学": 95,
+    "公共卫生": 80,
+    "医疗信息管理": 85,
+    "生物统计": 90
+  },
+  "projectStatus": "completed",
+  "estimatedHours": 120,
+  "skillLevel": {
+    "technical": 80,
+    "creative": 60,
+    "analytical": 85
+  },
+  "detailedDescription": "本项目模拟医学检验科室日常工作，涵盖从检验数据录入到质量控制的完整流程。你将建立检验结果数据库，支持多种检验项目（如血常规、生化、免疫等），实现自动异常标记与历史结果比对，并生成趋势分析图表与正式检验报告，帮助检验师在日常工作中提升效率与数据分析能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "需求分析与数据结构设计",
+      "description": "分析实验室数据管理需求并设计数据库结构",
+      "duration": "1周",
+      "tasks": [
+        "确定检验项目及数据字段",
+        "设计检验结果存储表结构",
+        "规划数据录入与查询流程"
+      ],
+      "resources": [
+        "医学检验数据标准",
+        "LIS（实验室信息系统）设计参考",
+        "数据库基础教程"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "检验结果录入与查询模块",
+      "description": "实现检验结果的录入、查询与历史记录功能",
+      "duration": "2周",
+      "tasks": [
+        "制作录入表单",
+        "实现历史记录按患者查询",
+        "添加数据导入导出功能"
+      ],
+      "resources": [
+        "数据录入界面设计规范",
+        "表单验证最佳实践",
+        "数据导出格式参考"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "数据分析与异常标记",
+      "description": "添加数据对比分析与自动异常标记功能",
+      "duration": "2周",
+      "tasks": [
+        "实现参考值范围自动检测",
+        "生成患者历史数据趋势图",
+        "添加质量控制（QC）图"
+      ],
+      "resources": [
+        "医学统计分析方法",
+        "QC图制作教程",
+        "Chart.js可视化入门"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "检验报告生成与优化",
+      "description": "生成可打印或PDF的检验报告",
+      "duration": "1周",
+      "tasks": [
+        "设计报告模板",
+        "自动填充检验数据",
+        "添加医院与实验室标识"
+      ],
+      "resources": [
+        "检验报告样式参考",
+        "PDF生成工具教程",
+        "医疗文档排版规范"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "异常标记SQL示例",
+      "language": "sql",
+      "code": "SELECT patient_id, test_name, result_value, reference_min, reference_max,\nCASE\n  WHEN result_value < reference_min THEN '低'\n  WHEN result_value > reference_max THEN '高'\n  ELSE '正常'\nEND AS status\nFROM lab_results;",
+      "description": "自动根据参考值范围标记检验结果状态",
+      "difficulty": "easy",
+      "runnable": false
+    },
+    {
+      "id": "example-2",
+      "title": "趋势图生成（JavaScript+Chart.js）",
+      "language": "javascript",
+      "code": "const ctx = document.getElementById('trendChart').getContext('2d');\nnew Chart(ctx, {\n  type: 'line',\n  data: {\n    labels: ['1月', '2月', '3月', '4月'],\n    datasets: [{\n      label: '血糖水平',\n      data: [5.2, 5.5, 6.0, 5.8],\n      borderColor: 'rgba(75, 192, 192, 1)',\n      borderWidth: 2,\n      fill: false\n    }]\n  }\n});",
+      "description": "生成患者检验指标的时间趋势图",
+      "difficulty": "medium",
+      "runnable": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "LIS系统设计参考",
+      "type": "document",
+      "url": "https://example.com/lis-design",
+      "description": "实验室信息系统设计与实施案例",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "医学检验数据集",
+      "type": "document",
+      "url": "https://example.com/lab-dataset",
+      "description": "模拟血常规、生化等检验结果数据集",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "QC质量控制图制作教程",
+      "type": "document",
+      "url": "https://example.com/qc-chart-tutorial",
+      "description": "教你制作实验室质量控制图",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "这个项目需要真实的检验数据吗？",
+      "answer": "不需要，可以使用模拟数据，避免隐私与伦理问题。",
+      "category": "数据"
+    },
+    {
+      "id": "faq-2",
+      "question": "不懂编程可以做吗？",
+      "answer": "可以，核心是数据分析与质量控制逻辑，系统可用低代码工具搭建。",
+      "category": "难度"
+    },
+    {
+      "id": "faq-3",
+      "question": "完成后对求职有帮助吗？",
+      "answer": "有，尤其是应聘检验科信息化岗位或质量控制方向。",
+      "category": "收获"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "刘检验师",
+      "avatar": "👩‍🔬",
+      "rating": 5,
+      "comment": "非常贴合检验科日常工作，尤其是QC图功能，对质量控制理解更深了。",
+      "date": "2024-09-15",
+      "helpful": 16
+    },
+    {
+      "id": "review-2",
+      "userName": "赵同学",
+      "avatar": "🧑‍🎓",
+      "rating": 4,
+      "comment": "数据录入部分比较简单，趋势分析功能稍有难度，但很有成就感。",
+      "date": "2024-09-12",
+      "helpful": 8
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "检验结果管理系统",
+    "type": "browser",
+    "embedUrl": "https://airtable.com",
+    "authRequired": false,
+    "features": ["在线录入", "数据比对", "趋势分析", "报告生成"]
+  }
+}

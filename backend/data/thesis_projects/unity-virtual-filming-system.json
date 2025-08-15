@@ -1,0 +1,208 @@
+{
+  "id": "unity-virtual-filming-system",
+  "title": "基于Unity的虚拟拍摄系统开发",
+  "type": "project",
+  "category": "动画",
+  "difficulty": "advanced",
+  "duration": "16-20周",
+  "provider": "动画学院",
+  "description": "构建基于Unity引擎的虚拟拍摄系统，集成实时渲染、动作捕捉和虚拟摄像机控制，实现电影级虚拟制片工作流程",
+  "tags": ["动画制作", "虚拟拍摄", "Unity", "实时渲染", "虚拟制片", "动作捕捉"],
+  "features": ["实时渲染引擎", "虚拟摄像机控制", "动作捕捉集成", "场景编辑器", "后期处理系统"],
+  "icon": "🎬",
+  "participants": 923,
+  "rating": 4.9,
+  "hotness": 94,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 1299,
+  "currentPrice": 999,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "动画学院",
+    "type": "虚拟制片技术专家认证"
+  },
+  "prerequisites": ["动画基础", "3D建模", "Unity开发", "影视制作基础", "计算机图形学"],
+  "outcomes": [
+    "掌握虚拟拍摄系统开发技术",
+    "理解实时渲染在影视制作中的应用",
+    "具备虚拟制片项目实施能力",
+    "获得电影级视觉效果制作经验"
+  ],
+  "majorRelevance": {
+    "动画": 98,
+    "数字媒体技术": 95,
+    "影视摄影与制作": 92,
+    "计算机图形学": 88
+  },
+  "projectStatus": "active",
+  "estimatedHours": 320,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 90,
+    "analytical": 88
+  },
+  "detailedDescription": "本项目聚焦于影视制作领域的技术革新，运用Unity引擎和实时渲染技术，打造专业的虚拟拍摄系统。通过集成虚拟摄像机控制、动作捕捉和实时光照系统，实现电影级的虚拟制片工作流程。项目涵盖从场景构建、系统开发到实际拍摄应用的完整流程，为动画和影视制作提供创新的技术解决方案，代表了现代影视制作领域的前沿发展方向。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "Unity引擎与实时渲染基础",
+      "description": "学习Unity引擎开发和实时渲染技术原理",
+      "duration": "4周",
+      "tasks": [
+        "Unity界面与工作流程",
+        "HDRP渲染管线配置",
+        "光照系统设置",
+        "材质与着色器开发"
+      ],
+      "resources": [
+        "Unity官方文档",
+        "HDRP技术手册",
+        "实时渲染案例集"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "虚拟摄像机系统开发",
+      "description": "构建支持物理特性和实时控制的虚拟摄像机系统",
+      "duration": "5周",
+      "tasks": [
+        "摄像机物理模拟",
+        "运动控制算法",
+        "镜头语言实现",
+        "实时数据传输"
+      ],
+      "resources": [
+        "Unity Cinemachine",
+        "摄像机控制插件",
+        "影视摄像技术资料"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "动作捕捉与角色集成",
+      "description": "集成动作捕捉系统并实现角色实时驱动",
+      "duration": "6周",
+      "tasks": [
+        "动作捕捉设备接入",
+        "骨骼绑定与重定向",
+        "实时动画系统",
+        "面部表情捕捉"
+      ],
+      "resources": [
+        "OptiTrack系统",
+        "Final IK插件",
+        "角色动画数据库"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "虚拟拍摄系统整合与应用",
+      "description": "构建完整的虚拟拍摄系统并进行实际拍摄测试",
+      "duration": "5周",
+      "tasks": [
+        "系统集成与优化",
+        "用户界面开发",
+        "拍摄流程设计",
+        "成品制作与评估"
+      ],
+      "resources": [
+        "虚拟拍摄棚",
+        "专业显示设备",
+        "影视制作软件套件"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "虚拟摄像机控制脚本",
+      "language": "csharp",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "Unity虚拟制片资源包",
+      "type": "code",
+      "url": "https://github.com/Unity-Technologies/UnityVirtualProduction",
+      "description": "Unity官方虚拟制片开发资源集合",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "虚拟拍摄场景数据库",
+      "type": "dataset",
+      "url": "https://data.virtualfilming.edu/scenes",
+      "description": "专业虚拟拍摄场景资产库",
+      "isPremium": true
+    },
+    {
+      "id": "resource-3",
+      "title": "虚拟制片技术白皮书",
+      "type": "document",
+      "url": "https://research.filmingtech.edu/vp-handbook",
+      "description": "虚拟制片技术应用指南与案例分析",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要动画专业背景吗？",
+      "answer": "建议有动画或影视制作基础，项目提供Unity开发入门培训。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何验证虚拟拍摄系统效果？",
+      "answer": "通过实际拍摄测试、技术指标评估和作品质量评价来验证系统效果。",
+      "category": "技术问题"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目成果能否用于商业制作？",
+      "answer": "项目提供完整的商业级解决方案，可直接应用于影视制作项目。",
+      "category": "应用前景"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "动画专业研究生",
+      "avatar": "👨‍🎨",
+      "rating": 5,
+      "comment": "项目内容前沿，很好地结合了动画技术与影视制作，对未来职业发展很有帮助！",
+      "date": "2024-04-10",
+      "helpful": 42
+    },
+    {
+      "id": "review-2",
+      "userName": "影视制作专业学生",
+      "avatar": "👩‍💻",
+      "rating": 5,
+      "comment": "虚拟拍摄技术讲解得很清楚，代码实例和实践指导很实用。",
+      "date": "2024-04-08",
+      "helpful": 35
+    }
+  ],
+  "environment": {
+    "id": "env-unity-vp",
+    "name": "Unity虚拟制片开发环境",
+    "type": "cloud",
+    "url": "https://lab.unityvp.edu/workspace",
+    "embedUrl": "https://ide.unityvp.edu/vp-development",
+    "authRequired": true,
+    "features": ["Unity引擎", "实时渲染集群", "动作捕捉系统", "虚拟拍摄设备"]
+  }
+}
