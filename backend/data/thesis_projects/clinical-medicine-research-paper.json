@@ -1,0 +1,118 @@
+{
+  "id": "clinical-medicine-research-paper",
+  "title": "人工智能在临床医学诊断中的应用现状与发展趋势研究",
+  "type": "thesis",
+  "category": "临床医学",
+  "difficulty": "advanced",
+  "duration": "16-20周",
+  "provider": "医学院",
+  "description": "通过文献综述和实证研究，分析人工智能技术在临床医学诊断中的应用现状，探讨其发展趋势和面临的挑战，为医学AI的未来发展提供理论支撑",
+  "tags": ["临床医学", "人工智能", "医学诊断", "文献综述", "实证研究", "发展趋势"],
+  "features": ["文献综述", "理论分析", "案例研究", "数据分析", "政策建议"],
+  "icon": "📋",
+  "participants": 1245,
+  "rating": 4.6,
+  "hotness": 78,
+  "isNew": true,
+  "isHot": false,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 0,
+  "currentPrice": 0,
+  "environmentType": "academic",
+  "learningMode": "research",
+  "certification": {
+    "available": true,
+    "provider": "医学院",
+    "type": "医学研究论文认证"
+  },
+  "prerequisites": ["临床医学基础", "医学统计学", "文献检索方法", "学术写作"],
+  "outcomes": [
+    "掌握医学AI领域研究现状",
+    "具备学术论文写作能力",
+    "理解医学AI发展趋势",
+    "获得医学研究方法训练"
+  ],
+  "majorRelevance": {
+    "临床医学": 98,
+    "医学信息学": 85,
+    "公共卫生学": 75,
+    "生物医学工程": 70
+  },
+  "projectStatus": "active",
+  "estimatedHours": 200,
+  "skillLevel": {
+    "technical": 30,
+    "creative": 70,
+    "analytical": 95
+  },
+  "detailedDescription": "本研究旨在系统梳理人工智能在临床医学诊断中的应用现状，通过大量文献调研和实证分析，探讨AI技术在疾病诊断、治疗方案制定、预后评估等方面的应用效果。研究将重点关注深度学习、机器学习等AI技术在医学影像诊断、病理诊断、临床决策支持等领域的具体应用案例，分析其优势、局限性和发展瓶颈，并结合国内外政策环境和技术发展趋势，提出促进医学AI健康发展的对策建议。",
+  "researchSteps": [
+    {
+      "step": 1,
+      "title": "文献调研与综述",
+      "description": "系统检索和分析国内外相关文献，梳理AI在临床医学中的应用现状",
+      "duration": "4周",
+      "deliverables": ["文献综述报告", "研究现状分析"]
+    },
+    {
+      "step": 2,
+      "title": "理论框架构建",
+      "description": "建立医学AI应用的理论分析框架，确定研究的核心问题和假设",
+      "duration": "2周",
+      "deliverables": ["理论框架图", "研究假设"]
+    },
+    {
+      "step": 3,
+      "title": "案例收集与分析",
+      "description": "收集典型的医学AI应用案例，进行深入分析和比较研究",
+      "duration": "4周",
+      "deliverables": ["案例分析报告", "比较研究结果"]
+    },
+    {
+      "step": 4,
+      "title": "数据分析与验证",
+      "description": "对收集的数据进行统计分析，验证研究假设",
+      "duration": "3周",
+      "deliverables": ["数据分析报告", "统计结果"]
+    },
+    {
+      "step": 5,
+      "title": "趋势预测与建议",
+      "description": "基于研究结果预测发展趋势，提出政策和实践建议",
+      "duration": "2周",
+      "deliverables": ["趋势分析报告", "政策建议"]
+    },
+    {
+      "step": 6,
+      "title": "论文撰写与完善",
+      "description": "撰写完整的学术论文，进行修改和完善",
+      "duration": "3周",
+      "deliverables": ["学术论文初稿", "最终论文"]
+    }
+  ],
+  "researchMethods": [
+    "文献综述法",
+    "案例研究法",
+    "比较分析法",
+    "统计分析法",
+    "专家访谈法"
+  ],
+  "expectedOutcomes": [
+    "发表高质量学术论文1-2篇",
+    "形成医学AI应用指导建议",
+    "建立医学AI评估体系",
+    "为政策制定提供理论支撑"
+  ],
+  "academicValue": {
+    "theoretical": "丰富医学AI理论体系",
+    "practical": "指导临床AI应用实践",
+    "policy": "为医疗政策制定提供依据"
+  },
+  "references": [
+    "Nature Medicine相关文献",
+    "NEJM人工智能专题",
+    "中华医学杂志AI应用研究",
+    "国际医学信息学会议论文"
+  ]
+}

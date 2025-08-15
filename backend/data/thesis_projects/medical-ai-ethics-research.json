@@ -1,0 +1,138 @@
+{
+  "id": "medical-ai-ethics-research",
+  "title": "医学人工智能应用中的伦理问题与规范体系研究",
+  "type": "thesis",
+  "category": "医学伦理学",
+  "difficulty": "advanced",
+  "duration": "18-22周",
+  "provider": "医学院",
+  "description": "深入研究医学人工智能应用过程中面临的伦理挑战，构建医学AI伦理规范体系，为医学AI的健康发展提供伦理指导",
+  "tags": ["医学伦理", "人工智能", "医疗AI", "伦理规范", "患者权益", "医学法律"],
+  "features": ["伦理分析", "案例研究", "规范构建", "政策建议", "国际比较"],
+  "icon": "⚖️",
+  "participants": 634,
+  "rating": 4.7,
+  "hotness": 75,
+  "isNew": true,
+  "isHot": false,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 0,
+  "currentPrice": 0,
+  "environmentType": "academic",
+  "learningMode": "research",
+  "certification": {
+    "available": true,
+    "provider": "医学院",
+    "type": "医学伦理研究认证"
+  },
+  "prerequisites": ["医学伦理学", "医学法学", "生命伦理学", "哲学基础"],
+  "outcomes": [
+    "掌握医学AI伦理理论",
+    "理解AI医疗应用的伦理挑战",
+    "具备伦理规范构建能力",
+    "获得医学伦理研究方法训练"
+  ],
+  "majorRelevance": {
+    "医学伦理学": 98,
+    "临床医学": 85,
+    "医学人工智能": 90,
+    "法学": 75,
+    "哲学": 70
+  },
+  "projectStatus": "active",
+  "estimatedHours": 240,
+  "skillLevel": {
+    "technical": 20,
+    "creative": 85,
+    "analytical": 95
+  },
+  "detailedDescription": "随着人工智能技术在医疗领域的广泛应用，医学AI带来的伦理问题日益凸显。本研究聚焦医学AI应用中的核心伦理议题，包括算法透明度、数据隐私保护、医疗决策责任、患者知情同意、医疗公平性等关键问题。通过深入的理论分析、典型案例研究和国际比较，构建系统的医学AI伦理规范体系，为医学AI的伦理治理提供理论支撑和实践指导。",
+  "researchSteps": [
+    {
+      "step": 1,
+      "title": "伦理理论基础研究",
+      "description": "梳理医学伦理学和AI伦理学的理论基础，构建研究框架",
+      "duration": "4周",
+      "deliverables": ["理论综述", "研究框架"]
+    },
+    {
+      "step": 2,
+      "title": "伦理问题识别",
+      "description": "系统识别医学AI应用中的主要伦理问题和挑战",
+      "duration": "3周",
+      "deliverables": ["伦理问题清单", "问题分类体系"]
+    },
+    {
+      "step": 3,
+      "title": "典型案例分析",
+      "description": "收集和分析医学AI伦理争议的典型案例",
+      "duration": "4周",
+      "deliverables": ["案例分析报告", "伦理冲突分析"]
+    },
+    {
+      "step": 4,
+      "title": "国际比较研究",
+      "description": "比较分析国际上医学AI伦理规范的发展现状",
+      "duration": "3周",
+      "deliverables": ["国际比较报告", "经验借鉴"]
+    },
+    {
+      "step": 5,
+      "title": "规范体系构建",
+      "description": "基于研究结果构建医学AI伦理规范体系",
+      "duration": "4周",
+      "deliverables": ["伦理规范体系", "实施指南"]
+    },
+    {
+      "step": 6,
+      "title": "论文撰写与完善",
+      "description": "撰写完整的学术论文，形成研究成果",
+      "duration": "4周",
+      "deliverables": ["学术论文", "政策建议报告"]
+    }
+  ],
+  "researchMethods": [
+    "文献研究法",
+    "案例分析法",
+    "比较研究法",
+    "专家咨询法",
+    "伦理分析法",
+    "规范分析法"
+  ],
+  "expectedOutcomes": [
+    "发表医学伦理类核心期刊论文2-3篇",
+    "构建医学AI伦理规范体系",
+    "形成政策建议报告",
+    "推动医学AI伦理治理发展"
+  ],
+  "academicValue": {
+    "theoretical": "丰富医学AI伦理理论体系",
+    "practical": "指导医学AI伦理实践",
+    "policy": "为医学AI监管政策提供依据"
+  },
+  "keyQuestions": [
+    "医学AI应用面临哪些核心伦理挑战？",
+    "如何平衡AI效率与患者权益保护？",
+    "医学AI决策的责任如何界定？",
+    "如何构建有效的医学AI伦理治理机制？"
+  ],
+  "ethicalDimensions": [
+    "自主性原则：患者知情同意与选择权",
+    "有益性原则：AI技术的医疗效益最大化",
+    "无害性原则：避免AI应用的潜在风险",
+    "公正性原则：确保医疗AI的公平可及"
+  ],
+  "practicalApplications": [
+    "医院AI伦理委员会建设",
+    "医学AI产品伦理审查",
+    "医疗AI从业人员伦理培训",
+    "患者AI医疗权益保护"
+  ],
+  "references": [
+    "医学伦理学期刊文献",
+    "Nature Medicine AI伦理专题",
+    "国际生命伦理学会议论文",
+    "WHO AI伦理指导原则"
+  ]
+}
