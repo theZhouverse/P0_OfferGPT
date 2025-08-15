@@ -1,0 +1,204 @@
+{
+  "id": "seed-quality-monitor",
+  "title": "基于物联网的种子质量监测与管理系统",
+  "type": "project",
+  "category": "种子科学与工程",
+  "difficulty": "advanced",
+  "duration": "16-20周",
+  "provider": "农学院",
+  "description": "设计并实现一个基于物联网的种子质量监测与管理系统，通过传感器实时监测种子贮藏环境，结合机器学习预测种子活力，提供科学化的种子质量管理方案",
+  "tags": ["Python", "Django", "TensorFlow", "React", "InfluxDB", "MQTT", "IoT"],
+  "features": ["环境监测", "活力预测", "质量评估", "数据可视化", "智能预警"],
+  "icon": "🌱",
+  "participants": 642,
+  "rating": 4.8,
+  "hotness": 87,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 899,
+  "currentPrice": 699,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "农学院",
+    "type": "种子质量管理工程师认证"
+  },
+  "prerequisites": ["种子学基础", "Python编程", "数据库原理", "机器学习基础"],
+  "outcomes": [
+    "掌握种子质量监测系统设计",
+    "熟练使用物联网技术",
+    "理解种子活力预测方法",
+    "获得农业数据可视化能力"
+  ],
+  "majorRelevance": {
+    "种子科学与工程": 98,
+    "农学": 90,
+    "农业工程": 85,
+    "植物保护": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 320,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 75,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目旨在构建一个基于物联网的种子质量监测与管理系统。系统通过部署在种子仓库中的各类传感器（温度、湿度、二氧化碳浓度、光照等）实时监测贮藏环境，通过MQTT协议将数据传输到云端服务器。后端使用Django框架构建数据处理系统，使用InfluxDB存储时序环境数据，MySQL存储种子信息和质量评估结果。系统采用TensorFlow构建机器学习模型，根据环境参数和种子初始数据预测种子活力变化趋势。前端使用React开发用户界面，ECharts实现数据可视化，提供种子质量评估报告和预警功能。通过这个项目，学生将全面掌握现代农业中种子质量管理的智能化解决方案。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "需求分析与系统设计",
+      "description": "分析种子质量监测需求，设计系统架构和数据模型",
+      "duration": "3周",
+      "tasks": [
+        "种子贮藏环境参数调研",
+        "系统架构设计",
+        "数据库模型设计",
+        "传感器选型方案"
+      ],
+      "resources": [
+        "种子贮藏技术手册",
+        "物联网系统设计",
+        "机器学习在农业中的应用"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "传感器数据采集与传输",
+      "description": "开发环境监测传感器网络和数据传输系统",
+      "duration": "5周",
+      "tasks": [
+        "传感器节点开发",
+        "MQTT通信协议实现",
+        "数据预处理模块",
+        "传输可靠性测试"
+      ],
+      "resources": [
+        "农业传感器开发",
+        "MQTT协议指南",
+        "嵌入式系统开发"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "种子活力预测模型",
+      "description": "开发基于机器学习的种子活力预测模型",
+      "duration": "6周",
+      "tasks": [
+        "特征工程",
+        "模型训练与优化",
+        "预测算法实现",
+        "模型验证与测试"
+      ],
+      "resources": [
+        "种子生理学",
+        "机器学习实战",
+        "TensorFlow开发指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "质量评估与可视化系统",
+      "description": "开发种子质量评估系统和数据可视化界面",
+      "duration": "6周",
+      "tasks": [
+        "质量评估算法实现",
+        "React前端开发",
+        "ECharts数据可视化",
+        "系统集成与测试"
+      ],
+      "resources": [
+        "种子检验学",
+        "React开发指南",
+        "数据可视化技术"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "种子活力预测模型",
+      "language": "python",
+      "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestRegressor\nfrom sklearn.metrics import mean_squared_error, r2_score\nimport tensorflow as tf\nfrom tensorflow.keras.models import Sequential\nfrom tensorflow.keras.layers import Dense, Dropout, LSTM\nfrom tensorflow.keras.optimizers import Adam\n\nclass SeedVigorPredictor:\n    def __init__(self):\n        self.model = None\n        self.scaler = None\n        \n    def load_data(self, filepath):\n        \"\"\"加载种子活力数据集\"\"\"\n        data = pd.read_csv(filepath)\n        \n        # 特征列\n        feature_cols = ['temperature', 'humidity', 'co2_level', 'light_intensity', \n                       'storage_duration', 'initial_moisture', 'seed_age', \n                       'germination_rate_initial']\n        \n        # 目标变量\n        target_col = 'germination_rate_current'\n        \n        X = data[feature_cols]\n        y = data[target_col]\n        \n        return train_test_split(X, y, test_size=0.2, random_state=42)\n    \n    def build_lstm_model(self, input_shape):\n        \"\"\"构建LSTM神经网络模型\"\"\"\n        model = Sequential([\n            LSTM(64, activation='relu', input_shape=(input_shape, 1), return_sequences=True),\n            Dropout(0.2),\n            LSTM(32, activation='relu'),\n            Dropout(0.2),\n            Dense(16, activation='relu'),\n            Dense(1)\n        ])\n        \n        model.compile(\n            optimizer=Adam(learning_rate=0.001),\n            loss='mse',\n            metrics=['mae']\n        )\n        \n        return model\n    \n    def train_model(self, X_train, y_train, X_val, y_val):\n        \"\"\"训练模型\"\"\"\n        # 标准化数据\n        from sklearn.preprocessing import StandardScaler\n        self.scaler = StandardScaler()\n        X_train_scaled = self.scaler.fit_transform(X_train)\n        X_val_scaled = self.scaler.transform(X_val)\n        \n        # 重塑数据为LSTM输入格式\n        X_train_reshaped = X_train_scaled.reshape((X_train_scaled.shape[0], X_train_scaled.shape[1], 1))\n        X_val_reshaped = X_val_scaled.reshape((X_val_scaled.shape[0], X_val_scaled.shape[1], 1))\n        \n        # 构建模型\n        self.model = self.build_lstm_model(X_train.shape[1])\n        \n        # 训练模型\n        history = self.model.fit(\n            X_train_reshaped, y_train,\n            epochs=100,\n            batch_size=32,\n            validation_data=(X_val_reshaped, y_val),\n            verbose=1\n        )\n        \n        return history\n    \n    def predict_vigor(self, seed_data):\n        \"\"\"预测种子活力\"\"\"\n        seed_data_scaled = self.scaler.transform(seed_data)\n        seed_data_reshaped = seed_data_scaled.reshape((seed_data_scaled.shape[0], seed_data_scaled.shape[1], 1))\n        \n        prediction = self.model.predict(seed_data_reshaped)\n        \n        return {\n            \"predicted_germination_rate\": float(prediction[0][0]),\n            \"vigor_status\": self._classify_vigor(prediction[0][0])\n        }\n    \n    def _classify_vigor(self, germination_rate):\n        \"\"\"根据发芽率分类种子活力状态\"\"\"\n        if germination_rate >= 0.9:\n            return \"高活力\"\n        elif germination_rate >= 0.7:\n            return \"中等活力\"\n        elif germination_rate >= 0.5:\n            return \"低活力\"\n        else:\n            return \"极低活力\"\n\n# 使用示例\nif __name__ == \"__main__\":\n    # 初始化预测系统\n    predictor = SeedVigorPredictor()\n    \n    # 加载数据\n    X_train, X_test, y_train, y_test = predictor.load_data(\"seed_vigor_data.csv\")\n    \n    # 训练模型\n    history = predictor.train_model(X_train, y_train, X_test, y_test)\n    \n    # 预测新种子\n    new_seed_data = np.array([[15, 65, 400, 50, 180, 12, 6, 0.95]])  # 示例数据\n    result = predictor.predict_vigor(new_seed_data)\n    print(f\"预测结果: {result}\")",
+      "description": "Python实现的种子活力预测模型，使用LSTM神经网络预测种子发芽率",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "环境数据可视化组件",
+      "language": "javascript",
+      "code": "import React, { useState, useEffect } from 'react';\nimport { Card, Row, Col, Select, DatePicker, Alert } from 'antd';\nimport ReactECharts from 'echarts-for-react';\nimport moment from 'moment';\nimport './EnvironmentDashboard.css';\n\nconst { Option } = Select;\nconst { RangePicker } = DatePicker;\n\nconst EnvironmentDashboard = () => {\n  const [sensorData, setSensorData] = useState([]);\n  const [loading, setLoading] = useState(true);\n  const [selectedSensor, setSelectedSensor] = useState('temperature');\n  const [dateRange, setDateRange] = useState([moment().subtract(7, 'days'), moment()]);\n  \n  useEffect(() => {\n    fetchSensorData();\n  }, [selectedSensor, dateRange]);\n  \n  const fetchSensorData = async () => {\n    setLoading(true);\n    try {\n      const params = new URLSearchParams({\n        sensor: selectedSensor,\n        start: dateRange[0].toISOString(),\n        end: dateRange[1].toISOString()\n      });\n      \n      const response = await fetch(`/api/sensor-data?${params}`);\n      const data = await response.json();\n      setSensorData(data);\n    } catch (error) {\n      console.error('获取传感器数据失败:', error);\n    } finally {\n      setLoading(false);\n    }\n  };\n  \n  const getChartOption = () => {\n    const timestamps = sensorData.map(item => item.timestamp);\n    const values = sensorData.map(item => item.value);\n    \n    return {\n      tooltip: {\n        trigger: 'axis',\n        formatter: function(params) {\n          const date = moment(params[0].axisValue).format('YYYY-MM-DD HH:mm:ss');\n          const value = params[0].value;\n          let unit = '';\n          \n          switch(selectedSensor) {\n            case 'temperature': unit = '°C'; break;\n            case 'humidity': unit = '%'; break;\n            case 'co2_level': unit = 'ppm'; break;\n            case 'light_intensity': unit = 'lux'; break;\n            default: unit = '';\n          }\n          \n          return `${date}<br/>${params[0].seriesName}: ${value}${unit}`;\n        }\n      },\n      xAxis: {\n        type: 'category',\n        data: timestamps,\n        axisLabel: {\n          formatter: function(value) {\n            return moment(value).format('MM-DD HH:mm');\n          }\n        }\n      },\n      yAxis: {\n        type: 'value',\n        name: getSensorUnit(selectedSensor)\n      },\n      series: [{\n        name: getSensorName(selectedSensor),\n        type: 'line',\n        data: values,\n        smooth: true,\n        markLine: {\n          data: [\n            { type: 'average', name: '平均值' }\n          ]\n        },\n        markArea: {\n          data: getSafeRange(selectedSensor)\n        }\n      }],\n      dataZoom: [\n        { type: 'inside', start: 0, end: 100 },\n        { start: 0, end: 100 }\n      ]\n    };\n  };\n  \n  const getSensorName = (sensor) => {\n    const names = {\n      'temperature': '温度',\n      'humidity': '湿度',\n      'co2_level': '二氧化碳浓度',\n      'light_intensity': '光照强度'\n    };\n    return names[sensor] || sensor;\n  };\n  \n  const getSensorUnit = (sensor) => {\n    const units = {\n      'temperature': '温度 (°C)',\n      'humidity': '湿度 (%)',\n      'co2_level': 'CO₂ (ppm)',\n      'light_intensity': '光照 (lux)'\n    };\n    return units[sensor] || '';\n  };\n  \n  const getSafeRange = (sensor) => {\n    const ranges = {\n      'temperature': [\n        [\n          { yAxis: 10, itemStyle: { color: 'rgba(255, 0, 0, 0.1)' } },\n          { yAxis: 15 }\n        ],\n        [\n          { yAxis: 25 },\n          { yAxis: 30, itemStyle: { color: 'rgba(255, 0, 0, 0.1)' } }\n        ]\n      ],\n      'humidity': [\n        [\n          { yAxis: 40, itemStyle: { color: 'rgba(255, 0, 0, 0.1)' } },\n          { yAxis: 50 }\n        ],\n        [\n          { yAxis: 70 },\n          { yAxis: 80, itemStyle: { color: 'rgba(255, 0, 0, 0.1)' } }\n        ]\n      ]\n    };\n    return ranges[sensor] || [];\n  };\n  \n  const getCurrentStatus = () => {\n    if (sensorData.length === 0) return null;\n    \n    const latest = sensorData[sensorData.length - 1];\n    \n    let status = 'normal';\n    let message = '环境参数正常';\n    \n    if (selectedSensor === 'temperature') {\n      if (latest.value < 10 || latest.value > 30) {\n        status = 'error';\n        message = '温度超出安全范围！';\n      } else if (latest.value < 15 || latest.value > 25) {\n        status = 'warning';\n        message = '温度接近安全边界';\n      }\n    } else if (selectedSensor === 'humidity') {\n      if (latest.value < 40 || latest.value > 80) {\n        status = 'error';\n        message = '湿度超出安全范围！';\n      } else if (latest.value < 50 || latest.value > 70) {\n        status = 'warning';\n        message = '湿度接近安全边界';\n      }\n    }\n    \n    return { status, message };\n  };\n  \n  const status = getCurrentStatus();\n  \n  return (\n    <div className=\"environment-dashboard\">\n      <Card title=\"种子贮藏环境监测\" className=\"dashboard-card\">\n        <Row gutter={16} className=\"controls-row\">\n          <Col span={8}>\n            <Select \n              value={selectedSensor} \n              onChange={setSelectedSensor}\n              className=\"sensor-select\"\n            >\n              <Option value=\"temperature\">温度</Option>\n              <Option value=\"humidity\">湿度</Option>\n              <Option value=\"co2_level\">二氧化碳浓度</Option>\n              <Option value=\"light_intensity\">光照强度</Option>\n            </Select>\n          </Col>\n          <Col span={12}>\n            <RangePicker \n              value={dateRange}\n              onChange={setDateRange}\n              showTime\n              format=\"YYYY-MM-DD HH:mm:ss\"\n              className=\"date-range-picker\"\n            />\n          </Col>\n        </Row>\n        \n        {status && (\n          <Alert \n            message={status.message}\n            type={status.status}\n            showIcon\n            className=\"status-alert\"\n          />\n        )}\n        \n        <div className=\"chart-container\">\n          <ReactECharts \n            option={getChartOption()} \n            style={{ height: '500px' }} \n            loading={loading}\n          />\n        </div>\n      </Card>\n    </div>\n  );\n};\n\nexport default EnvironmentDashboard;",
+      "description": "React实现的种子贮藏环境数据可视化组件，支持多传感器数据和时间范围选择",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "项目完整源码",
+      "type": "code",
+      "url": "https://github.com/agriculture-institute/seed-quality-monitor",
+      "description": "包含前后端完整源码和机器学习模型",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "种子质量检验标准",
+      "type": "document",
+      "url": "https://docs.agriculture-institute.edu/seed-standards",
+      "description": "国家种子质量标准和检验规程",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "农业物联网开发环境",
+      "type": "environment",
+      "url": "https://cloud.agriculture-institute.edu/agri-iot",
+      "description": "预配置的农业物联网开发环境，包含传感器模拟器",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要哪些硬件设备？",
+      "answer": "项目需要环境传感器（温度、湿度、二氧化碳、光照）、微控制器（如Arduino或Raspberry Pi）、通信模块（如ESP8266）等硬件设备。",
+      "category": "硬件要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何提高预测模型的准确性？",
+      "answer": "通过收集更多历史数据、优化特征工程、尝试不同的机器学习算法、进行交叉验证等方法可以提高预测模型的准确性。",
+      "category": "模型优化"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "种子质量工程师",
+      "avatar": "👨‍🌾",
+      "rating": 5,
+      "comment": "项目非常实用，将传统种子科学与现代技术完美结合，学后在种子企业成功实施了智能监测系统！",
+      "date": "2024-04-05",
+      "helpful": 47
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "农业数据科学开发环境",
+    "type": "cloud",
+    "url": "https://dev.agriculture-institute.edu/seed-data",
+    "embedUrl": "https://ide.agriculture-institute.edu/seed-workspace",
+    "authRequired": true,
+    "features": ["Python环境", "机器学习框架", "农业数据集", "可视化工具"]
+  }
+}

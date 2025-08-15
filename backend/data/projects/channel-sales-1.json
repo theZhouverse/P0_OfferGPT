@@ -1,0 +1,234 @@
+{
+  "id": "channel-sales-1",
+  "title": "渠道销售战略与管理实战",
+  "type": "project",
+  "category": "销售管理",
+  "difficulty": "advanced",
+  "duration": "6-8周",
+  "provider": "渠道销售管理学院",
+  "description": "模拟企业渠道销售全流程，掌握渠道开发、管理、激励和绩效评估技能",
+  "tags": ["渠道开发", "渠道管理", "销售策略", "渠道激励", "绩效评估"],
+  "features": ["渠道战略规划", "合作伙伴管理", "销售数据分析", "渠道优化"],
+  "icon": "🔄",
+  "participants": 445,
+  "rating": 4.5,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "hybrid",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "渠道销售管理学院",
+    "type": "渠道销售经理认证"
+  },
+  "prerequisites": ["销售基础", "市场分析", "商务谈判", "客户管理"],
+  "outcomes": [
+    "掌握渠道开发策略",
+    "提升渠道管理能力",
+    "熟练运用渠道激励方法",
+    "建立有效绩效评估体系"
+  ],
+  "majorRelevance": {
+    "市场营销": 95,
+    "工商管理": 90,
+    "国际贸易": 85,
+    "供应链管理": 80
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 120,
+  "skillLevel": {
+    "technical": 65,
+    "creative": 85,
+    "analytical": 90
+  },
+  "detailedDescription": "这是一个面向渠道销售岗位的高级实战项目，通过模拟真实企业渠道销售场景，帮助学员掌握完整的渠道销售管理流程。项目涵盖渠道战略规划、渠道伙伴开发、渠道关系管理、销售政策制定、渠道激励设计、绩效评估体系等核心环节。学员将学习如何分析市场环境、选择合适的渠道模式、招募优质渠道伙伴、设计合理的激励机制、监控渠道销售表现，并通过数据分析优化渠道结构。项目特别强调渠道伙伴关系建设和长期合作策略，帮助学员建立系统化的渠道销售管理思维。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "渠道战略规划",
+      "description": "学习渠道战略制定和渠道模式选择",
+      "duration": "2周",
+      "tasks": [
+        "市场环境分析",
+        "渠道模式评估",
+        "渠道策略制定",
+        "渠道目标设定"
+      ],
+      "resources": [
+        "渠道战略规划模板",
+        "渠道模式对比表",
+        "市场分析框架"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "渠道伙伴开发",
+      "description": "掌握渠道伙伴招募和筛选方法",
+      "duration": "2周",
+      "tasks": [
+        "渠道伙伴画像设计",
+        "招募策略制定",
+        "筛选标准建立",
+        "合作协议谈判"
+      ],
+      "resources": [
+        "伙伴画像模板",
+        "招募话术库",
+        "合作协议模板"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "渠道管理与激励",
+      "description": "学习渠道关系管理和激励机制设计",
+      "duration": "2周",
+      "tasks": [
+        "渠道关系维护",
+        "激励政策设计",
+        "培训支持体系",
+        "冲突解决机制"
+      ],
+      "resources": [
+        "激励政策模板",
+        "培训计划框架",
+        "冲突处理指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "绩效评估与优化",
+      "description": "掌握渠道绩效评估和渠道优化方法",
+      "duration": "2周",
+      "tasks": [
+        "绩效指标设定",
+        "数据收集分析",
+        "绩效评估报告",
+        "渠道优化方案"
+      ],
+      "resources": [
+        "绩效指标体系",
+        "数据分析工具",
+        "优化方案模板"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "渠道绩效评估模型",
+      "language": "javascript",
+      "code": "// 渠道绩效评估模型\nfunction evaluateChannelPerformance(channelData) {\n  // 权重设置\n  const weights = {\n    sales: 0.4,        // 销售额权重\n    growth: 0.25,      // 增长率权重\n    coverage: 0.15,    // 市场覆盖率权重\n    satisfaction: 0.1, // 客户满意度权重\n    compliance: 0.1    // 政策合规性权重\n  };\n  \n  // 计算各项得分\n  const salesScore = calculateSalesScore(channelData.sales, channelData.target);\n  const growthScore = calculateGrowthScore(channelData.growthRate);\n  const coverageScore = calculateCoverageScore(channelData.coverage);\n  const satisfactionScore = calculateSatisfactionScore(channelData.satisfaction);\n  const complianceScore = calculateComplianceScore(channelData.compliance);\n  \n  // 计算综合得分\n  const totalScore = \n    salesScore * weights.sales +\n    growthScore * weights.growth +\n    coverageScore * weights.coverage +\n    satisfactionScore * weights.satisfaction +\n    complianceScore * weights.compliance;\n  \n  // 确定等级\n  let level;\n  if (totalScore >= 90) level = '优秀';\n  else if (totalScore >= 80) level = '良好';\n  else if (totalScore >= 70) level = '中等';\n  else if (totalScore >= 60) level = '需改进';\n  else level = '不合格';\n  \n  return {\n    totalScore: Math.round(totalScore),\n    level: level,\n    details: {\n      sales: salesScore,\n      growth: growthScore,\n      coverage: coverageScore,\n      satisfaction: satisfactionScore,\n      compliance: complianceScore\n    },\n    recommendation: generateRecommendation(totalScore, channelData)\n  };\n}\n\n// 辅助函数\nfunction calculateSalesScore(actual, target) {\n  const ratio = actual / target;\n  if (ratio >= 1.2) return 100;\n  if (ratio >= 1.0) return 80 + (ratio - 1.0) * 100;\n  if (ratio >= 0.8) return 60 + (ratio - 0.8) * 100;\n  return ratio * 75;\n}\n\nfunction calculateGrowthScore(growthRate) {\n  if (growthRate >= 0.3) return 100;\n  if (growthRate >= 0.2) return 80 + (growthRate - 0.2) * 200;\n  if (growthRate >= 0.1) return 60 + (growthRate - 0.1) * 200;\n  return growthRate * 600;\n}\n\nfunction generateRecommendation(score, data) {\n  if (score >= 90) {\n    return '保持优秀表现，考虑增加资源支持';\n  } else if (score >= 80) {\n    return '表现良好，重点关注增长机会';\n  } else if (score >= 70) {\n    return '表现中等，需要制定改进计划';\n  } else {\n    return '需要立即干预，考虑重新评估合作关系';\n  }\n}\n\n// 使用示例\nconst channelData = {\n  sales: 850000,\n  target: 800000,\n  growthRate: 0.25,\n  coverage: 0.65,\n  satisfaction: 4.2,\n  compliance: 0.95\n};\n\nconst evaluation = evaluateChannelPerformance(channelData);\nconsole.log(evaluation);",
+      "description": "渠道伙伴绩效量化评估计算模型",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "渠道激励政策计算器",
+      "language": "javascript",
+      "code": "// 渠道激励政策计算器\nclass ChannelIncentiveCalculator {\n  constructor() {\n    this.baseCommission = 0.05; // 基础佣金率5%\n    this.tiers = [\n      { min: 0, max: 500000, rate: 0.05 },\n      { min: 500000, max: 1000000, rate: 0.07 },\n      { min: 1000000, max: 2000000, rate: 0.10 },\n      { min: 2000000, max: Infinity, rate: 0.15 }\n    ];\n    this.bonuses = {\n      growth: { threshold: 0.2, bonus: 0.02 },\n      newCustomer: { amount: 1000, limit: 50 },\n      training: { amount: 500, courses: ['basic', 'advanced'] }\n    };\n  }\n\n  calculateCommission(sales) {\n    let commission = 0;\n    let remaining = sales;\n    \n    for (const tier of this.tiers) {\n      if (remaining <= 0) break;\n      \n      const tierAmount = Math.min(remaining, tier.max - tier.min);\n      commission += tierAmount * tier.rate;\n      remaining -= tierAmount;\n    }\n    \n    return commission;\n  }\n\n  calculateGrowthBonus(sales, lastYearSales) {\n    const growthRate = (sales - lastYearSales) / lastYearSales;\n    if (growthRate >= this.bonuses.growth.threshold) {\n      return sales * this.bonuses.growth.bonus;\n    }\n    return 0;\n  }\n\n  calculateNewCustomerBonus(newCustomers) {\n    const eligible = Math.min(newCustomers, this.bonuses.newCustomer.limit);\n    return eligible * this.bonuses.newCustomer.amount;\n  }\n\n  calculateTrainingBonus(coursesCompleted) {\n    let bonus = 0;\n    for (const course of this.bonuses.training.courses) {\n      if (coursesCompleted.includes(course)) {\n        bonus += this.bonuses.training.amount;\n      }\n    }\n    return bonus;\n  }\n\n  calculateTotalIncentive(salesData) {\n    const commission = this.calculateCommission(salesData.sales);\n    const growthBonus = this.calculateGrowthBonus(salesData.sales, salesData.lastYearSales);\n    const newCustomerBonus = this.calculateNewCustomerBonus(salesData.newCustomers);\n    const trainingBonus = this.calculateTrainingBonus(salesData.coursesCompleted);\n    \n    const totalIncentive = commission + growthBonus + newCustomerBonus + trainingBonus;\n    \n    return {\n      commission: commission,\n      growthBonus: growthBonus,\n      newCustomerBonus: newCustomerBonus,\n      trainingBonus: trainingBonus,\n      totalIncentive: totalIncentive,\n      effectiveRate: totalIncentive / salesData.sales\n    };\n  }\n}\n\n// 使用示例\nconst calculator = new ChannelIncentiveCalculator();\n\nconst salesData = {\n  sales: 1200000,\n  lastYearSales: 900000,\n  newCustomers: 35,\n  coursesCompleted: ['basic', 'advanced']\n};\n\nconst incentive = calculator.calculateTotalIncentive(salesData);\nconsole.log('渠道激励计算结果:', incentive);",
+      "description": "多维度渠道激励政策自动化计算工具",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "渠道战略规划工具包",
+      "type": "tool",
+      "url": "https://tools.example.com/channel-strategy",
+      "description": "包含渠道模式评估、战略规划模板和市场分析工具",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "渠道伙伴管理系统",
+      "type": "tool",
+      "url": "https://prms.example.com/simulator",
+      "description": "在线渠道伙伴关系管理系统模拟环境",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "渠道激励政策库",
+      "type": "document",
+      "url": "https://docs.example.com/incentive-policies",
+      "description": "各行业渠道激励政策案例和模板",
+      "isPremium": false
+    },
+    {
+      "id": "resource-4",
+      "title": "销售数据分析平台",
+      "type": "tool",
+      "url": "https://analytics.example.com/channel",
+      "description": "渠道销售数据分析和可视化工具",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "没有渠道销售经验可以参加吗？",
+      "answer": "建议具备基础销售经验。项目从战略层面开始，需要一定的销售基础才能更好理解。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目涉及哪些行业案例？",
+      "answer": "涵盖制造业、IT服务、消费品、医疗器械等多个行业的渠道销售案例。",
+      "category": "内容范围"
+    },
+    {
+      "id": "faq-3",
+      "question": "如何获得实战经验？",
+      "answer": "通过渠道管理模拟、激励政策设计和真实渠道项目参与获得实战经验。",
+      "category": "学习方式"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "渠道销售经理",
+      "avatar": "👨‍💼",
+      "rating": 5,
+      "comment": "非常专业的渠道销售训练！绩效评估模型和激励计算器特别实用，直接应用到我的团队管理中。",
+      "date": "2024-04-25",
+      "helpful": 48
+    },
+    {
+      "id": "review-2",
+      "userName": "销售主管",
+      "avatar": "👩‍💼",
+      "rating": 4,
+      "comment": "项目设计系统全面，渠道战略规划和伙伴开发部分对我的渠道拓展帮助很大。",
+      "date": "2024-04-22",
+      "helpful": 42
+    },
+    {
+      "id": "review-3",
+      "userName": "渠道专员",
+      "avatar": "👨‍💻",
+      "rating": 5,
+      "comment": "渠道关系管理和冲突解决技巧非常实用，帮助我解决了多个渠道合作中的实际问题。",
+      "date": "2024-04-20",
+      "helpful": 38
+    }
+  ],
+  "environment": {
+    "id": "env-14",
+    "name": "渠道销售模拟平台",
+    "type": "hybrid",
+    "url": "https://channel.example.com/training-platform",
+    "embedUrl": "https://simulator.example.com/channel-scenario",
+    "authRequired": false,
+    "features": ["渠道战略工具", "伙伴管理系统", "激励计算器", "数据分析平台"]
+  }
+}

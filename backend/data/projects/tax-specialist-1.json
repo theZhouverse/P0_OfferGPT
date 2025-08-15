@@ -1,0 +1,234 @@
+{
+  "id": "tax-specialist-1",
+  "title": "企业税务全流程实战",
+  "type": "project",
+  "category": "税务管理",
+  "difficulty": "advanced",
+  "duration": "6-8周",
+  "provider": "税务实务培训中心",
+  "description": "模拟企业税务工作全流程，掌握税务申报、税务筹划、风险管理和税务合规技能",
+  "tags": ["税务申报", "税务筹划", "风险管理", "税务合规", "税收政策"],
+  "features": ["全流程模拟", "真实税表填写", "税务筹划演练", "风险防控"],
+  "icon": "📊",
+  "participants": 425,
+  "rating": 4.5,
+  "hotness": 85,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "hybrid",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "税务实务培训中心",
+    "type": "企业税务专员认证"
+  },
+  "prerequisites": ["税法基础", "会计基础", "财务管理", "办公软件操作"],
+  "outcomes": [
+    "掌握企业税务申报流程",
+    "提升税务筹划能力",
+    "熟练税务风险管理",
+    "建立税务合规体系"
+  ],
+  "majorRelevance": {
+    "会计学": 95,
+    "财务管理": 90,
+    "税务学": 95,
+    "审计学": 85
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 120,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 75,
+    "analytical": 95
+  },
+  "detailedDescription": "这是一个面向企业税务专员岗位的高级实战项目，通过模拟真实企业税务工作场景，帮助学员掌握完整的企业税务管理流程。项目涵盖增值税、企业所得税、个人所得税等主要税种的申报流程，税务筹划方法与技巧，税务风险识别与防控，税务合规体系建设等核心环节。学员将学习如何使用税务软件进行纳税申报、分析税收政策进行合理筹划、识别税务风险点并制定防控措施、建立完善的税务合规体系，并通过真实案例分析和模拟税务检查提升实务能力。项目特别强调税务合规和风险防控，帮助学员建立系统化的企业税务管理思维。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "税务申报基础",
+      "description": "学习企业主要税种申报流程和操作规范",
+      "duration": "2周",
+      "tasks": [
+        "增值税申报流程",
+        "企业所得税申报",
+        "个人所得税申报",
+        "其他税种申报"
+      ],
+      "resources": [
+        "申报流程指南",
+        "税表填写模板",
+        "申报操作手册"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "税务筹划实务",
+      "description": "掌握企业税务筹划方法和政策应用",
+      "duration": "2周",
+      "tasks": [
+        "税收优惠政策应用",
+        "税负结构优化",
+        "业务模式筹划",
+        "跨境税务筹划"
+      ],
+      "resources": [
+        "税收政策汇编",
+        "筹划案例库",
+        "政策解读指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "税务风险管理",
+      "description": "学习税务风险识别、评估和防控方法",
+      "duration": "2周",
+      "tasks": [
+        "风险点识别",
+        "风险评估模型",
+        "防控措施制定",
+        "应急预案设计"
+      ],
+      "resources": [
+        "风险识别清单",
+        "评估工具包",
+        "防控措施库"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "税务合规体系建设",
+      "description": "掌握企业税务合规体系建设和维护",
+      "duration": "2周",
+      "tasks": [
+        "合规制度设计",
+        "内控流程建立",
+        "文档管理规范",
+        "合规检查实施"
+      ],
+      "resources": [
+        "合规制度模板",
+        "内控流程图",
+        "管理规范手册"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "增值税计算自动化工具",
+      "language": "javascript",
+      "code": "// 增值税计算自动化工具\nclass VATCalculator {\n  constructor() {\n    // 税率配置\n    this.taxRates = {\n      standard: 0.13,    // 标准税率13%\n      reduced: 0.09,     // 低税率9%\n      zero: 0.0,        // 零税率0%\n      small: 0.03       // 小规模纳税人3%\n    };\n    \n    // 起征点\n    this.threshold = {\n      monthly: 100000,  // 月销售额10万元\n      quarterly: 300000 // 季度销售额30万元\n    };\n  }\n  \n  // 计算增值税\n  calculateVAT(salesData, taxpayerType = 'general') {\n    const result = {\n      totalSales: 0,\n      totalVAT: 0,\n      deductibleVAT: 0,\n      payableVAT: 0,\n      details: []\n    };\n    \n    // 根据纳税人类型选择计算方法\n    if (taxpayerType === 'general') {\n      // 一般纳税人计算方法\n      result = this.calculateGeneralTaxpayer(salesData);\n    } else if (taxpayerType === 'small') {\n      // 小规模纳税人计算方法\n      result = this.calculateSmallScaleTaxpayer(salesData);\n    }\n    \n    return result;\n  }\n  \n  // 一般纳税人增值税计算\n  calculateGeneralTaxpayer(salesData) {\n    const result = {\n      totalSales: 0,\n      totalVAT: 0,\n      deductibleVAT: 0,\n      payableVAT: 0,\n      details: []\n    };\n    \n    // 计算销项税额\n    for (const sale of salesData.sales) {\n      const rate = this.taxRates[sale.taxRate] || this.taxRates.standard;\n      const vatAmount = sale.amount * rate;\n      \n      result.totalSales += sale.amount;\n      result.totalVAT += vatAmount;\n      \n      result.details.push({\n        type: '销项税额',\n        amount: sale.amount,\n        rate: rate,\n        vatAmount: vatAmount,\n        description: sale.description\n      });\n    }\n    \n    // 计算进项税额\n    for (const purchase of salesData.purchases) {\n      const deductibleAmount = purchase.amount * (purchase.deductibleRate || 1);\n      const vatAmount = purchase.amount * this.taxRates[purchase.taxRate] || 0;\n      \n      result.deductibleVAT += deductibleAmount;\n      \n      result.details.push({\n        type: '进项税额',\n        amount: purchase.amount,\n        deductibleAmount: deductibleAmount,\n        vatAmount: vatAmount,\n        description: purchase.description\n      });\n    }\n    \n    // 计算应纳税额\n    result.payableVAT = Math.max(0, result.totalVAT - result.deductibleVAT);\n    \n    return result;\n  }\n  \n  // 小规模纳税人增值税计算\n  calculateSmallScaleTaxpayer(salesData) {\n    const result = {\n      totalSales: 0,\n      totalVAT: 0,\n      deductibleVAT: 0,\n      payableVAT: 0,\n      details: []\n    };\n    \n    // 计算总销售额\n    for (const sale of salesData.sales) {\n      result.totalSales += sale.amount;\n    }\n    \n    // 判断是否超过起征点\n    const period = salesData.period || 'monthly';\n    const threshold = this.threshold[period];\n    \n    if (result.totalSales <= threshold) {\n      // 未超过起征点，免税\n      result.details.push({\n        type: '免税',\n        amount: result.totalSales,\n        vatAmount: 0,\n        description: '未超过起征点，免征增值税'\n      });\n    } else {\n      // 超过起征点，按3%征收率计算\n      result.totalVAT = result.totalSales * this.taxRates.small;\n      result.payableVAT = result.totalVAT;\n      \n      result.details.push({\n        type: '应纳税额',\n        amount: result.totalSales,\n        rate: this.taxRates.small,\n        vatAmount: result.totalVAT,\n        description: '超过起征点，按3%征收率计税'\n      });\n    }\n    \n    return result;\n  }\n  \n  // 生成税务申报表数据\n  generateTaxReturnData(vatResult, companyInfo) {\n    return {\n      companyInfo: companyInfo,\n      taxPeriod: {\n        year: new Date().getFullYear(),\n        month: new Date().getMonth() + 1\n      },\n      taxCalculation: vatResult,\n      paymentInfo: {\n        payableAmount: vatResult.payableVAT,\n        dueDate: this.getDueDate(),\n        paymentMethods: ['银行转账', '电子支付']\n      },\n      attachments: [\n        '增值税纳税申报表',\n        '附列资料（一）',\n        '附列资料（二）',\n        '固定资产进项税额抵扣情况表'\n      ]\n    };\n  }\n  \n  // 获取纳税申报截止日期\n  getDueDate() {\n    const today = new Date();\n    const currentMonth = today.getMonth();\n    const currentYear = today.getFullYear();\n    \n    // 增值税申报截止日期为次月15日\n    const dueDate = new Date(currentYear, currentMonth + 1, 15);\n    \n    // 如果15日是节假日，顺延到下一个工作日\n    while (dueDate.getDay() === 0 || dueDate.getDay() === 6) {\n      dueDate.setDate(dueDate.getDate() + 1);\n    }\n    \n    return dueDate.toISOString().split('T')[0];\n  }\n}\n\n// 使用示例\nconst calculator = new VATCalculator();\n\n// 模拟销售数据\nconst salesData = {\n  period: 'monthly',\n  sales: [\n    {\n      description: '销售商品A',\n      amount: 200000,\n      taxRate: 'standard'\n    },\n    {\n      description: '提供服务B',\n      amount: 100000,\n      taxRate: 'reduced'\n    }\n  ],\n  purchases: [\n    {\n      description: '采购原材料',\n      amount: 150000,\n      taxRate: 'standard',\n      deductibleRate: 1.0\n    },\n    {\n      description: '购买设备',\n      amount: 50000,\n      taxRate: 'standard',\n      deductibleRate: 0.9\n    }\n  ]\n};\n\n// 计算增值税（一般纳税人）\nconst vatResult = calculator.calculateVAT(salesData, 'general');\nconsole.log('增值税计算结果：', vatResult);\n\n// 生成申报数据\nconst companyInfo = {\n  name: '某某科技有限公司',\n  taxNumber: '91110108XXXXXXXXXX',\n  address: '北京市海淀区某某街道123号'\n};\n\nconst taxReturnData = calculator.generateTaxReturnData(vatResult, companyInfo);\nconsole.log('税务申报数据：', taxReturnData);\n\n// 小规模纳税人计算示例\nconst smallScaleResult = calculator.calculateVAT({\n  period: 'monthly',\n  sales: [\n    {\n      description: '零售商品',\n      amount: 80000,\n      taxRate: 'small'\n    }\n  ]\n}, 'small');\n\nconsole.log('小规模纳税人增值税计算结果：', smallScaleResult);",
+      "description": "基于不同纳税人类型的增值税自动化计算工具",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "企业所得税筹划计算模型",
+      "language": "python",
+      "code": "# 企业所得税筹划计算模型\nimport pandas as pd\nimport numpy as np\nfrom typing import Dict, List, Tuple\n\nclass CorporateTaxPlanner:\n    def __init__(self):\n        # 企业所得税税率\n        self.taxRate = 0.25  # 标准税率25%\n        \n        # 小型微利企业优惠政策\n        self.microEnterpriseThreshold = {\n            'annualIncome': 3000000,  # 年应纳税所得额300万元\n            'assets': 50000000,       # 资产总额5000万元\n            'employees': 300           # 从业人数300人\n        };\n        \n        # 小型微利企业优惠税率\n        self.microEnterpriseRates = {\n            'bracket1': {'upper': 1000000, 'rate': 0.05},   # 100万元以下5%\n            'bracket2': {'upper': 3000000, 'rate': 0.10}  # 100-300万元10%\n        }\n        \n        # 研发费用加计扣除比例\n        self.rdDeductionRates = {\n            'manufacturing': 1.0,      # 制造业企业100%\n            'technology': 1.0,         # 科技型中小企业100%\n            'general': 0.75            # 一般企业75%\n        }\n        \n        # 固定资产加速折旧\n        self.acceleratedDepreciation = {\n            'electronics': 0.6,        # 电子设备60%\n            'machinery': 0.4,         // 机械设备40%\n            'other': 0.2              // 其他资产20%\n        }\n    \n    def calculateTax(self, financialData: Dict) -> Dict:\n        \"\"\"计算企业所得税\"\"\"\n        # 计算会计利润\n        accountingProfit = financialData['revenue'] - financialData['costs']\n        \n        # 计算应纳税所得额\n        taxableIncome = self.calculateTaxableIncome(accountingProfit, financialData)\n        \n        # 判断是否为小型微利企业\n        isMicroEnterprise = self.checkMicroEnterprise(financialData)\n        \n        # 计算应纳税额\n        taxPayable = self.calculateTaxPayable(taxableIncome, isMicroEnterprise)\n        \n        # 计算实际税负率\n        effectiveTaxRate = taxPayable / financialData['revenue'] if financialData['revenue'] > 0 else 0\n        \n        return {\n            'accountingProfit': accountingProfit,\n            'taxableIncome': taxableIncome,\n            'isMicroEnterprise': isMicroEnterprise,\n            'taxPayable': taxPayable,\n            'effectiveTaxRate': effectiveTaxRate,\n            'taxPlanningOpportunities': self.identifyPlanningOpportunities(financialData)\n        }\n    \n    def calculateTaxableIncome(self, accountingProfit: float, financialData: Dict) -> float:\n        \"\"\"计算应纳税所得额\"\"\"\n        # 纳税调整增加额\n        additions = 0\n        \n        # 业务招待费调整（发生额的60%，且不超过销售收入的0.5%）\n        entertainmentExpense = financialData.get('entertainmentExpense', 0)\n        entertainmentLimit = min(\n            entertainmentExpense * 0.6,\n            financialData['revenue'] * 0.005\n        )\n        if entertainmentExpense > entertainmentLimit:\n            additions += entertainmentExpense - entertainmentLimit\n        \n        # 广告费和业务宣传费调整（不超过销售收入的15%）\n        advertisingExpense = financialData.get('advertisingExpense', 0)\n        advertisingLimit = financialData['revenue'] * 0.15\n        if advertisingExpense > advertisingLimit:\n            additions += advertisingExpense - advertisingLimit\n        \n        # 罚款、滞纳金等不得税前扣除\n        penalties = financialData.get('penalties', 0)\n        additions += penalties\n        \n        # 纳税调整减少额\n        deductions = 0\n        \n        # 研发费用加计扣除\n        rdExpense = financialData.get('rdExpense', 0)\n        industryType = financialData.get('industryType', 'general')\n        rdRate = self.rdDeductionRates.get(industryType, self.rdDeductionRates['general'])\n        rdDeduction = rdExpense * rdRate\n        deductions += rdDeduction\n        \n        # 固定资产加速折旧\n        depreciation = financialData.get('depreciation', 0)\n        assetType = financialData.get('assetType', 'other')\n        acceleratedRate = self.acceleratedDepreciation.get(assetType, 0)\n        acceleratedDepreciation = depreciation * acceleratedRate\n        deductions += acceleratedDepreciation\n        \n        # 计算应纳税所得额\n        taxableIncome = accountingProfit + additions - deductions\n        \n        return max(0, taxableIncome)  # 确保不为负数\n    \n    def checkMicroEnterprise(self, financialData: Dict) -> bool:\n        \"\"\"检查是否为小型微利企业\"\"\"\n        # 这里简化处理，实际需要根据年度数据判断\n        taxableIncome = self.calculateTaxableIncome(\n            financialData['revenue'] - financialData['costs'],\n            financialData\n        )\n        \n        return (\n            taxableIncome <= self.microEnterpriseThreshold['annualIncome'] and\n            financialData.get('assets', 0) <= self.microEnterpriseThreshold['assets'] and\n            financialData.get('employees', 0) <= self.microEnterpriseThreshold['employees']\n        )\n    \n    def calculateTaxPayable(self, taxableIncome: float, isMicroEnterprise: bool) -> float:\n        \"\"\"计算应纳税额\"\"\"\n        if isMicroEnterprise:\n            # 小型微利企业优惠税率\n            taxPayable = 0\n            remainingIncome = taxableIncome\n            \n            for bracket in ['bracket1', 'bracket2']:\n                bracketInfo = self.microEnterpriseRates[bracket]\n                if remainingIncome > 0:\n                    taxableAmount = min(remainingIncome, bracketInfo['upper'])\n                    if bracket == 'bracket1':\n                        taxPayable += taxableAmount * bracketInfo['rate']\n                    else:\n                        taxPayable += (taxableAmount - 1000000) * bracketInfo['rate']\n                    remainingIncome -= taxableAmount\n        else:\n            # 一般企业按25%税率\n            taxPayable = taxableIncome * self.taxRate\n        \n        return taxPayable\n    \n    def identifyPlanningOpportunities(self, financialData: Dict) -> List[Dict]:\n        \"\"\"识别税务筹划机会\"\"\"\n        opportunities = []\n        \n        # 研发费用加计扣除筹划\n        rdExpense = financialData.get('rdExpense', 0)\n        if rdExpense > 0:\n            industryType = financialData.get('industryType', 'general')\n            currentRate = self.rdDeductionRates.get(industryType, 0.75)\n            \n            if industryType == 'general' and currentRate < 1.0:\n                opportunities.append({\n                    'type': '研发费用加计扣除',\n                    'description': '考虑申请科技型中小企业认定，研发费用加计扣除比例可从75%提升至100%',\n                    'potentialSaving': rdExpense * 0.25 * self.taxRate,\n                    'feasibility': 'medium'\n                })\n        \n        # 固定资产折旧筹划\n        depreciation = financialData.get('depreciation', 0)\n        if depreciation > 0:\n            assetType = financialData.get('assetType', 'other')\n            currentRate = self.acceleratedDepreciation.get(assetType, 0.2)\n            \n            if currentRate < 0.6:\n                opportunities.append({\n                    'type': '固定资产加速折旧',\n                    'description': '考虑将部分资产分类为电子设备，加速折旧比例可提升至60%',\n                    'potentialSaving': depreciation * (0.6 - currentRate) * self.taxRate,\n                    'feasibility': 'high'\n                })\n        \n        # 小型微利企业筹划\n        taxableIncome = self.calculateTaxableIncome(\n            financialData['revenue'] - financialData['costs'],\n            financialData\n        )\n        \n        if taxableIncome > self.microEnterpriseThreshold['annualIncome'] * 0.9:\n            opportunities.append({\n                'type': '小型微利企业优惠',\n                'description': '考虑通过合理的收入和成本安排，使应纳税所得额控制在300万元以内，享受优惠税率',\n                'potentialSaving': (taxableIncome - 3000000) * (self.taxRate - 0.1),\n                'feasibility': 'medium'\n            })\n        \n        return opportunities\n    \n    def generateTaxPlan(self, financialData: Dict) -> Dict:\n        \"\"\"生成税务筹划方案\"\"\"\n        currentTax = self.calculateTax(financialData)\n        opportunities = self.identifyPlanningOpportunities(financialData)\n        \n        # 计算潜在节税额\n        totalPotentialSaving = sum(opp['potentialSaving'] for opp in opportunities)\n        \n        return {\n            'currentSituation': {\n                'taxableIncome': currentTax['taxableIncome'],\n                'taxPayable': currentTax['taxPayable'],\n                'effectiveTaxRate': currentTax['effectiveTaxRate']\n            },\n            'planningOpportunities': opportunities,\n            'totalPotentialSaving': totalPotentialSaving,\n            'optimizedTaxPayable': currentTax['taxPayable'] - totalPotentialSaving,\n            'recommendations': self.generateRecommendations(opportunities)\n        }\n    \n    def generateRecommendations(self, opportunities: List[Dict]) -> List[str]:\n        \"\"\"生成税务筹划建议\"\"\"\n        recommendations = []\n        \n        # 按可行性排序\n        sortedOpportunities = sorted(opportunities, key=lambda x: x['feasibility'], reverse=True)\n        \n        for opp in sortedOpportunities:\n            if opp['feasibility'] == 'high':\n                recommendations.append(f\"优先实施：{opp['description']}\")\n            elif opp['feasibility'] == 'medium':\n                recommendations.append(f\"建议考虑：{opp['description']}\")\n            else:\n                recommendations.append(f\"长期规划：{opp['description']}\")\n        \n        return recommendations\n\n# 使用示例\nplanner = CorporateTaxPlanner()\n\n# 模拟企业财务数据\nfinancialData = {\n    'revenue': 5000000,        # 营业收入500万元\n    'costs': 3500000,         # 成本费用350万元\n    'entertainmentExpense': 80000,      # 业务招待费8万元\n    'advertisingExpense': 900000,       # 广告费90万元\n    'penalties': 20000,                  # 罚款2万元\n    'rdExpense': 300000,                # 研发费用30万元\n    'depreciation': 500000,             # 折旧费用50万元\n    'industryType': 'general',          # 一般企业\n    'assetType': 'machinery',           # 机械设备\n    'assets': 40000000,                 # 资产总额4000万元\n    'employees': 250                    # 从业人数250人\n}\n\n# 计算当前税负\ntaxResult = planner.calculateTax(financialData)\nprint(\"企业所得税计算结果：\")\nprint(f\"会计利润：{taxResult['accountingProfit']:,}元\")\nprint(f\"应纳税所得额：{taxResult['taxableIncome']:,}元\")\nprint(f\"应纳税额：{taxResult['taxPayable']:,}元\")\nprint(f\"实际税负率：{taxResult['effectiveTaxRate']:.2%}\")\nprint(f\"是否小型微利企业：{'是' if taxResult['isMicroEnterprise'] else '否'}\")\n\n# 生成税务筹划方案\ntaxPlan = planner.generateTaxPlan(financialData)\nprint(\"\\n税务筹划方案：\")\nprint(f\"当前应纳税额：{taxPlan['currentSituation']['taxPayable']:,}元\")\nprint(f\"筹划后应纳税额：{taxPlan['optimizedTaxPayable']:,}元\")\nprint(f\"潜在节税额：{taxPlan['totalPotentialSaving']:,}元\")\n\nprint(\"\\n筹划机会：\")\nfor i, opp in enumerate(taxPlan['planningOpportunities'], 1):\n    print(f\"{i}. {opp['type']}\")\n    print(f\"   描述：{opp['description']}\")\n    print(f\"   潜在节税：{opp['potentialSaving']:,.0f}元\")\n    print(f\"   可行性：{opp['feasibility']}\")\n    print()\n\nprint(\"筹划建议：\")\nfor rec in taxPlan['recommendations']:\n    print(f\"- {rec}\")",
+      "description": "基于税收优惠政策的企业所得税筹划计算模型",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "税务申报模拟系统",
+      "type": "tool",
+      "url": "https://tax.example.com/simulator",
+      "description": "在线税务申报流程模拟系统",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "税收政策数据库",
+      "type": "tool",
+      "url": "https://policy.example.com/tax-database",
+      "description": "最新税收政策法规查询系统",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "税务风险评估工具",
+      "type": "tool",
+      "url": "https://risk.example.com/tax-assessment",
+      "description": "企业税务风险在线评估工具",
+      "isPremium": false
+    },
+    {
+      "id": "resource-4",
+      "title": "税务筹划案例库",
+      "type": "document",
+      "url": "https://docs.example.com/tax-planning-cases",
+      "description": "各行业税务筹划成功案例集",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "没有税务经验可以参加吗？",
+      "answer": "建议具备基础税法知识。项目从实务操作开始，需要一定的税务基础才能更好理解。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目涉及哪些税种？",
+      "answer": "涵盖增值税、企业所得税、个人所得税等企业主要税种，以及相关税收优惠政策。",
+      "category": "内容范围"
+    },
+    {
+      "id": "faq-3",
+      "question": "如何获得实战经验？",
+      "answer": "通过税务申报模拟、筹划方案设计、风险评估演练和真实案例分析获得实战经验。",
+      "category": "学习方式"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "税务专员",
+      "avatar": "👩‍💼",
+      "rating": 5,
+      "comment": "非常专业的税务训练！增值税计算工具和企业所得税筹划模型特别实用，直接应用到我的日常工作中。",
+      "date": "2024-05-10",
+      "helpful": 48
+    },
+    {
+      "id": "review-2",
+      "userName": "应届毕业生",
+      "avatar": "👨‍🎓",
+      "rating": 4,
+      "comment": "项目设计很系统，从税务申报到筹划覆盖全面。税务风险管理部分对我的面试帮助很大。",
+      "date": "2024-05-08",
+      "helpful": 42
+    },
+    {
+      "id": "review-3",
+      "userName": "税务主管",
+      "avatar": "👩‍💻",
+      "rating": 5,
+      "comment": "税务合规体系建设部分非常专业，对团队培训效果显著。筹划案例库也很实用。",
+      "date": "2024-05-05",
+      "helpful": 38
+    }
+  ],
+  "environment": {
+    "id": "env-17",
+    "name": "税务实务模拟平台",
+    "type": "hybrid",
+    "url": "https://tax.example.com/training-platform",
+    "embedUrl": "https://simulator.example.com/tax-scenario",
+    "authRequired": false,
+    "features": ["税务申报系统", "政策数据库", "风险评估工具", "筹划计算器"]
+  }
+}

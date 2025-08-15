@@ -1,0 +1,234 @@
+{
+  "id": "after-sales-engineer-1",
+  "title": "智能设备售后技术支持全流程实战",
+  "type": "project",
+  "category": "技术支持",
+  "difficulty": "advanced",
+  "duration": "6-8周",
+  "provider": "技术支持培训中心",
+  "description": "模拟智能设备售后技术支持全流程，掌握故障诊断、远程维护、现场维修和客户沟通技能",
+  "tags": ["故障诊断", "远程维护", "现场维修", "客户沟通", "技术支持"],
+  "features": ["全流程模拟", "真实设备演练", "故障诊断系统", "客户管理"],
+  "icon": "🔧",
+  "participants": 467,
+  "rating": 4.4,
+  "hotness": 86,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "hybrid",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "技术支持培训中心",
+    "type": "售后工程师认证"
+  },
+  "prerequisites": ["电子技术基础", "计算机网络", "操作系统", "沟通技巧"],
+  "outcomes": [
+    "掌握智能设备故障诊断方法",
+    "提升远程维护技术能力",
+    "熟练现场维修操作流程",
+    "建立有效客户沟通技巧"
+  ],
+  "majorRelevance": {
+    "电子信息工程": 95,
+    "计算机科学": 90,
+    "自动化": 85,
+    "通信工程": 80
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 128,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 75,
+    "analytical": 90
+  },
+  "detailedDescription": "这是一个面向售后工程师岗位的高级实战项目，通过模拟智能设备售后技术支持全流程，帮助学员掌握完整的技术支持服务流程。项目涵盖故障诊断与分析、远程维护与修复、现场维修与安装、客户沟通与关系维护等核心环节。学员将学习如何使用专业诊断工具进行设备故障检测、通过远程连接进行系统维护和修复、执行现场设备安装和维修操作、与客户进行有效沟通和技术指导，并通过真实设备模拟和角色扮演提升实务能力。项目特别强调故障快速定位和客户满意度提升，帮助学员建立系统化的技术支持服务思维。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "故障诊断与分析",
+      "description": "学习智能设备故障诊断方法和分析技巧",
+      "duration": "2周",
+      "tasks": [
+        "故障分类识别",
+        "诊断工具使用",
+        "故障树分析",
+        "诊断报告撰写"
+      ],
+      "resources": [
+        "故障分类手册",
+        "诊断工具指南",
+        "故障树分析模板"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "远程维护与修复",
+      "description": "掌握远程连接技术和系统维护方法",
+      "duration": "2周",
+      "tasks": [
+        "远程连接建立",
+        "系统故障修复",
+        "软件升级更新",
+        "远程监控管理"
+      ],
+      "resources": [
+        "远程连接工具",
+        "系统修复指南",
+        "升级操作手册"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "现场维修与安装",
+      "description": "学习现场设备安装和维修操作流程",
+      "duration": "2周",
+      "tasks": [
+        "设备安装规范",
+        "硬件维修技术",
+        "系统调试测试",
+        "维修文档记录"
+      ],
+      "resources": [
+        "安装规范手册",
+        "维修技术指南",
+        "调试测试流程"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "客户沟通与技术培训",
+      "description": "掌握客户沟通技巧和技术培训方法",
+      "duration": "2周",
+      "tasks": [
+        "客户需求分析",
+        "技术问题解答",
+        "操作培训指导",
+        "客户满意度提升"
+      ],
+      "resources": [
+        "沟通技巧手册",
+        "培训指导模板",
+        "满意度提升策略"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "智能设备故障诊断系统",
+      "language": "python",
+      "code": "# 智能设备故障诊断系统\nimport json\nimport re\nfrom typing import Dict, List, Tuple, Optional\nfrom dataclasses import dataclass\nfrom enum import Enum\n\nclass FaultType(Enum):\n    HARDWARE = \"硬件故障\"\n    SOFTWARE = \"软件故障\"\n    NETWORK = \"网络故障\"\n    CONFIGURATION = \"配置故障\"\n    USER_ERROR = \"用户操作错误\"\n    UNKNOWN = \"未知故障\"\n\n@dataclass\nclass Symptom:\n    code: str\n    description: str\n    severity: int  # 1-5, 5为最严重\n    category: str\n\n@dataclass\nclass Fault:\n    code: str\n    type: FaultType\n    description: str\n    symptoms: List[str]\n    solutions: List[str]\n    priority: int  # 1-5, 5为最高优先级\n\nclass IntelligentDiagnosticSystem:\n    def __init__(self):\n        # 初始化故障库\n        self.fault_database = self._initialize_fault_database()\n        \n        # 症状到故障的映射\n        self.symptom_fault_mapping = self._build_symptom_mapping()\n        \n        # 诊断规则\n        self.diagnostic_rules = self._load_diagnostic_rules()\n        \n    def _initialize_fault_database(self) -> Dict[str, Fault]:\n        \"\"\"初始化故障数据库\"\"\"\n        return {\n            \"HW001\": Fault(\n                code=\"HW001\",\n                type=FaultType.HARDWARE,\n                description=\"电源模块故障\",\n                symptoms=[\"SYS001\", \"SYS002\"],\n                solutions=[\"更换电源模块\", \"检查电源连接\"],\n                priority=5\n            ),\n            \"SW001\": Fault(\n                code=\"SW001\",\n                type=FaultType.SOFTWARE,\n                description=\"系统启动失败\",\n                symptoms=[\"SYS003\", \"SYS004\"],\n                solutions=[\"重新安装系统\", \"修复启动文件\"],\n                priority=4\n            ),\n            \"NET001\": Fault(\n                code=\"NET001\",\n                type=FaultType.NETWORK,\n                description=\"网络连接中断\",\n                symptoms=[\"NET001\", \"NET002\"],\n                solutions=[\"检查网络配置\", \"重启网络设备\"],\n                priority=3\n            ),\n            \"CFG001\": Fault(\n                code=\"CFG001\",\n                type=FaultType.CONFIGURATION,\n                description=\"参数配置错误\",\n                symptoms=[\"CFG001\", \"CFG002\"],\n                solutions=[\"重新配置参数\", \"恢复默认设置\"],\n                priority=2\n            )\n        }\n    \n    def _build_symptom_mapping(self) -> Dict[str, List[str]]:\n        \"\"\"构建症状到故障的映射\"\"\"\n        mapping = {}\n        for fault_code, fault in self.fault_database.items():\n            for symptom_code in fault.symptoms:\n                if symptom_code not in mapping:\n                    mapping[symptom_code] = []\n                mapping[symptom_code].append(fault_code)\n        return mapping\n    \n    def _load_diagnostic_rules(self) -> Dict:\n        \"\"\"加载诊断规则\"\"\"\n        return {\n            \"rule_combinations\": {\n                \"SYS001+SYS002\": [\"HW001\"],\n                \"SYS003+SYS004\": [\"SW001\"],\n                \"NET001+NET002\": [\"NET001\"],\n                \"CFG001+CFG002\": [\"CFG001\"]\n            },\n            \"severity_weights\": {\n                \"critical\": 5,\n                \"high\": 4,\n                \"medium\": 3,\n                \"low\": 2,\n                \"info\": 1\n            }\n        }\n    \n    def diagnose(self, symptoms: List[str], device_info: Dict = None) -> Dict:\n        \"\"\"基于症状进行故障诊断\"\"\"\n        # 1. 症状预处理\n        processed_symptoms = self._preprocess_symptoms(symptoms)\n        \n        # 2. 初步故障匹配\n        possible_faults = self._match_faults(processed_symptoms)\n        \n        # 3. 故障概率计算\n        fault_probabilities = self._calculate_probabilities(\n            possible_faults, processed_symptoms, device_info\n        )\n        \n        # 4. 诊断结果排序\n        sorted_results = self._sort_diagnostic_results(fault_probabilities)\n        \n        # 5. 生成诊断报告\n        diagnostic_report = self._generate_diagnostic_report(\n            sorted_results, processed_symptoms, device_info\n        )\n        \n        return diagnostic_report\n    \n    def _preprocess_symptoms(self, symptoms: List[str]) -> List[Symptom]:\n        \"\"\"预处理症状信息\"\"\"\n        processed = []\n        \n        # 症状代码映射\n        symptom_codes = {\n            \"设备无法开机\": \"SYS001\",\n            \"电源指示灯不亮\": \"SYS002\",\n            \"系统启动失败\": \"SYS003\",\n            \"蓝屏死机\": \"SYS004\",\n            \"无法连接网络\": \"NET001\",\n            \"网络速度慢\": \"NET002\",\n            \"参数设置错误\": \"CFG001\",\n            \"配置丢失\": \"CFG002\"\n        }\n        \n        for symptom in symptoms:\n            # 标准化症状描述\n            standardized = symptom.strip().lower()\n            \n            # 查找症状代码\n            code = None\n            for desc, sym_code in symptom_codes.items():\n                if desc.lower() in standardized:\n                    code = sym_code\n                    break\n            \n            if code:\n                processed.append(Symptom(\n                    code=code,\n                    description=symptom,\n                    severity=self._get_symptom_severity(code),\n                    category=self._get_symptom_category(code)\n                ))\n        \n        return processed\n    \n    def _get_symptom_severity(self, symptom_code: str) -> int:\n        \"\"\"获取症状严重程度\"\"\"\n        severity_map = {\n            \"SYS001\": 5,  # 设备无法开机\n            \"SYS002\": 5,  # 电源指示灯不亮\n            \"SYS003\": 4,  # 系统启动失败\n            \"SYS004\": 4,  # 蓝屏死机\n            \"NET001\": 3,  # 无法连接网络\n            \"NET002\": 2,  # 网络速度慢\n            \"CFG001\": 2,  # 参数设置错误\n            \"CFG002\": 3   # 配置丢失\n        }\n        return severity_map.get(symptom_code, 1)\n    \n    def _get_symptom_category(self, symptom_code: str) -> str:\n        \"\"\"获取症状类别\"\"\"\n        if symptom_code.startswith(\"SYS\"):\n            return \"系统\"\n        elif symptom_code.startswith(\"NET\"):\n            return \"网络\"\n        elif symptom_code.startswith(\"CFG\"):\n            return \"配置\"\n        else:\n            return \"其他\"\n    \n    def _match_faults(self, symptoms: List[Symptom]) -> Dict[str, float]:\n        \"\"\"根据症状匹配可能的故障\"\"\"\n        fault_matches = {}\n        symptom_codes = [symptom.code for symptom in symptoms]\n        \n        # 单个症状匹配\n        for symptom_code in symptom_codes:\n            if symptom_code in self.symptom_fault_mapping:\n                for fault_code in self.symptom_fault_mapping[symptom_code]:\n                    if fault_code not in fault_matches:\n                        fault_matches[fault_code] = 0\n                    fault_matches[fault_code] += 1\n        \n        # 症状组合匹配\n        symptom_combination = \"+\".join(sorted(symptom_codes))\n        if symptom_combination in self.diagnostic_rules[\"rule_combinations\"]:\n            for fault_code in self.diagnostic_rules[\"rule_combinations\"][symptom_combination]:\n                if fault_code not in fault_matches:\n                    fault_matches[fault_code] = 0\n                fault_matches[fault_code] += 2  # 组合匹配权重更高\n        \n        return fault_matches\n    \n    def _calculate_probabilities(self, fault_matches: Dict[str, float], \n                                 symptoms: List[Symptom], device_info: Dict) -> Dict[str, float]:\n        \"\"\"计算故障概率\"\"\"\n        probabilities = {}\n        \n        if not fault_matches:\n            return probabilities\n        \n        # 计算基础分数\n        max_score = max(fault_matches.values())\n        \n        for fault_code, score in fault_matches.items():\n            fault = self.fault_database[fault_code]\n            \n            # 基础概率\n            base_prob = score / max_score\n            \n            # 考虑故障优先级\n            priority_weight = fault.priority / 5.0\n            \n            # 考虑症状严重程度\n            symptom_severity = sum(symptom.severity for symptom in symptoms) / len(symptoms)\n            severity_weight = symptom_severity / 5.0\n            \n            # 考虑设备信息（如果提供）\n            device_factor = 1.0\n            if device_info:\n                device_factor = self._calculate_device_factor(fault_code, device_info)\n            \n            # 综合概率计算\n            probability = base_prob * 0.4 + priority_weight * 0.3 + \\\n                         severity_weight * 0.2 + device_factor * 0.1\n            \n            probabilities[fault_code] = min(probability, 1.0)\n        \n        return probabilities\n    \n    def _calculate_device_factor(self, fault_code: str, device_info: Dict) -> float:\n        \"\"\"计算设备相关因子\"\"\"\n        # 这里可以根据设备型号、使用年限、维护记录等信息\n        # 调整故障概率\n        device_age = device_info.get(\"age\", 0)\n        maintenance_history = device_info.get(\"maintenance_history\", [])\n        \n        factor = 1.0\n        \n        # 设备使用年限影响\n        if device_age > 5:\n            factor *= 1.2\n        elif device_age < 1:\n            factor *= 0.8\n        \n        # 维护记录影响\n        recent_maintenance = any(\n            record.get(\"date\", \"\") > \"2023-01-01\" \n            for record in maintenance_history\n        )\n        if recent_maintenance:\n            factor *= 0.9\n        \n        return factor\n    \n    def _sort_diagnostic_results(self, probabilities: Dict[str, float]) -> List[Dict]:\n        \"\"\"排序诊断结果\"\"\"\n        results = []\n        \n        for fault_code, probability in probabilities.items():\n            fault = self.fault_database[fault_code]\n            results.append({\n                \"fault_code\": fault_code,\n                \"fault_type\": fault.type.value,\n                \"description\": fault.description,\n                \"probability\": probability,\n                \"priority\": fault.priority,\n                \"solutions\": fault.solutions\n            })\n        \n        # 按概率和优先级排序\n        results.sort(key=lambda x: (x[\"probability\"], x[\"priority\"]), reverse=True)\n        \n        return results\n    \n    def _generate_diagnostic_report(self, results: List[Dict], \n                                  symptoms: List[Symptom], device_info: Dict) -> Dict:\n        \"\"\"生成诊断报告\"\"\"\n        report = {\n            \"timestamp\": \"2024-05-15T10:30:00Z\",\n            \"device_info\": device_info or {},\n            \"reported_symptoms\": [symptom.description for symptom in symptoms],\n            \"diagnostic_results\": results,\n            \"recommendations\": self._generate_recommendations(results),\n            \"confidence\": self._calculate_confidence(results)\n        }\n        \n        return report\n    \n    def _generate_recommendations(self, results: List[Dict]) -> List[str]:\n        \"\"\"生成维修建议\"\"\"\n        recommendations = []\n        \n        if not results:\n            recommendations.append(\"建议联系专业技术支持人员进行深入诊断\")\n            return recommendations\n        \n        # 基于最高概率的故障生成建议\n        top_result = results[0]\n        recommendations.extend(top_result[\"solutions\"])\n        \n        # 根据故障类型添加通用建议\n        if top_result[\"fault_type\"] == \"硬件故障\":\n            recommendations.append(\"建议检查硬件连接和物理状态\")\n        elif top_result[\"fault_type\"] == \"软件故障\":\n            recommendations.append(\"建议备份重要数据后进行系统修复\")\n        elif top_result[\"fault_type\"] == \"网络故障\":\n            recommendations.append(\"建议检查网络设备和配置\")\n        \n        # 如果概率不高，建议进一步诊断\n        if top_result[\"probability\"] < 0.7:\n            recommendations.append(\"建议进行更详细的诊断以确认故障原因\")\n        \n        return recommendations\n    \n    def _calculate_confidence(self, results: List[Dict]) -> float:\n        \"\"\"计算诊断置信度\"\"\"\n        if not results:\n            return 0.0\n        \n        # 基于最高概率和结果数量计算置信度\n        top_probability = results[0][\"probability\"]\n        result_count = len(results)\n        \n        if result_count == 1:\n            return top_probability\n        \n        # 如果有多个可能结果，置信度会降低\n        confidence = top_probability * (1 - (result_count - 1) * 0.1)\n        \n        return max(confidence, 0.0)\n    \n    def add_fault_to_database(self, fault: Fault):\n        \"\"\"向故障数据库添加新故障\"\"\"\n        self.fault_database[fault.code] = fault\n        self._build_symptom_mapping()  # 重新构建映射\n    \n    def get_fault_statistics(self) -> Dict:\n        \"\"\"获取故障统计信息\"\"\"\n        stats = {\n            \"total_faults\": len(self.fault_database),\n            \"fault_types\": {},\n            \"priority_distribution\": {}\n        }\n        \n        for fault in self.fault_database.values():\n            # 按类型统计\n            fault_type = fault.type.value\n            if fault_type not in stats[\"fault_types\"]:\n                stats[\"fault_types\"][fault_type] = 0\n            stats[\"fault_types\"][fault_type] += 1\n            \n            # 按优先级统计\n            priority = fault.priority\n            if priority not in stats[\"priority_distribution\"]:\n                stats[\"priority_distribution\"][priority] = 0\n            stats[\"priority_distribution\"][priority] += 1\n        \n        return stats\n\n# 使用示例\ndiagnostic_system = IntelligentDiagnosticSystem()\n\n# 模拟故障报告\nreported_symptoms = [\n    \"设备无法开机\",\n    \"电源指示灯不亮\"\n]\n\ndevice_info = {\n    \"model\": \"SmartDevice-X1\",\n    \"serial_number\": \"SDX2024001\",\n    \"age\": 3,\n    \"maintenance_history\": [\n        {\"date\": \"2024-01-15\", \"type\": \"常规检查\"},\n        {\"date\": \"2023-08-20\", \"type\": \"故障维修\"}\n    ]\n}\n\n# 执行诊断\ndiagnostic_report = diagnostic_system.diagnose(reported_symptoms, device_info)\n\n# 输出诊断结果\nprint(\"智能设备故障诊断报告\")\nprint(\"=\" * 50)\nprint(f\"诊断时间: {diagnostic_report['timestamp']}\")\nprint(f\"设备信息: {diagnostic_report['device_info']['model']} ({diagnostic_report['device_info']['serial_number']})\")\nprint(f\"报告症状: {', '.join(diagnostic_report['reported_symptoms'])}\")\nprint()\n\nprint(\"诊断结果:\")\nfor i, result in enumerate(diagnostic_report['diagnostic_results'], 1):\n    print(f\"{i}. 故障代码: {result['fault_code']}\")\n    print(f\"   故障类型: {result['fault_type']}\")\n    print(f\"   故障描述: {result['description']}\")\n    print(f\"   可能性: {result['probability']:.1%}\")\n    print(f\"   优先级: {result['priority']}/5\")\n    print(f\"   解决方案: {', '.join(result['solutions'])}\")\n    print()\n\nprint(\"维修建议:\")\nfor i, recommendation in enumerate(diagnostic_report['recommendations'], 1):\n    print(f\"{i}. {recommendation}\")\n\nprint(f\"\\n诊断置信度: {diagnostic_report['confidence']:.1%}\")\n\n# 获取故障统计信息\nstats = diagnostic_system.get_fault_statistics()\nprint(\"\\n故障数据库统计:\")\nprint(f\"总故障数: {stats['total_faults']}\")\nprint(f\"故障类型分布: {stats['fault_types']}\")\nprint(f\"优先级分布: {stats['priority_distribution']}\")",
+      "description": "基于症状匹配和概率计算的智能设备故障诊断系统",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "远程维护管理系统",
+      "language": "javascript",
+      "code": "// 远程维护管理系统\nclass RemoteMaintenanceSystem {\n  constructor() {\n    this.connectedDevices = new Map();\n    this.maintenanceSessions = new Map();\n    this.commandHistory = [];\n    this.systemStatus = {\n      online: true,\n      activeSessions: 0,\n      totalCommands: 0,\n      successRate: 0\n    };\n    \n    // 支持的命令类型\n    this.supportedCommands = {\n      DIAGNOSTIC: 'diagnostic',\n      RESTART: 'restart',\n      UPDATE: 'update',\n      CONFIG: 'config',\n      LOGS: 'logs',\n      STATUS: 'status'\n    };\n    \n    // 权限级别\n    this.permissionLevels = {\n      VIEWER: 1,\n      OPERATOR: 2,\n      ADMIN: 3,\n      SUPER_ADMIN: 4\n    };\n  }\n  \n  // 连接设备\n  async connectDevice(deviceId, credentials) {\n    try {\n      // 模拟设备连接过程\n      console.log(`正在连接设备: ${deviceId}...`);\n      \n      // 验证凭据\n      const authResult = await this._authenticateDevice(deviceId, credentials);\n      if (!authResult.success) {\n        throw new Error(authResult.message);\n      }\n      \n      // 建立连接\n      const connection = {\n        id: deviceId,\n        status: 'connected',\n        lastSeen: new Date(),\n        info: authResult.deviceInfo,\n        capabilities: authResult.capabilities\n      };\n      \n      this.connectedDevices.set(deviceId, connection);\n      \n      // 启动监控\n      this._startDeviceMonitoring(deviceId);\n      \n      console.log(`设备 ${deviceId} 连接成功`);\n      return {\n        success: true,\n        connection: connection\n      };\n      \n    } catch (error) {\n      console.error(`设备连接失败: ${error.message}`);\n      return {\n        success: false,\n        error: error.message\n      };\n    }\n  }\n  \n  // 断开设备连接\n  async disconnectDevice(deviceId) {\n    try {\n      if (!this.connectedDevices.has(deviceId)) {\n        throw new Error('设备未连接');\n      }\n      \n      // 结束所有维护会话\n      const sessions = Array.from(this.maintenanceSessions.values())\n        .filter(session => session.deviceId === deviceId);\n      \n      for (const session of sessions) {\n        await this.endMaintenanceSession(session.id);\n      }\n      \n      // 断开连接\n      this.connectedDevices.delete(deviceId);\n      \n      console.log(`设备 ${deviceId} 已断开连接`);\n      return {\n        success: true,\n        message: '设备断开连接成功'\n      };\n      \n    } catch (error) {\n      console.error(`断开连接失败: ${error.message}`);\n      return {\n        success: false,\n        error: error.message\n      };\n    }\n  }\n  \n  // 创建维护会话\n  async createMaintenanceSession(deviceId, userId, permissionLevel) {\n    try {\n      // 验证设备连接状态\n      if (!this.connectedDevices.has(deviceId)) {\n        throw new Error('设备未连接');\n      }\n      \n      // 验证权限\n      if (permissionLevel < this.permissionLevels.OPERATOR) {\n        throw new Error('权限不足');\n      }\n      \n      // 创建会话\n      const sessionId = this._generateSessionId();\n      const session = {\n        id: sessionId,\n        deviceId: deviceId,\n        userId: userId,\n        permissionLevel: permissionLevel,\n        startTime: new Date(),\n        status: 'active',\n        commands: [],\n        logs: []\n      };\n      \n      this.maintenanceSessions.set(sessionId, session);\n      this.systemStatus.activeSessions++;\n      \n      console.log(`维护会话 ${sessionId} 创建成功`);\n      return {\n        success: true,\n        session: session\n      };\n      \n    } catch (error) {\n      console.error(`创建维护会话失败: ${error.message}`);\n      return {\n        success: false,\n        error: error.message\n      };\n    }\n  }\n  \n  // 结束维护会话\n  async endMaintenanceSession(sessionId) {\n    try {\n      if (!this.maintenanceSessions.has(sessionId)) {\n        throw new Error('维护会话不存在');\n      }\n      \n      const session = this.maintenanceSessions.get(sessionId);\n      session.status = 'ended';\n      session.endTime = new Date();\n      \n      // 生成会话报告\n      const sessionReport = this._generateSessionReport(session);\n      \n      // 清理会话\n      this.maintenanceSessions.delete(sessionId);\n      this.systemStatus.activeSessions--;\n      \n      console.log(`维护会话 ${sessionId} 已结束`);\n      return {\n        success: true,\n        report: sessionReport\n      };\n      \n    } catch (error) {\n      console.error(`结束维护会话失败: ${error.message}`);\n      return {\n        success: false,\n        error: error.message\n      };\n    }\n  }\n  \n  // 执行远程命令\n  async executeRemoteCommand(sessionId, command, params = {}) {\n    try {\n      // 验证会话\n      if (!this.maintenanceSessions.has(sessionId)) {\n        throw new Error('维护会话不存在或已过期');\n      }\n      \n      const session = this.maintenanceSessions.get(sessionId);\n      \n      // 验证命令类型\n      if (!Object.values(this.supportedCommands).includes(command)) {\n        throw new Error('不支持的命令类型');\n      }\n      \n      // 验证权限\n      const requiredPermission = this._getCommandPermission(command);\n      if (session.permissionLevel < requiredPermission) {\n        throw new Error('权限不足，无法执行此命令');\n      }\n      \n      // 创建命令记录\n      const commandRecord = {\n        id: this._generateCommandId(),\n        sessionId: sessionId,\n        command: command,\n        params: params,\n        timestamp: new Date(),\n        status: 'executing'\n      };\n      \n      // 记录命令\n      session.commands.push(commandRecord);\n      this.commandHistory.push(commandRecord);\n      this.systemStatus.totalCommands++;\n      \n      // 执行命令\n      const result = await this._executeCommand(session.deviceId, command, params);\n      \n      // 更新命令状态\n      commandRecord.status = result.success ? 'completed' : 'failed';\n      commandRecord.result = result;\n      commandRecord.endTime = new Date();\n      \n      // 记录日志\n      session.logs.push({\n        timestamp: new Date(),\n        type: 'command',\n        message: `执行命令: ${command}, 结果: ${result.success ? '成功' : '失败'}`,\n        details: result\n      });\n      \n      // 更新系统状态\n      this._updateSystemStatus();\n      \n      console.log(`命令 ${command} 执行${result.success ? '成功' : '失败'}`);\n      return {\n        success: true,\n        result: result\n      };\n      \n    } catch (error) {\n      console.error(`执行远程命令失败: ${error.message}`);\n      return {\n        success: false,\n        error: error.message\n      };\n    }\n  }\n  \n  // 获取设备状态\n  async getDeviceStatus(deviceId) {\n    try {\n      if (!this.connectedDevices.has(deviceId)) {\n        throw new Error('设备未连接');\n      }\n      \n      const device = this.connectedDevices.get(deviceId);\n      \n      // 执行状态检查命令\n      const statusResult = await this._executeCommand(deviceId, this.supportedCommands.STATUS);\n      \n      return {\n        success: true,\n        deviceInfo: device.info,\n        connectionInfo: {\n          status: device.status,\n          lastSeen: device.lastSeen\n        },\n        systemStatus: statusResult.data\n      };\n      \n    } catch (error) {\n      console.error(`获取设备状态失败: ${error.message}`);\n      return {\n        success: false,\n        error: error.message\n      };\n    }\n  }\n  \n  // 获取系统日志\n  async getSystemLogs(deviceId, options = {}) {\n    try {\n      if (!this.connectedDevices.has(deviceId)) {\n        throw new Error('设备未连接');\n      }\n      \n      const params = {\n        lines: options.lines || 100,\n        level: options.level || 'info',\n        since: options.since || '1h'\n      };\n      \n      const result = await this._executeCommand(deviceId, this.supportedCommands.LOGS, params);\n      \n      return {\n        success: true,\n        logs: result.data,\n        totalLines: result.data.length\n      };\n      \n    } catch (error) {\n      console.error(`获取系统日志失败: ${error.message}`);\n      return {\n        success: false,\n        error: error.message\n      };\n    }\n  }\n  \n  // 远程重启设备\n  async remoteRestart(deviceId, options = {}) {\n    try {\n      if (!this.connectedDevices.has(deviceId)) {\n        throw new Error('设备未连接');\n      }\n      \n      const params = {\n        mode: options.mode || 'normal',  // normal, safe, force\n        delay: options.delay || 0\n      };\n      \n      const result = await this._executeCommand(deviceId, this.supportedCommands.RESTART, params);\n      \n      return {\n        success: true,\n        result: result,\n        estimatedDowntime: params.delay + 30 // 预估停机时间\n      };\n      \n    } catch (error) {\n      console.error(`远程重启失败: ${error.message}`);\n      return {\n        success: false,\n        error: error.message\n      };\n    }\n  }\n  \n  // 远程更新固件\n  async remoteUpdate(deviceId, updateInfo) {\n    try {\n      if (!this.connectedDevices.has(deviceId)) {\n        throw new Error('设备未连接');\n      }\n      \n      const params = {\n        version: updateInfo.version,\\n        url: updateInfo.url,\n        checksum: updateInfo.checksum,\n        rollback: updateInfo.rollback || true\n      };\n      \n      const result = await this._executeCommand(deviceId, this.supportedCommands.UPDATE, params);\n      \n      return {\n        success: true,\n        result: result,\n        updateInfo: updateInfo\n      };\n      \n    } catch (error) {\n      console.error(`远程更新失败: ${error.message}`);\n      return {\n        success: false,\n        error: error.message\n      };\n    }\n  }\n  \n  // 获取系统统计信息\n  getSystemStatistics() {\n    const stats = {\n      connectedDevices: this.connectedDevices.size,\n      activeSessions: this.systemStatus.activeSessions,\n      totalCommands: this.systemStatus.totalCommands,\n      successRate: this.systemStatus.successRate,\n      uptime: this._calculateUptime(),\n      deviceList: Array.from(this.connectedDevices.values()).map(device => ({\n        id: device.id,\n        status: device.status,\n        lastSeen: device.lastSeen\n      }))\n    };\n    \n    return stats;\n  }\n  \n  // 私有方法\n  async _authenticateDevice(deviceId, credentials) {\n    // 模拟设备认证\n    return new Promise((resolve) => {\n      setTimeout(() => {\n        // 简单的认证逻辑\n        if (credentials.password === 'device123') {\n          resolve({\n            success: true,\n            deviceInfo: {\n              model: 'SmartDevice-X1',\n              firmware: 'v2.1.0',\n              serialNumber: `SD${deviceId}`\n            },\n            capabilities: [\n              'remote_restart',\n              'firmware_update',\n              'diagnostic',\n              'log_access'\n            ]\n          });\n        } else {\n          resolve({\n            success: false,\n            message: '认证失败：无效的凭据'\n          });\n        }\n      }, 1000);\n    });\n  }\n  \n  _startDeviceMonitoring(deviceId) {\n    // 启动设备监控\n    setInterval(() => {\n      const device = this.connectedDevices.get(deviceId);\n      if (device) {\n        device.lastSeen = new Date();\n        \n        // 随机生成一些状态数据\n        if (Math.random() < 0.1) { // 10%概率生成警告\n          console.log(`设备 ${deviceId} 状态警告: CPU使用率过高`);\n        }\n      }\n    }, 30000); // 每30秒更新一次\n  }\n  \n  _generateSessionId() {\n    return `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;\n  }\n  \n  _generateCommandId() {\n    return `cmd_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;\n  }\n  \n  _getCommandPermission(command) {\n    const permissionMap = {\n      [this.supportedCommands.STATUS]: this.permissionLevels.VIEWER,\n      [this.supportedCommands.LOGS]: this.permissionLevels.VIEWER,\n      [this.supportedCommands.DIAGNOSTIC]: this.permissionLevels.OPERATOR,\n      [this.supportedCommands.RESTART]: this.permissionLevels.OPERATOR,\n      [this.supportedCommands.CONFIG]: this.permissionLevels.ADMIN,\n      [this.supportedCommands.UPDATE]: this.permissionLevels.SUPER_ADMIN\n    };\n    \n    return permissionMap[command] || this.permissionLevels.VIEWER;\n  }\n  \n  async _executeCommand(deviceId, command, params = {}) {\n    // 模拟命令执行\n    return new Promise((resolve) => {\n      setTimeout(() => {\n        // 模拟不同命令的执行结果\n        const results = {\n          [this.supportedCommands.STATUS]: {\n            success: true,\n            data: {\n              cpu: Math.floor(Math.random() * 100),\n              memory: Math.floor(Math.random() * 100),\n              disk: Math.floor(Math.random() * 100),\n              uptime: Math.floor(Math.random() * 86400)\n            }\n          },\n          [this.supportedCommands.LOGS]: {\n            success: true,\n            data: this._generateMockLogs(params.lines || 10)\n          },\n          [this.supportedCommands.DIAGNOSTIC]: {\n            success: true,\n            data: {\n              status: 'normal',\n              issues: [],\n              recommendations: ['定期维护']\n            }\n          },\n          [this.supportedCommands.RESTART]: {\n            success: true,\n            data: {\n              message: '重启命令已发送',\n              estimatedTime: params.delay + 30\n            }\n          },\n          [this.supportedCommands.UPDATE]: {\n            success: Math.random() > 0.1, // 90%成功率\n            data: {\n              message: '更新完成',\n              newVersion: params.version\n            }\n          },\n          [this.supportedCommands.CONFIG]: {\n            success: true,\n            data: {\n              message: '配置已更新',\n              changes: params\n            }\n          }\n        };\n        \n        resolve(results[command] || {\n          success: false,\n          error: '未知命令'\n        });\n      }, 2000); // 模拟2秒执行时间\n    });\n  }\n  \n  _generateMockLogs(lines) {\n    const logLevels = ['INFO', 'WARN', 'ERROR'];\n    const messages = [\n      '系统启动完成',\n      '用户登录成功',\n      'CPU使用率超过80%',\n      '内存不足警告',\n      '网络连接中断',\n      '数据同步完成',\n      '备份任务开始',\n      '安全扫描完成'\n    ];\n    \n    const logs = [];\n    for (let i = 0; i < lines; i++) {\n      logs.push({\n        timestamp: new Date(Date.now() - Math.random() * 3600000).toISOString(),\n        level: logLevels[Math.floor(Math.random() * logLevels.length)],\n        message: messages[Math.floor(Math.random() * messages.length)]\n      });\n    }\n    \n    return logs;\n  }\n  \n  _generateSessionReport(session) {\n    const duration = session.endTime - session.startTime;\n    const successCommands = session.commands.filter(cmd => cmd.status === 'completed').length;\n    \n    return {\n      sessionId: session.id,\n      deviceId: session.deviceId,\n      userId: session.userId,\n      duration: duration,\n      totalCommands: session.commands.length,\n      successCommands: successCommands,\n      successRate: session.commands.length > 0 ? successCommands / session.commands.length : 0,\n      startTime: session.startTime,\n      endTime: session.endTime,\n      summary: `维护会话完成，执行${session.commands.length}个命令，成功率${(successCommands / session.commands.length * 100).toFixed(1)}%`\n    };\n  }\n  \n  _updateSystemStatus() {\n    const successfulCommands = this.commandHistory.filter(cmd => cmd.status === 'completed').length;\n    this.systemStatus.successRate = this.systemStatus.totalCommands > 0 \n      ? successfulCommands / this.systemStatus.totalCommands \n      : 0;\n  }\n  \n  _calculateUptime() {\n    // 简单的运行时间计算\n    return Math.floor(Math.random() * 86400 * 30); // 最多30天\n  }\n}\n\n// 使用示例\nconst maintenanceSystem = new RemoteMaintenanceSystem();\n\n// 模拟连接设备\nasync function demonstrateRemoteMaintenance() {\n  console.log(\"=== 远程维护系统演示 ===\");\n  \n  // 1. 连接设备\n  console.log(\"\\n1. 连接设备\");\n  const deviceCredentials = {\n    username: 'admin',\n    password: 'device123'\n  };\n  \n  const connectionResult = await maintenanceSystem.connectDevice('DEV001', deviceCredentials);\n  if (connectionResult.success) {\n    console.log(\"设备连接成功:\", connectionResult.connection);\n  } else {\n    console.log(\"设备连接失败:\", connectionResult.error);\n    return;\n  }\n  \n  // 2. 创建维护会话\n  console.log(\"\\n2. 创建维护会话\");\n  const sessionResult = await maintenanceSystem.createMaintenanceSession(\n    'DEV001', \n    'user123', \n    maintenanceSystem.permissionLevels.OPERATOR\n  );\n  \n  if (sessionResult.success) {\n    console.log(\"维护会话创建成功:\", sessionResult.session.id);\n    const sessionId = sessionResult.session.id;\n    \n    // 3. 执行诊断命令\n    console.log(\"\\n3. 执行设备诊断\");\n    const diagnosticResult = await maintenanceSystem.executeRemoteCommand(\n      sessionId, \n      maintenanceSystem.supportedCommands.DIAGNOSTIC\n    );\n    \n    if (diagnosticResult.success) {\n      console.log(\"诊断结果:\", diagnosticResult.result.data);\n    }\n    \n    // 4. 获取设备状态\n    console.log(\"\\n4. 获取设备状态\");\n    const statusResult = await maintenanceSystem.getDeviceStatus('DEV001');\n    if (statusResult.success) {\n      console.log(\"设备状态:\", statusResult.systemStatus);\n    }\n    \n    // 5. 获取系统日志\n    console.log(\"\\n5. 获取系统日志\");\n    const logsResult = await maintenanceSystem.getSystemLogs('DEV001', { lines: 5 });\n    if (logsResult.success) {\n      console.log(\"系统日志 (最新5条):\");\n      logsResult.logs.forEach(log => {\n        console.log(`[${log.timestamp}] ${log.level}: ${log.message}`);\n      });\n    }\n    \n    // 6. 远程重启\n    console.log(\"\\n6. 远程重启设备\");\n    const restartResult = await maintenanceSystem.remoteRestart('DEV001', { delay: 5 });\n    if (restartResult.success) {\n      console.log(\"重启命令发送成功，预估停机时间:\", restartResult.estimatedDowntime, \"秒\");\n    }\n    \n    // 7. 远程更新\n    console.log(\"\\n7. 远程固件更新\");\n    const updateInfo = {\n      version: 'v2.2.0',\n      url: 'https://firmware.example.com/v2.2.0.bin',\n      checksum: 'a1b2c3d4',\n      rollback: true\n    };\n    \n    const updateResult = await maintenanceSystem.remoteUpdate('DEV001', updateInfo);\n    if (updateResult.success) {\n      console.log(\"固件更新成功:\", updateResult.result);\n    } else {\n      console.log(\"固件更新失败:\", updateResult.error);\n    }\n    \n    // 8. 结束维护会话\n    console.log(\"\\n8. 结束维护会话\");\n    const endResult = await maintenanceSystem.endMaintenanceSession(sessionId);\n    if (endResult.success) {\n      console.log(\"维护会话结束报告:\");\n      console.log(\"- 会话时长:\", Math.round(endResult.report.duration / 1000), \"秒\");\n      console.log(\"- 执行命令数:\", endResult.report.totalCommands);\n      console.log(\"- 成功率:\", (endResult.report.successRate * 100).toFixed(1), \"%\");\n    }\n    \n    // 9. 断开设备连接\n    console.log(\"\\n9. 断开设备连接\");\n    const disconnectResult = await maintenanceSystem.disconnectDevice('DEV001');\n    if (disconnectResult.success) {\n      console.log(\"设备断开连接成功\");\n    }\n    \n    // 10. 获取系统统计信息\n    console.log(\"\\n10. 系统统计信息\");\n    const stats = maintenanceSystem.getSystemStatistics();\n    console.log(\"系统统计:\", stats);\n    \n  } else {\n    console.log(\"维护会话创建失败:\", sessionResult.error);\n  }\n}\n\n// 运行演示\ndemonstrateRemoteMaintenance().catch(console.error);",
+      "description": "支持多设备连接、权限管理和命令执行的远程维护系统",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "智能设备诊断模拟器",
+      "type": "tool",
+      "url": "https://diagnostic.example.com/simulator",
+      "description": "在线智能设备故障诊断模拟系统",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "远程维护平台",
+      "type": "tool",
+      "url": "https://remote.example.com/maintenance",
+      "description": "设备远程连接和维护管理平台",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "维修技术手册",
+      "type": "document",
+      "url": "https://docs.example.com/repair-manual",
+      "description": "各类智能设备维修技术手册和指南",
+      "isPremium": false
+    },
+    {
+      "id": "resource-4",
+      "title": "客户沟通培训工具",
+      "type": "tool",
+      "url": "https://training.example.com/communication",
+      "description": "技术支持客户沟通技巧培训工具",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "没有技术支持经验可以参加吗？",
+      "answer": "建议具备基础电子技术和计算机网络知识。项目从实务操作开始，需要一定的技术基础才能更好理解。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目涉及哪些设备类型？",
+      "answer": "涵盖智能家居设备、工业控制系统、网络设备、服务器等多种智能设备类型。",
+      "category": "内容范围"
+    },
+    {
+      "id": "faq-3",
+      "question": "如何获得实战经验？",
+      "answer": "通过设备诊断模拟、远程维护演练、现场维修操作和客户沟通角色扮演获得实战经验。",
+      "category": "学习方式"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "售后工程师",
+      "avatar": "👨‍🔧",
+      "rating": 5,
+      "comment": "非常专业的技术支持训练！故障诊断系统和远程维护工具特别实用，直接应用到我的日常工作中。",
+      "date": "2024-05-15",
+      "helpful": 50
+    },
+    {
+      "id": "review-2",
+      "userName": "应届毕业生",
+      "avatar": "👨‍🎓",
+      "rating": 4,
+      "comment": "项目设计很系统，从故障诊断到客户沟通覆盖全面。现场维修操作部分对我的面试帮助很大。",
+      "date": "2024-05-12",
+      "helpful": 44
+    },
+    {
+      "id": "review-3",
+      "userName": "技术支持主管",
+      "avatar": "👩‍💻",
+      "rating": 5,
+      "comment": "远程维护系统和客户沟通培训部分非常专业，对团队培训效果显著。诊断算法也很实用。",
+      "date": "2024-05-10",
+      "helpful": 40
+    }
+  ],
+  "environment": {
+    "id": "env-18",
+    "name": "售后技术支持模拟平台",
+    "type": "hybrid",
+    "url": "https://after-sales.example.com/training-platform",
+    "embedUrl": "https://simulator.example.com/technical-support",
+    "authRequired": false,
+    "features": ["设备诊断系统", "远程维护平台", "维修操作模拟", "客户沟通工具"]
+  }
+}

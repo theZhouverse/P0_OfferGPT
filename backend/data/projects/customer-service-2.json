@@ -1,0 +1,234 @@
+{
+  "id": "customer-service-2",
+  "title": "全渠道客服运营实战",
+  "type": "project",
+  "category": "客户服务",
+  "difficulty": "intermediate",
+  "duration": "4-6周",
+  "provider": "客户服务培训中心",
+  "description": "模拟企业全渠道客服运营流程，掌握多平台服务、问题解决、客户关系和体验管理技能",
+  "tags": ["多渠道服务", "问题解决", "客户体验", "服务系统", "数据分析"],
+  "features": ["全渠道模拟", "真实场景演练", "服务系统操作", "客户旅程管理"],
+  "icon": "🎧",
+  "participants": 523,
+  "rating": 4.3,
+  "hotness": 78,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "online",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "客户服务培训中心",
+    "type": "全渠道客服专员认证"
+  },
+  "prerequisites": ["基础沟通能力", "办公软件操作", "服务意识"],
+  "outcomes": [
+    "掌握全渠道客服服务流程",
+    "提升复杂问题解决能力",
+    "熟练运用客户体验管理",
+    "建立数据分析驱动服务"
+  ],
+  "majorRelevance": {
+    "市场营销": 90,
+    "工商管理": 85,
+    "心理学": 80,
+    "传播学": 75
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 64,
+  "skillLevel": {
+    "technical": 65,
+    "creative": 80,
+    "analytical": 75
+  },
+  "detailedDescription": "这是一个面向现代客服专员岗位的实战训练项目，通过模拟企业全渠道客服运营场景，帮助学员掌握完整的客户服务流程。项目涵盖电话客服、在线客服、社交媒体服务、邮件支持等多渠道服务技能，客户问题分类与解决、投诉处理、客户关系维护、服务数据分析等核心环节。学员将学习如何使用主流客服系统处理各类咨询、解决复杂问题、管理客户期望、分析服务数据，并通过角色扮演和实战演练提升服务质量。项目特别强调客户体验管理和数据驱动服务优化，帮助学员建立以客户为中心的服务理念。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "多渠道服务基础",
+      "description": "学习全渠道客服服务流程和沟通技巧",
+      "duration": "1周",
+      "tasks": [
+        "电话客服技巧",
+        "在线聊天服务",
+        "社交媒体响应",
+        "邮件支持规范"
+      ],
+      "resources": [
+        "多渠道服务指南",
+        "沟通话术库",
+        "服务标准手册"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "问题解决与投诉处理",
+      "description": "掌握客户问题分类和高效解决方法",
+      "duration": "1.5周",
+      "tasks": [
+        "问题分类识别",
+        "解决方案制定",
+        "投诉处理流程",
+        "情绪管理技巧"
+      ],
+      "resources": [
+        "问题分类表",
+        "解决方案库",
+        "投诉处理指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "客户体验管理",
+      "description": "学习客户旅程管理和体验优化方法",
+      "duration": "1.5周",
+      "tasks": [
+        "客户旅程分析",
+        "触点体验优化",
+        "满意度提升策略",
+        "忠诚度计划设计"
+      ],
+      "resources": [
+        "客户旅程地图",
+        "体验优化工具",
+        "满意度调查模板"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "服务数据分析",
+      "description": "掌握客服数据分析和持续改进方法",
+      "duration": "1周",
+      "tasks": [
+        "服务指标监控",
+        "数据收集分析",
+        "改进方案制定",
+        "效果评估反馈"
+      ],
+      "resources": [
+        "数据分析工具",
+        "服务指标体系",
+        "改进计划模板"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "客服响应优先级算法",
+      "language": "javascript",
+      "code": "// 客服响应优先级计算算法\nclass TicketPriorityCalculator {\n  constructor() {\n    this.weights = {\n      urgency: 0.4,      // 紧急程度权重\n      impact: 0.3,       // 影响范围权重\n      customerType: 0.2, // 客户类型权重\n      sla: 0.1          // SLA要求权重\n    };\n    \n    this.urgencyLevels = {\n      critical: 5,   // 系统宕机、数据丢失\n      high: 4,       // 功能故障、业务中断\n      medium: 3,     // 使用问题、性能下降\n      low: 2,        // 咨询建议、信息请求\n      informational: 1 // 一般反馈、意见建议\n    };\n    \n    this.customerTypes = {\n      enterprise: 5,    // 企业客户\n      premium: 4,      // 高级会员\n      regular: 3,      // 普通客户\n      trial: 2         // 试用用户\n    };\n  }\n\n  calculatePriority(ticket) {\n    // 计算紧急程度得分\n    const urgencyScore = this.urgencyLevels[ticket.urgency] || 1;\n    \n    // 计算影响范围得分\n    let impactScore = 1;\n    if (ticket.affectedUsers > 1000) impactScore = 5;\n    else if (ticket.affectedUsers > 100) impactScore = 4;\n    else if (ticket.affectedUsers > 10) impactScore = 3;\n    else if (ticket.affectedUsers > 1) impactScore = 2;\n    \n    // 计算客户类型得分\n    const customerScore = this.customerTypes[ticket.customerType] || 1;\n    \n    // 计算SLA得分\n    let slaScore = 1;\n    if (ticket.slaRemaining < 1) slaScore = 5; // 1小时内\n    else if (ticket.slaRemaining < 4) slaScore = 4; // 4小时内\n    else if (ticket.slaRemaining < 24) slaScore = 3; // 24小时内\n    \n    // 计算综合优先级得分\n    const totalScore = \n      urgencyScore * this.weights.urgency +\n      impactScore * this.weights.impact +\n      customerScore * this.weights.customerType +\n      slaScore * this.weights.sla;\n    \n    // 确定优先级\n    let priority;\n    if (totalScore >= 4.0) priority = 'P1 - 紧急';\n    else if (totalScore >= 3.0) priority = 'P2 - 高';\n    else if (totalScore >= 2.0) priority = 'P3 - 中';\n    else priority = 'P4 - 低';\n    \n    return {\n      score: Math.round(totalScore * 100) / 100,\n      priority: priority,\n      details: {\n        urgency: urgencyScore,\n        impact: impactScore,\n        customer: customerScore,\n        sla: slaScore\n      }\n    };\n  }\n}\n\n// 使用示例\nconst calculator = new TicketPriorityCalculator();\n\nconst ticket = {\n  urgency: 'high',\n  affectedUsers: 50,\n  customerType: 'enterprise',\n  slaRemaining: 2 // 剩余2小时\n};\n\nconst priority = calculator.calculatePriority(ticket);\nconsole.log('工单优先级:', priority);",
+      "description": "基于多维度因素的客服工单优先级智能计算算法",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "客户满意度预测模型",
+      "language": "python",
+      "code": "# 客户满意度预测模型\nimport pandas as pd\nimport numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score, classification_report\n\nclass SatisfactionPredictor:\n    def __init__(self):\n        self.model = RandomForestClassifier(n_estimators=100, random_state=42)\n        self.features = [\n            'response_time',    # 响应时间(分钟)\n            'resolution_time',  # 解决时间(小时)\n            'contact_count',    # 联系次数\n            'channel_count',    # 使用渠道数\n            'issue_complexity', # 问题复杂度(1-5)\n            'agent_experience', # 客服经验(年)\n            'customer_history', # 客户历史服务次数\n            'sentiment_score'   # 情感分析得分(-1到1)\n        ]\n        \n    def prepare_data(self, data):\n        \"\"\"准备训练数据\"\"\"\n        # 特征工程\n        data['response_speed'] = data['response_time'].apply(\n            lambda x: 5 if x < 5 else (4 if x < 15 else (3 if x < 30 else (2 if x < 60 else 1)))\n        )\n        \n        data['resolution_efficiency'] = data['resolution_time'].apply(\n            lambda x: 5 if x < 1 else (4 if x < 4 else (3 if x < 8 else (2 if x < 24 else 1)))\n        )\n        \n        # 选择特征\n        X = data[self.features + ['response_speed', 'resolution_efficiency']]\n        y = data['satisfaction']  # 满意度标签(1-5)\n        \n        return X, y\n    \n    def train(self, data):\n        \"\"\"训练模型\"\"\"\n        X, y = self.prepare_data(data)\n        X_train, X_test, y_train, y_test = train_test_split(\n            X, y, test_size=0.2, random_state=42\n        )\n        \n        self.model.fit(X_train, y_train)\n        \n        # 评估模型\n        y_pred = self.model.predict(X_test)\n        accuracy = accuracy_score(y_test, y_pred)\n        print(f'模型准确率: {accuracy:.2f}')\n        print(classification_report(y_test, y_pred))\n        \n        return accuracy\n    \n    def predict(self, ticket_data):\n        \"\"\"预测客户满意度\"\"\"\n        # 准备输入数据\n        input_data = pd.DataFrame([ticket_data])\n        \n        # 应用相同的特征工程\n        input_data['response_speed'] = input_data['response_time'].apply(\n            lambda x: 5 if x < 5 else (4 if x < 15 else (3 if x < 30 else (2 if x < 60 else 1)))\n        )\n        \n        input_data['resolution_efficiency'] = input_data['resolution_time'].apply(\n            lambda x: 5 if x < 1 else (4 if x < 4 else (3 if x < 8 else (2 if x < 24 else 1)))\n        )\n        \n        # 选择特征\n        features = self.features + ['response_speed', 'resolution_efficiency']\n        X = input_data[features]\n        \n        # 预测\n        prediction = self.model.predict(X)[0]\n        probability = self.model.predict_proba(X)[0]\n        \n        return {\n            'predicted_satisfaction': prediction,\n            'confidence': max(probability),\n            'probability_distribution': {\n                '1星': probability[0],\n                '2星': probability[1],\n                '3星': probability[2],\n                '4星': probability[3],\n                '5星': probability[4]\n            }\n        }\n    \n    def get_feature_importance(self):\n        \"\"\"获取特征重要性\"\"\"\n        importance = self.model.feature_importances_\n        feature_names = self.features + ['response_speed', 'resolution_efficiency']\n        \n        return dict(zip(feature_names, importance))\n\n# 使用示例\n# 假设我们有历史服务数据\nhistorical_data = pd.read_csv('customer_service_data.csv')\n\n# 创建并训练模型\npredictor = SatisfactionPredictor()\naccuracy = predictor.train(historical_data)\n\n# 预测新工单的满意度\nnew_ticket = {\n    'response_time': 12,        # 12分钟响应\n    'resolution_time': 3.5,    # 3.5小时解决\n    'contact_count': 2,         # 联系2次\n    'channel_count': 1,         # 使用1个渠道\n    'issue_complexity': 3,     # 中等复杂度\n    'agent_experience': 2,     # 客服2年经验\n    'customer_history': 15,    # 客户历史服务15次\n    'sentiment_score': 0.3     # 情感得分0.3\n}\n\nresult = predictor.predict(new_ticket)\nprint('满意度预测结果:', result)\n\n# 查看特征重要性\nimportance = predictor.get_feature_importance()\nprint('特征重要性:', importance)",
+      "description": "基于机器学习的客户满意度预测模型",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "全渠道客服模拟系统",
+      "type": "tool",
+      "url": "https://omnichannel.example.com/service-simulator",
+      "description": "集成电话、在线聊天、社交媒体的多渠道客服模拟平台",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "智能工单管理系统",
+      "type": "tool",
+      "url": "https://ticket.example.com/management",
+      "description": "客服工单创建、分配和跟踪管理系统",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "客户体验分析工具",
+      "type": "tool",
+      "url": "https://analytics.example.com/customer-experience",
+      "description": "客户旅程分析和体验优化工具",
+      "isPremium": false
+    },
+    {
+      "id": "resource-4",
+      "title": "服务数据分析平台",
+      "type": "tool",
+      "url": "https://bi.example.com/service-analytics",
+      "description": "客服数据可视化和分析平台",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "没有客服经验可以参加吗？",
+      "answer": "可以！项目从基础服务技能开始，循序渐进，适合零基础学员。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "需要准备哪些工具？",
+      "answer": "所有客服系统都提供在线模拟版本，只需电脑和网络连接。",
+      "category": "准备事项"
+    },
+    {
+      "id": "faq-3",
+      "question": "如何获得实战经验？",
+      "answer": "通过多渠道角色扮演、工单处理演练和真实案例分析获得实战经验。",
+      "category": "学习方式"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "客服主管",
+      "avatar": "👩‍💼",
+      "rating": 5,
+      "comment": "非常全面的全渠道客服训练！工单优先级算法和满意度预测模型特别专业，对我们团队提升服务质量帮助很大。",
+      "date": "2024-05-01",
+      "helpful": 45
+    },
+    {
+      "id": "review-2",
+      "userName": "应届毕业生",
+      "avatar": "👨‍🎓",
+      "rating": 4,
+      "comment": "项目设计很系统，从多渠道服务到数据分析覆盖全面。客服系统模拟操作很真实，入职后能快速上手。",
+      "date": "2024-04-28",
+      "helpful": 38
+    },
+    {
+      "id": "review-3",
+      "userName": "客服专员",
+      "avatar": "👩‍💻",
+      "rating": 5,
+      "comment": "客户体验管理部分非常实用，特别是客户旅程分析工具，帮助我更好地理解客户需求并提供个性化服务。",
+      "date": "2024-04-25",
+      "helpful": 32
+    }
+  ],
+  "environment": {
+    "id": "env-15",
+    "name": "全渠道客服模拟平台",
+    "type": "online",
+    "url": "https://omnichannel.example.com/training-platform",
+    "embedUrl": "https://simulator.example.com/service-scenario",
+    "authRequired": false,
+    "features": ["多渠道服务模拟", "智能工单系统", "体验分析工具", "数据可视化平台"]
+  }
+}

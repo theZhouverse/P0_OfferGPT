@@ -1,0 +1,234 @@
+{
+  "id": "legal-specialist-1",
+  "title": "企业法务全流程实战",
+  "type": "project",
+  "category": "法律实务",
+  "difficulty": "advanced",
+  "duration": "6-8周",
+  "provider": "法律实务培训中心",
+  "description": "模拟企业法务工作全流程，掌握合同管理、合规审查、纠纷处理和法律风险防控技能",
+  "tags": ["合同管理", "合规审查", "纠纷处理", "法律风险", "企业法务"],
+  "features": ["全流程模拟", "真实案例演练", "法律文书写作", "风险防控"],
+  "icon": "⚖️",
+  "participants": 389,
+  "rating": 4.4,
+  "hotness": 82,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "hybrid",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "法律实务培训中心",
+    "type": "企业法务专员认证"
+  },
+  "prerequisites": ["法律基础", "合同法", "公司法", "办公软件操作"],
+  "outcomes": [
+    "掌握企业合同管理流程",
+    "提升合规审查能力",
+    "熟练处理法律纠纷",
+    "建立法律风险防控体系"
+  ],
+  "majorRelevance": {
+    "法学": 95,
+    "工商管理": 90,
+    "经济学": 85,
+    "财务管理": 80
+  },
+  "projectStatus": "ongoing",
+  "estimatedHours": 112,
+  "skillLevel": {
+    "technical": 75,
+    "creative": 70,
+    "analytical": 95
+  },
+  "detailedDescription": "这是一个面向企业法务专员岗位的高级实战项目，通过模拟真实企业法务工作场景，帮助学员掌握完整的企业法务管理流程。项目涵盖合同起草与审核、合规性审查、法律纠纷处理、知识产权保护、法律风险防控等核心环节。学员将学习如何使用法律数据库检索法规、起草和审核各类合同、处理劳动和商业纠纷、进行合规风险评估、建立法律风险防控体系，并通过真实案例分析和模拟法庭提升实务能力。项目特别强调法律风险预防和合规管理，帮助学员建立系统化的企业法务思维。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "合同管理与起草",
+      "description": "学习企业合同管理流程和合同起草技巧",
+      "duration": "2周",
+      "tasks": [
+        "合同分类管理",
+        "合同条款设计",
+        "风险点识别",
+        "合同审核流程"
+      ],
+      "resources": [
+        "合同模板库",
+        "条款设计指南",
+        "风险识别清单"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "合规审查与风险管理",
+      "description": "掌握企业合规审查和法律风险防控方法",
+      "duration": "2周",
+      "tasks": [
+        "合规标准解读",
+        "风险点排查",
+        "内控制度设计",
+        "合规报告撰写"
+      ],
+      "resources": [
+        "合规标准手册",
+        "风险评估工具",
+        "内控制度模板"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "法律纠纷处理",
+      "description": "学习企业法律纠纷处理和应对策略",
+      "duration": "2周",
+      "tasks": [
+        "纠纷类型分析",
+        "证据收集整理",
+        "谈判协商技巧",
+        "诉讼文书写作"
+      ],
+      "resources": [
+        "纠纷处理指南",
+        "证据收集清单",
+        "谈判策略手册"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "法律风险防控体系建设",
+      "description": "掌握企业法律风险防控体系建设和维护",
+      "duration": "2周",
+      "tasks": [
+        "风险识别评估",
+        "防控措施制定",
+        "应急预案设计",
+        "体系维护优化"
+      ],
+      "resources": [
+        "风险评估模型",
+        "防控措施库",
+        "应急预案模板"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "合同风险评估算法",
+      "language": "python",
+      "code": "# 合同风险评估算法\nimport re\nfrom typing import Dict, List, Tuple\n\nclass ContractRiskAssessor:\n    def __init__(self):\n        # 风险关键词库\n        self.risk_keywords = {\n            'high_risk': ['无限责任', '无条件保证', '独家代理', '永久有效', '自动续约'],\n            'medium_risk': ['重大违约', '单方解除', '高额赔偿', '管辖法院', '争议解决'],\n            'low_risk': ['一般违约', '通知义务', '保密条款', '不可抗力', '合同变更']\n        }\n        \n        # 风险权重\n        self.risk_weights = {\n            'payment_terms': 0.3,      # 付款条款\n            'liability': 0.25,        # 责任条款\n            'termination': 0.2,      # 终止条款\n            'intellectual_property': 0.15,  # 知识产权\n            'dispute_resolution': 0.1       # 争议解决\n        }\n        \n    def analyze_contract(self, contract_text: str) -> Dict:\n        \"\"\"分析合同文本并评估风险\"\"\"\n        # 分段分析\n        sections = self._extract_sections(contract_text)\n        \n        # 各部分风险评估\n        risk_scores = {}\n        risk_details = {}\n        \n        for section_name, section_text in sections.items():\n            score, details = self._assess_section_risk(section_text)\n            risk_scores[section_name] = score\n            risk_details[section_name] = details\n        \n        # 计算综合风险评分\n        overall_score = self._calculate_overall_risk(risk_scores)\n        \n        # 生成风险报告\n        risk_report = {\n            'overall_risk_score': overall_score,\n            'risk_level': self._get_risk_level(overall_score),\n            'section_scores': risk_scores,\n            'risk_details': risk_details,\n            'recommendations': self._generate_recommendations(risk_details)\n        }\n        \n        return risk_report\n    \n    def _extract_sections(self, text: str) -> Dict[str, str]:\n        \"\"\"提取合同各个部分\"\"\"\n        sections = {}\n        \n        # 使用正则表达式匹配常见合同部分\n        patterns = {\n            'payment_terms': r'(付款|支付|结算).*?(?=\\n\\n[一二三四五六七八九十]|$)',\n            'liability': r'(责任|赔偿|保证).*?(?=\\n\\n[一二三四五六七八九十]|$)',\n            'termination': r'(终止|解除|期满).*?(?=\\n\\n[一二三四五六七八九十]|$)',\n            'intellectual_property': r'(知识产权|专利|商标|著作权).*?(?=\\n\\n[一二三四五六七八九十]|$)',\n            'dispute_resolution': r'(争议|诉讼|仲裁).*?(?=\\n\\n[一二三四五六七八九十]|$)'\n        }\n        \n        for section_name, pattern in patterns.items():\n            matches = re.search(pattern, text, re.DOTALL)\n            if matches:\n                sections[section_name] = matches.group()\n            else:\n                sections[section_name] = ''\n        \n        return sections\n    \n    def _assess_section_risk(self, section_text: str) -> Tuple[float, List[str]]:\n        \"\"\"评估单个部分的风险\"\"\"\n        risk_score = 0.0\n        risk_factors = []\n        \n        # 检查高风险关键词\n        for keyword in self.risk_keywords['high_risk']:\n            if keyword in section_text:\n                risk_score += 3\n                risk_factors.append(f'高风险关键词: {keyword}')\n        \n        # 检查中等风险关键词\n        for keyword in self.risk_keywords['medium_risk']:\n            if keyword in section_text:\n                risk_score += 2\n                risk_factors.append(f'中等风险关键词: {keyword}')\n        \n        # 检查低风险关键词\n        for keyword in self.risk_keywords['low_risk']:\n            if keyword in section_text:\n                risk_score += 1\n                risk_factors.append(f'低风险关键词: {keyword}')\n        \n        # 标准化风险评分 (0-10)\n        normalized_score = min(risk_score, 10)\n        \n        return normalized_score, risk_factors\n    \n    def _calculate_overall_risk(self, section_scores: Dict[str, float]) -> float:\n        \"\"\"计算综合风险评分\"\"\"\n        overall_score = 0.0\n        \n        for section, weight in self.risk_weights.items():\n            if section in section_scores:\n                overall_score += section_scores[section] * weight\n        \n        return round(overall_score, 2)\n    \n    def _get_risk_level(self, score: float) -> str:\n        \"\"\"获取风险等级\"\"\"\n        if score >= 8.0:\n            return '高风险'\n        elif score >= 6.0:\n            return '中等风险'\n        elif score >= 4.0:\n            return '一般风险'\n        else:\n            return '低风险'\n    \n    def _generate_recommendations(self, risk_details: Dict[str, List[str]]) -> List[str]:\n        \"\"\"生成风险防控建议\"\"\"\n        recommendations = []\n        \n        for section, factors in risk_details.items():\n            if any('高风险' in factor for factor in factors):\n                recommendations.append(f'建议重新协商{section}条款，降低风险敞口')\n            \n            if '付款' in section and any('关键词' in factor for factor in factors):\n                recommendations.append('建议明确付款时间和方式，增加付款保障条款')\n            \n            if '责任' in section and any('关键词' in factor for factor in factors):\n                recommendations.append('建议设置责任上限，明确免责情形')\n        \n        if not recommendations:\n            recommendations.append('合同风险可控，建议按原条款执行')\n        \n        return recommendations\n\n# 使用示例\nassessor = ContractRiskAssessor()\n\n# 模拟合同文本\ncontract_text = \"\"\"\n第一部分 付款条款\n乙方应在收到甲方发票后30日内支付全部款项。如逾期支付，应按日千分之五支付违约金。\n\n第二部分 责任条款\n乙方对产品质量承担无限责任，如因产品质量问题造成甲方损失，乙方应无条件赔偿全部损失。\n\n第三部分 终止条款\n任何一方可无条件解除本合同，解除后双方权利义务自动终止。\n\n第四部分 知识产权\n乙方保证其提供的产品不侵犯任何第三方知识产权。\n\n第五部分 争议解决\n因本合同引起的争议，应提交甲方所在地人民法院诉讼解决。\n\"\"\"\n\n# 分析合同风险\nrisk_report = assessor.analyze_contract(contract_text)\n\n# 输出结果\nprint(\"合同风险评估报告:\")\nprint(f\"综合风险评分: {risk_report['overall_risk_score']}\")\nprint(f\"风险等级: {risk_report['risk_level']}\")\nprint(\"\\n各部分风险评分:\")\nfor section, score in risk_report['section_scores'].items():\n    print(f\"{section}: {score}\")\nprint(\"\\n风险防控建议:\")\nfor rec in risk_report['recommendations']:\n    print(f\"- {rec}\")",
+      "description": "基于关键词和权重的合同风险智能评估算法",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "法律文书生成器",
+      "language": "javascript",
+      "code": "// 法律文书生成器\nclass LegalDocumentGenerator {\n  constructor() {\n    this.templates = {\n      '律师函': {\n        structure: [\n          'header',\n          'recipient',\n          'subject',\n          'body',\n          'demand',\n          'deadline',\n          'consequences',\n          'closing',\n          'signature'\n        ],\n        placeholders: {\n          law_firm: '律师事务所名称',\n          lawyer_name: '律师姓名',\n          recipient: '收件人',\n          recipient_address: '收件人地址',\n          case_description: '案件描述',\n          legal_basis: '法律依据',\n          demand_content: '要求内容',\n          deadline_days: '期限天数',\n          consequences: '后果说明'\n        }\n      },\n      '劳动合同': {\n        structure: [\n          'title',\n          'parties',\n          'contract_term',\n          'job_description',\n          'compensation',\n          'working_hours',\n          'benefits',\n          'termination',\n          'confidentiality',\n          'signatures'\n        ],\n        placeholders: {\n          employer: '用人单位',\n          employee: '员工姓名',\n          position: '职位',\n          salary: '薪资',\n          start_date: '开始日期',\n          end_date: '结束日期',\n          working_hours: '工作时间',\n          benefits: '福利待遇'\n        }\n      }\n    };\n  }\n\n  generateDocument(docType, data) {\n    if (!this.templates[docType]) {\n      throw new Error(`不支持的文书类型: ${docType}`);\n    }\n\n    const template = this.templates[docType];\n    let document = '';\n\n    // 根据结构生成文书\n    for (const section of template.structure) {\n      document += this.generateSection(docType, section, data) + '\\n\\n';\n    }\n\n    return {\n      content: document.trim(),\n      metadata: {\n        type: docType,\n        generated_at: new Date().toISOString(),\n        sections: template.structure.length\n      }\n    };\n  }\n\n  generateSection(docType, section, data) {\n    const sectionTemplates = {\n      '律师函': {\n        header: (data) => `${data.law_firm}\\n律师函`,\n        recipient: (data) => `致：${data.recipient}\\n${data.recipient_address}`,\n        subject: (data) => `事由：关于${data.case_description}事宜`,\n        body: (data) => `根据我方当事人提供的信息及相关证据，${data.case_description}。\\n\\n${data.legal_basis}`,\n        demand: (data) => `现我方郑重要求：\\n${data.demand_content}`,\n        deadline: (data) => `请在收到本函${data.deadline_days}日内予以回应。`,\n        consequences: (data) => `如逾期未予回应，我方将采取包括但不限于诉讼、仲裁等一切法律手段维护当事人合法权益，由此产生的一切法律后果将由贵方承担。\\n\\n${data.consequences}`,\n        closing: (data) => '特此函告！',\n        signature: (data) => `${data.law_firm}\\n律师：${data.lawyer_name}\\n${new Date().toLocaleDateString()}`\n      },\n      '劳动合同': {\n        title: (data) => '劳动合同',\n        parties: (data) => `甲方（用人单位）：${data.employer}\\n乙方（劳动者）：${data.employee}`,\n        contract_term: (data) => `合同期限：自${data.start_date}起至${data.end_date}止`,\n        job_description: (data) => `工作岗位：${data.position}\\n工作内容：按照甲方安排，完成相应工作任务`,\n        compensation: (data) => `劳动报酬：月薪人民币${data.salary}元`,\n        working_hours: (data) => `工作时间：${data.working_hours}`,\n        benefits: (data) => `福利待遇：${data.benefits}`,\n        termination: (data) => `合同解除：双方应按照《劳动合同法》相关规定解除合同`,\n        confidentiality: (data) => '保密义务：乙方应对在工作中接触到的甲方商业秘密承担保密责任',\n        signatures: (data) => `甲方签字：______________  乙方签字：______________\\n日期：______________  日期：______________`\n      }\n    };\n\n    const sectionGenerator = sectionTemplates[docType][section];\n    if (!sectionGenerator) {\n      return `[${section}]`;\n    }\n\n    return sectionGenerator(data);\n  }\n\n  // 验证数据完整性\n  validateData(docType, data) {\n    const template = this.templates[docType];\n    const missingFields = [];\n\n    for (const field of Object.keys(template.placeholders)) {\n      if (!data[field]) {\n        missingFields.push(field);\n      }\n    }\n\n    if (missingFields.length > 0) {\n      throw new Error(`缺少必要字段: ${missingFields.join(', ')}`);\n    }\n\n    return true;\n  }\n\n  // 获取文书类型列表\n  getSupportedTypes() {\n    return Object.keys(this.templates);\n  }\n\n  // 获取文书所需字段\n  getRequiredFields(docType) {\n    if (!this.templates[docType]) {\n      return [];\n    }\n    return Object.keys(this.templates[docType].placeholders);\n  }\n}\n\n// 使用示例\nconst generator = new LegalDocumentGenerator();\n\n// 生成律师函\nconst lawyerLetterData = {\n  law_firm: '某某律师事务所',\n  lawyer_name: '张律师',\n  recipient: '某某公司',\n  recipient_address: '北京市朝阳区某某街道123号',\n  case_description: '贵公司拖欠我方当事人货款人民币50万元',\n  legal_basis: '根据《中华人民共和国民法典》第五百零九条规定，当事人应当按照约定全面履行自己的义务。',\n  demand_content: '1. 立即支付拖欠货款人民币50万元；\\n2. 支付逾期付款违约金（自逾期之日起至实际付清之日止，按同期LPR计算）。',\n  deadline_days: '7',\n  consequences: '逾期未支付，我方将依法向人民法院提起诉讼。'\n};\n\ntry {\n  generator.validateData('律师函', lawyerLetterData);\n  const lawyerLetter = generator.generateDocument('律师函', lawyerLetterData);\n  \n  console.log('生成的律师函：');\n  console.log(lawyerLetter.content);\n  console.log('\\n元数据：', lawyerLetter.metadata);\n} catch (error) {\n  console.error('生成文书时出错：', error.message);\n}\n\n// 生成劳动合同\nconst laborContractData = {\n  employer: '某某科技有限公司',\n  employee: '李四',\n  position: '软件工程师',\n  salary: '15000',\n  start_date: '2024-01-01',\n  end_date: '2026-12-31',\n  working_hours: '每周一至周五，9:00-18:00，午休1小时',\n  benefits: '五险一金、带薪年假、节日福利、餐补交通补'\n};\n\ntry {\n  generator.validateData('劳动合同', laborContractData);\n  const laborContract = generator.generateDocument('劳动合同', laborContractData);\n  \n  console.log('\\n生成的劳动合同：');\n  console.log(laborContract.content);\n  console.log('\\n元数据：', laborContract.metadata);\n} catch (error) {\n  console.error('生成文书时出错：', error.message);\n}",
+      "description": "基于模板的法律文书智能生成系统",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "法律数据库检索系统",
+      "type": "tool",
+      "url": "https://legal.example.com/database",
+      "description": "在线法律法规和案例检索系统",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "合同模板库",
+      "type": "document",
+      "url": "https://docs.example.com/contract-templates",
+      "description": "各类企业合同模板和审核指南",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "合规风险评估工具",
+      "type": "tool",
+      "url": "https://compliance.example.com/risk-assessment",
+      "description": "企业合规风险在线评估工具",
+      "isPremium": false
+    },
+    {
+      "id": "resource-4",
+      "title": "法律文书写作指南",
+      "type": "document",
+      "url": "https://docs.example.com/legal-writing",
+      "description": "法律文书写作规范和技巧指南",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "没有法务经验可以参加吗？",
+      "answer": "建议具备基础法律知识。项目从实务操作开始，需要一定的法律基础才能更好理解。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目涉及哪些法律领域？",
+      "answer": "涵盖合同法、公司法、劳动法、知识产权法等多个企业法务相关法律领域。",
+      "category": "内容范围"
+    },
+    {
+      "id": "faq-3",
+      "question": "如何获得实战经验？",
+      "answer": "通过合同审核模拟、合规风险评估、纠纷处理演练和真实案例分析获得实战经验。",
+      "category": "学习方式"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "法务专员",
+      "avatar": "👩‍💼",
+      "rating": 5,
+      "comment": "非常专业的法务训练！合同风险评估算法和法律文书生成器特别实用，直接应用到我的日常工作中。",
+      "date": "2024-05-05",
+      "helpful": 46
+    },
+    {
+      "id": "review-2",
+      "userName": "应届毕业生",
+      "avatar": "👨‍🎓",
+      "rating": 4,
+      "comment": "项目设计很系统，从合同管理到风险防控覆盖全面。合规审查部分对我的面试帮助很大。",
+      "date": "2024-05-03",
+      "helpful": 40
+    },
+    {
+      "id": "review-3",
+      "userName": "法务主管",
+      "avatar": "👩‍💻",
+      "rating": 5,
+      "comment": "法律纠纷处理和风险防控体系建设部分非常专业，对团队培训效果显著。",
+      "date": "2024-05-01",
+      "helpful": 35
+    }
+  ],
+  "environment": {
+    "id": "env-16",
+    "name": "企业法务模拟平台",
+    "type": "hybrid",
+    "url": "https://legal.example.com/training-platform",
+    "embedUrl": "https://simulator.example.com/legal-scenario",
+    "authRequired": false,
+    "features": ["法律数据库", "合同审核工具", "风险评估系统", "文书生成器"]
+  }
+}

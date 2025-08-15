@@ -1,0 +1,204 @@
+{
+  "id": "ocean-data-platform",
+  "title": "基于物联网的海洋环境监测与预警系统",
+  "type": "project",
+  "category": "海洋科学",
+  "difficulty": "advanced",
+  "duration": "16-20周",
+  "provider": "海洋学院",
+  "description": "设计并实现一个基于物联网的海洋环境监测与预警系统，通过部署在海洋中的传感器收集数据，实时监测海洋环境参数，并进行数据分析和预警",
+  "tags": ["Python", "Django", "PostgreSQL", "InfluxDB", "Grafana", "MQTT", "IoT"],
+  "features": ["实时数据采集", "数据可视化", "异常预警", "历史数据分析", "多源数据融合"],
+  "icon": "🌊",
+  "participants": 856,
+  "rating": 4.8,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 899,
+  "currentPrice": 699,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "海洋学院",
+    "type": "海洋数据分析师认证"
+  },
+  "prerequisites": ["Python编程", "数据库原理", "海洋科学基础", "物联网基础"],
+  "outcomes": [
+    "掌握海洋环境监测系统设计",
+    "熟练使用物联网技术",
+    "理解海洋数据处理与分析方法",
+    "获得海洋数据可视化能力"
+  ],
+  "majorRelevance": {
+    "海洋科学": 98,
+    "环境科学": 90,
+    "计算机科学": 85,
+    "地理信息科学": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 320,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 75,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目旨在构建一个基于物联网的海洋环境监测与预警系统。系统通过部署在海洋中的各类传感器（如温度、盐度、pH值、溶解氧等）实时采集海洋环境数据，通过MQTT协议传输到云端服务器。后端使用Django框架构建数据处理和存储系统，使用InfluxDB存储时序数据，PostgreSQL存储元数据。前端使用Grafana和自定义Web界面实现数据可视化，并设置预警规则，当监测到异常数据时及时发出预警。通过这个项目，学生将全面掌握海洋环境监测系统的设计、开发和部署，以及海洋数据的处理和分析技术。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "需求分析与系统设计",
+      "description": "分析海洋环境监测需求，设计系统架构和数据模型",
+      "duration": "3周",
+      "tasks": [
+        "海洋环境参数调研",
+        "系统架构设计",
+        "数据库模型设计",
+        "传感器选型方案"
+      ],
+      "resources": [
+        "海洋环境监测技术",
+        "物联网系统设计",
+        "时序数据库原理"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "传感器数据采集与传输",
+      "description": "开发传感器节点和数据传输系统",
+      "duration": "5周",
+      "tasks": [
+        "传感器节点开发",
+        "MQTT通信协议实现",
+        "数据预处理模块",
+        "传输可靠性测试"
+      ],
+      "resources": [
+        "物联网传感器开发",
+        "MQTT协议指南",
+        "嵌入式系统开发"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "后端数据处理与存储",
+      "description": "开发数据接收、处理和存储系统",
+      "duration": "6周",
+      "tasks": [
+        "Django后端开发",
+        "InfluxDB时序数据库集成",
+        "数据清洗与校验",
+        "数据API开发"
+      ],
+      "resources": [
+        "Django Web开发",
+        "时序数据库应用",
+        "数据处理算法"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "前端可视化与预警系统",
+      "description": "开发数据可视化和预警系统",
+      "duration": "6周",
+      "tasks": [
+        "Grafana仪表盘配置",
+        "自定义Web界面开发",
+        "预警规则引擎",
+        "系统测试与优化"
+      ],
+      "resources": [
+        "数据可视化技术",
+        "Grafana配置指南",
+        "预警系统设计"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "MQTT数据接收服务",
+      "language": "python",
+      "code": "import paho.mqtt.client as mqtt\nimport json\nfrom datetime import datetime\nfrom influxdb_client import InfluxDBClient, Point\nfrom influxdb_client.client.write_api import SYNCHRONOUS\n\n# 配置InfluxDB\nbucket = \"ocean_data\"\norg = \"ocean_institute\"\ntoken = \"your_token\"\nurl = \"http://localhost:8086\"\n\n# 初始化InfluxDB客户端\nclient_db = InfluxDBClient(url=url, token=token, org=org)\nwrite_api = client_db.write_api(write_options=SYNCHRONOUS)\n\n# MQTT回调函数\ndef on_connect(client, userdata, flags, rc):\n    print(f\"Connected with result code {rc}\")\n    client.subscribe(\"ocean/sensors/+\")\n\ndef on_message(client, userdata, msg):\n    try:\n        # 解析MQTT消息\n        payload = json.loads(msg.payload.decode())\n        sensor_id = msg.topic.split('/')[-1]\n        \n        # 创建数据点\n        point = Point(\"ocean_data\") \\\n            .tag(\"sensor_id\", sensor_id) \\\n            .tag(\"location\", payload.get(\"location\", \"unknown\")) \\\n            .field(\"temperature\", float(payload.get(\"temperature\"))) \\\n            .field(\"salinity\", float(payload.get(\"salinity\"))) \\\n            .field(\"ph\", float(payload.get(\"ph\"))) \\\n            .field(\"dissolved_oxygen\", float(payload.get(\"dissolved_oxygen\"))) \\\n            .time(datetime.utcnow())\n        \n        # 写入InfluxDB\n        write_api.write(bucket=bucket, record=point)\n        print(f\"Data from {sensor_id} stored successfully\")\n        \n    except Exception as e:\n        print(f\"Error processing message: {e}\")\n\n# 初始化MQTT客户端\nclient_mqtt = mqtt.Client()\nclient_mqtt.on_connect = on_connect\nclient_mqtt.on_message = on_message\n\n# 连接MQTT代理\nclient_mqtt.connect(\"localhost\", 1883, 60)\n\n# 保持连接\nclient_mqtt.loop_forever()",
+      "description": "Python实现的MQTT数据接收服务，将传感器数据存储到InfluxDB",
+      "difficulty": "medium",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "海洋数据异常检测",
+      "language": "python",
+      "code": "import numpy as np\nfrom influxdb_client import InfluxDBClient\nfrom scipy import stats\nimport smtplib\nfrom email.mime.text import MIMEText\n\nclass OceanDataAnalyzer:\n    def __init__(self, url, token, org, bucket):\n        self.client = InfluxDBClient(url=url, token=token, org=org)\n        self.query_api = self.client.query_api()\n        self.bucket = bucket\n        \n        # 定义正常范围阈值\n        self.thresholds = {\n            'temperature': (10, 30),\n            'salinity': (30, 40),\n            'ph': (7.5, 8.5),\n            'dissolved_oxygen': (4, 10)\n        }\n    \n    def get_recent_data(self, sensor_id, hours=1):\n        \"\"\"获取最近指定小时的数据\"\"\"\n        query = f'''\n        from(bucket: \"{self.bucket}\")\n          |> range(start: -{hours}h)\n          |> filter(fn: (r) => r[\"sensor_id\"] == \"{sensor_id}\")\n          |> filter(fn: (r) => r[\"_measurement\"] == \"ocean_data\")\n        '''\n        return self.query_api.query(query)\n    \n    def detect_anomalies(self, sensor_id):\n        \"\"\"检测异常数据\"\"\"\n        tables = self.get_recent_data(sensor_id)\n        anomalies = []\n        \n        for table in tables:\n            for record in table.records:\n                field = record.get_field()\n                value = record.get_value()\n                \n                if field in self.thresholds:\n                    min_val, max_val = self.thresholds[field]\n                    if value < min_val or value > max_val:\n                        anomalies.append({\n                            'timestamp': record.get_time(),\n                            'parameter': field,\n                            'value': value,\n                            'expected_range': self.thresholds[field]\n                        })\n        \n        return anomalies\n    \n    def send_alert(self, sensor_id, anomalies):\n        \"\"\"发送预警邮件\"\"\"\n        if not anomalies:\n            return\n            \n        # 构建邮件内容\n        subject = f\"海洋环境预警: 传感器 {sensor_id} 检测到异常\"\n        body = f\"传感器 {sensor_id} 在 {anomalies[0]['timestamp']} 检测到以下异常:\\n\\n\"\n        \n        for anomaly in anomalies:\n            body += f\"参数: {anomaly['parameter']}\\n\"\n            body += f\"当前值: {anomaly['value']}\\n\"\n            body += f\"正常范围: {anomaly['expected_range'][0]} - {anomaly['expected_range'][1]}\\n\\n\"\n        \n        # 发送邮件\n        msg = MIMEText(body)\n        msg['Subject'] = subject\n        msg['From'] = \"alert@ocean-institute.edu\"\n        msg['To'] = \"monitoring-team@ocean-institute.edu\"\n        \n        with smtplib.SMTP('smtp.ocean-institute.edu') as server:\n            server.send_message(msg)\n        \n        print(f\"Alert sent for sensor {sensor_id}\")\n\n# 使用示例\nif __name__ == \"__main__\":\n    analyzer = OceanDataAnalyzer(\n        url=\"http://localhost:8086\",\n        token=\"your_token\",\n        org=\"ocean_institute\",\n        bucket=\"ocean_data\"\n    )\n    \n    sensor_id = \"sensor_001\"\n    anomalies = analyzer.detect_anomalies(sensor_id)\n    \n    if anomalies:\n        analyzer.send_alert(sensor_id, anomalies)",
+      "description": "Python实现的海洋数据异常检测和预警系统",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "项目完整源码",
+      "type": "code",
+      "url": "https://github.com/ocean-institute/ocean-monitoring-system",
+      "description": "包含前后端完整源码和部署脚本",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "海洋环境监测技术手册",
+      "type": "document",
+      "url": "https://docs.ocean-institute.edu/monitoring-handbook",
+      "description": "详细的海洋环境监测技术指南和标准",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "IoT开发环境配置",
+      "type": "environment",
+      "url": "https://cloud.ocean-institute.edu/iot-dev",
+      "description": "预配置的物联网开发环境，包含传感器模拟器",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要哪些硬件设备？",
+      "answer": "项目需要海洋环境传感器（温度、盐度、pH、溶解氧等）、微控制器（如Arduino或Raspberry Pi）、通信模块（如ESP8266）等硬件设备。",
+      "category": "硬件要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何获取真实海洋数据？",
+      "answer": "可以与海洋研究机构合作获取历史数据，或使用模拟器生成符合海洋环境特征的模拟数据。",
+      "category": "数据来源"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "海洋数据分析师",
+      "avatar": "👩‍🔬",
+      "rating": 5,
+      "comment": "项目非常实用，学完后掌握了海洋环境监测系统的全栈开发技能，成功入职海洋研究所！",
+      "date": "2024-02-15",
+      "helpful": 42
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "海洋数据科学开发环境",
+    "type": "cloud",
+    "url": "https://dev.ocean-institute.edu/ocean-data",
+    "embedUrl": "https://ide.ocean-institute.edu/ocean-workspace",
+    "authRequired": true,
+    "features": ["Python环境", "数据库支持", "IoT模拟器", "可视化工具"]
+  }
+}

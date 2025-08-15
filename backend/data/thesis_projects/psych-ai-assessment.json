@@ -1,0 +1,204 @@
+{
+  "id": "psych-ai-assessment",
+  "title": "基于人工智能的心理健康评估与干预系统",
+  "type": "project",
+  "category": "心理学",
+  "difficulty": "advanced",
+  "duration": "14-18周",
+  "provider": "心理学院",
+  "description": "设计并实现一个基于人工智能的心理健康评估与干预系统，通过收集用户行为数据、心理量表和生理指标，进行心理状态分析并提供个性化干预建议",
+  "tags": ["Python", "TensorFlow", "React", "MongoDB", "D3.js", "NLP", "机器学习"],
+  "features": ["多模态数据采集", "心理状态评估", "个性化干预", "数据可视化", "隐私保护"],
+  "icon": "🧠",
+  "participants": 1243,
+  "rating": 4.9,
+  "hotness": 95,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 799,
+  "currentPrice": 599,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "心理学院",
+    "type": "心理健康技术专家认证"
+  },
+  "prerequisites": ["心理学基础", "Python编程", "机器学习基础", "统计学原理"],
+  "outcomes": [
+    "掌握心理健康评估系统设计",
+    "熟练使用AI技术分析心理数据",
+    "理解心理干预方案制定方法",
+    "获得心理数据可视化能力"
+  ],
+  "majorRelevance": {
+    "心理学": 98,
+    "精神医学": 90,
+    "数据科学": 85,
+    "公共卫生": 80
+  },
+  "projectStatus": "active",
+  "estimatedHours": 280,
+  "skillLevel": {
+    "technical": 85,
+    "creative": 90,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目旨在构建一个基于人工智能的心理健康评估与干预系统。系统通过多种渠道收集用户数据，包括心理量表、行为日志、社交媒体文本和可穿戴设备生理指标。后端使用Python和TensorFlow构建心理状态评估模型，采用NLP技术分析文本情感，使用机器学习算法识别心理健康风险模式。前端使用React开发用户友好的界面，D3.js实现数据可视化，MongoDB存储用户数据。系统根据评估结果提供个性化的心理干预建议，包括认知行为疗法练习、放松训练和心理健康资源推荐。通过这个项目，学生将全面掌握心理学与现代技术的结合应用，以及心理健康系统的设计、开发和评估方法。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "需求分析与系统设计",
+      "description": "分析心理健康评估需求，设计系统架构和评估模型",
+      "duration": "3周",
+      "tasks": [
+        "心理健康评估指标研究",
+        "系统架构设计",
+        "数据模型设计",
+        "评估算法选择"
+      ],
+      "resources": [
+        "心理健康评估手册",
+        "机器学习在心理学中的应用",
+        "数据隐私保护规范"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "数据采集与处理",
+      "description": "开发多模态数据采集和处理模块",
+      "duration": "4周",
+      "tasks": [
+        "心理量表模块开发",
+        "行为数据采集接口",
+        "文本情感分析模块",
+        "数据清洗与预处理"
+      ],
+      "resources": [
+        "心理量表开发指南",
+        "NLP技术手册",
+        "数据处理技术"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "心理状态评估模型",
+      "description": "开发基于机器学习的心理状态评估模型",
+      "duration": "5周",
+      "tasks": [
+        "特征工程",
+        "模型训练与优化",
+        "评估算法实现",
+        "模型验证与测试"
+      ],
+      "resources": [
+        "机器学习实战",
+        "TensorFlow开发指南",
+        "心理数据分析方法"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "干预系统与可视化",
+      "description": "开发个性化干预系统和数据可视化界面",
+      "duration": "6周",
+      "tasks": [
+        "干预建议生成模块",
+        "React前端开发",
+        "D3.js数据可视化",
+        "系统集成与测试"
+      ],
+      "resources": [
+        "心理干预技术",
+        "React开发指南",
+        "数据可视化技术"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "心理状态评估模型",
+      "language": "python",
+      "code": "import numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score, classification_report\nimport tensorflow as tf\nfrom tensorflow.keras.models import Sequential\nfrom tensorflow.keras.layers import Dense, Dropout\nfrom tensorflow.keras.optimizers import Adam\n\nclass MentalHealthAssessment:\n    def __init__(self):\n        self.model = None\n        self.scaler = None\n        \n    def load_data(self, filepath):\n        \"\"\"加载心理健康数据集\"\"\"\n        data = pd.read_csv(filepath)\n        \n        # 特征列\n        feature_cols = ['age', 'gender', 'stress_level', 'sleep_quality', \n                       'social_support', 'physical_activity', 'diet_quality',\n                       'anxiety_score', 'depression_score', 'self_esteem']\n        \n        # 目标变量\n        target_col = 'mental_health_status'\n        \n        X = data[feature_cols]\n        y = data[target_col]\n        \n        return train_test_split(X, y, test_size=0.2, random_state=42)\n    \n    def build_neural_network(self, input_shape):\n        \"\"\"构建神经网络模型\"\"\"\n        model = Sequential([\n            Dense(64, activation='relu', input_shape=(input_shape,)),\n            Dropout(0.3),\n            Dense(32, activation='relu'),\n            Dropout(0.3),\n            Dense(16, activation='relu'),\n            Dense(3, activation='softmax')  # 三分类：健康、轻度风险、高风险\n        ])\n        \n        model.compile(\n            optimizer=Adam(learning_rate=0.001),\n            loss='sparse_categorical_crossentropy',\n            metrics=['accuracy']\n        )\n        \n        return model\n    \n    def train_model(self, X_train, y_train, X_val, y_val):\n        \"\"\"训练模型\"\"\"\n        # 标准化数据\n        from sklearn.preprocessing import StandardScaler\n        self.scaler = StandardScaler()\n        X_train_scaled = self.scaler.fit_transform(X_train)\n        X_val_scaled = self.scaler.transform(X_val)\n        \n        # 构建模型\n        self.model = self.build_neural_network(X_train.shape[1])\n        \n        # 训练模型\n        history = self.model.fit(\n            X_train_scaled, y_train,\n            epochs=50,\n            batch_size=32,\n            validation_data=(X_val_scaled, y_val),\n            verbose=1\n        )\n        \n        return history\n    \n    def evaluate_model(self, X_test, y_test):\n        \"\"\"评估模型\"\"\"\n        X_test_scaled = self.scaler.transform(X_test)\n        \n        # 预测\n        y_pred = np.argmax(self.model.predict(X_test_scaled), axis=-1)\n        \n        # 评估指标\n        accuracy = accuracy_score(y_test, y_pred)\n        report = classification_report(y_test, y_pred)\n        \n        print(f\"模型准确率: {accuracy:.4f}\")\n        print(\"分类报告:\")\n        print(report)\n        \n        return accuracy, report\n    \n    def predict_mental_health(self, user_data):\n        \"\"\"预测用户心理健康状态\"\"\"\n        user_data_scaled = self.scaler.transform(user_data)\n        prediction = self.model.predict(user_data_scaled)\n        predicted_class = np.argmax(prediction, axis=-1)[0]\n        \n        # 状态映射\n        status_map = {0: \"健康\", 1: \"轻度风险\", 2: \"高风险\"}\n        confidence = np.max(prediction) * 100\n        \n        return {\n            \"status\": status_map[predicted_class],\n            \"confidence\": f\"{confidence:.2f}%\",\n            \"risk_score\": prediction[0][predicted_class]\n        }\n\n# 使用示例\nif __name__ == \"__main__\":\n    # 初始化评估系统\n    assessment = MentalHealthAssessment()\n    \n    # 加载数据\n    X_train, X_test, y_train, y_test = assessment.load_data(\"mental_health_data.csv\")\n    \n    # 训练模型\n    history = assessment.train_model(X_train, y_train, X_test, y_test)\n    \n    # 评估模型\n    accuracy, report = assessment.evaluate_model(X_test, y_test)\n    \n    # 预测新用户\n    new_user_data = np.array([[25, 1, 7, 6, 8, 5, 7, 8, 5, 7]])  # 示例数据\n    result = assessment.predict_mental_health(new_user_data)\n    print(f\"预测结果: {result}\")",
+      "description": "Python实现的心理健康状态评估模型，使用神经网络进行多分类预测",
+      "difficulty": "hard",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "心理量表填写组件",
+      "language": "javascript",
+      "code": "import React, { useState } from 'react';\nimport { Card, Button, Radio, Progress, Alert, Typography } from 'antd';\nimport { QuestionCircleOutlined } from '@ant-design/icons';\nimport './PsychologicalScale.css';\n\nconst { Title, Paragraph } = Typography;\n\nconst PsychologicalScale = ({ scaleData, onComplete }) => {\n  const [currentQuestion, setCurrentQuestion] = useState(0);\n  const [answers, setAnswers] = useState({});\n  const [isCompleted, setIsCompleted] = useState(false);\n  \n  const handleAnswerChange = (questionId, value) => {\n    setAnswers({\n      ...answers,\n      [questionId]: value\n    });\n  };\n  \n  const handleNext = () => {\n    if (currentQuestion < scaleData.questions.length - 1) {\n      setCurrentQuestion(currentQuestion + 1);\n    } else {\n      // 完成问卷\n      setIsCompleted(true);\n      onComplete(answers);\n    }\n  };\n  \n  const handlePrevious = () => {\n    if (currentQuestion > 0) {\n      setCurrentQuestion(currentQuestion - 1);\n    }\n  };\n  \n  const calculateProgress = () => {\n    return ((Object.keys(answers).length) / scaleData.questions.length) * 100;\n  };\n  \n  const currentQ = scaleData.questions[currentQuestion];\n  const progress = calculateProgress();\n  \n  if (isCompleted) {\n    return (\n      <Card className=\"scale-completion\">\n        <Title level={3}>问卷完成！</Title>\n        <Paragraph>\n          感谢您完成{scaleData.name}量表。您的结果已提交，我们将尽快为您生成评估报告。\n        </Paragraph>\n        <Alert\n          message=\"提示\"\n          description=\"评估结果将在24小时内生成，您可以在个人中心查看。\"\n          type=\"info\"\n          showIcon\n        />\n      </Card>\n    );\n  }\n  \n  return (\n    <Card className=\"psychological-scale\">\n      <div className=\"scale-header\">\n        <Title level={3}>{scaleData.name}</Title>\n        <Paragraph>{scaleData.description}</Paragraph>\n        <Progress percent={progress} status=\"active\" />\n        <div className=\"question-counter\">\n          问题 {currentQuestion + 1} / {scaleData.questions.length}\n        </div>\n      </div>\n      \n      <div className=\"question-container\">\n        <div className=\"question-text\">\n          <QuestionCircleOutlined className=\"question-icon\" />\n          {currentQ.text}\n        </div>\n        \n        <Radio.Group \n          onChange={(e) => handleAnswerChange(currentQ.id, e.target.value)}\n          value={answers[currentQ.id]}\n          className=\"options-group\"\n        >\n          {currentQ.options.map((option, index) => (\n            <Radio key={index} value={option.value} className=\"option-item\">\n              {option.label}\n            </Radio>\n          ))}\n        </Radio.Group>\n      </div>\n      \n      <div className=\"scale-navigation\">\n        <Button \n          onClick={handlePrevious}\n          disabled={currentQuestion === 0}\n        >\n          上一题\n        </Button>\n        \n        <Button \n          type=\"primary\" \n          onClick={handleNext}\n          disabled={!answers[currentQ.id]}\n        >\n          {currentQuestion === scaleData.questions.length - 1 ? '完成' : '下一题'}\n        </Button>\n      </div>\n    </Card>\n  );\n};\n\nexport default PsychologicalScale;",
+      "description": "React实现的心理量表填写组件，支持进度显示和问卷导航",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "项目完整源码",
+      "type": "code",
+      "url": "https://github.com/psych-institute/mental-health-ai",
+      "description": "包含前后端完整源码和机器学习模型",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "心理健康评估量表库",
+      "type": "document",
+      "url": "https://docs.psych-institute.edu/scales",
+      "description": "标准化的心理健康评估量表和评分标准",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "心理数据科学开发环境",
+      "type": "environment",
+      "url": "https://cloud.psych-institute.edu/psych-data",
+      "description": "预配置的心理数据科学开发环境，包含Python和机器学习工具",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "如何确保心理评估的准确性？",
+      "answer": "系统采用经过验证的心理量表和机器学习模型，结合专家标注数据进行训练，并持续通过用户反馈优化模型。",
+      "category": "评估准确性"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何保护用户隐私？",
+      "answer": "系统采用端到端加密、匿名化处理和严格的数据访问控制，确保用户心理数据的安全和隐私。",
+      "category": "隐私保护"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "心理健康技术专家",
+      "avatar": "👩‍⚕️",
+      "rating": 5,
+      "comment": "项目非常实用，将心理学与AI技术完美结合，学完后成功开发了校园心理健康监测系统！",
+      "date": "2024-03-10",
+      "helpful": 56
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "心理数据科学开发环境",
+    "type": "cloud",
+    "url": "https://dev.psych-institute.edu/psych-ai",
+    "embedUrl": "https://ide.psych-institute.edu/psych-workspace",
+    "authRequired": true,
+    "features": ["Python环境", "机器学习框架", "心理数据集", "可视化工具"]
+  }
+}

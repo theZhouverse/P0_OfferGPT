@@ -1,0 +1,204 @@
+{
+  "id": "atmos-weather-prediction",
+  "title": "基于机器学习的区域天气预报系统",
+  "type": "project",
+  "category": "大气科学",
+  "difficulty": "advanced",
+  "duration": "16-20周",
+  "provider": "大气科学学院",
+  "description": "设计并实现一个基于机器学习的区域天气预报系统，支持气象数据采集、模型训练、预报生成和可视化展示等功能",
+  "tags": ["Python", "TensorFlow", "NumPy", "Pandas", "Matplotlib", "Django"],
+  "features": ["气象数据采集", "机器学习模型", "天气预报生成", "可视化展示", "历史数据分析"],
+  "icon": "🌦️",
+  "participants": 1567,
+  "rating": 4.8,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 799,
+  "currentPrice": 599,
+  "environmentType": "hybrid",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "大气科学学院",
+    "type": "气象分析师认证"
+  },
+  "prerequisites": ["气象学基础", "大气物理学", "数值天气预报", "Python编程", "机器学习基础"],
+  "outcomes": [
+    "掌握气象数据处理方法",
+    "熟练使用机器学习进行天气预测",
+    "理解数值天气预报原理",
+    "获得气象数据分析能力"
+  ],
+  "majorRelevance": {
+    "大气科学": 98,
+    "环境科学": 90,
+    "地理信息科学": 85,
+    "计算机科学": 75
+  },
+  "projectStatus": "active",
+  "estimatedHours": 300,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 70,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目旨在构建一个现代化的区域天气预报系统，采用机器学习技术提高预报精度。系统包含气象数据采集模块（从气象站、卫星和雷达获取数据）、数据预处理模块（清洗和标准化数据）、机器学习模型训练模块（使用深度学习网络预测天气变化）、预报生成模块（生成未来24-72小时天气预报）和可视化展示模块（通过Web界面展示预报结果）。通过这个项目，学生将全面掌握现代气象数据处理和预报技术的核心方法。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "气象数据收集与预处理",
+      "description": "收集多源气象数据并进行清洗、标准化和质量控制",
+      "duration": "4周",
+      "tasks": [
+        "气象站数据获取",
+        "卫星遥感数据处理",
+        "雷达数据解析",
+        "数据清洗与标准化"
+      ],
+      "resources": [
+        "气象数据手册",
+        "NetCDF数据处理指南",
+        "Python气象库教程"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "机器学习模型设计",
+      "description": "设计并训练适合天气预报的深度学习模型",
+      "duration": "6周",
+      "tasks": [
+        "特征工程",
+        "模型架构设计",
+        "LSTM/Transformer模型训练",
+        "模型评估与优化"
+      ],
+      "resources": [
+        "深度学习在气象中的应用",
+        "TensorFlow实战指南",
+        "气象预测模型评估方法"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "预报系统开发",
+      "description": "开发天气预报生成和可视化系统",
+      "duration": "6周",
+      "tasks": [
+        "预报生成引擎",
+        "Web界面开发",
+        "可视化组件设计",
+        "API接口开发"
+      ],
+      "resources": [
+        "Django Web开发",
+        "气象数据可视化技术",
+        "WebGIS开发指南"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "系统集成与验证",
+      "description": "集成各模块并进行系统测试和预报精度验证",
+      "duration": "4周",
+      "tasks": [
+        "系统集成测试",
+        "预报精度验证",
+        "性能优化",
+        "系统部署"
+      ],
+      "resources": [
+        "气象预报验证方法",
+        "系统测试技术",
+        "云平台部署指南"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "气象数据预处理",
+      "language": "python",
+      "code": "import numpy as np\nimport pandas as pd\nimport xarray as xr\nfrom sklearn.preprocessing import StandardScaler\n\ndef preprocess_weather_data(file_path):\n    \"\"\"气象数据预处理函数\"\"\"\n    # 读取NetCDF气象数据\n    ds = xr.open_dataset(file_path)\n    \n    # 转换为DataFrame\n    df = ds.to_dataframe()\n    \n    # 处理缺失值\n    df = df.interpolate(method='linear')\n    \n    # 特征工程\n    df['temp_diff'] = df['temperature'].diff()\n    df['humidity_change'] = df['humidity'].pct_change()\n    \n    # 标准化\n    scaler = StandardScaler()\n    features = ['temperature', 'humidity', 'pressure', 'wind_speed']\n    df[features] = scaler.fit_transform(df[features])\n    \n    # 创建时间特征\n    df['hour'] = df.index.hour\n    df['day_of_year'] = df.index.dayofyear\n    \n    return df.dropna()\n\n# 使用示例\nprocessed_data = preprocess_weather_data('weather_data.nc')\nprint(f\"预处理完成，数据形状: {processed_data.shape}\")",
+      "description": "气象数据预处理流程，包括数据清洗、特征工程和标准化",
+      "difficulty": "medium",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "天气预报LSTM模型",
+      "language": "python",
+      "code": "import tensorflow as tf\nfrom tensorflow.keras.models import Sequential\nfrom tensorflow.keras.layers import LSTM, Dense, Dropout\nfrom tensorflow.keras.callbacks import EarlyStopping\n\ndef build_weather_lstm_model(input_shape, output_shape):\n    \"\"\"构建天气预报LSTM模型\"\"\"\n    model = Sequential()\n    \n    # 第一层LSTM\n    model.add(LSTM(\n        units=128, \n        return_sequences=True, \n        input_shape=input_shape,\n        kernel_regularizer='l2'\n    ))\n    model.add(Dropout(0.2))\n    \n    # 第二层LSTM\n    model.add(LSTM(\n        units=64, \n        return_sequences=False,\n        kernel_regularizer='l2'\n    ))\n    model.add(Dropout(0.2))\n    \n    # 输出层\n    model.add(Dense(units=output_shape, activation='linear'))\n    \n    # 编译模型\n    model.compile(\n        optimizer='adam',\n        loss='mse',\n        metrics=['mae']\n    )\n    \n    return model\n\n# 模型训练\ninput_shape = (24, 8)  # 24小时历史数据，8个特征\noutput_shape = 3       # 预测温度、湿度、气压\n\nmodel = build_weather_lstm_model(input_shape, output_shape)\nmodel.summary()\n\n# 添加早停机制\ncallbacks = [EarlyStopping(monitor='val_loss', patience=10)]\n\n# 训练模型\nhistory = model.fit(\n    X_train, y_train,\n    epochs=100,\n    batch_size=32,\n    validation_split=0.2,\n    callbacks=callbacks,\n    verbose=1\n)",
+      "description": "基于LSTM的天气预报模型，用于预测未来气象要素",
+      "difficulty": "hard",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "气象数据集",
+      "type": "dataset",
+      "url": "https://data.example.com/meteorological",
+      "description": "包含历史气象观测数据和再分析数据集",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "项目完整代码",
+      "type": "code",
+      "url": "https://github.com/example/weather-prediction",
+      "description": "包含数据处理、模型训练和可视化系统的完整代码",
+      "isPremium": true
+    },
+    {
+      "id": "resource-3",
+      "title": "气象分析环境",
+      "type": "environment",
+      "url": "https://cloud.example.com/atmos-env",
+      "description": "预配置的Python气象分析环境，包含所有必要库",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要哪些气象学基础？",
+      "answer": "需要掌握气象学基础、大气物理学和数值天气预报原理，了解常见气象要素和天气系统。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目数据从哪里获取？",
+      "answer": "项目提供历史气象数据集，同时支持从公开气象API获取实时数据，如NOAA、ECMWF等数据源。",
+      "category": "数据来源"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "气象分析师",
+      "avatar": "🌪️",
+      "rating": 5,
+      "comment": "项目非常实用，学完后对机器学习在气象中的应用有了深刻理解，成功入职气象局！",
+      "date": "2024-02-15",
+      "helpful": 42
+    }
+  ],
+  "environment": {
+    "id": "env-1",
+    "name": "气象科学计算环境",
+    "type": "hybrid",
+    "url": "https://dev.example.com/atmos-science",
+    "embedUrl": "https://jupyter.example.com/atmos-workspace",
+    "authRequired": true,
+    "features": ["Jupyter Notebook", "GPU支持", "气象数据集", "可视化工具"]
+  }
+}
