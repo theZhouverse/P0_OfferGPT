@@ -1,0 +1,186 @@
+{
+  "id": "ad-specialist",
+  "title": "广告投放专员实战训练营",
+  "type": "project",
+  "category": "运营与市场",
+  "difficulty": "intermediate",
+  "duration": "4-6周",
+  "provider": "数字营销学院",
+  "description": "掌握广告投放专员核心技能，学会多平台广告投放、数据分析、优化策略和ROI提升的完整体系",
+  "tags": ["广告投放", "数据分析", "ROI优化", "多平台管理", "创意优化", "预算管理"],
+  "features": ["平台投放", "数据监控", "创意制作", "预算优化", "效果分析"],
+  "icon": "🎯",
+  "participants": 2134,
+  "rating": 4.7,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "数字营销学院",
+    "type": "广告投放专家认证"
+  },
+  "prerequisites": ["数字营销基础", "数据分析能力", "创意思维", "平台操作经验"],
+  "outcomes": [
+    "掌握多平台广告投放技能",
+    "具备数据分析和优化能力",
+    "学会创意制作和测试方法",
+    "获得预算管理实战经验",
+    "建立ROI导向的投放思维"
+  ],
+  "majorRelevance": {
+    "市场营销": 95,
+    "广告学": 100,
+    "电子商务": 90,
+    "数字媒体": 92
+  },
+  "projectStatus": "active",
+  "estimatedHours": 80,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 85,
+    "analytical": 95
+  },
+  "detailedDescription": "这是一个广告投放专员实战训练营，涵盖了广告投放的完整体系。项目包含平台操作、创意制作、数据分析、预算管理、效果优化等核心内容。你将学习如何在各大广告平台进行精准投放，掌握数据驱动的优化方法，提升广告ROI。项目还包含真实投放案例分析、工具使用、A/B测试等实用技能。通过这个项目，你将获得扎实的广告投放基础，具备独立管理广告账户的能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "平台操作与账户搭建",
+      "description": "掌握主流广告平台操作和账户结构",
+      "duration": "1.5周",
+      "tasks": [
+        "平台界面熟悉",
+        "账户结构设计",
+        "投放设置配置",
+        "追踪代码部署"
+      ],
+      "resources": [
+        "平台操作指南",
+        "账户结构模板",
+        "追踪工具包"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "创意制作与测试",
+      "description": "制作高转化广告创意并进行测试",
+      "duration": "1.5周",
+      "tasks": [
+        "创意策略制定",
+        "素材制作优化",
+        "A/B测试设计",
+        "创意效果分析"
+      ],
+      "resources": [
+        "创意制作工具",
+        "素材库资源",
+        "测试框架模板"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "数据分析与优化",
+      "description": "进行数据分析和投放优化",
+      "duration": "2周",
+      "tasks": [
+        "数据监控设置",
+        "关键指标分析",
+        "优化策略制定",
+        "效果提升执行"
+      ],
+      "resources": [
+        "数据分析工具",
+        "监控仪表板",
+        "优化策略库"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "预算管理与ROI优化",
+      "description": "完成预算管理和ROI提升",
+      "duration": "1周",
+      "tasks": [
+        "预算分配策略",
+        "出价优化管理",
+        "ROI计算分析",
+        "投放报告制作"
+      ],
+      "resources": [
+        "预算管理工具",
+        "出价策略指南",
+        "报告模板库"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "广告投放数据分析系统",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom datetime import datetime, timedelta\nimport plotly.graph_objects as go\nfrom plotly.subplots import make_subplots\nimport plotly.express as px\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\nfrom scipy import stats\nimport warnings\nwarnings.filterwarnings('ignore')\n\nclass AdCampaignAnalyzer:\n    def __init__(self):\n        self.campaign_data = None\n        self.creative_data = None\n        self.audience_data = None\n        self.platform_data = None\n        \n    def load_ad_data(self):\n        \"\"\"\n        加载广告投放数据\n        如果没有提供数据源，则生成模拟数据\n        \"\"\"\n        # 生成模拟广告投放数据\n        np.random.seed(42)\n        \n        # 广告平台数据\n        platforms = ['百度', '头条', '腾讯', '微博', 'Google', 'Facebook']\n        platform_data = []\n        \n        for platform in platforms:\n            # 不同平台有不同的特征\n            if platform == '百度':\n                avg_cpc = np.random.uniform(2.5, 4.0)\n                avg_ctr = np.random.uniform(0.03, 0.08)\n                avg_cvr = np.random.uniform(0.08, 0.15)\n                daily_budget = np.random.uniform(5000, 15000)\n            elif platform == '头条':\n                avg_cpc = np.random.uniform(1.8, 3.2)\n                avg_ctr = np.random.uniform(0.02, 0.06)\n                avg_cvr = np.random.uniform(0.05, 0.12)\n                daily_budget = np.random.uniform(8000, 20000)\n            elif platform == '腾讯':\n                avg_cpc = np.random.uniform(2.0, 3.5)\n                avg_ctr = np.random.uniform(0.025, 0.07)\n                avg_cvr = np.random.uniform(0.06, 0.13)\n                daily_budget = np.random.uniform(6000, 18000)\n            elif platform == '微博':\n                avg_cpc = np.random.uniform(1.5, 2.8)\n                avg_ctr = np.random.uniform(0.02, 0.05)\n                avg_cvr = np.random.uniform(0.04, 0.10)\n                daily_budget = np.random.uniform(4000, 12000)\n            elif platform == 'Google':\n                avg_cpc = np.random.uniform(3.0, 5.0)\n                avg_ctr = np.random.uniform(0.04, 0.10)\n                avg_cvr = np.random.uniform(0.10, 0.18)\n                daily_budget = np.random.uniform(10000, 25000)\n            else:  # Facebook\n                avg_cpc = np.random.uniform(2.2, 4.2)\n                avg_ctr = np.random.uniform(0.03, 0.08)\n                avg_cvr = np.random.uniform(0.07, 0.14)\n                daily_budget = np.random.uniform(7000, 20000)\n            \n            # 计算30天数据\n            total_budget = daily_budget * 30\n            impressions = int(total_budget / avg_cpc / avg_ctr)\n            clicks = int(impressions * avg_ctr)\n            conversions = int(clicks * avg_cvr)\n            \n            platform_data.append({\n                'platform': platform,\n                'budget': total_budget,\n                'impressions': impressions,\n                'clicks': clicks,\n                'conversions': conversions,\n                'cpc': avg_cpc,\n                'ctr': avg_ctr,\n                'cvr': avg_cvr,\n                'cpm': (total_budget / impressions) * 1000 if impressions > 0 else 0,\n                'cpa': total_budget / conversions if conversions > 0 else 0,\n                'roi': (conversions * np.random.uniform(80, 150) - total_budget) / total_budget\n            })\n        \n        self.platform_data = pd.DataFrame(platform_data)\n        \n        # 广告活动数据 (过去30天)\n        dates = pd.date_range(start='2024-01-01', periods=30, freq='D')\n        campaign_data = []\n        \n        campaign_types = ['搜索广告', '信息流广告', '展示广告', '视频广告', '购物广告']\n        \n        for date in dates:\n            # 每天2-4个活动\n            num_campaigns = np.random.randint(2, 5)\n            \n            for i in range(num_campaigns):\n                campaign_type = np.random.choice(campaign_types)\n                platform = np.random.choice(platforms)\n                \n                # 不同类型广告的特征\n                if campaign_type == '搜索广告':\n                    daily_budget = np.random.uniform(1000, 3000)\n                    expected_ctr = np.random.uniform(0.05, 0.12)\n                    expected_cvr = np.random.uniform(0.10, 0.20)\n                elif campaign_type == '信息流广告':\n                    daily_budget = np.random.uniform(2000, 5000)\n                    expected_ctr = np.random.uniform(0.02, 0.06)\n                    expected_cvr = np.random.uniform(0.05, 0.12)\n                elif campaign_type == '展示广告':\n                    daily_budget = np.random.uniform(1500, 4000)\n                    expected_ctr = np.random.uniform(0.01, 0.04)\n                    expected_cvr = np.random.uniform(0.03, 0.08)\n                elif campaign_type == '视频广告':\n                    daily_budget = np.random.uniform(3000, 8000)\n                    expected_ctr = np.random.uniform(0.03, 0.08)\n                    expected_cvr = np.random.uniform(0.06, 0.15)\n                else:  # 购物广告\n                    daily_budget = np.random.uniform(2500, 6000)\n                    expected_ctr = np.random.uniform(0.04, 0.10)\n                    expected_cvr = np.random.uniform(0.08, 0.18)\n                \n                # 添加随机波动\n                actual_ctr = expected_ctr * np.random.uniform(0.7, 1.3)\n                actual_cvr = expected_cvr * np.random.uniform(0.8, 1.2)\n                actual_spend = daily_budget * np.random.uniform(0.8, 1.1)\n                \n                # 计算其他指标\n                avg_cpc = np.random.uniform(1.5, 5.0)\n                impressions = int(actual_spend / avg_cpc / actual_ctr) if actual_ctr > 0 else 0\n                clicks = int(impressions * actual_ctr)\n                conversions = int(clicks * actual_cvr)\n                \n                campaign_data.append({\n                    'date': date,\n                    'campaign_id': f'C{date.strftime(\"%m%d\")}_{i+1}',\n                    'campaign_name': f'{campaign_type}_{platform}_{i+1}',\n                    'campaign_type': campaign_type,\n                    'platform': platform,\n                    'budget': daily_budget,\n                    'spend': actual_spend,\n                    'impressions': impressions,\n                    'clicks': clicks,\n                    'conversions': conversions,\n                    'cpc': avg_cpc,\n                    'ctr': actual_ctr,\n                    'cvr': actual_cvr,\n                    'cpm': (actual_spend / impressions) * 1000 if impressions > 0 else 0,\n                    'cpa': actual_spend / conversions if conversions > 0 else 0,\n                    'revenue': conversions * np.random.uniform(60, 120),\n                    'roi': 0  # 将在后面计算\n                })\n        \n        self.campaign_data = pd.DataFrame(campaign_data)\n        \n        # 计算ROI\n        self.campaign_data['roi'] = (self.campaign_data['revenue'] - self.campaign_data['spend']) / self.campaign_data['spend']\n        \n        # 广告创意数据\n        creative_types = ['图片', '视频', '轮播', '文字', '动态']\n        creative_data = []\n        \n        for creative_type in creative_types:\n            # 每种创意类型生成多个样本\n            for i in range(np.random.randint(5, 10)):\n                if creative_type == '图片':\n                    avg_ctr = np.random.uniform(0.02, 0.06)\n                    avg_cvr = np.random.uniform(0.05, 0.12)\n                    production_cost = np.random.uniform(200, 800)\n                elif creative_type == '视频':\n                    avg_ctr = np.random.uniform(0.04, 0.10)\n                    avg_cvr = np.random.uniform(0.08, 0.18)\n                    production_cost = np.random.uniform(1000, 5000)\n                elif creative_type == '轮播':\n                    avg_ctr = np.random.uniform(0.03, 0.08)\n                    avg_cvr = np.random.uniform(0.06, 0.14)\n                    production_cost = np.random.uniform(500, 1500)\n                elif creative_type == '文字':\n                    avg_ctr = np.random.uniform(0.01, 0.04)\n                    avg_cvr = np.random.uniform(0.03, 0.08)\n                    production_cost = np.random.uniform(50, 200)\n                else:  # 动态\n                    avg_ctr = np.random.uniform(0.05, 0.12)\n                    avg_cvr = np.random.uniform(0.10, 0.20)\n                    production_cost = np.random.uniform(800, 3000)\n                \n                # 模拟投放数据\n                spend = np.random.uniform(5000, 20000)\n                impressions = np.random.randint(50000, 200000)\n                clicks = int(impressions * avg_ctr)\n                conversions = int(clicks * avg_cvr)\n                revenue = conversions * np.random.uniform(70, 130)\n                \n                creative_data.append({\n                    'creative_id': f'{creative_type}_{i+1:02d}',\n                    'creative_type': creative_type,\n                    'production_cost': production_cost,\n                    'spend': spend,\n                    'impressions': impressions,\n                    'clicks': clicks,\n                    'conversions': conversions,\n                    'revenue': revenue,\n                    'ctr': avg_ctr,\n                    'cvr': avg_cvr,\n                    'cpc': spend / clicks if clicks > 0 else 0,\n                    'cpa': spend / conversions if conversions > 0 else 0,\n                    'roi': (revenue - spend - production_cost) / (spend + production_cost) if (spend + production_cost) > 0 else 0\n                })\n        \n        self.creative_data = pd.DataFrame(creative_data)\n        \n        # 受众数据\n        audience_segments = ['18-24岁', '25-34岁', '35-44岁', '45-54岁', '55+岁']\n        genders = ['男性', '女性']\n        interests = ['科技', '时尚', '旅游', '美食', '健身', '教育', '金融', '娱乐']\n        \n        audience_data = []\n        \n        for age in audience_segments:\n            for gender in genders:\n                for interest in np.random.choice(interests, size=np.random.randint(2, 4), replace=False):\n                    # 不同人群的特征\n                    if age in ['18-24岁', '25-34岁']:\n                        avg_ctr = np.random.uniform(0.04, 0.08)\n                        avg_cvr = np.random.uniform(0.06, 0.12)\n                        avg_order_value = np.random.uniform(60, 100)\n                    elif age in ['35-44岁', '45-54岁']:\n                        avg_ctr = np.random.uniform(0.02, 0.06)\n                        avg_cvr = np.random.uniform(0.08, 0.15)\n                        avg_order_value = np.random.uniform(80, 150)\n                    else:  # 55+岁\n                        avg_ctr = np.random.uniform(0.01, 0.04)\n                        avg_cvr = np.random.uniform(0.05, 0.10)\n                        avg_order_value = np.random.uniform(70, 120)\n                    \n                    # 性别差异\n                    if gender == '女性' and interest in ['时尚', '美食', '健身']:\n                        avg_ctr *= 1.2\n                        avg_cvr *= 1.1\n                    elif gender == '男性' and interest in ['科技', '金融', '娱乐']:\n                        avg_ctr *= 1.15\n                        avg_cvr *= 1.05\n                    \n                    # 模拟投放数据\n                    spend = np.random.uniform(3000, 15000)\n                    impressions = np.random.randint(30000, 150000)\n                    clicks = int(impressions * avg_ctr)\n                    conversions = int(clicks * avg_cvr)\n                    revenue = conversions * avg_order_value\n                    \n                    audience_data.append({\n                        'audience_id': f'{age}_{gender}_{interest}',\n                        'age_group': age,\n                        'gender': gender,\n                        'interest': interest,\n                        'spend': spend,\n                        'impressions': impressions,\n                        'clicks': clicks,\n                        'conversions': conversions,\n                        'revenue': revenue,\n                        'ctr': avg_ctr,\n                        'cvr': avg_cvr,\n                        'avg_order_value': avg_order_value,\n                        'cpc': spend / clicks if clicks > 0 else 0,\n                        'cpa': spend / conversions if conversions > 0 else 0,\n                        'roi': (revenue - spend) / spend if spend > 0 else 0\n                    })\n        \n        self.audience_data = pd.DataFrame(audience_data)\n        \n        return {\n            'platform_data': self.platform_data,\n            'campaign_data': self.campaign_data,\n            'creative_data': self.creative_data,\n            'audience_data': self.audience_data\n        }\n    \n    def analyze_platform_performance(self):\n        \"\"\"\n        分析平台表现\n        \"\"\"\n        if self.platform_data is None:\n            raise ValueError(\"请先加载广告数据\")\n        \n        # 平台效果排名\n        platform_ranking = self.platform_data.copy()\n        \n        # 计算综合评分\n        platform_ranking['ctr_score'] = (platform_ranking['ctr'] - platform_ranking['ctr'].min()) / (platform_ranking['ctr'].max() - platform_ranking['ctr'].min())\n        platform_ranking['cvr_score'] = (platform_ranking['cvr'] - platform_ranking['cvr'].min()) / (platform_ranking['cvr'].max() - platform_ranking['cvr'].min())\n        platform_ranking['roi_score'] = (platform_ranking['roi'] - platform_ranking['roi'].min()) / (platform_ranking['roi'].max() - platform_ranking['roi'].min())\n        \n        platform_ranking['overall_score'] = (\n            platform_ranking['ctr_score'] * 0.3 +\n            platform_ranking['cvr_score'] * 0.4 +\n            platform_ranking['roi_score'] * 0.3\n        )\n        \n        platform_ranking = platform_ranking.sort_values('overall_score', ascending=False)\n        \n        # 平台分析洞察\n        insights = []\n        \n        # 最佳平台\n        best_platform = platform_ranking.iloc[0]\n        insights.append(f\"最佳综合表现平台: {best_platform['platform']} (综合评分: {best_platform['overall_score']:.2f})\")\n        \n        # 最高ROI平台\n        best_roi_platform = self.platform_data.loc[self.platform_data['roi'].idxmax()]\n        insights.append(f\"最高ROI平台: {best_roi_platform['platform']} (ROI: {best_roi_platform['roi']:.1%})\")\n        \n        # 最低CPA平台\n        best_cpa_platform = self.platform_data.loc[self.platform_data['cpa'].idxmin()]\n        insights.append(f\"最低CPA平台: {best_cpa_platform['platform']} (CPA: ¥{best_cpa_platform['cpa']:.2f})\")\n        \n        # 预算分配建议\n        total_budget = self.platform_data['budget'].sum()\n        high_performance_platforms = platform_ranking.head(3)['platform'].tolist()\n        insights.append(f\"建议重点投放平台: {', '.join(high_performance_platforms)}\")\n        \n        return {\n            'platform_ranking': platform_ranking,\n            'performance_summary': {\n                'total_budget': self.platform_data['budget'].sum(),\n                'total_conversions': self.platform_data['conversions'].sum(),\n                'avg_ctr': self.platform_data['ctr'].mean(),\n                'avg_cvr': self.platform_data['cvr'].mean(),\n                'avg_roi': self.platform_data['roi'].mean()\n            },\n            'insights': insights\n        }\n    \n    def analyze_creative_performance(self):\n        \"\"\"\n        分析创意表现\n        \"\"\"\n        if self.creative_data is None:\n            raise ValueError(\"请先加载创意数据\")\n        \n        # 按创意类型分析\n        creative_type_analysis = self.creative_data.groupby('creative_type').agg({\n            'spend': ['sum', 'mean'],\n            'impressions': ['sum', 'mean'],\n            'clicks': ['sum', 'mean'],\n            'conversions': ['sum', 'mean'],\n            'revenue': ['sum', 'mean'],\n            'ctr': 'mean',\n            'cvr': 'mean',\n            'cpa': 'mean',\n            'roi': 'mean',\n            'production_cost': 'mean'\n        }).round(3)\n        \n        # 扁平化列名\n        creative_type_analysis.columns = ['_'.join(col).strip() for col in creative_type_analysis.columns]\n        creative_type_analysis = creative_type_analysis.reset_index()\n        \n        # 最佳和最差创意\n        best_creatives = self.creative_data.nlargest(5, 'roi')[['creative_id', 'creative_type', 'ctr', 'cvr', 'roi']]\n        worst_creatives = self.creative_data.nsmallest(5, 'roi')[['creative_id', 'creative_type', 'ctr', 'cvr', 'roi']]\n        \n        # 创意效果分析\n        creative_insights = []\n        \n        # 最佳创意类型\n        best_type = creative_type_analysis.loc[creative_type_analysis['roi_mean'].idxmax(), 'creative_type']\n        best_type_roi = creative_type_analysis.loc[creative_type_analysis['roi_mean'].idxmax(), 'roi_mean']\n        creative_insights.append(f\"最佳创意类型: {best_type} (平均ROI: {best_type_roi:.1%})\")\n        \n        # 最高CTR创意类型\n        best_ctr_type = creative_type_analysis.loc[creative_type_analysis['ctr_mean'].idxmax(), 'creative_type']\n        best_ctr_value = creative_type_analysis.loc[creative_type_analysis['ctr_mean'].idxmax(), 'ctr_mean']\n        creative_insights.append(f\"最高CTR创意类型: {best_ctr_type} (CTR: {best_ctr_value:.2%})\")\n        \n        # 成本效益分析\n        creative_type_analysis['cost_efficiency'] = creative_type_analysis['revenue_sum'] / (creative_type_analysis['spend_sum'] + creative_type_analysis['production_cost_mean'])\n        best_efficiency_type = creative_type_analysis.loc[creative_type_analysis['cost_efficiency'].idxmax(), 'creative_type']\n        creative_insights.append(f\"最高成本效益创意类型: {best_efficiency_type}\")\n        \n        return {\n            'creative_type_analysis': creative_type_analysis,\n            'best_creatives': best_creatives,\n            'worst_creatives': worst_creatives,\n            'insights': creative_insights\n        }\n    \n    def analyze_audience_segments(self):\n        \"\"\"\n        分析受众表现\n        \"\"\"\n        if self.audience_data is None:\n            raise ValueError(\"请先加载受众数据\")\n        \n        # 按年龄组分析\n        age_analysis = self.audience_data.groupby('age_group').agg({\n            'spend': 'sum',\n            'conversions': 'sum',\n            'revenue': 'sum',\n            'ctr': 'mean',\n            'cvr': 'mean',\n            'cpa': 'mean',\n            'roi': 'mean',\n            'avg_order_value': 'mean'\n        }).round(3)\n        \n        # 按性别分析\n        gender_analysis = self.audience_data.groupby('gender').agg({\n            'spend': 'sum',\n            'conversions': 'sum',\n            'revenue': 'sum',\n            'ctr': 'mean',\n            'cvr': 'mean',\n            'cpa': 'mean',\n            'roi': 'mean',\n            'avg_order_value': 'mean'\n        }).round(3)\n        \n        # 按兴趣分析\n        interest_analysis = self.audience_data.groupby('interest').agg({\n            'spend': 'sum',\n            'conversions': 'sum',\n            'revenue': 'sum',\n            'ctr': 'mean',\n            'cvr': 'mean',\n            'cpa': 'mean',\n            'roi': 'mean',\n            'avg_order_value': 'mean'\n        }).round(3).sort_values('roi', ascending=False)\n        \n        # 最佳受众组合\n        best_audiences = self.audience_data.nlargest(10, 'roi')[['audience_id', 'age_group', 'gender', 'interest', 'roi', 'cpa']]\n        \n        # 受众洞察\n        audience_insights = []\n        \n        # 最佳年龄组\n        best_age = age_analysis['roi'].idxmax()\n        best_age_roi = age_analysis.loc[best_age, 'roi']\n        audience_insights.append(f\"最佳年龄组: {best_age} (ROI: {best_age_roi:.1%})\")\n        \n        # 最佳性别\n        best_gender = gender_analysis['roi'].idxmax()\n        best_gender_roi = gender_analysis.loc[best_gender, 'roi']\n        audience_insights.append(f\"最佳性别群体: {best_gender} (ROI: {best_gender_roi:.1%})\")\n        \n        # 最佳兴趣\n        best_interest = interest_analysis.index[0]\n        best_interest_roi = interest_analysis.iloc[0]['roi']\n        audience_insights.append(f\"最佳兴趣群体: {best_interest} (ROI: {best_interest_roi:.1%})\")\n        \n        # 高价值受众特征\n        high_value_audiences = self.audience_data[self.audience_data['avg_order_value'] > self.audience_data['avg_order_value'].quantile(0.8)]\n        if not high_value_audiences.empty:\n            common_age = high_value_audiences['age_group'].mode().iloc[0]\n            common_gender = high_value_audiences['gender'].mode().iloc[0]\n            audience_insights.append(f\"高价值受众特征: {common_age} {common_gender}\")\n        \n        return {\n            'age_analysis': age_analysis,\n            'gender_analysis': gender_analysis,\n            'interest_analysis': interest_analysis,\n            'best_audiences': best_audiences,\n            'insights': audience_insights\n        }\n    \n    def optimize_campaign_performance(self):\n        \"\"\"\n        优化活动表现\n        \"\"\"\n        if self.campaign_data is None:\n            raise ValueError(\"请先加载活动数据\")\n        \n        # 识别表现不佳的活动\n        avg_roi = self.campaign_data['roi'].mean()\n        avg_cpa = self.campaign_data['cpa'].mean()\n        avg_ctr = self.campaign_data['ctr'].mean()\n        \n        # 分类活动表现\n        self.campaign_data['performance_category'] = 'average'\n        \n        # 优秀活动\n        excellent_condition = (\n            (self.campaign_data['roi'] > avg_roi * 1.2) &\n            (self.campaign_data['cpa'] < avg_cpa * 0.8) &\n            (self.campaign_data['ctr'] > avg_ctr * 1.1)\n        )\n        self.campaign_data.loc[excellent_condition, 'performance_category'] = 'excellent'\n        \n        # 需要优化的活动\n        poor_condition = (\n            (self.campaign_data['roi'] < avg_roi * 0.5) |\n            (self.campaign_data['cpa'] > avg_cpa * 1.5) |\n            (self.campaign_data['ctr'] < avg_ctr * 0.5)\n        )\n        self.campaign_data.loc[poor_condition, 'performance_category'] = 'needs_optimization'\n        \n        # 统计各类活动\n        performance_summary = self.campaign_data['performance_category'].value_counts()\n        \n        # 优化建议\n        optimization_recommendations = []\n        \n        # 针对表现不佳的活动\n        poor_campaigns = self.campaign_data[self.campaign_data['performance_category'] == 'needs_optimization']\n        \n        if not poor_campaigns.empty:\n            # 低CTR活动\n            low_ctr_campaigns = poor_campaigns[poor_campaigns['ctr'] < avg_ctr * 0.5]\n            if not low_ctr_campaigns.empty:\n                optimization_recommendations.append(\"低CTR活动建议: 优化广告创意、调整定向设置、测试新的广告文案\")\n            \n            # 高CPA活动\n            high_cpa_campaigns = poor_campaigns[poor_campaigns['cpa'] > avg_cpa * 1.5]\n            if not high_cpa_campaigns.empty:\n                optimization_recommendations.append(\"高CPA活动建议: 优化落地页、调整出价策略、精准定向受众\")\n            \n            # 低ROI活动\n            low_roi_campaigns = poor_campaigns[poor_campaigns['roi'] < 0]\n            if not low_roi_campaigns.empty:\n                optimization_recommendations.append(\"负ROI活动建议: 暂停投放、重新评估产品定价、优化转化流程\")\n        \n        # 扩展优秀活动\n        excellent_campaigns = self.campaign_data[self.campaign_data['performance_category'] == 'excellent']\n        if not excellent_campaigns.empty:\n            best_campaign_type = excellent_campaigns['campaign_type'].mode().iloc[0]\n            best_platform = excellent_campaigns['platform'].mode().iloc[0]\n            optimization_recommendations.append(f\"扩展建议: 增加 {best_campaign_type} 在 {best_platform} 平台的投放预算\")\n        \n        # 预算重新分配建议\n        total_budget = self.campaign_data['budget'].sum()\n        excellent_budget_ratio = excellent_campaigns['budget'].sum() / total_budget if total_budget > 0 else 0\n        poor_budget_ratio = poor_campaigns['budget'].sum() / total_budget if total_budget > 0 else 0\n        \n        if poor_budget_ratio > 0.3:\n            optimization_recommendations.append(f\"预算分配建议: 减少表现不佳活动预算 ({poor_budget_ratio:.1%})，增加优秀活动投入\")\n        \n        return {\n            'performance_summary': performance_summary,\n            'excellent_campaigns': excellent_campaigns[['campaign_name', 'campaign_type', 'platform', 'roi', 'cpa', 'ctr']].head(10),\n            'poor_campaigns': poor_campaigns[['campaign_name', 'campaign_type', 'platform', 'roi', 'cpa', 'ctr']].head(10),\n            'optimization_recommendations': optimization_recommendations,\n            'budget_analysis': {\n                'total_budget': total_budget,\n                'excellent_budget_ratio': excellent_budget_ratio,\n                'poor_budget_ratio': poor_budget_ratio,\n                'avg_roi': avg_roi,\n                'avg_cpa': avg_cpa,\n                'avg_ctr': avg_ctr\n            }\n        }\n    \n    def generate_ad_dashboard(self):\n        \"\"\"\n        生成广告投放仪表板\n        \"\"\"\n        # 创建子图\n        fig = make_subplots(\n            rows=2, cols=2,\n            subplot_titles=('平台表现对比', '创意类型效果', '受众ROI分布', '活动趋势分析'),\n            specs=[[{\"type\": \"bar\"}, {\"type\": \"bar\"}],\n                   [{\"type\": \"scatter\"}, {\"type\": \"scatter\"}]]\n        )\n        \n        # 1. 平台表现对比\n        fig.add_trace(\n            go.Bar(\n                x=self.platform_data['platform'],\n                y=self.platform_data['roi'],\n                name=\"平台ROI\",\n                marker_color='lightblue'\n            ),\n            row=1, col=1\n        )\n        \n        # 2. 创意类型效果\n        creative_summary = self.creative_data.groupby('creative_type')['roi'].mean()\n        fig.add_trace(\n            go.Bar(\n                x=creative_summary.index,\n                y=creative_summary.values,\n                name=\"创意ROI\",\n                marker_color='lightgreen'\n            ),\n            row=1, col=2\n        )\n        \n        # 3. 受众ROI分布\n        fig.add_trace(\n            go.Scatter(\n                x=self.audience_data['cpa'],\n                y=self.audience_data['roi'],\n                mode='markers',\n                text=self.audience_data['audience_id'],\n                name=\"受众表现\",\n                marker=dict(\n                    size=self.audience_data['conversions']/10,\n                    color=self.audience_data['roi'],\n                    colorscale='Viridis',\n                    showscale=True\n                )\n            ),\n            row=2, col=1\n        )\n        \n        # 4. 活动趋势分析\n        daily_performance = self.campaign_data.groupby('date').agg({\n            'spend': 'sum',\n            'conversions': 'sum',\n            'roi': 'mean'\n        }).reset_index()\n        \n        fig.add_trace(\n            go.Scatter(\n                x=daily_performance['date'],\n                y=daily_performance['roi'],\n                name=\"日均ROI\",\n                line=dict(color='red')\n            ),\n            row=2, col=2\n        )\n        \n        # 更新布局\n        fig.update_layout(\n            title_text=\"广告投放分析仪表板\",\n            showlegend=True,\n            height=800\n        )\n        \n        fig.show()\n        \n        return fig\n    \n    def generate_comprehensive_report(self):\n        \"\"\"\n        生成综合广告投放报告\n        \"\"\"\n        platform_analysis = self.analyze_platform_performance()\n        creative_analysis = self.analyze_creative_performance()\n        audience_analysis = self.analyze_audience_segments()\n        optimization = self.optimize_campaign_performance()\n        \n        report = {\n            'executive_summary': {\n                'total_spend': self.campaign_data['spend'].sum(),\n                'total_conversions': self.campaign_data['conversions'].sum(),\n                'overall_roi': self.campaign_data['roi'].mean(),\n                'avg_cpa': self.campaign_data['cpa'].mean(),\n                'avg_ctr': self.campaign_data['ctr'].mean(),\n                'key_insights': []\n            },\n            'platform_performance': {\n                'ranking': platform_analysis['platform_ranking'],\n                'summary': platform_analysis['performance_summary'],\n                'insights': platform_analysis['insights']\n            },\n            'creative_performance': {\n                'type_analysis': creative_analysis['creative_type_analysis'],\n                'best_creatives': creative_analysis['best_creatives'],\n                'insights': creative_analysis['insights']\n            },\n            'audience_analysis': {\n                'age_analysis': audience_analysis['age_analysis'],\n                'gender_analysis': audience_analysis['gender_analysis'],\n                'interest_analysis': audience_analysis['interest_analysis'],\n                'insights': audience_analysis['insights']\n            },\n            'optimization_recommendations': {\n                'performance_summary': optimization['performance_summary'],\n                'recommendations': optimization['optimization_recommendations'],\n                'budget_analysis': optimization['budget_analysis']\n            }\n        }\n        \n        # 生成关键洞察\n        key_insights = []\n        key_insights.extend(platform_analysis['insights'][:2])\n        key_insights.extend(creative_analysis['insights'][:2])\n        key_insights.extend(audience_analysis['insights'][:2])\n        key_insights.extend(optimization['optimization_recommendations'][:2])\n        \n        report['executive_summary']['key_insights'] = key_insights\n        \n        return report\n\n# 使用示例\nif __name__ == '__main__':\n    # 初始化广告投放分析器\n    analyzer = AdCampaignAnalyzer()\n    \n    # 加载广告数据\n    data = analyzer.load_ad_data()\n    print('广告数据加载完成')\n    print(f'平台数据: {len(data[\"platform_data\"])} 个平台')\n    print(f'活动数据: {len(data[\"campaign_data\"])} 个活动')\n    print(f'创意数据: {len(data[\"creative_data\"])} 个创意')\n    print(f'受众数据: {len(data[\"audience_data\"])} 个受众群')\n    \n    # 平台表现分析\n    platform_analysis = analyzer.analyze_platform_performance()\n    print('\\n=== 平台表现分析 ===')\n    summary = platform_analysis['performance_summary']\n    print(f'总预算: ¥{summary[\"total_budget\"]:,.0f}')\n    print(f'总转化: {summary[\"total_conversions\"]:,}')\n    print(f'平均CTR: {summary[\"avg_ctr\"]:.2%}')\n    print(f'平均CVR: {summary[\"avg_cvr\"]:.2%}')\n    print(f'平均ROI: {summary[\"avg_roi\"]:.1%}')\n    \n    print('\\n平台洞察:')\n    for insight in platform_analysis['insights']:\n        print(f'• {insight}')\n    \n    # 创意表现分析\n    creative_analysis = analyzer.analyze_creative_performance()\n    print('\\n=== 创意表现分析 ===')\n    print('创意类型表现:')\n    type_analysis = creative_analysis['creative_type_analysis']\n    for _, row in type_analysis.iterrows():\n        print(f'  {row[\"creative_type\"]}: ROI {row[\"roi_mean\"]:.1%}, CTR {row[\"ctr_mean\"]:.2%}')\n    \n    print('\\n创意洞察:')\n    for insight in creative_analysis['insights']:\n        print(f'• {insight}')\n    \n    # 受众分析\n    audience_analysis = analyzer.analyze_audience_segments()\n    print('\\n=== 受众分析 ===')\n    print('年龄组表现:')\n    for age, data in audience_analysis['age_analysis'].iterrows():\n        print(f'  {age}: ROI {data[\"roi\"]:.1%}, CPA ¥{data[\"cpa\"]:.2f}')\n    \n    print('\\n受众洞察:')\n    for insight in audience_analysis['insights']:\n        print(f'• {insight}')\n    \n    # 优化建议\n    optimization = analyzer.optimize_campaign_performance()\n    print('\\n=== 优化建议 ===')\n    performance_summary = optimization['performance_summary']\n    print(f'优秀活动: {performance_summary.get(\"excellent\", 0)} 个')\n    print(f'需要优化活动: {performance_summary.get(\"needs_optimization\", 0)} 个')\n    \n    print('\\n优化建议:')\n    for recommendation in optimization['optimization_recommendations']:\n        print(f'• {recommendation}')\n    \n    # 生成综合报告\n    comprehensive_report = analyzer.generate_comprehensive_report()\n    print('\\n=== 综合报告摘要 ===')\n    exec_summary = comprehensive_report['executive_summary']\n    print(f'总投入: ¥{exec_summary[\"total_spend\"]:,.0f}')\n    print(f'总转化: {exec_summary[\"total_conversions\"]:,}')\n    print(f'整体ROI: {exec_summary[\"overall_roi\"]:.1%}')\n    print(f'平均CPA: ¥{exec_summary[\"avg_cpa\"]:.2f}')\n    \n    print('\\n关键洞察:')\n    for insight in exec_summary['key_insights']:\n        print(f'• {insight}')\n    \n    # 生成可视化仪表板\n    analyzer.generate_ad_dashboard()",
+      "description": "广告投放数据分析系统，包含平台分析、创意优化、受众分析和投放优化等功能",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "广告投放工具包",
+      "type": "tool",
+      "url": "https://tools.example.com/ad-management",
+      "description": "包含投放平台、数据分析工具、创意制作软件等",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "广告案例库",
+      "type": "case_study",
+      "url": "https://cases.example.com/ad-campaigns",
+      "description": "优秀广告投放案例和创意分析",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "如何提高广告转化率？",
+      "answer": "通过优化落地页、精准定向受众、测试不同创意、优化出价策略等方式提高转化率。",
+      "category": "转化优化"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何降低广告成本？",
+      "answer": "通过提高质量得分、优化关键词、精准定向、优化创意等方式降低CPC和CPA。",
+      "category": "成本优化"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "广告专员",
+      "avatar": "🎯",
+      "rating": 5,
+      "comment": "课程内容很实用，从基础操作到高级优化都有涵盖，对广告投放工作帮助很大。",
+      "date": "2024-01-24",
+      "helpful": 87
+    }
+  ],
+  "environment": {
+    "id": "env-ad-specialist",
+    "name": "广告投放工作台",
+    "type": "browser",
+    "url": "https://ads.example.com/workspace",
+    "embedUrl": "https://analytics.example.com/ad-dashboard",
+    "authRequired": false,
+    "features": ["投放平台", "数据分析工具", "创意制作软件", "A/B测试系统"]
+  }
+}

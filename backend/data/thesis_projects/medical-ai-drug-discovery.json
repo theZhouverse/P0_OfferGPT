@@ -1,0 +1,211 @@
+{
+  "id": "medical-ai-drug-discovery",
+  "title": "基于机器学习的智能药物分子设计与发现平台",
+  "type": "project",
+  "category": "医学人工智能",
+  "difficulty": "advanced",
+  "duration": "18-22周",
+  "provider": "医学人工智能学院",
+  "description": "构建基于深度学习和分子图神经网络的智能药物发现平台，能够预测分子性质、优化药物结构，加速新药研发过程",
+  "tags": ["药物发现", "分子设计", "图神经网络", "化学信息学", "深度学习", "生物信息学"],
+  "features": ["分子性质预测", "药物-靶点相互作用", "分子生成", "毒性评估", "ADMET预测"],
+  "icon": "💊",
+  "participants": 1245,
+  "rating": 4.9,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 1299,
+  "currentPrice": 999,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "医学人工智能学院",
+    "type": "智能药物设计专家认证"
+  },
+  "prerequisites": ["化学基础", "生物学基础", "Python编程", "机器学习", "图论基础"],
+  "outcomes": [
+    "掌握AI驱动的药物发现方法",
+    "理解分子图神经网络原理",
+    "具备化学信息学分析能力",
+    "获得新药研发项目经验"
+  ],
+  "majorRelevance": {
+    "医学人工智能": 98,
+    "药学": 95,
+    "生物医学工程": 90,
+    "化学": 88,
+    "计算机科学与技术": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 320,
+  "skillLevel": {
+    "technical": 95,
+    "creative": 90,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目聚焦于医疗健康领域的技术革新，运用最新的人工智能技术革命性地改变传统药物发现流程。通过构建基于图神经网络的分子表示学习模型，实现对分子性质的精准预测和新分子的智能生成。项目涵盖从分子数据处理、模型训练到药物设计的完整流程，为精准医疗和个性化用药提供技术支撑，代表了医疗AI领域的前沿发展方向。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "化学信息学基础",
+      "description": "学习分子表示方法、化学数据库使用和分子性质分析",
+      "duration": "4周",
+      "tasks": [
+        "分子结构表示(SMILES、SDF)",
+        "化学数据库检索",
+        "分子描述符计算",
+        "药物化学基础"
+      ],
+      "resources": [
+        "RDKit化学工具包",
+        "ChEMBL数据库",
+        "PubChem数据库"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "图神经网络模型开发",
+      "description": "构建用于分子性质预测的图神经网络模型",
+      "duration": "6周",
+      "tasks": [
+        "分子图构建",
+        "GCN/GAT模型设计",
+        "分子性质预测",
+        "模型优化调参"
+      ],
+      "resources": [
+        "PyTorch Geometric",
+        "DGL深度图库",
+        "分子数据集"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "药物-靶点相互作用预测",
+      "description": "开发预测药物与蛋白质靶点相互作用的模型",
+      "duration": "5周",
+      "tasks": [
+        "蛋白质结构分析",
+        "分子对接算法",
+        "相互作用预测模型",
+        "结合亲和力评估"
+      ],
+      "resources": [
+        "蛋白质数据库(PDB)",
+        "AutoDock分子对接",
+        "生物活性数据"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "智能分子生成系统",
+      "description": "构建基于生成模型的新分子设计系统",
+      "duration": "7周",
+      "tasks": [
+        "分子生成模型(VAE/GAN)",
+        "约束条件优化",
+        "药物性质预测",
+        "候选分子筛选"
+      ],
+      "resources": [
+        "分子生成算法",
+        "ADMET预测工具",
+        "药物设计软件"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "分子图神经网络模型",
+      "language": "python",
+      "code": "import torch\nimport torch.nn as nn\nimport torch.nn.functional as F\nfrom torch_geometric.nn import GCNConv, GATConv, global_mean_pool\nfrom torch_geometric.data import Data, DataLoader\nfrom rdkit import Chem\nfrom rdkit.Chem import Descriptors\nimport numpy as np\n\nclass MolecularGNN(nn.Module):\n    def __init__(self, num_features, hidden_dim=128, num_classes=1):\n        super(MolecularGNN, self).__init__()\n        \n        # 图卷积层\n        self.conv1 = GCNConv(num_features, hidden_dim)\n        self.conv2 = GCNConv(hidden_dim, hidden_dim)\n        self.conv3 = GCNConv(hidden_dim, hidden_dim)\n        \n        # 注意力机制\n        self.attention = GATConv(hidden_dim, hidden_dim, heads=4, concat=False)\n        \n        # 分类器\n        self.classifier = nn.Sequential(\n            nn.Linear(hidden_dim, hidden_dim // 2),\n            nn.ReLU(),\n            nn.Dropout(0.3),\n            nn.Linear(hidden_dim // 2, num_classes)\n        )\n        \n        self.dropout = nn.Dropout(0.2)\n    \n    def forward(self, data):\n        x, edge_index, batch = data.x, data.edge_index, data.batch\n        \n        # 图卷积\n        x = F.relu(self.conv1(x, edge_index))\n        x = self.dropout(x)\n        \n        x = F.relu(self.conv2(x, edge_index))\n        x = self.dropout(x)\n        \n        x = F.relu(self.conv3(x, edge_index))\n        \n        # 注意力机制\n        x = self.attention(x, edge_index)\n        \n        # 图级别池化\n        x = global_mean_pool(x, batch)\n        \n        # 最终预测\n        out = self.classifier(x)\n        \n        return out\n\nclass MolecularDataProcessor:\n    def __init__(self):\n        self.atom_features = {\n            'C': 0, 'N': 1, 'O': 2, 'S': 3, 'F': 4, 'Si': 5, 'P': 6,\n            'Cl': 7, 'Br': 8, 'Mg': 9, 'Na': 10, 'Ca': 11, 'Fe': 12,\n            'As': 13, 'Al': 14, 'I': 15, 'B': 16, 'V': 17, 'K': 18,\n            'Tl': 19, 'Yb': 20, 'Sb': 21, 'Sn': 22, 'Ag': 23, 'Pd': 24,\n            'Co': 25, 'Se': 26, 'Ti': 27, 'Zn': 28, 'H': 29, 'Li': 30,\n            'Ge': 31, 'Cu': 32, 'Au': 33, 'Ni': 34, 'Cd': 35, 'In': 36,\n            'Mn': 37, 'Zr': 38, 'Cr': 39, 'Pt': 40, 'Hg': 41, 'Pb': 42\n        }\n    \n    def smiles_to_graph(self, smiles):\n        \"\"\"将SMILES字符串转换为图数据\"\"\"\n        mol = Chem.MolFromSmiles(smiles)\n        if mol is None:\n            return None\n        \n        # 原子特征\n        atom_features = []\n        for atom in mol.GetAtoms():\n            features = [\n                self.atom_features.get(atom.GetSymbol(), 0),  # 原子类型\n                atom.GetDegree(),  # 度\n                atom.GetFormalCharge(),  # 形式电荷\n                int(atom.GetHybridization()),  # 杂化类型\n                int(atom.GetIsAromatic()),  # 是否芳香\n                atom.GetAtomicNum(),  # 原子序数\n                atom.GetMass()  # 原子质量\n            ]\n            atom_features.append(features)\n        \n        # 边信息\n        edge_indices = []\n        edge_attrs = []\n        for bond in mol.GetBonds():\n            i = bond.GetBeginAtomIdx()\n            j = bond.GetEndAtomIdx()\n            \n            # 无向图，添加双向边\n            edge_indices.extend([[i, j], [j, i]])\n            \n            # 边特征\n            bond_features = [\n                int(bond.GetBondType()),\n                int(bond.GetIsConjugated()),\n                int(bond.IsInRing())\n            ]\n            edge_attrs.extend([bond_features, bond_features])\n        \n        # 转换为PyTorch张量\n        x = torch.tensor(atom_features, dtype=torch.float)\n        edge_index = torch.tensor(edge_indices, dtype=torch.long).t().contiguous()\n        edge_attr = torch.tensor(edge_attrs, dtype=torch.float)\n        \n        return Data(x=x, edge_index=edge_index, edge_attr=edge_attr)\n    \n    def calculate_molecular_properties(self, smiles):\n        \"\"\"计算分子性质\"\"\"\n        mol = Chem.MolFromSmiles(smiles)\n        if mol is None:\n            return None\n        \n        properties = {\n            'molecular_weight': Descriptors.MolWt(mol),\n            'logp': Descriptors.MolLogP(mol),\n            'hbd': Descriptors.NumHDonors(mol),\n            'hba': Descriptors.NumHAcceptors(mol),\n            'tpsa': Descriptors.TPSA(mol),\n            'rotatable_bonds': Descriptors.NumRotatableBonds(mol),\n            'aromatic_rings': Descriptors.NumAromaticRings(mol)\n        }\n        \n        return properties\n\n# 使用示例\nprocessor = MolecularDataProcessor()\nmodel = MolecularGNN(num_features=7, hidden_dim=128, num_classes=1)\n\n# 示例分子\nsmiles = 'CCO'  # 乙醇\ngraph_data = processor.smiles_to_graph(smiles)\nproperties = processor.calculate_molecular_properties(smiles)\n\nprint(f\"分子性质: {properties}\")",
+      "description": "基于图神经网络的分子性质预测模型，支持SMILES到图的转换和分子特征提取",
+      "difficulty": "advanced",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "ChEMBL药物数据库",
+      "type": "dataset",
+      "url": "https://www.ebi.ac.uk/chembl/",
+      "description": "包含200万个化合物的生物活性数据",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "分子生成模型库",
+      "type": "code",
+      "url": "https://github.com/deepchem/deepchem",
+      "description": "深度化学学习工具包",
+      "isPremium": false
+    },
+    {
+      "id": "resource-3",
+      "title": "药物设计案例数据",
+      "type": "dataset",
+      "url": "https://data.drugdesign.edu/cases",
+      "description": "真实药物设计项目案例数据",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要化学专业背景吗？",
+      "answer": "建议有基础化学知识，项目提供化学信息学入门培训。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何验证药物设计结果？",
+      "answer": "通过分子对接、ADMET预测和文献对比等方法验证设计合理性。",
+      "category": "技术问题"
+    },
+    {
+      "id": "faq-3",
+      "question": "项目成果能否用于实际药物开发？",
+      "answer": "项目提供概念验证，实际应用需要进一步的实验验证和临床试验。",
+      "category": "应用前景"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "药学博士生",
+      "avatar": "👨‍🔬",
+      "rating": 5,
+      "comment": "项目内容前沿，很好地结合了AI技术和药物发现，对未来研究很有启发！",
+      "date": "2024-01-20",
+      "helpful": 38
+    },
+    {
+      "id": "review-2",
+      "userName": "生物信息学研究生",
+      "avatar": "👩‍💻",
+      "rating": 5,
+      "comment": "图神经网络在分子建模中的应用讲解得很清楚，代码实例很实用。",
+      "date": "2024-01-18",
+      "helpful": 29
+    }
+  ],
+  "environment": {
+    "id": "env-drug-discovery",
+    "name": "药物发现AI实验室",
+    "type": "cloud",
+    "url": "https://lab.drugai.edu/workspace",
+    "embedUrl": "https://ide.drugai.edu/molecular-design",
+    "authRequired": true,
+    "features": ["GPU集群", "化学数据库", "分子建模工具", "可视化平台"]
+  }
+}

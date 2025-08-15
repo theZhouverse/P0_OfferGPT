@@ -1,0 +1,186 @@
+{
+  "id": "user-operation",
+  "title": "用户运营实战训练营",
+  "type": "project",
+  "category": "运营与市场",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "运营学院",
+  "description": "深入学习用户运营核心技能，掌握用户生命周期管理、用户增长策略、数据分析等关键能力",
+  "tags": ["用户运营", "用户增长", "数据分析", "用户画像", "活动策划", "社群运营"],
+  "features": ["用户分析", "增长策略", "活动运营", "数据驱动", "用户留存"],
+  "icon": "👥",
+  "participants": 1876,
+  "rating": 4.7,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "运营学院",
+    "type": "用户运营专家认证"
+  },
+  "prerequisites": ["基础数据分析", "市场营销基础", "沟通能力", "逻辑思维"],
+  "outcomes": [
+    "掌握用户运营核心方法论",
+    "具备用户增长策略设计能力",
+    "熟练运用数据分析工具",
+    "获得用户运营项目实战经验",
+    "建立用户运营思维体系"
+  ],
+  "majorRelevance": {
+    "市场营销": 95,
+    "工商管理": 90,
+    "电子商务": 88,
+    "数据科学": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 96,
+  "skillLevel": {
+    "technical": 70,
+    "creative": 90,
+    "analytical": 85
+  },
+  "detailedDescription": "这是一个用户运营实战训练营项目，涵盖了用户运营的全流程管理。项目包含用户画像构建、用户生命周期管理、用户增长策略、活动运营、社群运营、数据分析等核心内容。你将学习如何通过数据驱动的方式进行用户运营，掌握用户获取、激活、留存、变现的完整方法论。项目还包含真实案例分析、运营工具使用、A/B测试等实用技能。通过这个项目，你将获得扎实的用户运营基础，具备独立负责用户运营工作的能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "用户运营基础理论",
+      "description": "学习用户运营的基本概念和方法论",
+      "duration": "1.5周",
+      "tasks": [
+        "用户运营概念与价值",
+        "用户生命周期理论",
+        "用户分层与画像",
+        "运营指标体系"
+      ],
+      "resources": [
+        "用户运营手册",
+        "增长黑客",
+        "精益数据分析"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "用户画像与分析",
+      "description": "掌握用户画像构建和用户行为分析方法",
+      "duration": "2周",
+      "tasks": [
+        "用户调研方法",
+        "数据收集与清洗",
+        "用户画像建模",
+        "用户行为分析"
+      ],
+      "resources": [
+        "用户研究工具",
+        "数据分析平台",
+        "问卷调研系统"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "用户增长策略",
+      "description": "设计和执行用户增长策略",
+      "duration": "2周",
+      "tasks": [
+        "获客渠道分析",
+        "激活策略设计",
+        "留存提升方案",
+        "变现路径优化"
+      ],
+      "resources": [
+        "增长实验平台",
+        "A/B测试工具",
+        "用户行为追踪"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "运营活动实战",
+      "description": "策划和执行用户运营活动",
+      "duration": "2.5周",
+      "tasks": [
+        "活动策划与设计",
+        "活动执行与监控",
+        "效果评估与优化",
+        "运营复盘总结"
+      ],
+      "resources": [
+        "活动管理系统",
+        "数据监控平台",
+        "运营案例库"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "用户画像分析系统",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\nfrom datetime import datetime, timedelta\nimport warnings\nwarnings.filterwarnings('ignore')\n\nclass UserProfileAnalyzer:\n    def __init__(self):\n        self.scaler = StandardScaler()\n        self.kmeans = None\n        \n    def load_user_data(self, file_path=None):\n        \"\"\"\n        加载用户数据\n        如果没有提供文件路径，则生成模拟数据\n        \"\"\"\n        if file_path:\n            return pd.read_csv(file_path)\n        else:\n            # 生成模拟用户数据\n            np.random.seed(42)\n            n_users = 10000\n            \n            data = {\n                'user_id': range(1, n_users + 1),\n                'age': np.random.normal(30, 8, n_users).astype(int),\n                'gender': np.random.choice(['M', 'F'], n_users),\n                'city_tier': np.random.choice([1, 2, 3, 4], n_users, p=[0.2, 0.3, 0.3, 0.2]),\n                'registration_days': np.random.exponential(100, n_users).astype(int),\n                'total_orders': np.random.poisson(5, n_users),\n                'total_amount': np.random.lognormal(6, 1, n_users),\n                'last_login_days': np.random.exponential(10, n_users).astype(int),\n                'app_usage_hours': np.random.gamma(2, 2, n_users),\n                'customer_service_contacts': np.random.poisson(1, n_users)\n            }\n            \n            df = pd.DataFrame(data)\n            # 确保年龄在合理范围内\n            df['age'] = df['age'].clip(18, 65)\n            return df\n    \n    def calculate_rfm_metrics(self, df):\n        \"\"\"\n        计算RFM指标（最近购买时间、购买频率、购买金额）\n        \"\"\"\n        # 模拟最近购买时间（天数）\n        df['recency'] = df['last_login_days'] + np.random.randint(0, 30, len(df))\n        \n        # 频率就是订单数量\n        df['frequency'] = df['total_orders']\n        \n        # 金额就是总消费金额\n        df['monetary'] = df['total_amount']\n        \n        return df\n    \n    def create_user_segments(self, df, n_clusters=5):\n        \"\"\"\n        基于用户行为数据进行用户分群\n        \"\"\"\n        # 选择用于聚类的特征\n        features = ['age', 'registration_days', 'total_orders', 'total_amount', \n                   'last_login_days', 'app_usage_hours']\n        \n        # 标准化数据\n        X = self.scaler.fit_transform(df[features])\n        \n        # K-means聚类\n        self.kmeans = KMeans(n_clusters=n_clusters, random_state=42)\n        df['segment'] = self.kmeans.fit_predict(X)\n        \n        return df\n    \n    def analyze_segments(self, df):\n        \"\"\"\n        分析各个用户群体的特征\n        \"\"\"\n        segment_analysis = {}\n        \n        for segment in df['segment'].unique():\n            segment_data = df[df['segment'] == segment]\n            \n            analysis = {\n                'count': len(segment_data),\n                'percentage': len(segment_data) / len(df) * 100,\n                'avg_age': segment_data['age'].mean(),\n                'avg_registration_days': segment_data['registration_days'].mean(),\n                'avg_orders': segment_data['total_orders'].mean(),\n                'avg_amount': segment_data['total_amount'].mean(),\n                'avg_last_login': segment_data['last_login_days'].mean(),\n                'avg_usage_hours': segment_data['app_usage_hours'].mean()\n            }\n            \n            segment_analysis[f'segment_{segment}'] = analysis\n        \n        return segment_analysis\n    \n    def generate_segment_labels(self, df):\n        \"\"\"\n        为用户群体生成业务标签\n        \"\"\"\n        segment_labels = {}\n        \n        for segment in df['segment'].unique():\n            segment_data = df[df['segment'] == segment]\n            \n            avg_orders = segment_data['total_orders'].mean()\n            avg_amount = segment_data['total_amount'].mean()\n            avg_last_login = segment_data['last_login_days'].mean()\n            \n            # 根据用户行为特征定义标签\n            if avg_orders > 8 and avg_amount > 1000:\n                label = '高价值用户'\n            elif avg_orders > 5 and avg_last_login < 7:\n                label = '活跃用户'\n            elif avg_last_login > 30:\n                label = '流失风险用户'\n            elif avg_orders < 2:\n                label = '新用户/低活跃用户'\n            else:\n                label = '普通用户'\n            \n            segment_labels[segment] = label\n        \n        return segment_labels\n    \n    def create_user_profile_report(self, df):\n        \"\"\"\n        生成用户画像分析报告\n        \"\"\"\n        report = {\n            'total_users': len(df),\n            'analysis_date': datetime.now().strftime('%Y-%m-%d'),\n            'basic_stats': {\n                'avg_age': df['age'].mean(),\n                'gender_distribution': df['gender'].value_counts().to_dict(),\n                'city_tier_distribution': df['city_tier'].value_counts().to_dict()\n            },\n            'behavior_stats': {\n                'avg_orders': df['total_orders'].mean(),\n                'avg_amount': df['total_amount'].mean(),\n                'avg_usage_hours': df['app_usage_hours'].mean(),\n                'active_users_7d': len(df[df['last_login_days'] <= 7]),\n                'active_users_30d': len(df[df['last_login_days'] <= 30])\n            }\n        }\n        \n        return report\n    \n    def visualize_segments(self, df):\n        \"\"\"\n        可视化用户分群结果\n        \"\"\"\n        plt.figure(figsize=(15, 10))\n        \n        # 1. 用户分群分布\n        plt.subplot(2, 3, 1)\n        segment_counts = df['segment'].value_counts().sort_index()\n        plt.pie(segment_counts.values, labels=[f'群体{i}' for i in segment_counts.index], autopct='%1.1f%%')\n        plt.title('用户分群分布')\n        \n        # 2. 年龄分布\n        plt.subplot(2, 3, 2)\n        for segment in df['segment'].unique():\n            segment_data = df[df['segment'] == segment]\n            plt.hist(segment_data['age'], alpha=0.7, label=f'群体{segment}', bins=20)\n        plt.xlabel('年龄')\n        plt.ylabel('用户数量')\n        plt.title('各群体年龄分布')\n        plt.legend()\n        \n        # 3. 订单数量 vs 消费金额\n        plt.subplot(2, 3, 3)\n        colors = ['red', 'blue', 'green', 'orange', 'purple']\n        for i, segment in enumerate(df['segment'].unique()):\n            segment_data = df[df['segment'] == segment]\n            plt.scatter(segment_data['total_orders'], segment_data['total_amount'], \n                       alpha=0.6, c=colors[i % len(colors)], label=f'群体{segment}')\n        plt.xlabel('订单数量')\n        plt.ylabel('消费金额')\n        plt.title('订单数量 vs 消费金额')\n        plt.legend()\n        \n        # 4. 使用时长分布\n        plt.subplot(2, 3, 4)\n        df.boxplot(column='app_usage_hours', by='segment', ax=plt.gca())\n        plt.title('各群体APP使用时长分布')\n        plt.xlabel('用户群体')\n        plt.ylabel('使用时长(小时)')\n        \n        # 5. 最近登录天数分布\n        plt.subplot(2, 3, 5)\n        df.boxplot(column='last_login_days', by='segment', ax=plt.gca())\n        plt.title('各群体最近登录天数分布')\n        plt.xlabel('用户群体')\n        plt.ylabel('最近登录天数')\n        \n        # 6. 城市等级分布\n        plt.subplot(2, 3, 6)\n        city_segment = pd.crosstab(df['city_tier'], df['segment'])\n        city_segment.plot(kind='bar', stacked=True, ax=plt.gca())\n        plt.title('各群体城市等级分布')\n        plt.xlabel('城市等级')\n        plt.ylabel('用户数量')\n        plt.legend(title='用户群体')\n        \n        plt.tight_layout()\n        plt.show()\n\n# 使用示例\nif __name__ == '__main__':\n    # 初始化分析器\n    analyzer = UserProfileAnalyzer()\n    \n    # 加载数据\n    user_data = analyzer.load_user_data()\n    print(f'加载用户数据: {len(user_data)} 条记录')\n    \n    # 计算RFM指标\n    user_data = analyzer.calculate_rfm_metrics(user_data)\n    \n    # 用户分群\n    user_data = analyzer.create_user_segments(user_data, n_clusters=5)\n    \n    # 分析各群体特征\n    segment_analysis = analyzer.analyze_segments(user_data)\n    print('\\n用户群体分析结果:')\n    for segment, analysis in segment_analysis.items():\n        print(f'\\n{segment}:')\n        print(f'  用户数量: {analysis[\"count\"]} ({analysis[\"percentage\"]:.1f}%)')\n        print(f'  平均年龄: {analysis[\"avg_age\"]:.1f}岁')\n        print(f'  平均订单数: {analysis[\"avg_orders\"]:.1f}')\n        print(f'  平均消费金额: {analysis[\"avg_amount\"]:.2f}元')\n        print(f'  平均最近登录: {analysis[\"avg_last_login\"]:.1f}天前')\n    \n    # 生成群体标签\n    segment_labels = analyzer.generate_segment_labels(user_data)\n    print('\\n用户群体标签:')\n    for segment, label in segment_labels.items():\n        print(f'群体{segment}: {label}')\n    \n    # 生成用户画像报告\n    profile_report = analyzer.create_user_profile_report(user_data)\n    print('\\n用户画像分析报告:')\n    print(f'总用户数: {profile_report[\"total_users\"]}')\n    print(f'平均年龄: {profile_report[\"basic_stats\"][\"avg_age\"]:.1f}岁')\n    print(f'7天活跃用户: {profile_report[\"behavior_stats\"][\"active_users_7d\"]}')\n    print(f'30天活跃用户: {profile_report[\"behavior_stats\"][\"active_users_30d\"]}')\n    \n    # 可视化结果\n    analyzer.visualize_segments(user_data)",
+      "description": "用户画像分析系统，包含用户分群、行为分析、可视化等功能",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "用户运营工具包",
+      "type": "tool",
+      "url": "https://tools.example.com/user-operation",
+      "description": "包含用户分析、活动管理、数据监控等运营工具",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "运营案例库",
+      "type": "case_study",
+      "url": "https://cases.example.com/operation",
+      "description": "真实的用户运营成功案例和失败教训",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要技术背景吗？",
+      "answer": "不需要深厚的技术背景，但需要具备基本的数据分析能力和逻辑思维。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何衡量运营效果？",
+      "answer": "通过用户活跃度、留存率、转化率、LTV等关键指标来衡量运营效果。",
+      "category": "效果评估"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "用户运营专员",
+      "avatar": "👩‍💼",
+      "rating": 5,
+      "comment": "课程内容很实用，从理论到实践都有详细讲解，对提升运营能力很有帮助。",
+      "date": "2024-01-18",
+      "helpful": 42
+    }
+  ],
+  "environment": {
+    "id": "env-user-operation",
+    "name": "用户运营实验室",
+    "type": "browser",
+    "url": "https://operation.example.com/lab",
+    "embedUrl": "https://analytics.example.com/dashboard",
+    "authRequired": false,
+    "features": ["数据分析平台", "A/B测试工具", "用户行为追踪", "活动管理系统"]
+  }
+}

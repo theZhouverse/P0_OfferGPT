@@ -1,0 +1,186 @@
+{
+  "id": "activity-operation",
+  "title": "活动运营策划与执行实战",
+  "type": "project",
+  "category": "运营与市场",
+  "difficulty": "intermediate",
+  "duration": "5-7周",
+  "provider": "运营学院",
+  "description": "掌握活动运营全流程，从策划到执行再到复盘，学会设计高转化率的营销活动",
+  "tags": ["活动策划", "营销活动", "用户增长", "转化优化", "数据分析", "创意设计"],
+  "features": ["活动策划", "执行管理", "效果监控", "创意设计", "数据复盘"],
+  "icon": "🎉",
+  "participants": 1654,
+  "rating": 4.6,
+  "hotness": 85,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "运营学院",
+    "type": "活动运营专家认证"
+  },
+  "prerequisites": ["营销基础", "创意思维", "项目管理基础", "数据分析基础"],
+  "outcomes": [
+    "掌握活动策划完整方法论",
+    "具备活动执行和管理能力",
+    "学会活动效果评估和优化",
+    "获得创意活动设计经验",
+    "建立活动运营思维体系"
+  ],
+  "majorRelevance": {
+    "市场营销": 98,
+    "广告学": 95,
+    "工商管理": 88,
+    "新闻传播学": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 84,
+  "skillLevel": {
+    "technical": 65,
+    "creative": 95,
+    "analytical": 80
+  },
+  "detailedDescription": "这是一个活动运营策划与执行实战项目，涵盖了活动运营的完整流程。项目包含活动策划方法论、创意设计、预算管理、执行监控、效果评估等核心内容。你将学习如何设计吸引用户的营销活动，掌握活动从0到1的全流程管理。项目还包含真实案例分析、工具使用、团队协作等实用技能。通过这个项目，你将获得扎实的活动运营基础，具备独立策划和执行营销活动的能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "活动策划基础",
+      "description": "学习活动策划的基本理论和方法",
+      "duration": "1.5周",
+      "tasks": [
+        "活动类型与目标设定",
+        "用户需求分析",
+        "竞品活动调研",
+        "活动策划框架"
+      ],
+      "resources": [
+        "活动策划手册",
+        "营销活动案例库",
+        "用户调研工具"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "创意设计与包装",
+      "description": "掌握活动创意设计和视觉包装技巧",
+      "duration": "2周",
+      "tasks": [
+        "创意思维训练",
+        "活动主题设计",
+        "视觉包装方案",
+        "文案撰写技巧"
+      ],
+      "resources": [
+        "设计工具平台",
+        "文案创作指南",
+        "创意素材库"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "活动执行管理",
+      "description": "学习活动执行过程中的项目管理",
+      "duration": "2周",
+      "tasks": [
+        "项目计划制定",
+        "团队协作管理",
+        "风险控制预案",
+        "实时监控调优"
+      ],
+      "resources": [
+        "项目管理工具",
+        "协作平台",
+        "监控分析系统"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "效果评估与复盘",
+      "description": "完成活动效果分析和经验总结",
+      "duration": "1.5周",
+      "tasks": [
+        "数据收集整理",
+        "效果评估分析",
+        "问题总结反思",
+        "优化建议输出"
+      ],
+      "resources": [
+        "数据分析工具",
+        "报告模板",
+        "复盘框架"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "活动效果分析系统",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom datetime import datetime, timedelta\nimport plotly.graph_objects as go\nfrom plotly.subplots import make_subplots\nimport warnings\nwarnings.filterwarnings('ignore')\n\nclass ActivityAnalyzer:\n    def __init__(self):\n        self.activity_data = None\n        self.user_data = None\n        \n    def load_activity_data(self, activity_id=None):\n        \"\"\"\n        加载活动数据\n        如果没有提供活动ID，则生成模拟数据\n        \"\"\"\n        if activity_id:\n            # 实际项目中这里会从数据库加载\n            pass\n        else:\n            # 生成模拟活动数据\n            np.random.seed(42)\n            \n            # 活动基本信息\n            activity_info = {\n                'activity_id': 'ACT_2024_001',\n                'activity_name': '春节大促销活动',\n                'start_date': '2024-01-20',\n                'end_date': '2024-02-10',\n                'activity_type': '促销活动',\n                'target_users': 50000,\n                'budget': 100000\n            }\n            \n            # 生成每日活动数据\n            date_range = pd.date_range(start=activity_info['start_date'], \n                                     end=activity_info['end_date'], freq='D')\n            \n            daily_data = []\n            for i, date in enumerate(date_range):\n                # 模拟活动热度变化（开始和结束时较高）\n                base_pv = 5000\n                if i < 3 or i > len(date_range) - 4:\n                    multiplier = np.random.uniform(1.5, 2.0)\n                else:\n                    multiplier = np.random.uniform(0.8, 1.2)\n                \n                pv = int(base_pv * multiplier)\n                uv = int(pv * np.random.uniform(0.6, 0.8))\n                participation = int(uv * np.random.uniform(0.15, 0.25))\n                conversion = int(participation * np.random.uniform(0.3, 0.5))\n                revenue = conversion * np.random.uniform(80, 200)\n                \n                daily_data.append({\n                    'date': date,\n                    'pv': pv,\n                    'uv': uv,\n                    'participation': participation,\n                    'conversion': conversion,\n                    'revenue': revenue,\n                    'cost': np.random.uniform(3000, 5000)\n                })\n            \n            self.activity_data = {\n                'info': activity_info,\n                'daily_stats': pd.DataFrame(daily_data)\n            }\n            \n            return self.activity_data\n    \n    def calculate_key_metrics(self):\n        \"\"\"\n        计算活动关键指标\n        \"\"\"\n        if not self.activity_data:\n            raise ValueError(\"请先加载活动数据\")\n        \n        daily_stats = self.activity_data['daily_stats']\n        \n        metrics = {\n            # 流量指标\n            'total_pv': daily_stats['pv'].sum(),\n            'total_uv': daily_stats['uv'].sum(),\n            'avg_daily_pv': daily_stats['pv'].mean(),\n            'avg_daily_uv': daily_stats['uv'].mean(),\n            \n            # 参与指标\n            'total_participation': daily_stats['participation'].sum(),\n            'participation_rate': daily_stats['participation'].sum() / daily_stats['uv'].sum(),\n            \n            # 转化指标\n            'total_conversion': daily_stats['conversion'].sum(),\n            'conversion_rate': daily_stats['conversion'].sum() / daily_stats['participation'].sum(),\n            \n            # 收益指标\n            'total_revenue': daily_stats['revenue'].sum(),\n            'total_cost': daily_stats['cost'].sum(),\n            'roi': daily_stats['revenue'].sum() / daily_stats['cost'].sum(),\n            'avg_order_value': daily_stats['revenue'].sum() / daily_stats['conversion'].sum(),\n            \n            # 效率指标\n            'cost_per_participation': daily_stats['cost'].sum() / daily_stats['participation'].sum(),\n            'cost_per_conversion': daily_stats['cost'].sum() / daily_stats['conversion'].sum()\n        }\n        \n        return metrics\n    \n    def analyze_daily_trends(self):\n        \"\"\"\n        分析活动每日趋势\n        \"\"\"\n        daily_stats = self.activity_data['daily_stats'].copy()\n        \n        # 计算每日转化率\n        daily_stats['daily_participation_rate'] = daily_stats['participation'] / daily_stats['uv']\n        daily_stats['daily_conversion_rate'] = daily_stats['conversion'] / daily_stats['participation']\n        daily_stats['daily_roi'] = daily_stats['revenue'] / daily_stats['cost']\n        \n        # 计算移动平均\n        daily_stats['pv_ma3'] = daily_stats['pv'].rolling(window=3).mean()\n        daily_stats['conversion_ma3'] = daily_stats['conversion'].rolling(window=3).mean()\n        \n        return daily_stats\n    \n    def identify_peak_days(self, metric='conversion', top_n=3):\n        \"\"\"\n        识别活动高峰日\n        \"\"\"\n        daily_stats = self.activity_data['daily_stats']\n        peak_days = daily_stats.nlargest(top_n, metric)[['date', metric]]\n        \n        return peak_days\n    \n    def calculate_user_segments_performance(self):\n        \"\"\"\n        分析不同用户群体的活动表现\n        \"\"\"\n        # 模拟用户分群数据\n        np.random.seed(42)\n        segments = ['新用户', '活跃用户', '沉睡用户', '高价值用户']\n        \n        segment_performance = []\n        total_participation = self.activity_data['daily_stats']['participation'].sum()\n        \n        for segment in segments:\n            if segment == '新用户':\n                participation_ratio = 0.3\n                conversion_rate = 0.25\n                avg_order_value = 85\n            elif segment == '活跃用户':\n                participation_ratio = 0.4\n                conversion_rate = 0.45\n                avg_order_value = 120\n            elif segment == '沉睡用户':\n                participation_ratio = 0.15\n                conversion_rate = 0.15\n                avg_order_value = 95\n            else:  # 高价值用户\n                participation_ratio = 0.15\n                conversion_rate = 0.65\n                avg_order_value = 280\n            \n            segment_participation = int(total_participation * participation_ratio)\n            segment_conversion = int(segment_participation * conversion_rate)\n            segment_revenue = segment_conversion * avg_order_value\n            \n            segment_performance.append({\n                'segment': segment,\n                'participation': segment_participation,\n                'conversion': segment_conversion,\n                'revenue': segment_revenue,\n                'conversion_rate': conversion_rate,\n                'avg_order_value': avg_order_value\n            })\n        \n        return pd.DataFrame(segment_performance)\n    \n    def generate_activity_report(self):\n        \"\"\"\n        生成活动分析报告\n        \"\"\"\n        metrics = self.calculate_key_metrics()\n        peak_days = self.identify_peak_days()\n        segment_performance = self.calculate_user_segments_performance()\n        \n        report = {\n            'activity_info': self.activity_data['info'],\n            'key_metrics': metrics,\n            'peak_performance_days': peak_days.to_dict('records'),\n            'segment_analysis': segment_performance.to_dict('records'),\n            'recommendations': self._generate_recommendations(metrics, segment_performance)\n        }\n        \n        return report\n    \n    def _generate_recommendations(self, metrics, segment_performance):\n        \"\"\"\n        基于数据分析生成优化建议\n        \"\"\"\n        recommendations = []\n        \n        # ROI分析\n        if metrics['roi'] < 2.0:\n            recommendations.append({\n                'type': '成本优化',\n                'priority': '高',\n                'suggestion': 'ROI偏低，建议优化投放渠道，减少低效成本'\n            })\n        \n        # 转化率分析\n        if metrics['conversion_rate'] < 0.3:\n            recommendations.append({\n                'type': '转化优化',\n                'priority': '高',\n                'suggestion': '转化率偏低，建议优化活动页面和奖励机制'\n            })\n        \n        # 用户群体分析\n        high_value_performance = segment_performance[segment_performance['segment'] == '高价值用户'].iloc[0]\n        if high_value_performance['conversion_rate'] > 0.6:\n            recommendations.append({\n                'type': '用户策略',\n                'priority': '中',\n                'suggestion': '高价值用户转化表现优秀，建议加大此类用户的触达力度'\n            })\n        \n        # 参与率分析\n        if metrics['participation_rate'] < 0.2:\n            recommendations.append({\n                'type': '参与度提升',\n                'priority': '中',\n                'suggestion': '用户参与度偏低，建议优化活动宣传和激励机制'\n            })\n        \n        return recommendations\n    \n    def visualize_activity_performance(self):\n        \"\"\"\n        可视化活动表现\n        \"\"\"\n        daily_trends = self.analyze_daily_trends()\n        segment_performance = self.calculate_user_segments_performance()\n        \n        # 创建子图\n        fig = make_subplots(\n            rows=2, cols=2,\n            subplot_titles=('每日流量趋势', '每日转化趋势', '用户群体表现', '每日ROI趋势'),\n            specs=[[{\"secondary_y\": True}, {\"secondary_y\": True}],\n                   [{\"type\": \"bar\"}, {\"secondary_y\": False}]]\n        )\n        \n        # 1. 每日流量趋势\n        fig.add_trace(\n            go.Scatter(x=daily_trends['date'], y=daily_trends['pv'], \n                      name='PV', line=dict(color='blue')),\n            row=1, col=1\n        )\n        fig.add_trace(\n            go.Scatter(x=daily_trends['date'], y=daily_trends['uv'], \n                      name='UV', line=dict(color='red')),\n            row=1, col=1, secondary_y=True\n        )\n        \n        # 2. 每日转化趋势\n        fig.add_trace(\n            go.Scatter(x=daily_trends['date'], y=daily_trends['participation'], \n                      name='参与数', line=dict(color='green')),\n            row=1, col=2\n        )\n        fig.add_trace(\n            go.Scatter(x=daily_trends['date'], y=daily_trends['conversion'], \n                      name='转化数', line=dict(color='orange')),\n            row=1, col=2, secondary_y=True\n        )\n        \n        # 3. 用户群体表现\n        fig.add_trace(\n            go.Bar(x=segment_performance['segment'], y=segment_performance['revenue'], \n                  name='收益', marker_color='lightblue'),\n            row=2, col=1\n        )\n        \n        # 4. 每日ROI趋势\n        fig.add_trace(\n            go.Scatter(x=daily_trends['date'], y=daily_trends['daily_roi'], \n                      name='ROI', line=dict(color='purple')),\n            row=2, col=2\n        )\n        \n        # 更新布局\n        fig.update_layout(\n            title_text=\"活动效果分析仪表板\",\n            showlegend=True,\n            height=800\n        )\n        \n        fig.show()\n        \n        return fig\n\n# 使用示例\nif __name__ == '__main__':\n    # 初始化分析器\n    analyzer = ActivityAnalyzer()\n    \n    # 加载活动数据\n    activity_data = analyzer.load_activity_data()\n    print(f'活动名称: {activity_data[\"info\"][\"activity_name\"]}')\n    print(f'活动周期: {activity_data[\"info\"][\"start_date\"]} 至 {activity_data[\"info\"][\"end_date\"]}')\n    \n    # 计算关键指标\n    metrics = analyzer.calculate_key_metrics()\n    print('\\n=== 活动关键指标 ===')\n    print(f'总PV: {metrics[\"total_pv\"]:,}')\n    print(f'总UV: {metrics[\"total_uv\"]:,}')\n    print(f'参与率: {metrics[\"participation_rate\"]:.2%}')\n    print(f'转化率: {metrics[\"conversion_rate\"]:.2%}')\n    print(f'总收益: ¥{metrics[\"total_revenue\"]:,.2f}')\n    print(f'ROI: {metrics[\"roi\"]:.2f}')\n    print(f'客单价: ¥{metrics[\"avg_order_value\"]:.2f}')\n    \n    # 识别高峰日\n    peak_days = analyzer.identify_peak_days('conversion', 3)\n    print('\\n=== 转化高峰日 ===')\n    for _, day in peak_days.iterrows():\n        print(f'{day[\"date\"].strftime(\"%Y-%m-%d\")}: {day[\"conversion\"]} 转化')\n    \n    # 用户群体分析\n    segment_performance = analyzer.calculate_user_segments_performance()\n    print('\\n=== 用户群体表现 ===')\n    for _, segment in segment_performance.iterrows():\n        print(f'{segment[\"segment\"]}: 转化率{segment[\"conversion_rate\"]:.2%}, 客单价¥{segment[\"avg_order_value\"]:.2f}')\n    \n    # 生成完整报告\n    report = analyzer.generate_activity_report()\n    print('\\n=== 优化建议 ===')\n    for rec in report['recommendations']:\n        print(f'[{rec[\"priority\"]}] {rec[\"type\"]}: {rec[\"suggestion\"]}')\n    \n    # 可视化分析结果\n    analyzer.visualize_activity_performance()",
+      "description": "活动效果分析系统，包含数据统计、趋势分析、用户分群等功能",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "活动策划工具包",
+      "type": "tool",
+      "url": "https://tools.example.com/activity-planning",
+      "description": "包含活动策划模板、执行清单、效果监控工具",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "营销活动案例库",
+      "type": "case_study",
+      "url": "https://cases.example.com/marketing-activities",
+      "description": "各行业成功营销活动案例分析",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "如何提高活动参与率？",
+      "answer": "通过优化活动主题、增加奖励吸引力、改善宣传渠道、简化参与流程等方式提高参与率。",
+      "category": "策略优化"
+    },
+    {
+      "id": "faq-2",
+      "question": "活动预算如何分配？",
+      "answer": "建议按照推广费用50%、奖励成本30%、人力成本15%、其他费用5%的比例分配。",
+      "category": "预算管理"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "活动运营经理",
+      "avatar": "👨‍💼",
+      "rating": 5,
+      "comment": "课程很实用，从策划到执行都有详细指导，特别是数据分析部分很有价值。",
+      "date": "2024-01-16",
+      "helpful": 38
+    }
+  ],
+  "environment": {
+    "id": "env-activity-operation",
+    "name": "活动运营工作台",
+    "type": "browser",
+    "url": "https://activity.example.com/workspace",
+    "embedUrl": "https://analytics.example.com/activity-dashboard",
+    "authRequired": false,
+    "features": ["活动策划工具", "执行监控系统", "数据分析平台", "创意设计工具"]
+  }
+}

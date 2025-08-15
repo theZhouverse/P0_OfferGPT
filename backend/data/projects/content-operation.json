@@ -1,0 +1,186 @@
+{
+  "id": "content-operation",
+  "title": "内容运营与创作实战训练",
+  "type": "project",
+  "category": "运营与市场",
+  "difficulty": "intermediate",
+  "duration": "5-7周",
+  "provider": "运营学院",
+  "description": "掌握内容运营核心技能，学会内容策划、创作、分发和优化的完整流程",
+  "tags": ["内容策划", "文案创作", "内容分发", "数据分析", "SEO优化", "用户增长"],
+  "features": ["内容策划", "创作技巧", "分发策略", "效果分析", "优化迭代"],
+  "icon": "📝",
+  "participants": 1892,
+  "rating": 4.5,
+  "hotness": 88,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "运营学院",
+    "type": "内容运营专家认证"
+  },
+  "prerequisites": ["文案写作基础", "市场营销基础", "数据分析基础", "创意思维"],
+  "outcomes": [
+    "掌握内容运营完整方法论",
+    "具备内容策划和创作能力",
+    "学会多渠道内容分发策略",
+    "获得内容效果分析技能",
+    "建立内容优化迭代思维"
+  ],
+  "majorRelevance": {
+    "新闻传播学": 98,
+    "市场营销": 92,
+    "广告学": 95,
+    "中文系": 88
+  },
+  "projectStatus": "active",
+  "estimatedHours": 88,
+  "skillLevel": {
+    "technical": 60,
+    "creative": 95,
+    "analytical": 75
+  },
+  "detailedDescription": "这是一个内容运营与创作实战训练项目，涵盖了内容运营的完整体系。项目包含内容策略制定、创作技巧、分发渠道、效果监控、SEO优化等核心内容。你将学习如何创作高质量内容，掌握多平台内容分发策略。项目还包含真实内容案例分析、工具使用、团队协作等实用技能。通过这个项目，你将获得扎实的内容运营基础，具备独立策划和执行内容营销的能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "内容策略规划",
+      "description": "制定内容策略和规划框架",
+      "duration": "1.5周",
+      "tasks": [
+        "目标用户分析",
+        "内容定位策略",
+        "竞品内容调研",
+        "内容规划框架"
+      ],
+      "resources": [
+        "用户画像工具",
+        "内容策略模板",
+        "竞品分析框架"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "内容创作技巧",
+      "description": "掌握各类型内容创作方法",
+      "duration": "2周",
+      "tasks": [
+        "文案写作技巧",
+        "视觉内容设计",
+        "视频内容制作",
+        "互动内容策划"
+      ],
+      "resources": [
+        "写作工具包",
+        "设计素材库",
+        "视频制作工具"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "多渠道分发策略",
+      "description": "学习内容分发和推广策略",
+      "duration": "2周",
+      "tasks": [
+        "平台特性分析",
+        "分发策略制定",
+        "SEO优化技巧",
+        "社交媒体推广"
+      ],
+      "resources": [
+        "平台分析工具",
+        "SEO优化指南",
+        "推广策略库"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "效果分析与优化",
+      "description": "完成内容效果分析和优化",
+      "duration": "1.5周",
+      "tasks": [
+        "数据收集分析",
+        "效果评估指标",
+        "优化策略制定",
+        "持续改进方案"
+      ],
+      "resources": [
+        "数据分析工具",
+        "效果评估模板",
+        "优化框架"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "内容效果分析系统",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom datetime import datetime, timedelta\nimport plotly.graph_objects as go\nfrom plotly.subplots import make_subplots\nimport requests\nimport re\nfrom textstat import flesch_reading_ease\nfrom collections import Counter\nimport warnings\nwarnings.filterwarnings('ignore')\n\nclass ContentAnalyzer:\n    def __init__(self):\n        self.content_data = None\n        self.performance_data = None\n        \n    def load_content_data(self, source=None):\n        \"\"\"\n        加载内容数据\n        如果没有提供数据源，则生成模拟数据\n        \"\"\"\n        if source:\n            # 实际项目中这里会从API或数据库加载\n            pass\n        else:\n            # 生成模拟内容数据\n            np.random.seed(42)\n            \n            # 内容类型和平台\n            content_types = ['文章', '视频', '图文', '直播', '短视频']\n            platforms = ['微信公众号', '知乎', '抖音', '小红书', '微博', 'B站']\n            categories = ['科技', '生活', '教育', '娱乐', '财经', '健康']\n            \n            content_data = []\n            \n            for i in range(200):\n                content_type = np.random.choice(content_types)\n                platform = np.random.choice(platforms)\n                category = np.random.choice(categories)\n                \n                # 根据内容类型和平台调整基础数据\n                if platform == '抖音' and content_type in ['短视频', '直播']:\n                    base_views = np.random.randint(1000, 50000)\n                    engagement_rate = np.random.uniform(0.05, 0.15)\n                elif platform == '微信公众号' and content_type == '文章':\n                    base_views = np.random.randint(500, 10000)\n                    engagement_rate = np.random.uniform(0.02, 0.08)\n                elif platform == 'B站' and content_type == '视频':\n                    base_views = np.random.randint(1000, 30000)\n                    engagement_rate = np.random.uniform(0.03, 0.12)\n                else:\n                    base_views = np.random.randint(200, 8000)\n                    engagement_rate = np.random.uniform(0.01, 0.10)\n                \n                likes = int(base_views * engagement_rate * np.random.uniform(0.6, 1.0))\n                comments = int(likes * np.random.uniform(0.1, 0.3))\n                shares = int(likes * np.random.uniform(0.05, 0.2))\n                \n                publish_date = datetime.now() - timedelta(days=np.random.randint(1, 90))\n                \n                content_data.append({\n                    'content_id': f'content_{i+1:03d}',\n                    'title': f'内容标题_{i+1}',\n                    'content_type': content_type,\n                    'platform': platform,\n                    'category': category,\n                    'publish_date': publish_date,\n                    'views': base_views,\n                    'likes': likes,\n                    'comments': comments,\n                    'shares': shares,\n                    'word_count': np.random.randint(500, 3000) if content_type == '文章' else np.random.randint(50, 500),\n                    'production_cost': np.random.uniform(100, 2000),\n                    'promotion_cost': np.random.uniform(0, 1000)\n                })\n            \n            self.content_data = pd.DataFrame(content_data)\n            \n            # 计算衍生指标\n            self.content_data['engagement_rate'] = (\n                (self.content_data['likes'] + self.content_data['comments'] + self.content_data['shares']) /\n                self.content_data['views']\n            ).fillna(0)\n            \n            self.content_data['total_cost'] = (\n                self.content_data['production_cost'] + self.content_data['promotion_cost']\n            )\n            \n            self.content_data['cost_per_view'] = (\n                self.content_data['total_cost'] / self.content_data['views']\n            ).fillna(0)\n            \n            return self.content_data\n    \n    def analyze_content_performance(self):\n        \"\"\"\n        分析内容表现\n        \"\"\"\n        if self.content_data is None:\n            raise ValueError(\"请先加载内容数据\")\n        \n        performance_summary = {\n            'total_content': len(self.content_data),\n            'total_views': self.content_data['views'].sum(),\n            'total_engagement': (\n                self.content_data['likes'].sum() +\n                self.content_data['comments'].sum() +\n                self.content_data['shares'].sum()\n            ),\n            'avg_engagement_rate': self.content_data['engagement_rate'].mean(),\n            'total_cost': self.content_data['total_cost'].sum(),\n            'avg_cost_per_view': self.content_data['cost_per_view'].mean()\n        }\n        \n        # 按平台分析\n        platform_performance = self.content_data.groupby('platform').agg({\n            'views': ['sum', 'mean'],\n            'engagement_rate': 'mean',\n            'cost_per_view': 'mean',\n            'content_id': 'count'\n        }).round(3)\n        \n        # 按内容类型分析\n        type_performance = self.content_data.groupby('content_type').agg({\n            'views': ['sum', 'mean'],\n            'engagement_rate': 'mean',\n            'cost_per_view': 'mean',\n            'content_id': 'count'\n        }).round(3)\n        \n        # 按类别分析\n        category_performance = self.content_data.groupby('category').agg({\n            'views': ['sum', 'mean'],\n            'engagement_rate': 'mean',\n            'cost_per_view': 'mean',\n            'content_id': 'count'\n        }).round(3)\n        \n        return {\n            'summary': performance_summary,\n            'platform_performance': platform_performance,\n            'type_performance': type_performance,\n            'category_performance': category_performance\n        }\n    \n    def identify_top_content(self, metric='engagement_rate', top_n=10):\n        \"\"\"\n        识别表现最佳的内容\n        \"\"\"\n        top_content = self.content_data.nlargest(top_n, metric)[\n            ['content_id', 'title', 'content_type', 'platform', 'views', \n             'engagement_rate', 'likes', 'comments', 'shares']\n        ]\n        \n        return top_content\n    \n    def analyze_content_trends(self):\n        \"\"\"\n        分析内容趋势\n        \"\"\"\n        # 按月统计\n        monthly_data = self.content_data.copy()\n        monthly_data['publish_month'] = monthly_data['publish_date'].dt.to_period('M')\n        \n        monthly_trends = monthly_data.groupby('publish_month').agg({\n            'content_id': 'count',\n            'views': ['sum', 'mean'],\n            'engagement_rate': 'mean',\n            'total_cost': 'sum'\n        }).round(2)\n        \n        # 按周统计（最近8周）\n        recent_date = self.content_data['publish_date'].max()\n        eight_weeks_ago = recent_date - timedelta(weeks=8)\n        recent_data = self.content_data[self.content_data['publish_date'] >= eight_weeks_ago].copy()\n        \n        recent_data['publish_week'] = recent_data['publish_date'].dt.to_period('W')\n        weekly_trends = recent_data.groupby('publish_week').agg({\n            'content_id': 'count',\n            'views': ['sum', 'mean'],\n            'engagement_rate': 'mean'\n        }).round(2)\n        \n        return {\n            'monthly_trends': monthly_trends,\n            'weekly_trends': weekly_trends\n        }\n    \n    def calculate_content_roi(self):\n        \"\"\"\n        计算内容ROI\n        \"\"\"\n        # 简化的ROI计算（假设每个互动价值1元）\n        self.content_data['estimated_value'] = (\n            self.content_data['likes'] * 0.5 +\n            self.content_data['comments'] * 2 +\n            self.content_data['shares'] * 3\n        )\n        \n        self.content_data['roi'] = (\n            (self.content_data['estimated_value'] - self.content_data['total_cost']) /\n            self.content_data['total_cost']\n        ).fillna(0)\n        \n        roi_analysis = {\n            'avg_roi': self.content_data['roi'].mean(),\n            'positive_roi_ratio': (self.content_data['roi'] > 0).mean(),\n            'best_roi_content': self.content_data.nlargest(5, 'roi')[\n                ['content_id', 'title', 'platform', 'roi', 'estimated_value', 'total_cost']\n            ],\n            'worst_roi_content': self.content_data.nsmallest(5, 'roi')[\n                ['content_id', 'title', 'platform', 'roi', 'estimated_value', 'total_cost']\n            ]\n        }\n        \n        return roi_analysis\n    \n    def analyze_content_quality_factors(self):\n        \"\"\"\n        分析影响内容质量的因素\n        \"\"\"\n        # 分析字数与表现的关系（仅针对文章）\n        articles = self.content_data[self.content_data['content_type'] == '文章'].copy()\n        \n        if len(articles) > 0:\n            # 按字数分组\n            articles['word_range'] = pd.cut(articles['word_count'], \n                                          bins=[0, 800, 1500, 2500, float('inf')],\n                                          labels=['短文(≤800)', '中文(801-1500)', \n                                                '长文(1501-2500)', '超长文(>2500)'])\n            \n            word_count_analysis = articles.groupby('word_range').agg({\n                'views': 'mean',\n                'engagement_rate': 'mean',\n                'content_id': 'count'\n            }).round(3)\n        else:\n            word_count_analysis = pd.DataFrame()\n        \n        # 分析发布时间与表现的关系\n        self.content_data['publish_hour'] = self.content_data['publish_date'].dt.hour\n        self.content_data['publish_weekday'] = self.content_data['publish_date'].dt.day_name()\n        \n        time_analysis = {\n            'hourly_performance': self.content_data.groupby('publish_hour').agg({\n                'views': 'mean',\n                'engagement_rate': 'mean'\n            }).round(3),\n            'weekday_performance': self.content_data.groupby('publish_weekday').agg({\n                'views': 'mean',\n                'engagement_rate': 'mean'\n            }).round(3)\n        }\n        \n        return {\n            'word_count_analysis': word_count_analysis,\n            'time_analysis': time_analysis\n        }\n    \n    def generate_content_recommendations(self):\n        \"\"\"\n        基于数据分析生成内容策略建议\n        \"\"\"\n        performance = self.analyze_content_performance()\n        roi_analysis = self.calculate_content_roi()\n        quality_factors = self.analyze_content_quality_factors()\n        \n        recommendations = []\n        \n        # 平台策略建议\n        best_platform = performance['platform_performance']['engagement_rate'].idxmax()\n        recommendations.append({\n            'type': '平台策略',\n            'priority': '高',\n            'suggestion': f'{best_platform}平台表现最佳，建议加大投入比例'\n        })\n        \n        # 内容类型建议\n        best_type = performance['type_performance']['engagement_rate'].idxmax()\n        recommendations.append({\n            'type': '内容类型',\n            'priority': '高',\n            'suggestion': f'{best_type}类型内容互动率最高，建议增加此类内容比例'\n        })\n        \n        # ROI优化建议\n        if roi_analysis['avg_roi'] < 0.5:\n            recommendations.append({\n                'type': 'ROI优化',\n                'priority': '高',\n                'suggestion': '整体ROI偏低，建议优化内容质量或降低制作成本'\n            })\n        \n        # 发布时间建议\n        if not quality_factors['time_analysis']['hourly_performance'].empty:\n            best_hour = quality_factors['time_analysis']['hourly_performance']['engagement_rate'].idxmax()\n            recommendations.append({\n                'type': '发布时间',\n                'priority': '中',\n                'suggestion': f'{best_hour}点发布效果最佳，建议优化发布时间安排'\n            })\n        \n        # 内容长度建议（针对文章）\n        if not quality_factors['word_count_analysis'].empty:\n            best_length = quality_factors['word_count_analysis']['engagement_rate'].idxmax()\n            recommendations.append({\n                'type': '内容长度',\n                'priority': '中',\n                'suggestion': f'{best_length}的文章互动率最高，建议控制文章长度'\n            })\n        \n        return recommendations\n    \n    def generate_content_report(self):\n        \"\"\"\n        生成内容运营分析报告\n        \"\"\"\n        performance = self.analyze_content_performance()\n        trends = self.analyze_content_trends()\n        roi_analysis = self.calculate_content_roi()\n        top_content = self.identify_top_content()\n        recommendations = self.generate_content_recommendations()\n        \n        report = {\n            'summary': performance['summary'],\n            'platform_insights': {\n                'best_platform': performance['platform_performance']['engagement_rate'].idxmax(),\n                'platform_details': performance['platform_performance'].to_dict()\n            },\n            'content_type_insights': {\n                'best_type': performance['type_performance']['engagement_rate'].idxmax(),\n                'type_details': performance['type_performance'].to_dict()\n            },\n            'roi_insights': roi_analysis,\n            'top_performing_content': top_content.to_dict('records'),\n            'trends': trends,\n            'recommendations': recommendations\n        }\n        \n        return report\n    \n    def visualize_content_dashboard(self):\n        \"\"\"\n        可视化内容运营仪表板\n        \"\"\"\n        performance = self.analyze_content_performance()\n        \n        # 创建子图\n        fig = make_subplots(\n            rows=2, cols=2,\n            subplot_titles=('平台表现对比', '内容类型分布', '互动率趋势', 'ROI分析'),\n            specs=[[{\"type\": \"bar\"}, {\"type\": \"pie\"}],\n                   [{\"type\": \"scatter\"}, {\"type\": \"bar\"}]]\n        )\n        \n        # 1. 平台表现对比\n        platform_perf = performance['platform_performance']['engagement_rate']\n        fig.add_trace(\n            go.Bar(x=platform_perf.index, y=platform_perf.values, name=\"平台互动率\"),\n            row=1, col=1\n        )\n        \n        # 2. 内容类型分布\n        type_counts = self.content_data['content_type'].value_counts()\n        fig.add_trace(\n            go.Pie(labels=type_counts.index, values=type_counts.values, name=\"内容类型\"),\n            row=1, col=2\n        )\n        \n        # 3. 互动率趋势（按发布日期）\n        daily_engagement = self.content_data.groupby(\n            self.content_data['publish_date'].dt.date\n        )['engagement_rate'].mean()\n        \n        fig.add_trace(\n            go.Scatter(x=daily_engagement.index, y=daily_engagement.values,\n                      mode='lines+markers', name=\"日均互动率\"),\n            row=2, col=1\n        )\n        \n        # 4. ROI分析\n        if 'roi' in self.content_data.columns:\n            roi_by_platform = self.content_data.groupby('platform')['roi'].mean()\n            fig.add_trace(\n                go.Bar(x=roi_by_platform.index, y=roi_by_platform.values, name=\"平台ROI\"),\n                row=2, col=2\n            )\n        \n        # 更新布局\n        fig.update_layout(\n            title_text=\"内容运营数据仪表板\",\n            showlegend=True,\n            height=800\n        )\n        \n        fig.show()\n        \n        return fig\n\n# 使用示例\nif __name__ == '__main__':\n    # 初始化分析器\n    analyzer = ContentAnalyzer()\n    \n    # 加载内容数据\n    content_data = analyzer.load_content_data()\n    print(f'总内容数量: {len(content_data)}')\n    print(f'涵盖平台: {\", \".join(content_data[\"platform\"].unique())}')\n    \n    # 分析内容表现\n    performance = analyzer.analyze_content_performance()\n    print('\\n=== 内容表现概览 ===')\n    print(f'总浏览量: {performance[\"summary\"][\"total_views\"]:,}')\n    print(f'平均互动率: {performance[\"summary\"][\"avg_engagement_rate\"]:.2%}')\n    print(f'总成本: ¥{performance[\"summary\"][\"total_cost\"]:,.2f}')\n    \n    # 平台表现分析\n    print('\\n=== 平台表现排名 ===')\n    platform_ranking = performance['platform_performance']['engagement_rate'].sort_values(ascending=False)\n    for platform, rate in platform_ranking.items():\n        print(f'{platform}: {rate:.3f} 互动率')\n    \n    # 识别优质内容\n    top_content = analyzer.identify_top_content('engagement_rate', 5)\n    print('\\n=== Top 5 高互动内容 ===')\n    for _, content in top_content.iterrows():\n        print(f'{content[\"title\"]} ({content[\"platform\"]}) - {content[\"engagement_rate\"]:.3f} 互动率')\n    \n    # ROI分析\n    roi_analysis = analyzer.calculate_content_roi()\n    print('\\n=== ROI分析 ===')\n    print(f'平均ROI: {roi_analysis[\"avg_roi\"]:.2f}')\n    print(f'正ROI内容比例: {roi_analysis[\"positive_roi_ratio\"]:.2%}')\n    \n    # 生成建议\n    recommendations = analyzer.generate_content_recommendations()\n    print('\\n=== 优化建议 ===')\n    for rec in recommendations:\n        print(f'[{rec[\"priority\"]}] {rec[\"type\"]}: {rec[\"suggestion\"]}')\n    \n    # 可视化仪表板\n    analyzer.visualize_content_dashboard()",
+      "description": "内容效果分析系统，包含内容表现分析、ROI计算、趋势分析等功能",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "内容创作工具包",
+      "type": "tool",
+      "url": "https://tools.example.com/content-creation",
+      "description": "包含文案模板、设计工具、视频制作软件等",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "内容运营案例库",
+      "type": "case_study",
+      "url": "https://cases.example.com/content-operations",
+      "description": "各行业优秀内容运营案例分析",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "如何提高内容的互动率？",
+      "answer": "通过优化标题、增加互动元素、选择合适发布时间、提高内容质量等方式提高互动率。",
+      "category": "内容优化"
+    },
+    {
+      "id": "faq-2",
+      "question": "不同平台的内容策略有什么区别？",
+      "answer": "需要根据平台特性和用户习惯调整内容形式、发布时间、互动方式等策略。",
+      "category": "平台策略"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "内容运营专员",
+      "avatar": "✍️",
+      "rating": 5,
+      "comment": "课程很实用，从策划到分析都有详细指导，特别是数据分析部分帮助很大。",
+      "date": "2024-01-20",
+      "helpful": 35
+    }
+  ],
+  "environment": {
+    "id": "env-content-operation",
+    "name": "内容运营工作台",
+    "type": "browser",
+    "url": "https://content.example.com/workspace",
+    "embedUrl": "https://analytics.example.com/content-dashboard",
+    "authRequired": false,
+    "features": ["内容策划工具", "创作辅助系统", "分发管理平台", "效果分析面板"]
+  }
+}

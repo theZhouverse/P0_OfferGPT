@@ -1,0 +1,187 @@
+{
+  "id": "clinical-medicine-ai-diagnosis",
+  "title": "基于深度学习的医学影像智能诊断系统",
+  "type": "project",
+  "category": "临床医学",
+  "difficulty": "advanced",
+  "duration": "16-20周",
+  "provider": "医学院",
+  "description": "开发一个基于深度学习的医学影像智能诊断系统，能够自动识别和分析X光片、CT、MRI等医学影像，辅助医生进行疾病诊断",
+  "tags": ["深度学习", "医学影像", "CNN", "Python", "TensorFlow", "医疗AI"],
+  "features": ["影像预处理", "病灶检测", "疾病分类", "诊断报告", "医生审核"],
+  "icon": "🏥",
+  "participants": 1876,
+  "rating": 4.8,
+  "hotness": 95,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "originalPrice": 899,
+  "currentPrice": 699,
+  "environmentType": "cloud",
+  "learningMode": "individual",
+  "certification": {
+    "available": true,
+    "provider": "医学院",
+    "type": "医学AI应用专家认证"
+  },
+  "prerequisites": ["医学基础", "Python编程", "机器学习基础", "医学影像学"],
+  "outcomes": [
+    "掌握医学AI应用开发",
+    "理解深度学习在医疗领域的应用",
+    "具备医学影像分析能力",
+    "获得智慧医疗系统设计经验"
+  ],
+  "majorRelevance": {
+    "临床医学": 98,
+    "医学影像学": 95,
+    "生物医学工程": 90,
+    "计算机科学与技术": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 280,
+  "skillLevel": {
+    "technical": 90,
+    "creative": 85,
+    "analytical": 95
+  },
+  "detailedDescription": "本项目致力于将人工智能技术应用于临床医学诊断，通过深度学习算法分析医学影像数据，提高诊断准确性和效率。系统采用卷积神经网络(CNN)架构，能够处理多种医学影像格式，自动识别病灶区域，并给出初步诊断建议。项目结合了医学专业知识和前沿AI技术，为智慧医疗发展贡献力量。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "医学影像数据分析",
+      "description": "学习医学影像基础知识，分析不同疾病的影像特征",
+      "duration": "3周",
+      "tasks": [
+        "医学影像学基础",
+        "常见疾病影像特征",
+        "数据集构建方法",
+        "标注质量控制"
+      ],
+      "resources": [
+        "医学影像学教程",
+        "疾病诊断标准",
+        "影像标注工具"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "深度学习模型设计",
+      "description": "设计和训练适用于医学影像分析的深度学习模型",
+      "duration": "6周",
+      "tasks": [
+        "CNN架构设计",
+        "数据预处理",
+        "模型训练优化",
+        "性能评估"
+      ],
+      "resources": [
+        "深度学习框架",
+        "医学影像数据集",
+        "GPU计算资源"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "诊断系统开发",
+      "description": "开发完整的智能诊断系统，包括前端界面和后端服务",
+      "duration": "5周",
+      "tasks": [
+        "系统架构设计",
+        "前端界面开发",
+        "后端API开发",
+        "模型部署集成"
+      ],
+      "resources": [
+        "Web开发框架",
+        "云服务平台",
+        "模型部署工具"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "临床验证与优化",
+      "description": "与医生合作进行临床验证，优化系统性能",
+      "duration": "6周",
+      "tasks": [
+        "临床测试设计",
+        "医生反馈收集",
+        "系统性能优化",
+        "安全性评估"
+      ],
+      "resources": [
+        "临床合作医院",
+        "医生专家团队",
+        "测试数据集"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "医学影像预处理",
+      "language": "python",
+      "code": "import cv2\nimport numpy as np\nfrom skimage import exposure, filters\nimport pydicom\n\nclass MedicalImageProcessor:\n    def __init__(self):\n        self.target_size = (512, 512)\n    \n    def load_dicom(self, file_path):\n        \"\"\"加载DICOM格式的医学影像\"\"\"\n        try:\n            dicom_data = pydicom.dcmread(file_path)\n            image = dicom_data.pixel_array\n            return image\n        except Exception as e:\n            print(f\"加载DICOM文件失败: {e}\")\n            return None\n    \n    def normalize_image(self, image):\n        \"\"\"图像归一化处理\"\"\"\n        # 转换为float32类型\n        image = image.astype(np.float32)\n        \n        # 窗宽窗位调整\n        window_center = np.mean(image)\n        window_width = np.std(image) * 2\n        \n        min_val = window_center - window_width / 2\n        max_val = window_center + window_width / 2\n        \n        image = np.clip(image, min_val, max_val)\n        image = (image - min_val) / (max_val - min_val)\n        \n        return image\n    \n    def enhance_contrast(self, image):\n        \"\"\"对比度增强\"\"\"\n        # 直方图均衡化\n        image_eq = exposure.equalize_hist(image)\n        \n        # 自适应直方图均衡化\n        image_adapteq = exposure.equalize_adapthist(image, clip_limit=0.03)\n        \n        return image_adapteq\n    \n    def denoise_image(self, image):\n        \"\"\"图像去噪\"\"\"\n        # 高斯滤波去噪\n        denoised = filters.gaussian(image, sigma=0.5)\n        return denoised\n    \n    def resize_image(self, image):\n        \"\"\"调整图像尺寸\"\"\"\n        resized = cv2.resize(image, self.target_size, interpolation=cv2.INTER_CUBIC)\n        return resized\n    \n    def preprocess_pipeline(self, file_path):\n        \"\"\"完整的预处理流水线\"\"\"\n        # 加载图像\n        image = self.load_dicom(file_path)\n        if image is None:\n            return None\n        \n        # 归一化\n        image = self.normalize_image(image)\n        \n        # 对比度增强\n        image = self.enhance_contrast(image)\n        \n        # 去噪\n        image = self.denoise_image(image)\n        \n        # 调整尺寸\n        image = self.resize_image(image)\n        \n        # 扩展维度用于模型输入\n        image = np.expand_dims(image, axis=-1)\n        \n        return image\n\n# 使用示例\nprocessor = MedicalImageProcessor()\nprocessed_image = processor.preprocess_pipeline('chest_xray.dcm')",
+      "description": "医学影像预处理模块，包含DICOM加载、归一化、对比度增强等功能",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "医学影像数据集",
+      "type": "dataset",
+      "url": "https://data.medical.edu/chest-xray",
+      "description": "包含10万张胸部X光片的标注数据集",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "深度学习模型库",
+      "type": "code",
+      "url": "https://github.com/medical-ai/diagnosis-models",
+      "description": "预训练的医学影像分析模型",
+      "isPremium": false
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "需要医学专业背景吗？",
+      "answer": "建议有基础医学知识，项目提供医学影像学培训材料。",
+      "category": "基础要求"
+    },
+    {
+      "id": "faq-2",
+      "question": "如何保证诊断准确性？",
+      "answer": "通过大量标注数据训练，结合医生专家验证，确保系统可靠性。",
+      "category": "技术问题"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "医学研究生",
+      "avatar": "👩‍⚕️",
+      "rating": 5,
+      "comment": "项目很有实用价值，学到了AI在医疗领域的前沿应用！",
+      "date": "2024-01-15",
+      "helpful": 42
+    }
+  ],
+  "environment": {
+    "id": "env-medical-ai",
+    "name": "医学AI开发环境",
+    "type": "cloud",
+    "url": "https://dev.medical.edu/ai-lab",
+    "embedUrl": "https://ide.medical.edu/ai-workspace",
+    "authRequired": true,
+    "features": ["GPU加速", "医学数据集", "深度学习框架", "可视化工具"]
+  }
+}

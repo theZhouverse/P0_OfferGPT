@@ -1,0 +1,186 @@
+{
+  "id": "ecommerce-operation",
+  "title": "电商运营全链路实战",
+  "type": "project",
+  "category": "运营与市场",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "运营学院",
+  "description": "掌握电商运营核心技能，学会店铺运营、商品管理、流量获取和转化优化的完整体系",
+  "tags": ["电商运营", "店铺管理", "商品运营", "流量获取", "转化优化", "数据分析"],
+  "features": ["店铺搭建", "商品策划", "流量运营", "转化优化", "数据分析"],
+  "icon": "🛒",
+  "participants": 2345,
+  "rating": 4.6,
+  "hotness": 90,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "运营学院",
+    "type": "电商运营专家认证"
+  },
+  "prerequisites": ["市场营销基础", "数据分析基础", "电商平台了解", "用户运营基础"],
+  "outcomes": [
+    "掌握电商运营完整方法论",
+    "具备店铺搭建和管理能力",
+    "学会商品策划和推广技能",
+    "获得流量获取和转化优化经验",
+    "建立数据驱动运营思维"
+  ],
+  "majorRelevance": {
+    "电子商务": 98,
+    "市场营销": 95,
+    "工商管理": 88,
+    "国际贸易": 85
+  },
+  "projectStatus": "active",
+  "estimatedHours": 102,
+  "skillLevel": {
+    "technical": 75,
+    "creative": 85,
+    "analytical": 85
+  },
+  "detailedDescription": "这是一个电商运营全链路实战项目，涵盖了电商运营的完整体系。项目包含店铺搭建、商品策划、流量获取、转化优化、客户服务、数据分析等核心内容。你将学习如何从0到1搭建电商店铺，掌握多平台运营策略。项目还包含真实电商案例分析、工具使用、团队协作等实用技能。通过这个项目，你将获得扎实的电商运营基础，具备独立运营电商店铺的能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "店铺搭建与定位",
+      "description": "完成店铺基础搭建和品牌定位",
+      "duration": "1.5周",
+      "tasks": [
+        "市场调研分析",
+        "店铺定位策略",
+        "店铺装修设计",
+        "品牌形象建设"
+      ],
+      "resources": [
+        "市场调研工具",
+        "店铺装修模板",
+        "品牌设计素材"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "商品策划与管理",
+      "description": "掌握商品选品和运营策略",
+      "duration": "2周",
+      "tasks": [
+        "商品选品策略",
+        "商品详情页优化",
+        "价格策略制定",
+        "库存管理系统"
+      ],
+      "resources": [
+        "选品分析工具",
+        "详情页模板",
+        "价格监控系统"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "流量获取与推广",
+      "description": "学习多渠道流量获取方法",
+      "duration": "2.5周",
+      "tasks": [
+        "SEO优化策略",
+        "付费推广投放",
+        "社交媒体营销",
+        "内容营销策略"
+      ],
+      "resources": [
+        "SEO优化工具",
+        "广告投放平台",
+        "社媒管理工具"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "转化优化与数据分析",
+      "description": "完成转化优化和运营分析",
+      "duration": "2周",
+      "tasks": [
+        "转化漏斗优化",
+        "用户体验提升",
+        "数据分析报告",
+        "运营策略调整"
+      ],
+      "resources": [
+        "转化分析工具",
+        "用户体验测试",
+        "数据分析平台"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "电商数据分析系统",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom datetime import datetime, timedelta\nimport plotly.graph_objects as go\nfrom plotly.subplots import make_subplots\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\nimport warnings\nwarnings.filterwarnings('ignore')\n\nclass EcommerceAnalyzer:\n    def __init__(self):\n        self.sales_data = None\n        self.product_data = None\n        self.customer_data = None\n        self.traffic_data = None\n        \n    def load_ecommerce_data(self, source=None):\n        \"\"\"\n        加载电商数据\n        如果没有提供数据源，则生成模拟数据\n        \"\"\"\n        if source:\n            # 实际项目中这里会从数据库或API加载\n            pass\n        else:\n            # 生成模拟电商数据\n            np.random.seed(42)\n            \n            # 商品数据\n            categories = ['服装', '数码', '家居', '美妆', '食品', '运动']\n            brands = ['品牌A', '品牌B', '品牌C', '品牌D', '品牌E']\n            \n            product_data = []\n            for i in range(200):\n                category = np.random.choice(categories)\n                brand = np.random.choice(brands)\n                \n                # 根据类别设置基础价格\n                if category == '数码':\n                    base_price = np.random.uniform(500, 5000)\n                elif category == '服装':\n                    base_price = np.random.uniform(50, 500)\n                elif category == '美妆':\n                    base_price = np.random.uniform(30, 300)\n                else:\n                    base_price = np.random.uniform(20, 200)\n                \n                product_data.append({\n                    'product_id': f'P{i+1:04d}',\n                    'product_name': f'{category}商品{i+1}',\n                    'category': category,\n                    'brand': brand,\n                    'price': base_price,\n                    'cost': base_price * np.random.uniform(0.4, 0.7),\n                    'stock': np.random.randint(0, 1000),\n                    'rating': np.random.uniform(3.0, 5.0),\n                    'review_count': np.random.randint(0, 500)\n                })\n            \n            self.product_data = pd.DataFrame(product_data)\n            \n            # 销售数据\n            sales_data = []\n            for i in range(5000):\n                product = self.product_data.sample(1).iloc[0]\n                order_date = datetime.now() - timedelta(days=np.random.randint(1, 365))\n                \n                # 根据商品评分影响销量\n                base_quantity = 1\n                if product['rating'] > 4.5:\n                    quantity = np.random.poisson(2) + 1\n                elif product['rating'] > 4.0:\n                    quantity = np.random.poisson(1.5) + 1\n                else:\n                    quantity = 1\n                \n                # 模拟促销活动\n                discount = 0\n                if np.random.random() < 0.2:  # 20%概率有折扣\n                    discount = np.random.uniform(0.1, 0.3)\n                \n                final_price = product['price'] * (1 - discount)\n                \n                sales_data.append({\n                    'order_id': f'O{i+1:06d}',\n                    'product_id': product['product_id'],\n                    'customer_id': f'C{np.random.randint(1, 2001):05d}',\n                    'order_date': order_date,\n                    'quantity': quantity,\n                    'unit_price': final_price,\n                    'total_amount': final_price * quantity,\n                    'discount_rate': discount,\n                    'channel': np.random.choice(['官网', '天猫', '京东', '抖音', '小程序'], \n                                              p=[0.3, 0.25, 0.2, 0.15, 0.1])\n                })\n            \n            self.sales_data = pd.DataFrame(sales_data)\n            \n            # 客户数据\n            customer_data = []\n            for i in range(2000):\n                register_date = datetime.now() - timedelta(days=np.random.randint(1, 730))\n                customer_type = np.random.choice(['新客户', '老客户', 'VIP客户'], p=[0.4, 0.5, 0.1])\n                \n                if customer_type == 'VIP客户':\n                    avg_order_value = np.random.uniform(300, 1000)\n                    order_frequency = np.random.poisson(8)\n                elif customer_type == '老客户':\n                    avg_order_value = np.random.uniform(100, 400)\n                    order_frequency = np.random.poisson(3)\n                else:  # 新客户\n                    avg_order_value = np.random.uniform(50, 200)\n                    order_frequency = np.random.poisson(1)\n                \n                customer_data.append({\n                    'customer_id': f'C{i+1:05d}',\n                    'register_date': register_date,\n                    'customer_type': customer_type,\n                    'age': np.random.randint(18, 65),\n                    'gender': np.random.choice(['M', 'F']),\n                    'city_tier': np.random.choice(['一线', '二线', '三线', '其他'], p=[0.2, 0.3, 0.3, 0.2]),\n                    'avg_order_value': avg_order_value,\n                    'order_frequency': order_frequency,\n                    'total_spent': avg_order_value * order_frequency\n                })\n            \n            self.customer_data = pd.DataFrame(customer_data)\n            \n            # 流量数据\n            traffic_data = []\n            for i in range(10000):\n                visit_date = datetime.now() - timedelta(days=np.random.randint(1, 90))\n                source = np.random.choice(['搜索引擎', '直接访问', '社交媒体', '付费广告', '邮件营销'], \n                                        p=[0.35, 0.25, 0.2, 0.15, 0.05])\n                \n                # 根据来源调整转化率\n                if source == '付费广告':\n                    conversion_rate = 0.08\n                elif source == '邮件营销':\n                    conversion_rate = 0.12\n                elif source == '搜索引擎':\n                    conversion_rate = 0.05\n                else:\n                    conversion_rate = 0.03\n                \n                is_converted = np.random.random() < conversion_rate\n                \n                traffic_data.append({\n                    'session_id': f'S{i+1:06d}',\n                    'visit_date': visit_date,\n                    'traffic_source': source,\n                    'page_views': np.random.randint(1, 20),\n                    'session_duration': np.random.exponential(300),  # 秒\n                    'is_converted': is_converted,\n                    'device_type': np.random.choice(['mobile', 'desktop', 'tablet'], p=[0.7, 0.25, 0.05])\n                })\n            \n            self.traffic_data = pd.DataFrame(traffic_data)\n            \n            return {\n                'product_data': self.product_data,\n                'sales_data': self.sales_data,\n                'customer_data': self.customer_data,\n                'traffic_data': self.traffic_data\n            }\n    \n    def analyze_sales_performance(self):\n        \"\"\"\n        销售表现分析\n        \"\"\"\n        if self.sales_data is None:\n            raise ValueError(\"请先加载销售数据\")\n        \n        # 合并商品信息\n        sales_with_product = self.sales_data.merge(self.product_data, on='product_id')\n        \n        # 总体销售指标\n        total_revenue = sales_with_product['total_amount'].sum()\n        total_orders = len(sales_with_product)\n        avg_order_value = sales_with_product['total_amount'].mean()\n        total_profit = (sales_with_product['total_amount'] - \n                       sales_with_product['cost'] * sales_with_product['quantity']).sum()\n        \n        # 按类别分析\n        category_performance = sales_with_product.groupby('category').agg({\n            'total_amount': ['sum', 'mean', 'count'],\n            'quantity': 'sum'\n        }).round(2)\n        \n        # 按渠道分析\n        channel_performance = sales_with_product.groupby('channel').agg({\n            'total_amount': ['sum', 'mean', 'count'],\n            'quantity': 'sum'\n        }).round(2)\n        \n        # 按月份分析趋势\n        sales_with_product['order_month'] = sales_with_product['order_date'].dt.to_period('M')\n        monthly_trends = sales_with_product.groupby('order_month').agg({\n            'total_amount': 'sum',\n            'order_id': 'count',\n            'quantity': 'sum'\n        }).round(2)\n        \n        # 识别热销商品\n        top_products = sales_with_product.groupby(['product_id', 'product_name']).agg({\n            'total_amount': 'sum',\n            'quantity': 'sum',\n            'order_id': 'count'\n        }).sort_values('total_amount', ascending=False).head(10)\n        \n        return {\n            'summary': {\n                'total_revenue': total_revenue,\n                'total_orders': total_orders,\n                'avg_order_value': avg_order_value,\n                'total_profit': total_profit,\n                'profit_margin': total_profit / total_revenue if total_revenue > 0 else 0\n            },\n            'category_performance': category_performance,\n            'channel_performance': channel_performance,\n            'monthly_trends': monthly_trends,\n            'top_products': top_products\n        }\n    \n    def analyze_customer_segments(self):\n        \"\"\"\n        客户分群分析\n        \"\"\"\n        # 计算客户实际消费数据\n        customer_sales = self.sales_data.groupby('customer_id').agg({\n            'total_amount': ['sum', 'mean', 'count'],\n            'order_date': ['min', 'max']\n        })\n        \n        customer_sales.columns = ['total_spent', 'avg_order_value', 'order_count', 'first_order', 'last_order']\n        \n        # 计算RFM指标\n        current_date = datetime.now()\n        customer_sales['recency'] = (current_date - customer_sales['last_order']).dt.days\n        customer_sales['frequency'] = customer_sales['order_count']\n        customer_sales['monetary'] = customer_sales['total_spent']\n        \n        # 合并客户基础信息\n        customer_analysis = self.customer_data.merge(\n            customer_sales, left_on='customer_id', right_index=True, how='left'\n        ).fillna(0)\n        \n        # RFM分群\n        rfm_data = customer_analysis[['recency', 'frequency', 'monetary']].copy()\n        \n        # 标准化\n        scaler = StandardScaler()\n        rfm_scaled = scaler.fit_transform(rfm_data)\n        \n        # K-means聚类\n        kmeans = KMeans(n_clusters=5, random_state=42)\n        customer_analysis['rfm_cluster'] = kmeans.fit_predict(rfm_scaled)\n        \n        # 分析各群体特征\n        cluster_analysis = customer_analysis.groupby('rfm_cluster').agg({\n            'recency': 'mean',\n            'frequency': 'mean',\n            'monetary': 'mean',\n            'customer_id': 'count'\n        }).round(2)\n        \n        # 客户类型分析\n        type_analysis = customer_analysis.groupby('customer_type').agg({\n            'total_spent': 'mean',\n            'order_count': 'mean',\n            'customer_id': 'count'\n        }).round(2)\n        \n        return {\n            'customer_analysis': customer_analysis,\n            'cluster_analysis': cluster_analysis,\n            'type_analysis': type_analysis\n        }\n    \n    def analyze_traffic_conversion(self):\n        \"\"\"\n        流量转化分析\n        \"\"\"\n        if self.traffic_data is None:\n            raise ValueError(\"请先加载流量数据\")\n        \n        # 总体转化指标\n        total_sessions = len(self.traffic_data)\n        total_conversions = self.traffic_data['is_converted'].sum()\n        overall_conversion_rate = total_conversions / total_sessions\n        \n        # 按流量来源分析\n        source_analysis = self.traffic_data.groupby('traffic_source').agg({\n            'session_id': 'count',\n            'is_converted': ['sum', 'mean'],\n            'page_views': 'mean',\n            'session_duration': 'mean'\n        }).round(4)\n        \n        # 按设备类型分析\n        device_analysis = self.traffic_data.groupby('device_type').agg({\n            'session_id': 'count',\n            'is_converted': ['sum', 'mean'],\n            'page_views': 'mean',\n            'session_duration': 'mean'\n        }).round(4)\n        \n        # 按日期分析趋势\n        self.traffic_data['visit_date_only'] = self.traffic_data['visit_date'].dt.date\n        daily_trends = self.traffic_data.groupby('visit_date_only').agg({\n            'session_id': 'count',\n            'is_converted': ['sum', 'mean']\n        }).round(4)\n        \n        return {\n            'summary': {\n                'total_sessions': total_sessions,\n                'total_conversions': total_conversions,\n                'conversion_rate': overall_conversion_rate\n            },\n            'source_analysis': source_analysis,\n            'device_analysis': device_analysis,\n            'daily_trends': daily_trends\n        }\n    \n    def analyze_product_performance(self):\n        \"\"\"\n        商品表现分析\n        \"\"\"\n        # 合并销售和商品数据\n        product_sales = self.sales_data.groupby('product_id').agg({\n            'total_amount': 'sum',\n            'quantity': 'sum',\n            'order_id': 'count'\n        })\n        \n        product_performance = self.product_data.merge(\n            product_sales, left_on='product_id', right_index=True, how='left'\n        ).fillna(0)\n        \n        # 计算商品指标\n        product_performance['revenue'] = product_performance['total_amount']\n        product_performance['units_sold'] = product_performance['quantity']\n        product_performance['profit'] = (\n            product_performance['total_amount'] - \n            product_performance['cost'] * product_performance['quantity']\n        )\n        product_performance['profit_margin'] = (\n            product_performance['profit'] / product_performance['total_amount']\n        ).fillna(0)\n        \n        # 按类别分析\n        category_performance = product_performance.groupby('category').agg({\n            'revenue': ['sum', 'mean'],\n            'units_sold': 'sum',\n            'profit': 'sum',\n            'profit_margin': 'mean',\n            'product_id': 'count'\n        }).round(2)\n        \n        # 按品牌分析\n        brand_performance = product_performance.groupby('brand').agg({\n            'revenue': ['sum', 'mean'],\n            'units_sold': 'sum',\n            'profit': 'sum',\n            'product_id': 'count'\n        }).round(2)\n        \n        # 识别明星商品和问题商品\n        star_products = product_performance.nlargest(10, 'revenue')[\n            ['product_name', 'category', 'revenue', 'units_sold', 'profit_margin']\n        ]\n        \n        problem_products = product_performance[\n            (product_performance['units_sold'] == 0) | \n            (product_performance['profit_margin'] < 0)\n        ][['product_name', 'category', 'revenue', 'units_sold', 'profit_margin']]\n        \n        return {\n            'product_performance': product_performance,\n            'category_performance': category_performance,\n            'brand_performance': brand_performance,\n            'star_products': star_products,\n            'problem_products': problem_products\n        }\n    \n    def calculate_marketing_roi(self):\n        \"\"\"\n        营销ROI分析\n        \"\"\"\n        # 模拟营销成本数据\n        marketing_costs = {\n            '搜索引擎': 50000,\n            '社交媒体': 30000,\n            '付费广告': 80000,\n            '邮件营销': 10000,\n            '直接访问': 0\n        }\n        \n        # 计算各渠道收入\n        channel_revenue = self.sales_data.groupby('channel')['total_amount'].sum()\n        \n        # 计算ROI\n        roi_analysis = []\n        for channel in marketing_costs.keys():\n            cost = marketing_costs[channel]\n            revenue = channel_revenue.get(channel, 0)\n            roi = (revenue - cost) / cost if cost > 0 else float('inf')\n            \n            roi_analysis.append({\n                'channel': channel,\n                'cost': cost,\n                'revenue': revenue,\n                'profit': revenue - cost,\n                'roi': roi\n            })\n        \n        roi_df = pd.DataFrame(roi_analysis)\n        \n        return roi_df\n    \n    def generate_ecommerce_report(self):\n        \"\"\"\n        生成电商运营分析报告\n        \"\"\"\n        sales_performance = self.analyze_sales_performance()\n        customer_segments = self.analyze_customer_segments()\n        traffic_conversion = self.analyze_traffic_conversion()\n        product_performance = self.analyze_product_performance()\n        marketing_roi = self.calculate_marketing_roi()\n        \n        # 生成关键洞察\n        insights = []\n        \n        # 销售洞察\n        best_category = sales_performance['category_performance']['total_amount']['sum'].idxmax()\n        insights.append(f\"{best_category}类目销售额最高，是核心品类\")\n        \n        # 客户洞察\n        vip_ratio = len(customer_segments['customer_analysis'][\n            customer_segments['customer_analysis']['customer_type'] == 'VIP客户'\n        ]) / len(customer_segments['customer_analysis'])\n        insights.append(f\"VIP客户占比{vip_ratio:.1%}，需要加强客户价值提升\")\n        \n        # 流量洞察\n        best_source = traffic_conversion['source_analysis']['is_converted']['mean'].idxmax()\n        insights.append(f\"{best_source}转化率最高，应加大投入\")\n        \n        # ROI洞察\n        best_roi_channel = marketing_roi.loc[marketing_roi['roi'].idxmax(), 'channel']\n        insights.append(f\"{best_roi_channel}渠道ROI最高，建议优化预算分配\")\n        \n        report = {\n            'business_overview': {\n                'total_revenue': sales_performance['summary']['total_revenue'],\n                'total_orders': sales_performance['summary']['total_orders'],\n                'avg_order_value': sales_performance['summary']['avg_order_value'],\n                'conversion_rate': traffic_conversion['summary']['conversion_rate']\n            },\n            'key_insights': insights,\n            'sales_summary': sales_performance['summary'],\n            'top_categories': sales_performance['category_performance']['total_amount']['sum'].sort_values(ascending=False).head(5),\n            'customer_segments': customer_segments['type_analysis'],\n            'traffic_sources': traffic_conversion['source_analysis']['is_converted']['mean'].sort_values(ascending=False),\n            'marketing_roi': marketing_roi.sort_values('roi', ascending=False),\n            'star_products': product_performance['star_products'].head(5)\n        }\n        \n        return report\n    \n    def visualize_ecommerce_dashboard(self):\n        \"\"\"\n        可视化电商运营仪表板\n        \"\"\"\n        sales_performance = self.analyze_sales_performance()\n        traffic_conversion = self.analyze_traffic_conversion()\n        \n        # 创建子图\n        fig = make_subplots(\n            rows=2, cols=2,\n            subplot_titles=('销售趋势', '类目表现', '流量来源转化率', '渠道收入分布'),\n            specs=[[{\"secondary_y\": True}, {\"type\": \"bar\"}],\n                   [{\"type\": \"bar\"}, {\"type\": \"pie\"}]]\n        )\n        \n        # 1. 销售趋势\n        monthly_data = sales_performance['monthly_trends']\n        fig.add_trace(\n            go.Scatter(x=monthly_data.index.astype(str), y=monthly_data['total_amount'],\n                      name=\"销售额\", line=dict(color='blue')),\n            row=1, col=1\n        )\n        fig.add_trace(\n            go.Scatter(x=monthly_data.index.astype(str), y=monthly_data['order_id'],\n                      name=\"订单数\", line=dict(color='red')),\n            row=1, col=1, secondary_y=True\n        )\n        \n        # 2. 类目表现\n        category_data = sales_performance['category_performance']['total_amount']['sum']\n        fig.add_trace(\n            go.Bar(x=category_data.index, y=category_data.values, name=\"类目销售额\"),\n            row=1, col=2\n        )\n        \n        # 3. 流量来源转化率\n        source_conversion = traffic_conversion['source_analysis']['is_converted']['mean']\n        fig.add_trace(\n            go.Bar(x=source_conversion.index, y=source_conversion.values, name=\"转化率\"),\n            row=2, col=1\n        )\n        \n        # 4. 渠道收入分布\n        channel_revenue = sales_performance['channel_performance']['total_amount']['sum']\n        fig.add_trace(\n            go.Pie(labels=channel_revenue.index, values=channel_revenue.values, name=\"渠道收入\"),\n            row=2, col=2\n        )\n        \n        # 更新布局\n        fig.update_layout(\n            title_text=\"电商运营数据仪表板\",\n            showlegend=True,\n            height=800\n        )\n        \n        fig.show()\n        \n        return fig\n\n# 使用示例\nif __name__ == '__main__':\n    # 初始化分析器\n    analyzer = EcommerceAnalyzer()\n    \n    # 加载电商数据\n    data = analyzer.load_ecommerce_data()\n    print(f'商品总数: {len(data[\"product_data\"])}')\n    print(f'订单总数: {len(data[\"sales_data\"])}')\n    print(f'客户总数: {len(data[\"customer_data\"])}')\n    \n    # 销售表现分析\n    sales_performance = analyzer.analyze_sales_performance()\n    print('\\n=== 销售表现概览 ===')\n    summary = sales_performance['summary']\n    print(f'总销售额: ¥{summary[\"total_revenue\"]:,.2f}')\n    print(f'总订单数: {summary[\"total_orders\"]:,}')\n    print(f'平均客单价: ¥{summary[\"avg_order_value\"]:,.2f}')\n    print(f'利润率: {summary[\"profit_margin\"]:.2%}')\n    \n    # 类目表现分析\n    print('\\n=== 类目销售排名 ===')\n    category_ranking = sales_performance['category_performance']['total_amount']['sum'].sort_values(ascending=False)\n    for category, revenue in category_ranking.items():\n        print(f'{category}: ¥{revenue:,.2f}')\n    \n    # 客户分群分析\n    customer_segments = analyzer.analyze_customer_segments()\n    print('\\n=== 客户类型分析 ===')\n    for customer_type in customer_segments['type_analysis'].index:\n        avg_spent = customer_segments['type_analysis'].loc[customer_type, 'total_spent']\n        count = customer_segments['type_analysis'].loc[customer_type, 'customer_id']\n        print(f'{customer_type}: {count} 人，平均消费 ¥{avg_spent:.2f}')\n    \n    # 流量转化分析\n    traffic_conversion = analyzer.analyze_traffic_conversion()\n    print('\\n=== 流量来源转化率 ===')\n    source_conversion = traffic_conversion['source_analysis']['is_converted']['mean'].sort_values(ascending=False)\n    for source, rate in source_conversion.items():\n        print(f'{source}: {rate:.2%}')\n    \n    # 商品表现分析\n    product_performance = analyzer.analyze_product_performance()\n    print('\\n=== Top 5 明星商品 ===')\n    for _, product in product_performance['star_products'].head(5).iterrows():\n        print(f'{product[\"product_name\"]}: ¥{product[\"revenue\"]:,.2f} 销售额')\n    \n    # 营销ROI分析\n    marketing_roi = analyzer.calculate_marketing_roi()\n    print('\\n=== 营销ROI排名 ===')\n    for _, row in marketing_roi.sort_values('roi', ascending=False).iterrows():\n        if row['roi'] != float('inf'):\n            print(f'{row[\"channel\"]}: ROI {row[\"roi\"]:.2f}')\n    \n    # 生成完整报告\n    report = analyzer.generate_ecommerce_report()\n    print('\\n=== 关键洞察 ===')\n    for insight in report['key_insights']:\n        print(f'• {insight}')\n    \n    # 可视化仪表板\n    analyzer.visualize_ecommerce_dashboard()",
+      "description": "电商数据分析系统，包含销售分析、客户分群、流量转化、商品表现等功能",
+      "difficulty": "intermediate",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "电商运营工具包",
+      "type": "tool",
+      "url": "https://tools.example.com/ecommerce-operation",
+      "description": "包含店铺管理工具、商品分析系统、流量监控平台等",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "电商运营案例库",
+      "type": "case_study",
+      "url": "https://cases.example.com/ecommerce-operations",
+      "description": "各类电商平台成功运营案例分析",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "如何提高电商转化率？",
+      "answer": "通过优化商品详情页、改善用户体验、完善客服服务、优化价格策略等方式提高转化率。",
+      "category": "转化优化"
+    },
+    {
+      "id": "faq-2",
+      "question": "电商选品有什么技巧？",
+      "answer": "需要考虑市场需求、竞争程度、利润空间、供应链稳定性等因素，建议使用数据分析工具辅助决策。",
+      "category": "商品管理"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "电商运营经理",
+      "avatar": "🛍️",
+      "rating": 5,
+      "comment": "课程很全面，从店铺搭建到数据分析都有涉及，特别是实战案例很有参考价值。",
+      "date": "2024-01-24",
+      "helpful": 52
+    }
+  ],
+  "environment": {
+    "id": "env-ecommerce-operation",
+    "name": "电商运营工作台",
+    "type": "browser",
+    "url": "https://ecommerce.example.com/workspace",
+    "embedUrl": "https://analytics.example.com/ecommerce-dashboard",
+    "authRequired": false,
+    "features": ["店铺管理系统", "商品分析工具", "流量监控平台", "客户管理系统"]
+  }
+}

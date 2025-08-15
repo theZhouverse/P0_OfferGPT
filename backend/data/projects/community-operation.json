@@ -1,0 +1,186 @@
+{
+  "id": "community-operation",
+  "title": "社区运营与用户增长实战",
+  "type": "project",
+  "category": "运营与市场",
+  "difficulty": "intermediate",
+  "duration": "6-8周",
+  "provider": "运营学院",
+  "description": "掌握社区运营核心技能，学会构建活跃社区生态，实现用户增长和价值转化",
+  "tags": ["社区运营", "用户增长", "内容运营", "社群管理", "用户留存", "KOL运营"],
+  "features": ["社区搭建", "内容策划", "用户管理", "活动组织", "数据分析"],
+  "icon": "👥",
+  "participants": 2156,
+  "rating": 4.7,
+  "hotness": 92,
+  "isNew": true,
+  "isHot": true,
+  "isFree": true,
+  "isPremium": false,
+  "environmentType": "browser",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "运营学院",
+    "type": "社区运营专家认证"
+  },
+  "prerequisites": ["用户运营基础", "内容创作能力", "沟通协调能力", "数据分析基础"],
+  "outcomes": [
+    "掌握社区运营完整方法论",
+    "具备社区搭建和管理能力",
+    "学会用户增长和留存策略",
+    "获得KOL运营和合作经验",
+    "建立社区价值转化体系"
+  ],
+  "majorRelevance": {
+    "市场营销": 95,
+    "新闻传播学": 92,
+    "工商管理": 85,
+    "社会学": 88
+  },
+  "projectStatus": "active",
+  "estimatedHours": 96,
+  "skillLevel": {
+    "technical": 70,
+    "creative": 85,
+    "analytical": 80
+  },
+  "detailedDescription": "这是一个社区运营与用户增长实战项目，涵盖了社区运营的完整体系。项目包含社区定位、用户画像、内容策略、活动策划、KOL合作、数据分析等核心内容。你将学习如何从0到1搭建活跃社区，掌握用户增长和留存的核心方法。项目还包含真实社区案例分析、运营工具使用、团队协作等实用技能。通过这个项目，你将获得扎实的社区运营基础，具备独立运营大型社区的能力。",
+  "practiceSteps": [
+    {
+      "id": "step-1",
+      "title": "社区定位与规划",
+      "description": "确定社区定位和发展规划",
+      "duration": "1.5周",
+      "tasks": [
+        "社区定位分析",
+        "目标用户画像",
+        "竞品社区调研",
+        "社区发展规划"
+      ],
+      "resources": [
+        "社区定位工具",
+        "用户调研模板",
+        "竞品分析框架"
+      ],
+      "type": "theory"
+    },
+    {
+      "id": "step-2",
+      "title": "内容策略与生产",
+      "description": "制定内容策略和生产体系",
+      "duration": "2周",
+      "tasks": [
+        "内容策略制定",
+        "内容生产流程",
+        "UGC激励机制",
+        "内容质量管控"
+      ],
+      "resources": [
+        "内容策划工具",
+        "创作激励系统",
+        "质量评估标准"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-3",
+      "title": "用户增长与留存",
+      "description": "实施用户增长和留存策略",
+      "duration": "2.5周",
+      "tasks": [
+        "用户获取渠道",
+        "新用户引导",
+        "用户活跃策略",
+        "流失用户召回"
+      ],
+      "resources": [
+        "增长工具包",
+        "用户行为分析",
+        "留存策略库"
+      ],
+      "type": "practice"
+    },
+    {
+      "id": "step-4",
+      "title": "社区价值转化",
+      "description": "建立社区商业价值转化体系",
+      "duration": "2周",
+      "tasks": [
+        "价值转化模式",
+        "商业化策略",
+        "效果评估体系",
+        "持续优化方案"
+      ],
+      "resources": [
+        "转化分析工具",
+        "商业化案例",
+        "优化框架"
+      ],
+      "type": "project"
+    }
+  ],
+  "codeExamples": [
+    {
+      "id": "example-1",
+      "title": "社区数据分析系统",
+      "language": "python",
+      "code": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom datetime import datetime, timedelta\nimport plotly.graph_objects as go\nfrom plotly.subplots import make_subplots\nimport networkx as nx\nfrom collections import Counter\nimport warnings\nwarnings.filterwarnings('ignore')\n\nclass CommunityAnalyzer:\n    def __init__(self):\n        self.user_data = None\n        self.content_data = None\n        self.interaction_data = None\n        \n    def load_community_data(self, community_id=None):\n        \"\"\"\n        加载社区数据\n        如果没有提供社区ID，则生成模拟数据\n        \"\"\"\n        if community_id:\n            # 实际项目中这里会从数据库加载\n            pass\n        else:\n            # 生成模拟社区数据\n            np.random.seed(42)\n            \n            # 社区基本信息\n            community_info = {\n                'community_id': 'COMM_2024_001',\n                'community_name': '技术交流社区',\n                'created_date': '2023-06-01',\n                'category': '技术',\n                'total_members': 15000,\n                'active_members': 3500\n            }\n            \n            # 生成用户数据\n            user_types = ['新手', '活跃用户', '专家', 'KOL']\n            user_data = []\n            \n            for i in range(1000):\n                user_type = np.random.choice(user_types, p=[0.4, 0.35, 0.2, 0.05])\n                \n                if user_type == '新手':\n                    posts_count = np.random.poisson(2)\n                    comments_count = np.random.poisson(5)\n                    likes_received = np.random.poisson(10)\n                    days_active = np.random.randint(1, 30)\n                elif user_type == '活跃用户':\n                    posts_count = np.random.poisson(8)\n                    comments_count = np.random.poisson(25)\n                    likes_received = np.random.poisson(50)\n                    days_active = np.random.randint(30, 180)\n                elif user_type == '专家':\n                    posts_count = np.random.poisson(15)\n                    comments_count = np.random.poisson(40)\n                    likes_received = np.random.poisson(150)\n                    days_active = np.random.randint(180, 365)\n                else:  # KOL\n                    posts_count = np.random.poisson(25)\n                    comments_count = np.random.poisson(60)\n                    likes_received = np.random.poisson(500)\n                    days_active = np.random.randint(300, 500)\n                \n                user_data.append({\n                    'user_id': f'user_{i+1:04d}',\n                    'user_type': user_type,\n                    'join_date': datetime.now() - timedelta(days=days_active),\n                    'posts_count': posts_count,\n                    'comments_count': comments_count,\n                    'likes_received': likes_received,\n                    'likes_given': np.random.poisson(comments_count * 2),\n                    'days_active': days_active,\n                    'last_active': datetime.now() - timedelta(days=np.random.randint(0, 7))\n                })\n            \n            # 生成内容数据\n            content_categories = ['技术分享', '问答', '项目展示', '行业动态', '招聘信息']\n            content_data = []\n            \n            for i in range(500):\n                category = np.random.choice(content_categories)\n                author_type = np.random.choice(user_types, p=[0.2, 0.4, 0.3, 0.1])\n                \n                if author_type == 'KOL':\n                    views = np.random.randint(500, 2000)\n                    likes = np.random.randint(50, 200)\n                    comments = np.random.randint(20, 80)\n                elif author_type == '专家':\n                    views = np.random.randint(200, 800)\n                    likes = np.random.randint(20, 100)\n                    comments = np.random.randint(10, 40)\n                elif author_type == '活跃用户':\n                    views = np.random.randint(50, 300)\n                    likes = np.random.randint(5, 50)\n                    comments = np.random.randint(2, 20)\n                else:  # 新手\n                    views = np.random.randint(10, 100)\n                    likes = np.random.randint(1, 20)\n                    comments = np.random.randint(0, 10)\n                \n                content_data.append({\n                    'content_id': f'content_{i+1:04d}',\n                    'author_id': f'user_{np.random.randint(1, 1001):04d}',\n                    'author_type': author_type,\n                    'category': category,\n                    'publish_date': datetime.now() - timedelta(days=np.random.randint(0, 90)),\n                    'views': views,\n                    'likes': likes,\n                    'comments': comments,\n                    'shares': np.random.randint(0, likes//5 + 1)\n                })\n            \n            self.community_info = community_info\n            self.user_data = pd.DataFrame(user_data)\n            self.content_data = pd.DataFrame(content_data)\n            \n            return {\n                'community_info': community_info,\n                'user_data': self.user_data,\n                'content_data': self.content_data\n            }\n    \n    def analyze_user_engagement(self):\n        \"\"\"\n        分析用户参与度\n        \"\"\"\n        if self.user_data is None:\n            raise ValueError(\"请先加载社区数据\")\n        \n        # 计算用户活跃度指标\n        user_engagement = self.user_data.copy()\n        \n        # 计算综合活跃度得分\n        user_engagement['engagement_score'] = (\n            user_engagement['posts_count'] * 3 +\n            user_engagement['comments_count'] * 2 +\n            user_engagement['likes_given'] * 1 +\n            user_engagement['likes_received'] * 0.5\n        )\n        \n        # 计算用户等级\n        def calculate_user_level(score):\n            if score >= 200:\n                return 'S级'\n            elif score >= 100:\n                return 'A级'\n            elif score >= 50:\n                return 'B级'\n            elif score >= 20:\n                return 'C级'\n            else:\n                return 'D级'\n        \n        user_engagement['user_level'] = user_engagement['engagement_score'].apply(calculate_user_level)\n        \n        # 分析用户类型分布\n        type_distribution = user_engagement['user_type'].value_counts()\n        level_distribution = user_engagement['user_level'].value_counts()\n        \n        # 计算平均指标\n        avg_metrics = {\n            'avg_posts': user_engagement['posts_count'].mean(),\n            'avg_comments': user_engagement['comments_count'].mean(),\n            'avg_likes_received': user_engagement['likes_received'].mean(),\n            'avg_engagement_score': user_engagement['engagement_score'].mean()\n        }\n        \n        return {\n            'user_engagement': user_engagement,\n            'type_distribution': type_distribution,\n            'level_distribution': level_distribution,\n            'avg_metrics': avg_metrics\n        }\n    \n    def analyze_content_performance(self):\n        \"\"\"\n        分析内容表现\n        \"\"\"\n        if self.content_data is None:\n            raise ValueError(\"请先加载社区数据\")\n        \n        content_analysis = self.content_data.copy()\n        \n        # 计算内容互动率\n        content_analysis['engagement_rate'] = (\n            (content_analysis['likes'] + content_analysis['comments'] + content_analysis['shares']) /\n            content_analysis['views']\n        ).fillna(0)\n        \n        # 按类别分析\n        category_performance = content_analysis.groupby('category').agg({\n            'views': ['mean', 'sum'],\n            'likes': ['mean', 'sum'],\n            'comments': ['mean', 'sum'],\n            'engagement_rate': 'mean'\n        }).round(2)\n        \n        # 按作者类型分析\n        author_performance = content_analysis.groupby('author_type').agg({\n            'views': ['mean', 'sum'],\n            'likes': ['mean', 'sum'],\n            'comments': ['mean', 'sum'],\n            'engagement_rate': 'mean'\n        }).round(2)\n        \n        # 识别热门内容\n        top_content = content_analysis.nlargest(10, 'engagement_rate')[\n            ['content_id', 'category', 'author_type', 'views', 'likes', 'comments', 'engagement_rate']\n        ]\n        \n        return {\n            'content_analysis': content_analysis,\n            'category_performance': category_performance,\n            'author_performance': author_performance,\n            'top_content': top_content\n        }\n    \n    def analyze_growth_trends(self):\n        \"\"\"\n        分析社区增长趋势\n        \"\"\"\n        # 按月统计用户增长\n        user_growth = self.user_data.copy()\n        user_growth['join_month'] = user_growth['join_date'].dt.to_period('M')\n        monthly_new_users = user_growth.groupby('join_month').size()\n        \n        # 按月统计内容增长\n        content_growth = self.content_data.copy()\n        content_growth['publish_month'] = content_growth['publish_date'].dt.to_period('M')\n        monthly_new_content = content_growth.groupby('publish_month').size()\n        \n        # 计算留存率（简化版）\n        current_date = datetime.now()\n        user_growth['days_since_join'] = (current_date - user_growth['join_date']).dt.days\n        user_growth['days_since_last_active'] = (current_date - user_growth['last_active']).dt.days\n        \n        # 定义活跃用户（7天内有活动）\n        active_users = user_growth[user_growth['days_since_last_active'] <= 7]\n        retention_rate = len(active_users) / len(user_growth)\n        \n        return {\n            'monthly_new_users': monthly_new_users,\n            'monthly_new_content': monthly_new_content,\n            'retention_rate': retention_rate,\n            'total_active_users': len(active_users)\n        }\n    \n    def identify_key_users(self):\n        \"\"\"\n        识别关键用户（KOL、活跃贡献者等）\n        \"\"\"\n        user_analysis = self.analyze_user_engagement()['user_engagement']\n        \n        # 识别不同类型的关键用户\n        key_users = {\n            'top_contributors': user_analysis.nlargest(10, 'posts_count')[\n                ['user_id', 'user_type', 'posts_count', 'likes_received']\n            ],\n            'top_commenters': user_analysis.nlargest(10, 'comments_count')[\n                ['user_id', 'user_type', 'comments_count', 'engagement_score']\n            ],\n            'most_liked': user_analysis.nlargest(10, 'likes_received')[\n                ['user_id', 'user_type', 'likes_received', 'posts_count']\n            ],\n            'most_engaged': user_analysis.nlargest(10, 'engagement_score')[\n                ['user_id', 'user_type', 'engagement_score', 'user_level']\n            ]\n        }\n        \n        return key_users\n    \n    def generate_community_report(self):\n        \"\"\"\n        生成社区分析报告\n        \"\"\"\n        user_engagement = self.analyze_user_engagement()\n        content_performance = self.analyze_content_performance()\n        growth_trends = self.analyze_growth_trends()\n        key_users = self.identify_key_users()\n        \n        report = {\n            'community_info': self.community_info,\n            'user_engagement_summary': {\n                'total_users': len(self.user_data),\n                'active_users': growth_trends['total_active_users'],\n                'retention_rate': growth_trends['retention_rate'],\n                'avg_engagement_score': user_engagement['avg_metrics']['avg_engagement_score']\n            },\n            'content_summary': {\n                'total_content': len(self.content_data),\n                'avg_views_per_content': content_performance['content_analysis']['views'].mean(),\n                'avg_engagement_rate': content_performance['content_analysis']['engagement_rate'].mean()\n            },\n            'top_categories': content_performance['category_performance'],\n            'key_users_summary': {\n                'top_contributors': key_users['top_contributors'].to_dict('records')[:5],\n                'most_engaged': key_users['most_engaged'].to_dict('records')[:5]\n            },\n            'recommendations': self._generate_community_recommendations(\n                user_engagement, content_performance, growth_trends\n            )\n        }\n        \n        return report\n    \n    def _generate_community_recommendations(self, user_engagement, content_performance, growth_trends):\n        \"\"\"\n        基于数据分析生成社区运营建议\n        \"\"\"\n        recommendations = []\n        \n        # 用户留存分析\n        if growth_trends['retention_rate'] < 0.3:\n            recommendations.append({\n                'type': '用户留存',\n                'priority': '高',\n                'suggestion': '用户留存率偏低，建议加强新用户引导和活跃用户激励机制'\n            })\n        \n        # 内容质量分析\n        avg_engagement = content_performance['content_analysis']['engagement_rate'].mean()\n        if avg_engagement < 0.1:\n            recommendations.append({\n                'type': '内容质量',\n                'priority': '高',\n                'suggestion': '内容互动率偏低，建议优化内容策略，提高内容质量和相关性'\n            })\n        \n        # 用户分层分析\n        expert_ratio = len(user_engagement['user_engagement'][\n            user_engagement['user_engagement']['user_type'] == '专家'\n        ]) / len(user_engagement['user_engagement'])\n        \n        if expert_ratio < 0.15:\n            recommendations.append({\n                'type': '用户结构',\n                'priority': '中',\n                'suggestion': '专家用户比例偏低，建议加强专业用户的招募和培养'\n            })\n        \n        # 内容多样性分析\n        category_counts = content_performance['content_analysis']['category'].value_counts()\n        if len(category_counts) < 3 or category_counts.iloc[0] / category_counts.sum() > 0.6:\n            recommendations.append({\n                'type': '内容多样性',\n                'priority': '中',\n                'suggestion': '内容类型相对单一，建议丰富内容类别，提高社区活跃度'\n            })\n        \n        return recommendations\n    \n    def visualize_community_dashboard(self):\n        \"\"\"\n        可视化社区运营仪表板\n        \"\"\"\n        user_engagement = self.analyze_user_engagement()\n        content_performance = self.analyze_content_performance()\n        growth_trends = self.analyze_growth_trends()\n        \n        # 创建子图\n        fig = make_subplots(\n            rows=2, cols=2,\n            subplot_titles=('用户类型分布', '内容类别表现', '用户等级分布', '月度增长趋势'),\n            specs=[[{\"type\": \"pie\"}, {\"type\": \"bar\"}],\n                   [{\"type\": \"pie\"}, {\"type\": \"scatter\"}]]\n        )\n        \n        # 1. 用户类型分布\n        type_dist = user_engagement['type_distribution']\n        fig.add_trace(\n            go.Pie(labels=type_dist.index, values=type_dist.values, name=\"用户类型\"),\n            row=1, col=1\n        )\n        \n        # 2. 内容类别表现\n        category_perf = content_performance['category_performance']['views']['mean']\n        fig.add_trace(\n            go.Bar(x=category_perf.index, y=category_perf.values, name=\"平均浏览量\"),\n            row=1, col=2\n        )\n        \n        # 3. 用户等级分布\n        level_dist = user_engagement['level_distribution']\n        fig.add_trace(\n            go.Pie(labels=level_dist.index, values=level_dist.values, name=\"用户等级\"),\n            row=2, col=1\n        )\n        \n        # 4. 月度增长趋势\n        monthly_users = growth_trends['monthly_new_users']\n        fig.add_trace(\n            go.Scatter(x=monthly_users.index.astype(str), y=monthly_users.values, \n                      mode='lines+markers', name=\"新增用户\"),\n            row=2, col=2\n        )\n        \n        # 更新布局\n        fig.update_layout(\n            title_text=\"社区运营数据仪表板\",\n            showlegend=True,\n            height=800\n        )\n        \n        fig.show()\n        \n        return fig\n\n# 使用示例\nif __name__ == '__main__':\n    # 初始化分析器\n    analyzer = CommunityAnalyzer()\n    \n    # 加载社区数据\n    community_data = analyzer.load_community_data()\n    print(f'社区名称: {community_data[\"community_info\"][\"community_name\"]}')\n    print(f'总成员数: {community_data[\"community_info\"][\"total_members\"]:,}')\n    \n    # 分析用户参与度\n    user_engagement = analyzer.analyze_user_engagement()\n    print('\\n=== 用户参与度分析 ===')\n    print(f'用户类型分布:')\n    for user_type, count in user_engagement['type_distribution'].items():\n        print(f'  {user_type}: {count} 人')\n    \n    print(f'\\n平均指标:')\n    for metric, value in user_engagement['avg_metrics'].items():\n        print(f'  {metric}: {value:.2f}')\n    \n    # 分析内容表现\n    content_performance = analyzer.analyze_content_performance()\n    print('\\n=== 内容表现分析 ===')\n    print('热门内容类别（按平均浏览量）:')\n    category_views = content_performance['category_performance']['views']['mean'].sort_values(ascending=False)\n    for category, views in category_views.items():\n        print(f'  {category}: {views:.0f} 平均浏览量')\n    \n    # 分析增长趋势\n    growth_trends = analyzer.analyze_growth_trends()\n    print('\\n=== 增长趋势分析 ===')\n    print(f'用户留存率: {growth_trends[\"retention_rate\"]:.2%}')\n    print(f'当前活跃用户: {growth_trends[\"total_active_users\"]} 人')\n    \n    # 识别关键用户\n    key_users = analyzer.identify_key_users()\n    print('\\n=== 关键用户识别 ===')\n    print('Top 3 贡献者:')\n    for _, user in key_users['top_contributors'].head(3).iterrows():\n        print(f'  {user[\"user_id\"]}: {user[\"posts_count\"]} 帖子, {user[\"likes_received\"]} 获赞')\n    \n    # 生成完整报告\n    report = analyzer.generate_community_report()\n    print('\\n=== 运营建议 ===')\n    for rec in report['recommendations']:\n        print(f'[{rec[\"priority\"]}] {rec[\"type\"]}: {rec[\"suggestion\"]}')\n    \n    # 可视化仪表板\n    analyzer.visualize_community_dashboard()",
+      "description": "社区数据分析系统，包含用户分析、内容分析、增长趋势等功能",
+      "difficulty": "medium",
+      "runnable": true
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "社区运营工具包",
+      "type": "tool",
+      "url": "https://tools.example.com/community-management",
+      "description": "包含社区管理工具、用户分析系统、内容策划模板",
+      "isPremium": false
+    },
+    {
+      "id": "resource-2",
+      "title": "社区运营案例库",
+      "type": "case_study",
+      "url": "https://cases.example.com/community-operations",
+      "description": "各类型成功社区运营案例分析",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "如何提高社区用户活跃度？",
+      "answer": "通过优质内容策划、定期活动组织、KOL合作、用户激励机制等方式提高用户活跃度。",
+      "category": "用户运营"
+    },
+    {
+      "id": "faq-2",
+      "question": "社区如何实现商业化？",
+      "answer": "可通过会员服务、广告合作、知识付费、电商导流等多种方式实现商业价值转化。",
+      "category": "商业化"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "社区运营总监",
+      "avatar": "👩‍💼",
+      "rating": 5,
+      "comment": "课程内容很全面，从社区搭建到运营策略都有详细讲解，数据分析部分特别实用。",
+      "date": "2024-01-18",
+      "helpful": 42
+    }
+  ],
+  "environment": {
+    "id": "env-community-operation",
+    "name": "社区运营工作台",
+    "type": "browser",
+    "url": "https://community.example.com/workspace",
+    "embedUrl": "https://analytics.example.com/community-dashboard",
+    "authRequired": false,
+    "features": ["社区管理系统", "用户分析工具", "内容策划平台", "数据监控面板"]
+  }
+}
