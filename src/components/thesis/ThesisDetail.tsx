@@ -215,7 +215,7 @@ const PracticeDetail: React.FC = () => {
               onClick={() => navigate('/practice')}
               className="px-6 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors"
             >
-              返回实践空间
+              返回毕设灵感
             </button>
           </div>
         </div>
@@ -231,10 +231,10 @@ const PracticeDetail: React.FC = () => {
           <h2 className="text-2xl font-bold text-gray-800 mb-2">项目不存在</h2>
           <p className="text-gray-600 mb-4">找不到指定的项目</p>
           <button 
-            onClick={() => navigate('/practice')}
+            onClick={() => navigate('/thesis')}
             className="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
           >
-            返回实践空间
+            返回毕设灵感
           </button>
         </div>
       </div>
