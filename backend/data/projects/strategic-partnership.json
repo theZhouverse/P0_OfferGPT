@@ -1,93 +1,225 @@
 {
   "id": "strategic-partnership",
   "title": "战略合作伙伴关系管理",
+  "type": "project",
   "category": "运营与市场",
-  "subcategory": "合作伙伴管理",
-  "difficulty": "高级",
-  "description": "构建全面的战略合作伙伴关系管理系统，包括合作伙伴评估、谈判管理、绩效监控和关系优化等功能。",
-  "objectives": [
-    "建立合作伙伴评估体系",
-    "设计谈判策略和流程",
-    "实现合作绩效监控",
-    "优化合作伙伴组合",
-    "预测合作成功概率"
-  ],
-  "skills": [
-    "战略规划",
-    "商务谈判",
-    "数据分析",
-    "关系管理",
-    "风险评估"
-  ],
-  "tools": [
-    "Python",
-    "Pandas",
-    "Scikit-learn",
-    "Matplotlib",
-    "Excel"
-  ],
+  "difficulty": "advanced",
   "duration": "4-6周",
-  "language": "中文",
-  "type": "实践项目",
-  "steps": [
+  "provider": "专业团队",
+  "description": "构建全面的战略合作伙伴关系管理系统，包括合作伙伴评估、谈判管理、绩效监控和关系优化等功能。",
+  "tags": ["Python", "数据分析", "商务谈判", "关系管理", "风险评估"],
+  "features": ["合作伙伴评估", "谈判策略制定", "绩效监控", "关系优化"],
+  "icon": "🤝",
+  "participants": 1245,
+  "rating": 4.6,
+  "hotness": 85,
+  "isNew": false,
+  "isHot": true,
+  "isFree": false,
+  "isPremium": true,
+  "environmentType": "desktop",
+  "learningMode": "guided",
+  "certification": {
+    "available": true,
+    "provider": "专业团队",
+    "type": "战略合作管理认证"
+  },
+  "prerequisites": ["商务基础", "数据分析基础", "项目管理基础"],
+  "outcomes": [
+    "掌握战略合作伙伴评估方法",
+    "学会制定系统化谈判策略",
+    "建立合作绩效监控体系",
+    "获得合作关系优化经验"
+  ],
+  "majorRelevance": {
+    "工商管理": 95,
+    "市场营销": 90,
+    "国际商务": 88,
+    "企业管理": 92
+  },
+  "projectStatus": "active",
+  "estimatedHours": 160,
+  "skillLevel": {
+    "technical": 75,
+    "creative": 80,
+    "analytical": 90
+  },
+  "detailedDescription": "这是一个全面的战略合作伙伴关系管理项目，你将学会如何系统性地管理企业的战略合作关系。项目涵盖从合作伙伴识别、评估、谈判到长期关系维护的完整流程。通过实际案例分析和工具应用，你将掌握多维度合作伙伴评估框架、谈判策略制定、绩效监控系统建设等核心技能。项目结合理论学习与实践操作，帮助你建立战略思维和系统化管理能力。",
+  "practiceSteps": [
     {
-      "step": 1,
+      "id": "step-1",
       "title": "合作伙伴评估框架设计",
-      "description": "建立多维度的合作伙伴评估体系，包括财务健康度、战略匹配度、市场地位等指标。",
+      "description": "建立多维度的合作伙伴评估体系，包括财务健康度、战略匹配度、市场地位等指标",
+      "duration": "1周",
       "tasks": [
         "定义评估维度和权重",
         "设计评分标准",
         "建立评估模型",
         "创建评估工具"
-      ]
+      ],
+      "resources": [
+        "合作伙伴评估理论",
+        "财务分析方法",
+        "战略匹配度评估"
+      ],
+      "type": "theory"
     },
     {
-      "step": 2,
+      "id": "step-2",
       "title": "谈判策略制定",
-      "description": "制定系统化的谈判策略，包括谈判准备、策略选择、风险控制等。",
+      "description": "制定系统化的谈判策略，包括谈判准备、策略选择、风险控制等",
+      "duration": "1-2周",
       "tasks": [
         "分析谈判环境",
         "制定谈判目标",
         "设计谈判策略",
         "准备谈判材料"
-      ]
+      ],
+      "resources": [
+        "商务谈判技巧",
+        "风险评估方法",
+        "谈判心理学"
+      ],
+      "type": "practice"
     },
     {
-      "step": 3,
+      "id": "step-3",
       "title": "合作绩效监控系统",
-      "description": "建立实时的合作绩效监控体系，跟踪关键指标和合作效果。",
+      "description": "建立实时的合作绩效监控体系，跟踪关键指标和合作效果",
+      "duration": "1-2周",
       "tasks": [
         "定义绩效指标",
         "建立监控仪表板",
         "设置预警机制",
         "生成绩效报告"
-      ]
+      ],
+      "resources": [
+        "绩效管理理论",
+        "数据可视化工具",
+        "预警系统设计"
+      ],
+      "type": "practice"
     },
     {
-      "step": 4,
+      "id": "step-4",
       "title": "合作关系优化",
-      "description": "基于数据分析优化合作伙伴组合，提升整体合作效果。",
+      "description": "基于数据分析优化合作伙伴组合，提升整体合作效果",
+      "duration": "1周",
       "tasks": [
         "分析合作组合",
         "识别优化机会",
         "制定改进计划",
         "实施优化措施"
-      ]
+      ],
+      "resources": [
+        "组合优化理论",
+        "关系管理策略",
+        "持续改进方法"
+      ],
+      "type": "project"
     }
-  ],
-  "deliverables": [
-    "合作伙伴评估报告",
-    "谈判策略文档",
-    "绩效监控仪表板",
-    "合作优化建议书",
-    "管理系统原型"
   ],
   "codeExamples": [
     {
       "id": "example-1",
       "title": "战略合作管理系统",
       "language": "python",
-      "code": "import pandas as pd\nimport numpy as np\nfrom datetime import datetime\n\nclass StrategicPartnershipManager:\n    def __init__(self):\n        self.partnerships = []\n        self.performance_data = pd.DataFrame()\n        \n    def evaluate_partner(self, partner_data):\n        '''评估合作伙伴'''\n        score = 0\n        weights = {\n            'financial_health': 0.3,\n            'strategic_fit': 0.25,\n            'market_position': 0.2,\n            'cultural_alignment': 0.15,\n            'innovation_capability': 0.1\n        }\n        \n        for criterion, weight in weights.items():\n            score += partner_data.get(criterion, 0) * weight\n            \n        return score\n    \n    def generate_report(self):\n        '''生成合作伙伴报告'''\n        report = {\n            'total_partners': len(self.partnerships),\n            'avg_performance': np.mean([p['score'] for p in self.partnerships]),\n            'generated_at': datetime.now()\n        }\n        return report\n\n# 使用示例\nspm = StrategicPartnershipManager()\npartner = {\n    'name': 'TechCorp',\n    'financial_health': 8.5,\n    'strategic_fit': 9.0,\n    'market_position': 7.8,\n    'cultural_alignment': 8.2,\n    'innovation_capability': 8.8\n}\n\nscore = spm.evaluate_partner(partner)\nprint(f'合作伙伴评分: {score:.2f}')"
+      "code": "import pandas as pd\nimport numpy as np\nfrom datetime import datetime\n\nclass StrategicPartnershipManager:\n    def __init__(self):\n        self.partnerships = []\n        self.performance_data = pd.DataFrame()\n        \n    def evaluate_partner(self, partner_data):\n        '''评估合作伙伴'''\n        score = 0\n        weights = {\n            'financial_health': 0.3,\n            'strategic_fit': 0.25,\n            'market_position': 0.2,\n            'cultural_alignment': 0.15,\n            'innovation_capability': 0.1\n        }\n        \n        for criterion, weight in weights.items():\n            score += partner_data.get(criterion, 0) * weight\n            \n        return score\n    \n    def generate_report(self):\n        '''生成合作伙伴报告'''\n        report = {\n            'total_partners': len(self.partnerships),\n            'avg_performance': np.mean([p['score'] for p in self.partnerships]),\n            'generated_at': datetime.now()\n        }\n        return report\n\n# 使用示例\nspm = StrategicPartnershipManager()\npartner = {\n    'name': 'TechCorp',\n    'financial_health': 8.5,\n    'strategic_fit': 9.0,\n    'market_position': 7.8,\n    'cultural_alignment': 8.2,\n    'innovation_capability': 8.8\n}\n\nscore = spm.evaluate_partner(partner)\nprint(f'合作伙伴评分: {score:.2f}')",
+      "description": "合作伙伴评估和管理系统的核心代码实现",
+      "difficulty": "medium",
+      "runnable": true
+    },
+    {
+      "id": "example-2",
+      "title": "绩效监控仪表板",
+      "language": "python",
+      "code": "import matplotlib.pyplot as plt\nimport seaborn as sns\n\nclass PerformanceDashboard:\n    def __init__(self, data):\n        self.data = data\n        \n    def create_performance_chart(self):\n        '''创建绩效监控图表'''\n        fig, axes = plt.subplots(2, 2, figsize=(12, 8))\n        \n        # 合作伙伴评分分布\n        axes[0, 0].hist(self.data['scores'], bins=10, alpha=0.7)\n        axes[0, 0].set_title('合作伙伴评分分布')\n        axes[0, 0].set_xlabel('评分')\n        axes[0, 0].set_ylabel('频次')\n        \n        # 绩效趋势\n        axes[0, 1].plot(self.data['dates'], self.data['performance'])\n        axes[0, 1].set_title('合作绩效趋势')\n        axes[0, 1].set_xlabel('时间')\n        axes[0, 1].set_ylabel('绩效指标')\n        \n        # 风险评估热力图\n        risk_matrix = self.data['risk_matrix']\n        sns.heatmap(risk_matrix, annot=True, ax=axes[1, 0])\n        axes[1, 0].set_title('风险评估矩阵')\n        \n        # ROI分析\n        axes[1, 1].bar(self.data['partners'], self.data['roi'])\n        axes[1, 1].set_title('合作ROI分析')\n        axes[1, 1].set_xlabel('合作伙伴')\n        axes[1, 1].set_ylabel('ROI (%)')\n        \n        plt.tight_layout()\n        return fig\n\n# 使用示例\ndata = {\n    'scores': [7.5, 8.2, 6.8, 9.1, 7.9],\n    'dates': ['2024-01', '2024-02', '2024-03', '2024-04', '2024-05'],\n    'performance': [85, 88, 82, 91, 89],\n    'risk_matrix': [[0.2, 0.3], [0.1, 0.4]],\n    'partners': ['合作伙伴A', '合作伙伴B', '合作伙伴C'],\n    'roi': [15.2, 22.8, 18.5]\n}\n\ndashboard = PerformanceDashboard(data)\nfig = dashboard.create_performance_chart()\nplt.show()",
+      "description": "合作绩效监控仪表板的可视化实现",
+      "difficulty": "medium",
+      "runnable": true
     }
-  ]
+  ],
+  "resources": [
+    {
+      "id": "resource-1",
+      "title": "合作伙伴评估模板",
+      "type": "document",
+      "url": "https://docs.example.com/partnership-evaluation",
+      "description": "标准化的合作伙伴评估表格和评分标准",
+      "isPremium": true
+    },
+    {
+      "id": "resource-2",
+      "title": "谈判策略工具包",
+      "type": "toolkit",
+      "url": "https://tools.example.com/negotiation-toolkit",
+      "description": "包含谈判准备清单、策略模板和风险评估工具",
+      "isPremium": true
+    },
+    {
+      "id": "resource-3",
+      "title": "绩效监控系统代码",
+      "type": "code",
+      "url": "https://github.com/example/partnership-monitoring",
+      "description": "完整的合作绩效监控系统源代码和部署指南",
+      "isPremium": true
+    }
+  ],
+  "faq": [
+    {
+      "id": "faq-1",
+      "question": "这个项目适合没有商务经验的人吗？",
+      "answer": "需要有基本的商务和管理概念。如果缺乏相关背景，建议先学习商务基础课程或参与一些商务实习。",
+      "category": "难度"
+    },
+    {
+      "id": "faq-2",
+      "question": "项目完成后能应用到实际工作中吗？",
+      "answer": "完全可以。项目中的评估框架、监控系统和优化方法都是基于实际业务场景设计的，可以直接应用到企业的合作伙伴管理中。",
+      "category": "应用"
+    },
+    {
+      "id": "faq-3",
+      "question": "需要什么样的技术背景？",
+      "answer": "基本的数据分析能力和Python编程基础即可。重点是商务思维和分析能力，技术只是实现工具。",
+      "category": "技术"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "review-1",
+      "userName": "商务王",
+      "avatar": "👔",
+      "rating": 5,
+      "comment": "非常实用的项目！学到的评估框架已经在公司的合作伙伴管理中应用，效果很好。",
+      "date": "2024-01-20",
+      "helpful": 28
+    },
+    {
+      "id": "review-2",
+      "userName": "管理李",
+      "avatar": "👩‍💼",
+      "rating": 4,
+      "comment": "项目内容很全面，特别是谈判策略部分很有启发。希望能增加更多真实案例分析。",
+      "date": "2024-01-18",
+      "helpful": 22
+    },
+    {
+      "id": "review-3",
+      "userName": "分析师张",
+      "avatar": "📊",
+      "rating": 5,
+      "comment": "数据分析部分设计得很好，监控仪表板的代码可以直接用于实际项目。推荐给需要提升合作管理能力的同行！",
+      "date": "2024-01-15",
+      "helpful": 35
+    }
+  ],
+  "environment": {
+    "id": "env-2",
+    "name": "商务分析环境",
+    "type": "desktop",
+    "embedUrl": "https://jupyter.example.com/partnership-analysis",
+    "authRequired": true,
+    "features": ["数据分析工具", "可视化图表", "模板下载", "案例研究"]
+  }
 }
