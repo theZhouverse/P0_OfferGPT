@@ -46,21 +46,13 @@ ehthumbs.db
 # Temporary folders
 tmp/
 temp/
-backend/data/__pycache__/__init__.cpython-311.pyc
-backend/data/__pycache__/career_assistant_data.cpython-311.pyc
-backend/data/__pycache__/career_assistant.cpython-311.pyc
-backend/data/__pycache__/career_test.cpython-311.pyc
-backend/data/__pycache__/interview_data.cpython-311.pyc
-backend/data/__pycache__/interview.cpython-311.pyc
-backend/data/__pycache__/job_navigation.cpython-311.pyc
-backend/data/__pycache__/personal_center.cpython-311.pyc
-backend/data/__pycache__/practice_environments.cpython-311.pyc
-backend/data/__pycache__/project_recommendations.cpython-311.pyc
-backend/data/__pycache__/resume_analysis.cpython-311.pyc
-backend/data/__pycache__/resume_data.cpython-311.pyc
-backend/data/__pycache__/resume_templates.cpython-311.pyc
-backend/data/__pycache__/thesis_data.cpython-311.pyc
-backend/data/__pycache__/thesis_projects.cpython-311.pyc
-backend/data/__pycache__/users.cpython-311.pyc
-backend/data/__pycache__/writing_styles.cpython-311.pyc
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Large binary files
+*.gif
+
 package-lock.json
