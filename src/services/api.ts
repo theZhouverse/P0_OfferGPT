@@ -169,7 +169,7 @@ export const writingAPI = {
 };
 
 // 导出所有API
-export default {
+const api = {
   userAPI,
   projectAPI,
   careerTestAPI,
@@ -180,3 +180,5 @@ export default {
   interviewAPI,
   writingAPI,
 };
+
+export default api;
