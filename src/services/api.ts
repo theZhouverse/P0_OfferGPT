@@ -1,5 +1,5 @@
 // API服务文件
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = 'http://localhost:5001/api';
 
 // 通用API请求函数
 const apiRequest = async (endpoint: string, options: RequestInit = {}) => {
@@ -169,7 +169,7 @@ export const writingAPI = {
 };
 
 // 导出所有API
-const api = {
+export default {
   userAPI,
   projectAPI,
   careerTestAPI,
@@ -180,5 +180,3 @@ const api = {
   interviewAPI,
   writingAPI,
 };
-
-export default api;
