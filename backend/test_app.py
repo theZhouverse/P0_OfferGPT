@@ -9,7 +9,7 @@ def hello():
     return jsonify({'message': 'Flask server is running!', 'status': 'success'})
 
 @app.route('/api/test')
-def test():
+def api_test():
     return jsonify({'test': 'API is working'})
 
 if __name__ == '__main__':

@@ -47,7 +47,17 @@ src/
 npm install
 ```
 
-### 启动开发服务器
+### 启动开发环境
+
+在一个终端启动 Flask API，默认地址为 `http://localhost:5002/api`。
+
+```bash
+cd backend
+python -m pip install -r requirements.txt
+python app.py
+```
+
+在另一个终端从项目根目录启动前端。
 
 ```bash
 npm start
@@ -60,6 +70,10 @@ npm start
 ```bash
 npm run build
 ```
+
+前端默认部署在站点根路径。静态托管需将前端路由回退到 `index.html`，以支持直接打开或刷新详情页。
+
+生产构建默认访问同源的 `/api`，部署时可将该路径转发至 Flask。如果 Flask API 部署在单独的域名上，在构建环境中设置 `REACT_APP_API_BASE_URL`，值须包含 `/api`，例如 `https://api.example.com/api`。在本机预览生产构建时，也可用此变量指定本机的 Flask 地址。修改变量后需要重新构建。
 
 ## 开发说明
 

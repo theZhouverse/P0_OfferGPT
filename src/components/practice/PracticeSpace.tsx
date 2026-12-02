@@ -94,40 +94,43 @@ const PracticeSpace: React.FC = () => {
 
   // 从API获取项目数据
   useEffect(() => {
+    const controller = new AbortController();
     const fetchProjects = async () => {
       try {
-        setLoading(true);
-        setError(null);
-        const projectList = await practiceEnvironmentAPI.getPracticeProjects();
-        setPracticeProjects(projectList);
+        const projectList = await practiceEnvironmentAPI.getPracticeProjects(controller.signal);
+        if (!controller.signal.aborted) setPracticeProjects(projectList);
       } catch (error) {
+        if (controller.signal.aborted) return;
         console.error('Failed to fetch practice projects:', error);
         setError('无法加载项目列表');
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     };
 
     fetchProjects();
+    return () => controller.abort();
   }, []);
 
   // 获取项目分类数据
   useEffect(() => {
+    const controller = new AbortController();
     const fetchCategories = async () => {
       try {
-        setCategoriesLoading(true);
-        const response = await practiceEnvironmentAPI.getPracticeCategories();
-        setProjectCategories(response.categories || []);
+        const response = await practiceEnvironmentAPI.getPracticeCategories(controller.signal);
+        if (!controller.signal.aborted) setProjectCategories(response.categories || []);
       } catch (err) {
+        if (controller.signal.aborted) return;
         console.error('Error fetching categories:', err);
         // 如果获取分类失败，使用默认分类
         setProjectCategories(['前端开发', 'AI开发', 'AI创作']);
       } finally {
-        setCategoriesLoading(false);
+        if (!controller.signal.aborted) setCategoriesLoading(false);
       }
     };
 
     fetchCategories();
+    return () => controller.abort();
   }, []);
 
   // 如果正在加载，显示加载状态

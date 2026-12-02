@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { thesisAPI } from '../../services/api';
@@ -38,6 +38,15 @@ interface UserProfile {
   skillLevel: 'beginner' | 'intermediate' | 'advanced';
 }
 
+const userProfile: UserProfile = {
+  major: '计算机科学与技术',
+  year: 4,
+  interests: ['Web开发', '人工智能', '数据分析'],
+  preferredLearningStyle: 'hands-on',
+  timeAvailable: 'part-time',
+  skillLevel: 'intermediate'
+};
+
 const ThesisInspiration: React.FC = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'overview' | 'personalized' | 'free' | 'premium' | 'guidance'>('overview');
@@ -46,7 +55,7 @@ const ThesisInspiration: React.FC = () => {
   const [sortBy, setSortBy] = useState<'hotness' | 'rating' | 'newest' | 'difficulty'>('hotness');
   const [showFilters, setShowFilters] = useState<boolean>(false);
   const [showPremiumModal, setShowPremiumModal] = useState<boolean>(false);
-  const [projects, setProjects] = useState<{ [key: string]: ThesisProject }>({});
+  const [catalog, setCatalog] = useState<ThesisProject[]>([]);
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState({
     difficulties: [] as string[],
@@ -54,144 +63,54 @@ const ThesisInspiration: React.FC = () => {
     features: [] as string[]
   });
 
-  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [categoryData, setCategoryData] = useState<any[]>([]);
-  const [categoryError, setCategoryError] = useState<string | null>(null);
-  const [categoryLoading, setCategoryLoading] = useState<boolean>(true);
 
-  // 从API获取毕设项目数据和用户画像
   useEffect(() => {
+    const controller = new AbortController();
     const fetchData = async () => {
       try {
-        setLoading(true);
-        setError(null);
-        
-        // 获取项目数据
-        const projectsData = await thesisAPI.getProjects(selectedCategory !== 'all' ? { category: selectedCategory } : undefined);
+        const projectsData = await thesisAPI.getProjects(undefined, controller.signal);
         if (!projectsData) {
           throw new Error('无法获取项目数据');
         }
-        setProjects(projectsData);
-        
-        // 模拟获取用户画像数据（实际应该从用户API获取）
-        setUserProfile({
-          major: '计算机科学与技术',
-          year: 4,
-          interests: ['Web开发', '人工智能', '数据分析'],
-          preferredLearningStyle: 'hands-on',
-          timeAvailable: 'part-time',
-          skillLevel: 'intermediate'
-        });
+        if (!controller.signal.aborted) {
+          setCatalog(Object.values(projectsData));
+        }
       } catch (error) {
-        console.error('Failed to fetch data:', error);
-        setError(error instanceof Error ? error.message : '数据加载失败');
+        if (!controller.signal.aborted) {
+          setError(error instanceof Error ? error.message : '数据加载失败');
+        }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     };
     fetchData();
-  }, [selectedCategory]);
-
-  // 更新分类数据中的项目计数
-  useEffect(() => {
-    const updateCategoryCounts = async () => {
-      try {
-        // 获取所有项目数据来统计每个分类的项目数量
-        const allProjectsData = await thesisAPI.getProjects();
-         if (allProjectsData && categoryData.length > 0) {
-           const projectsArray = Object.values(allProjectsData) as ThesisProject[];
-           
-           // 统计每个分类的项目数量
-           const categoryCounts: { [key: string]: number } = {};
-           projectsArray.forEach((project: ThesisProject) => {
-            if (project.category) {
-              categoryCounts[project.category] = (categoryCounts[project.category] || 0) + 1;
-            }
-          });
-          
-          // 更新分类数据中的计数
-          const updatedCategoryData = categoryData.map(category => {
-            if (category.id === 'all') {
-              return { ...category, count: `${projectsArray.length}+` };
-            } else {
-              const count = categoryCounts[category.id] || 0;
-              return { ...category, count: `${count}+` };
-            }
-          });
-          
-          setCategoryData(updatedCategoryData);
-        }
-      } catch (error) {
-        console.error('Failed to update category counts:', error);
-      }
-    };
-    
-    if (categoryData.length > 0) {
-      updateCategoryCounts();
-    }
-  }, [categoryData.length]); // 只在分类数据初始化后执行一次
-
-  // 获取分类数据和图标
-  useEffect(() => {
-    const fetchCategoriesWithIcons = async () => {
-      try {
-        setCategoryLoading(true);
-        setCategoryError(null);
-        
-        // 获取所有项目数据来提取分类和对应的图标
-        const allProjectsData = await thesisAPI.getProjects();
-        if (!allProjectsData) {
-          throw new Error('无法获取项目数据');
-        }
-        
-        const projectsArray = Object.values(allProjectsData) as ThesisProject[];
-        
-        // 提取唯一的分类和对应的图标
-        const categoryMap: { [key: string]: string } = {};
-        projectsArray.forEach((project: ThesisProject) => {
-          if (project.category && project.icon) {
-            categoryMap[project.category] = project.icon;
-          }
-        });
-        
-        // 转换为前端需要的格式
-        const formattedCategories = [
-          { id: 'all', name: '全部', icon: '📚', count: '', trending: false },
-          ...Object.entries(categoryMap).map(([category, icon]) => ({
-            id: category,
-            name: category,
-            icon: icon,
-            count: '',
-            trending: false
-          }))
-        ];
-        
-        setCategoryData(formattedCategories);
-      } catch (error) {
-        console.error('Failed to fetch categories:', error);
-        setCategoryError(error instanceof Error ? error.message : '获取分类数据失败');
-      } finally {
-        setCategoryLoading(false);
-      }
-    };
-    fetchCategoriesWithIcons();
+    return () => controller.abort();
   }, []);
 
+  const categoryData = useMemo(() => {
+    const counts = new Map<string, number>();
+    const icons = new Map<string, string>();
+    for (const { category, icon } of catalog) {
+      counts.set(category, (counts.get(category) ?? 0) + 1);
+      if (category && icon) icons.set(category, icon);
+    }
 
+    return [
+      { id: 'all', name: '全部', icon: '📚', count: catalog.length },
+      ...Array.from(icons, ([id, icon]) => ({ id, name: id, icon, count: counts.get(id) ?? 0 }))
+    ];
+  }, [catalog]);
 
-
-
-
+  const projects = selectedCategory === 'all'
+    ? catalog
+    : catalog.filter(project => project.category === selectedCategory);
 
   // 获取个性化推荐
   const getPersonalizedRecommendations = (): ThesisProject[] => {
-    if (!userProfile || Object.keys(projects).length === 0) {
-      return [];
-    }
-    
-    const allProjects = Object.values(projects);
-    return allProjects
+    return projects
       .map(project => ({
         ...project,
         recommendationScore: calculateRecommendationScore(project)
@@ -202,8 +121,6 @@ const ThesisInspiration: React.FC = () => {
 
   // 计算推荐分数
   const calculateRecommendationScore = (project: ThesisProject): number => {
-    if (!userProfile) return 0;
-    
     let score = 0;
     
     // 专业相关性
@@ -229,9 +146,6 @@ const ThesisInspiration: React.FC = () => {
   // 获取筛选后的项目
   const getFilteredProjects = (projects: ThesisProject[]) => {
     return projects.filter(project => {
-      // 分类筛选
-      if (selectedCategory !== 'all' && project.category !== selectedCategory) return false;
-      
       // 搜索筛选
       if (searchQuery && !project.title.toLowerCase().includes(searchQuery.toLowerCase()) &&
           !project.description.toLowerCase().includes(searchQuery.toLowerCase()) &&
@@ -653,8 +567,22 @@ const ThesisInspiration: React.FC = () => {
           </div>
         )}
 
+        {!loading && error && activeTab !== 'guidance' && (
+          <div role="alert" className="bg-red-50 border border-red-200 rounded-lg p-4 text-center">
+            <div className="text-red-600 mb-2">项目数据加载失败</div>
+            <div className="text-red-500 text-sm">{error}</div>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="mt-2 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors text-sm"
+            >
+              重新加载
+            </button>
+          </div>
+        )}
+
         {/* 项目总览Tab */}
-        {!loading && activeTab === 'overview' && (
+        {!loading && !error && activeTab === 'overview' && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -668,55 +596,28 @@ const ThesisInspiration: React.FC = () => {
                   <span className="mr-2">🗂️</span>
                   分类导航
                 </h2>
-                
-                {/* 分类加载状态 */}
-                {categoryLoading && (
-                  <div className="flex justify-center items-center py-8">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-500"></div>
-                    <span className="ml-3 text-gray-600">正在加载分类数据...</span>
-                  </div>
-                )}
-                
-                {/* 分类错误状态 */}
-                {categoryError && (
-                  <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-center">
-                    <div className="text-red-600 mb-2">❌ 分类数据加载失败</div>
-                    <div className="text-red-500 text-sm">{categoryError}</div>
-                    <button 
-                      onClick={() => window.location.reload()}
-                      className="mt-2 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors text-sm"
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3">
+                  {categoryData.map((category, index) => (
+                    <motion.button
+                      key={category.id}
+                      type="button"
+                      aria-pressed={selectedCategory === category.id}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: index * 0.05 }}
+                      onClick={() => setSelectedCategory(category.id)}
+                      className={`p-3 rounded-lg text-center cursor-pointer transition-all duration-300 ${
+                        selectedCategory === category.id
+                          ? 'bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-md transform scale-105'
+                          : 'bg-gray-50 hover:bg-gray-100 text-gray-700'
+                      }`}
                     >
-                      重新加载
-                    </button>
-                  </div>
-                )}
-                
-                {/* 分类数据正常显示 */}
-                {!categoryLoading && !categoryError && (
-                  <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3">
-                    {Array.isArray(categoryData) && categoryData.map((category, index) => (
-                      <motion.div
-                        key={category.id}
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: index * 0.05 }}
-                        onClick={() => setSelectedCategory(category.id)}
-                        className={`p-3 rounded-lg text-center cursor-pointer transition-all duration-300 relative ${
-                          selectedCategory === category.id
-                            ? 'bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-md transform scale-105'
-                            : 'bg-gray-50 hover:bg-gray-100 text-gray-700'
-                        }`}
-                      >
-                        {category.trending && (
-                          <div className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
-                        )}
-                        <div className="text-lg mb-1">{category.icon}</div>
-                        <div className="font-medium text-xs">{category.name}</div>
-                        <div className="text-xs opacity-70">{category.count}</div>
-                      </motion.div>
-                    ))}
-                  </div>
-                )}
+                      <span className="block text-lg mb-1">{category.icon}</span>
+                      <span className="block font-medium text-xs">{category.name}</span>
+                      <span className="block text-xs opacity-70">{category.count}+</span>
+                    </motion.button>
+                  ))}
+                </div>
               </div>
               
               {/* 分隔线 */}
@@ -879,10 +780,10 @@ const ThesisInspiration: React.FC = () => {
                 热门推荐项目
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {Object.keys(projects).length > 0 ? (
-                  Object.values(projects)
+                {projects.length > 0 ? (
+                  projects
                     .filter((p: ThesisProject) => !p.isPremium).slice(0, 2)
-                    .concat(Object.values(projects).filter((p: ThesisProject) => p.isPremium).slice(0, 1))
+                    .concat(projects.filter((p: ThesisProject) => p.isPremium).slice(0, 1))
                     .sort((a: ThesisProject, b: ThesisProject) => b.hotness - a.hotness)
                     .map((project: ThesisProject, index: number) => (
                       <ProjectCard key={project.id} project={project} index={index} />
@@ -898,7 +799,7 @@ const ThesisInspiration: React.FC = () => {
         )}
 
         {/* 智能推荐Tab */}
-        {!loading && !error && activeTab === 'personalized' && userProfile && (
+        {!loading && !error && activeTab === 'personalized' && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -978,7 +879,7 @@ const ThesisInspiration: React.FC = () => {
         )}
 
         {/* 免费精选Tab */}
-        {!loading && activeTab === 'free' && (
+        {!loading && !error && activeTab === 'free' && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -994,8 +895,8 @@ const ThesisInspiration: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {Object.values(projects).length > 0 ? (
-                getFilteredProjects(Object.values(projects).filter((p: ThesisProject) => !p.isPremium)).map((project, index) => (
+              {projects.length > 0 ? (
+                getFilteredProjects(projects.filter(project => !project.isPremium)).map((project, index) => (
                   <ProjectCard key={project.id} project={project} index={index} />
                 ))
               ) : (
@@ -1008,7 +909,7 @@ const ThesisInspiration: React.FC = () => {
         )}
 
         {/* 付费精选Tab */}
-        {!loading && activeTab === 'premium' && (
+        {!loading && !error && activeTab === 'premium' && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1131,8 +1032,8 @@ const ThesisInspiration: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {Object.values(projects).length > 0 ? (
-                getFilteredProjects(Object.values(projects).filter((p: ThesisProject) => p.isPremium)).map((project, index) => (
+              {projects.length > 0 ? (
+                getFilteredProjects(projects.filter(project => project.isPremium)).map((project, index) => (
                   <ProjectCard key={project.id} project={project} index={index} />
                 ))
               ) : (

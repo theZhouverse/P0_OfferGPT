@@ -1,22 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-
-interface Article {
-  id: string;
-  title: string;
-  description: string;
-  tags: string[];
-  readTime: string;
-  category: string;
-  categoryColor: string;
-  isHot: boolean;
-  author: string;
-  publishDate: string;
-  views: number;
-  content?: string;
-  type?: string;
-  url?: string;
-}
+import { ApiError, Article, articlesAPI } from '../../services/api';
+import { getExternalArticleUrl } from './articleLinks';
 
 const ArticleDetail: React.FC = () => {
   const { articleId } = useParams<{ articleId: string }>();
@@ -26,48 +11,46 @@ const ArticleDetail: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const fetchArticle = async () => {
-      if (!articleId) {
-        setError('文章ID不存在');
-        setLoading(false);
-        return;
-      }
+    if (!articleId) {
+      setError('文章ID不存在');
+      setLoading(false);
+      return;
+    }
 
+    const controller = new AbortController();
+    setLoading(true);
+    setError(null);
+
+    const fetchArticle = async () => {
       try {
-        setLoading(true);
-        const response = await fetch(`http://localhost:5000/api/articles/${articleId}`);
-        if (!response.ok) {
-          throw new Error('文章不存在');
-        }
-        const data = await response.json();
-        
-        // 如果文章有url字段，直接跳转到外部网站
-        if (data.url) {
-          window.open(data.url as string, '_blank');
-          // 延迟一下再跳转回列表页，确保外部链接能正常打开
-          setTimeout(() => {
-            navigate('/job-navigation');
-          }, 100);
+        const data = await articlesAPI.getArticle(articleId, controller.signal);
+        if (controller.signal.aborted) {
           return;
         }
-        
-        // 如果文章没有content字段，显示错误
-        if (!data.content) {
-          throw new Error('文章内容不存在');
+
+        const url = getExternalArticleUrl(data.url);
+        if (!url && !data.content) {
+          throw new Error(data.url ? '文章链接无效' : '文章内容不存在');
         }
-        
-        setArticle(data);
-        setError(null);
+
+        setArticle({ ...data, url });
       } catch (err) {
-        setError(err instanceof Error ? err.message : '加载文章失败');
-        console.error('Error fetching article:', err);
+        if (!controller.signal.aborted) {
+          const message = err instanceof ApiError && err.status === 404
+            ? '文章不存在'
+            : err instanceof Error ? err.message : '加载文章失败';
+          setError(message);
+        }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     };
 
     fetchArticle();
-  }, [articleId, navigate]);
+    return () => controller.abort();
+  }, [articleId]);
 
   const getCategoryColor = (color: string) => {
     const colors = {
@@ -121,7 +104,7 @@ const ArticleDetail: React.FC = () => {
       <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 flex items-center justify-center">
         <div className="text-center">
           <div className="text-6xl mb-4">😕</div>
-          <h2 className="text-2xl font-bold text-gray-800 mb-2">文章不存在</h2>
+          <h2 className="text-2xl font-bold text-gray-800 mb-2">文章加载失败</h2>
           <p className="text-gray-600 mb-6">{error}</p>
           <button
             onClick={() => navigate('/job-navigation')}
@@ -211,10 +194,21 @@ const ArticleDetail: React.FC = () => {
 
           {/* 文章正文 */}
           <div className="p-8">
-            <div 
-              className="prose prose-lg max-w-none"
-              dangerouslySetInnerHTML={{ __html: formatContent(article.content || '') }}
-            />
+            {article.url ? (
+              <a
+                href={article.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block rounded-lg bg-blue-600 px-5 py-3 font-medium text-white hover:bg-blue-700"
+              >
+                在新标签页阅读原文
+              </a>
+            ) : (
+              <div
+                className="prose prose-lg max-w-none"
+                dangerouslySetInnerHTML={{ __html: formatContent(article.content || '') }}
+              />
+            )}
           </div>
 
           {/* 文章底部 */}

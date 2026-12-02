@@ -1,22 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-
-
-
-interface Article {
-  id: string;
-  title: string;
-  description: string;
-  tags: string[];
-  readTime: string;
-  category: string;
-  categoryColor: string;
-  isHot: boolean;
-  author: string;
-  publishDate: string;
-  views: number;
-  content: string;
-}
+import { Article, articlesAPI } from '../../services/api';
+import { getExternalArticleUrl } from './articleLinks';
 
 const JobNavigation: React.FC = () => {
   const navigate = useNavigate();
@@ -38,25 +23,26 @@ const JobNavigation: React.FC = () => {
 
   // 从后端API获取文章数据
   useEffect(() => {
+    const controller = new AbortController();
     const fetchArticles = async () => {
       try {
-        setLoading(true);
-        const response = await fetch('http://localhost:5000/api/articles');
-        if (!response.ok) {
-          throw new Error('Failed to fetch articles');
+        const data = await articlesAPI.getArticles(controller.signal);
+        if (!controller.signal.aborted) {
+          setArticles(data.articles || {});
         }
-        const data = await response.json();
-        setArticles(data.articles || {});
-        setError(null);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
-        console.error('Error fetching articles:', err);
+        if (!controller.signal.aborted) {
+          setError(err instanceof Error ? err.message : '加载文章列表失败');
+        }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     };
 
     fetchArticles();
+    return () => controller.abort();
   }, []);
 
   // 根据分类过滤文章
@@ -89,8 +75,13 @@ const JobNavigation: React.FC = () => {
   const aiImpactArticles = getFilteredArticles('ai-impact');
 
   // 处理文章点击
-  const handleArticleClick = (articleId: string) => {
-    navigate(`/article/${articleId}`);
+  const handleArticleClick = (article: Article) => {
+    const url = getExternalArticleUrl(article.url);
+    if (url) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    navigate(`/article/${encodeURIComponent(article.id)}`);
   };
 
 
@@ -190,8 +181,16 @@ const JobNavigation: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-12 min-h-screen">
-
-
+        {activeCategory !== 'job-selection' && loading && (
+          <p role="status" className="mb-8 rounded-lg bg-blue-50 px-4 py-3 text-blue-800">
+            正在加载文章…
+          </p>
+        )}
+        {activeCategory !== 'job-selection' && error && (
+          <p role="alert" className="mb-8 rounded-lg bg-red-50 px-4 py-3 text-red-800">
+            文章加载失败。{error}
+          </p>
+        )}
         {/* HR真话区域 */}
         {(activeCategory === 'all' || activeCategory === 'hr-insights') && (
           <section className={`${activeCategory === 'all' ? 'mb-8' : 'mb-16'} ${activeCategory === 'hr-insights' ? 'min-h-screen' : ''}`}>
@@ -243,7 +242,7 @@ const JobNavigation: React.FC = () => {
                     </div>
 
                     <button 
-                      onClick={() => handleArticleClick(insight.id)}
+                      onClick={() => handleArticleClick(insight)}
                       className={`w-full text-white py-2 rounded-lg transition-all font-medium ${
                         insight.categoryColor === 'red' ? 'bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600' :
                         insight.categoryColor === 'orange' ? 'bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600' :
@@ -311,7 +310,7 @@ const JobNavigation: React.FC = () => {
                     </div>
 
                     <button 
-                      onClick={() => handleArticleClick(article.id)}
+                      onClick={() => handleArticleClick(article)}
                       className={`w-full text-white py-2 rounded-lg transition-all font-medium ${
                         article.categoryColor === 'red' ? 'bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600' :
                         article.categoryColor === 'orange' ? 'bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600' :
@@ -384,7 +383,7 @@ const JobNavigation: React.FC = () => {
                     </div>
 
                     <button 
-                      onClick={() => handleArticleClick(tip.id)}
+                      onClick={() => handleArticleClick(tip)}
                       className={`w-full text-white py-2 rounded-lg transition-all font-medium ${
                         tip.categoryColor === 'red' ? 'bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600' :
                         tip.categoryColor === 'orange' ? 'bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600' :

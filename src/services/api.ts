@@ -1,35 +1,77 @@
-// API服务文件
-const API_BASE_URL = 'http://localhost:5001/api';
+const defaultApiBaseUrl = process.env.NODE_ENV === 'production' ? '/api' : 'http://localhost:5002/api';
+const API_BASE_URL = (process.env.REACT_APP_API_BASE_URL?.trim() || defaultApiBaseUrl).replace(/\/+$/, '');
+const REQUEST_TIMEOUT_MS = 15_000;
 
-// 通用API请求函数
-const apiRequest = async (endpoint: string, options: RequestInit = {}) => {
-  const url = `${API_BASE_URL}${endpoint}`;
-  const config: RequestInit = {
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-    ...options,
-  };
+export class ApiError extends Error {
+  constructor(readonly status: number) {
+    super(`请求失败（HTTP ${status}）`);
+  }
+}
+
+const apiRequest = async <T = any>(endpoint: string, options: RequestInit = {}): Promise<T> => {
+  const headers = new Headers(options.headers);
+  if (typeof options.body === 'string' && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
+
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  if (options.signal?.aborted) {
+    abort();
+  } else {
+    options.signal?.addEventListener('abort', abort, { once: true });
+  }
+
+  let timedOut = false;
+  const timeout = setTimeout(() => {
+    timedOut = true;
+    abort();
+  }, REQUEST_TIMEOUT_MS);
 
   try {
-    console.log('发起API请求:', url);
-    const response = await fetch(url, config);
-    console.log('API响应状态:', response.status, response.statusText);
-    
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      ...options,
+      headers,
+      signal: controller.signal,
+    });
+
     if (!response.ok) {
-      const errorText = await response.text();
-      console.error('API响应错误:', response.status, errorText);
-      throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+      throw new ApiError(response.status);
     }
-    
-    const data = await response.json();
-    console.log('API响应数据:', data);
-    return data;
+
+    return await response.json();
   } catch (error) {
-    console.error('API请求失败:', url, error);
+    if (timedOut) {
+      throw new Error('请求超时，请稍后重试');
+    }
     throw error;
+  } finally {
+    clearTimeout(timeout);
+    options.signal?.removeEventListener('abort', abort);
   }
+};
+
+export interface Article {
+  id: string;
+  title: string;
+  description: string;
+  tags: string[];
+  readTime: string;
+  category: string;
+  categoryColor: string;
+  isHot: boolean;
+  author: string;
+  publishDate: string;
+  views: number;
+  content?: string;
+  url?: string;
+}
+
+export const articlesAPI = {
+  getArticles: (signal?: AbortSignal) =>
+    apiRequest<{ articles: Record<string, Article> }>('/articles', { signal }),
+  getArticle: (articleId: string, signal?: AbortSignal) =>
+    apiRequest<Article>(`/articles/${encodeURIComponent(articleId)}`, { signal }),
 };
 
 // 用户相关API
@@ -101,11 +143,12 @@ export const resumeAPI = {
 // 毕业设计项目API
 export const thesisAPI = {
   // 获取毕业设计项目
-  getProjects: (params?: { category?: string; tab?: string }) => {
+  getProjects: (params?: { category?: string; tab?: string }, signal?: AbortSignal) => {
     const queryParams = new URLSearchParams();
     if (params?.category) queryParams.append('category', params.category);
     if (params?.tab) queryParams.append('tab', params.tab);
-    return apiRequest(`/thesis/projects?${queryParams.toString()}`);
+    const query = queryParams.toString();
+    return apiRequest(query ? `/thesis/projects?${query}` : '/thesis/projects', { signal });
   },
   
   // 获取单个项目详情
@@ -123,13 +166,14 @@ export const thesisAPI = {
 // 练习环境相关API
 export const practiceEnvironmentAPI = {
   // 获取所有可用的练习项目列表
-  getPracticeProjects: () => apiRequest('/practice/projects'),
+  getPracticeProjects: (signal?: AbortSignal) => apiRequest('/practice/projects', { signal }),
   
   // 获取练习项目详情
-  getPracticeDetail: (projectId: string) => apiRequest(`/practice/detail/${projectId}`),
+  getPracticeDetail: (projectId: string, signal?: AbortSignal) =>
+    apiRequest(`/practice/detail/${projectId}`, { signal }),
   
   // 获取项目分类列表
-  getPracticeCategories: () => apiRequest('/practice/categories'),
+  getPracticeCategories: (signal?: AbortSignal) => apiRequest('/practice/categories', { signal }),
 };
 
 // 个人中心API
@@ -170,6 +214,7 @@ export const writingAPI = {
 
 // 导出所有API
 export default {
+  articlesAPI,
   userAPI,
   projectAPI,
   careerTestAPI,

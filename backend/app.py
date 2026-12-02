@@ -1,77 +1,73 @@
 from flask import Flask, jsonify, request
 from flask_cors import CORS
-from datetime import datetime
+from pathlib import Path
 import json
-import os
 
 app = Flask(__name__)
 CORS(app)  # 允许跨域请求
 
 # 设置 JSON 编码，确保中文字符正确显示
-app.config['JSON_AS_ASCII'] = False
+app.json.ensure_ascii = False
 
-# 从JSON文件加载项目数据
-def load_projects_from_json():
-    projects_data = {}
-    projects_dir = os.path.join(os.path.dirname(__file__), 'data', 'projects')
-    
-    if os.path.exists(projects_dir):
-        for filename in os.listdir(projects_dir):
-            if filename.endswith('.json'):
-                project_id = filename[:-5]  # 移除.json扩展名
-                file_path = os.path.join(projects_dir, filename)
-                try:
-                    with open(file_path, 'r', encoding='utf-8') as f:
-                        project_data = json.load(f)
-                        projects_data[project_id] = project_data
-                except Exception as e:
-                    print(f"Error loading project {filename}: {e}")
-    
-    return projects_data
+def load_json_catalog(directory, *, use_record_id=False):
+    records = {}
+    if not directory.is_dir():
+        return records
 
-# 从JSON文件加载thesis项目数据
-def load_thesis_projects_from_json():
-    thesis_projects_data = {}
-    thesis_projects_dir = os.path.join(os.path.dirname(__file__), 'data', 'thesis_projects')
-    
-    if os.path.exists(thesis_projects_dir):
-        for filename in os.listdir(thesis_projects_dir):
-            if filename.endswith('.json'):
-                project_id = filename[:-5]  # 移除.json扩展名
-                file_path = os.path.join(thesis_projects_dir, filename)
-                try:
-                    with open(file_path, 'r', encoding='utf-8') as f:
-                        project_data = json.load(f)
-                        thesis_projects_data[project_id] = project_data
-                except Exception as e:
-                    print(f"Error loading thesis project {filename}: {e}")
-    
-    return thesis_projects_data
+    for path in directory.iterdir():
+        if path.suffix != '.json':
+            continue
+        try:
+            with path.open(encoding='utf-8') as file:
+                record = json.load(file)
+        except (OSError, ValueError) as error:
+            app.logger.warning('Error loading %s: %s', path, error)
+            continue
 
-# 从JSON文件加载文章数据
-def load_articles_from_json():
-    articles_data = {}
-    articles_dir = os.path.join(os.path.dirname(__file__), 'data', 'articles')
-    
-    if os.path.exists(articles_dir):
-        for filename in os.listdir(articles_dir):
-            if filename.endswith('.json'):
-                file_path = os.path.join(articles_dir, filename)
-                try:
-                    with open(file_path, 'r', encoding='utf-8') as f:
-                        article_data = json.load(f)
-                        article_id = article_data.get('id')
-                        if article_id:
-                            articles_data[article_id] = article_data
-                except Exception as e:
-                    print(f"Error loading article {filename}: {e}")
-    
-    return articles_data
+        if not isinstance(record, dict):
+            app.logger.warning('Expected a JSON object in %s', path)
+            continue
 
-# 加载项目数据
-projects_data = load_projects_from_json()
-thesis_projects_data_json = load_thesis_projects_from_json()
-articles_data_json = load_articles_from_json()
+        record_id = record.get('id') if use_record_id else path.stem
+        if not isinstance(record_id, str) or not record_id:
+            app.logger.warning('Missing or invalid record ID in %s', path)
+            continue
+
+        records[record_id] = record
+
+    return records
+
+
+data_dir = Path(__file__).parent / 'data'
+projects_data = load_json_catalog(data_dir / 'projects')
+thesis_projects_data_json = load_json_catalog(data_dir / 'thesis_projects')
+articles_data_json = load_json_catalog(data_dir / 'articles', use_record_id=True)
+
+# 详情兼容卡片使用的数据 ID，并优先保留旧的文件名 ID。
+projects_by_detail_id = {
+    project['id']: project
+    for project in projects_data.values()
+    if isinstance(project.get('id'), str)
+}
+projects_by_detail_id.update(projects_data)
+
+article_category_definitions = {
+    'hr_insights': ('HR真话', 'HR洞察', '来自一线HR的独家分享'),
+    'resume_tips': ('简历避雷', '简历避雷', '简历优化实用技巧'),
+    'ai_impact': ('AI变局', 'AI变局', 'AI对职业发展的影响'),
+}
+article_categories = {
+    category_id: {
+        'name': name,
+        'description': description,
+        'articles': [
+            article_id
+            for article_id, article in articles_data_json.items()
+            if article.get('category') == label
+        ],
+    }
+    for category_id, (label, name, description) in article_category_definitions.items()
+}
 
 # 模拟数据库数据
 from data.users import users_data
@@ -105,7 +101,7 @@ def get_projects():
 
 @app.route('/api/projects/<project_id>', methods=['GET'])
 def get_project(project_id):
-    project = projects_data.get(project_id)
+    project = projects_by_detail_id.get(project_id)
     if project:
         return jsonify(project)
     return jsonify({'error': 'Project not found'}), 404
@@ -188,8 +184,7 @@ def get_practice_projects():
 # 练习项目详情API
 @app.route('/api/practice/detail/<project_id>', methods=['GET'])
 def get_practice_detail(project_id):
-    # 从projects_data中获取项目详情
-    project = projects_data.get(project_id)
+    project = projects_by_detail_id.get(project_id)
     if project:
         return jsonify(project)
     return jsonify({'error': 'Practice project not found'}), 404
@@ -336,40 +331,21 @@ def generate_content():
 def get_articles():
     """获取文章列表"""
     category = request.args.get('category')
-    
-    # 动态生成分类信息
-    hr_insights = {k: v for k, v in articles_data_json.items() if v.get('category') in ['独家', '热门']}
-    resume_tips = {k: v for k, v in articles_data_json.items() if v.get('category') in ['必看', '热门'] and 'resume' in k}
-    
-    categories = {
-        'hr_insights': {
-            'name': 'HR洞察',
-            'description': '来自一线HR的独家分享',
-            'articles': list(hr_insights.keys())
-        },
-        'resume_tips': {
-            'name': '简历避雷',
-            'description': '简历优化实用技巧',
-            'articles': list(resume_tips.keys())
-        }
-    }
-    
-    if category and category in categories:
-        # 返回特定分类的文章
-        article_ids = categories[category]['articles']
-        filtered_articles = {aid: articles_data_json[aid] for aid in article_ids if aid in articles_data_json}
-        return jsonify({
-            'articles': filtered_articles,
-            'category_info': categories[category]
-        })
-    elif category == 'all' or not category:
-        # 返回所有文章
+
+    if not category or category == 'all':
         return jsonify({
             'articles': articles_data_json,
-            'categories': categories
+            'categories': article_categories
         })
-    else:
+
+    category_info = article_categories.get(category)
+    if category_info is None:
         return jsonify({'error': 'Category not found'}), 404
+
+    return jsonify({
+        'articles': {article_id: articles_data_json[article_id] for article_id in category_info['articles']},
+        'category_info': category_info
+    })
 
 @app.route('/api/articles/<article_id>', methods=['GET'])
 def get_article(article_id):
@@ -382,25 +358,8 @@ def get_article(article_id):
 @app.route('/api/articles/categories', methods=['GET'])
 def get_article_categories():
     """获取文章分类"""
-    # 动态生成分类信息
-    hr_insights = {k: v for k, v in articles_data_json.items() if v.get('category') in ['独家', '热门'] and 'hr_insights' in k}
-    resume_tips = {k: v for k, v in articles_data_json.items() if v.get('category') in ['必看', '热门'] and 'resume_tips' in k}
-    
-    categories = {
-        'hr_insights': {
-            'name': 'HR洞察',
-            'description': '来自一线HR的独家分享',
-            'articles': list(hr_insights.keys())
-        },
-        'resume_tips': {
-            'name': '简历避雷',
-            'description': '简历优化实用技巧',
-            'articles': list(resume_tips.keys())
-        }
-    }
-    
-    return jsonify(categories)
+    return jsonify(article_categories)
 
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5001)
+    app.run(debug=True, host='0.0.0.0', port=5002)
